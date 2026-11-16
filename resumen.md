@@ -25,6 +25,7 @@ Segunda sesión de Fable 5.2 del audit (`docs/34` y `docs/35`), hecha en Opus 5.
 ### Errores encontrados
 
 - **Tres contradicciones en una misma respuesta** y **los señuelos que delataban el lugar** (arriba). La de los señuelos contradecía la decisión del 26-oct.
+- **Tropiezo de Claude:** la reacción de acierto del Tue Tué le daba las gracias a Matías, y choca cuando el amigo decide solo ("No respondiste, Mati"); lo vio el asesor y se corrigió ("Uf, zafé.").
 - **Tropiezo de Claude:** el primer modelo del "experto" suponía que siempre pregunta "¿Qué oyes?" primero; con las reglas nuevas del Basilisco y del Imbunche eso ya no es lo mejor, y la columna se corrigió para tomar la mejor estrategia.
 - `out=` del script de análisis no escribe en rutas de Linux (Godot es de Windows): conviene redirigir la salida con `>`.
 
@@ -39,6 +40,7 @@ Segunda sesión de Fable 5.2 del audit (`docs/34` y `docs/35`), hecha en Opus 5.
 
 - [ ] **Corregir los textos de F2 antes del 25** (`docs/36`, "Tu lista"): las 21 reacciones, los 16 textos cambiados (sobre todo las reglas nuevas del Basilisco y del Imbunche) y, si quieres, la voz de las características.
 - [ ] **Decidir el pelo largo del Trauco** (`docs/36` §7).
+- [ ] **Decidir la calavera del Basilisco** en "en cualquier otro caso" ("Quemar el huevo" cuando no hay huevo) y **si los lugares que se adelantan** (la casa abandonada desde la noche 1, la cueva desde la 2) se quedan (`docs/36`, "Tu lista").
 - [ ] Commitear tu cambio en `CLAUDE.md` (las ventanas de Godot en la pantalla 1): quedó sin commitear, separado de los de F2.
 - Siguen abiertos todos los pendientes externos de las sesiones F1, 21q, 21p y 21o.
 

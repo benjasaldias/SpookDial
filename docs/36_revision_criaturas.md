@@ -160,6 +160,8 @@ Elegiste que cada lugar sea de 2 criaturas, para que el lugar acote sin decidir.
 | La casa abandonada | Basilisco e Imbunche (como en la noche 4 de `docs/21`) |
 | La entrada de la cueva | Imbunche y Trauco |
 
+**Lugares que se adelantan:** la noche 4 es "Casa abandonada y cueva", y ahora la casa abandonada se nombra desde la noche 1 (el Tue Tué en el gallinero) y la cueva desde la 2 (el Cuero en el acantilado) y la 3 (el Trauco en la entrada). Antes ya pasaba algo parecido (la Calchona en el camino de tierra, que es de la noche 2). Si te molesta, se puede reordenar para que cada criatura use solo lugares de su noche o de las anteriores, a cambio de que la cueva y el gallinero vuelvan a ser de una sola criatura.
+
 **Lo que cambia en la noche 1:** solo el lugar que dicen los pedidos de ayuda. Por ejemplo, el Tue Tué ahora también aparece "en el bosque" o "en el gallinero". La historia (la llamada y el vlog) no cambia. Algunas observaciones nombran la cueva o la orilla y pueden salir en otro lugar de la criatura (el Imbunche en el muelle, mirando la cueva). Se leen bien y, como pediste, no las toqué.
 
 ## 5. Los señuelos
@@ -189,11 +191,11 @@ Las 21 reacciones nuevas ya van en una voz más suelta.
 
 ## 8. Textos nuevos y cambiados (para corregir)
 
-**Nuevos, en `data/text/messages.csv`** (lo que cuenta el amigo después de la acción, si no quedó herido; sirven para cualquier acción con ese resultado, también cuando decide solo):
+**Nuevos, en `data/text/messages.csv`** (lo que cuenta el amigo después de la acción, si no quedó herido; sirven para cualquier acción con ese resultado, también cuando decide solo, así que no pueden agradecerle a Matías). **Cuánto se ven:** con daño sale el grito de siempre, y la calavera hiere el 70 % de las veces y un error el 60 % (`data/balance.tres`). Así que la de acierto se ve siempre, la de error 4 de cada 10 veces y la de calavera 3 de cada 10: corrige primero las de acierto.
 
 | Clave | Texto |
 | --- | --- |
-| `REACTION_TUE_TUE_CORRECT` | Se fue volando pa otro lado. Uf, gracias Mati. |
+| `REACTION_TUE_TUE_CORRECT` | Se fue volando pa otro lado. Uf, zafé. |
 | `REACTION_TUE_TUE_RISKY` | Lo tengo grabado!! Me pasó rozando la cabeza. |
 | `REACTION_TUE_TUE_WRONG` | Empezó a gritar encima de mí. Me fui corriendo. |
 | `REACTION_CALCHONA_CORRECT` | Dejó de balar y se quedó quieta. Ya pasó. |
@@ -248,8 +250,10 @@ Antes del 25 de noviembre:
 1. **Corregir las 21 reacciones** (sección 8): que suenen a cada amigo, que no nombren a la criatura y que sirvan para cualquier acción con ese resultado.
 2. **Corregir los 16 textos cambiados** (sección 8), sobre todo las reglas nuevas del Basilisco y del Imbunche en el cuaderno.
 3. **Decidir el pelo largo del Trauco:** se queda (es un juego) o se cambia por algo fiel que comparta con la Calchona (sección 7). Si se cambia, son 2 `.tres` y unos 5 textos: díselo a Claude.
-4. **Si quieres, la voz** (sección 6): pasar las características y observaciones a la voz de la noche 1 al corregirlas.
-5. **Volver a medir** si cambias una regla: `~/tools/godot-wsl.sh --headless --path "$PWD" -s res://test/analyze_entities.gd`, y las pruebas.
+4. **La calavera del Basilisco en "en cualquier otro caso"** es "Quemar el huevo", pero en 2 de sus 3 situaciones el amigo dijo que no ve ningún huevo (pasa en 1 de cada 4 consultas del Basilisco; antes, en 1 de cada 8). Cambiarla por "Levantar la tabla" lo arregla, pero la calavera vuelve a adivinarse a ciegas el 88 % de las veces. Tú decides.
+5. **Los lugares que se adelantan** (sección 4): dejarlos o reordenarlos.
+6. **Si quieres, la voz** (sección 6): pasar las características y observaciones a la voz de la noche 1 al corregirlas.
+7. **Volver a medir** si cambias una regla: `~/tools/godot-wsl.sh --headless --path "$PWD" -s res://test/analyze_entities.gd`, y las pruebas.
 
 ## Fuentes del folclore
 

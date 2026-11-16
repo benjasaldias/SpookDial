@@ -388,7 +388,9 @@ ActionData       id, label_key
 RuleData         conditions {id de observación → valor}, correct_action_id,
                  risky_action_id, text_key (la regla en el cuaderno)
 EntityData       id, name_key, lore_key, sketch, place_keys[], traits[2-4], actions[4],
-                 observations[2-3], rules[] (ordenadas; la última sin condiciones)
+                 observations[2-3], rules[] (ordenadas; la última sin condiciones),
+                 reaction_correct_key, reaction_risky_key, reaction_wrong_key (opcionales:
+                 lo que cuenta el amigo sin daño; vacías, las genéricas REACTION_*; F2)
 FriendData       id, name_key, avatar, color
 NightData        number, place_key, new_entities[], requests_total,
                  max_simultaneous,
