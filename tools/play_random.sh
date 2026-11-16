@@ -34,7 +34,13 @@ for pid in "${pids[@]}"; do
 done
 cat "$out"/part_*.txt | tr -d '\r' | grep -E "^(FALLA|         |  |SCRIPT ERROR|ERROR: [^ ]+ resources|   at: )" | grep -v "resources still in use\|at: cleanup\|at: clear" || true
 echo
-cat "$out"/part_*.txt | tr -d '\r' | grep -E "noches jugadas" | awk '{played += $1; failed += $4; won += $7} END {printf "TOTAL: %d noches, %d con fallas, %d ganadas\n", played, failed, won}'
+summary="$(cat "$out"/part_*.txt | tr -d '\r' | grep -E "noches jugadas" | awk '{played += $1; failed += $4; won += $7} END {printf "%d %d %d", played, failed, won}')"
+read -r played failed won <<< "${summary:-0 0 0}"
+echo "TOTAL: $played noches, $failed con fallas, $won ganadas"
+if (( played != total )); then
+	echo "FALTAN NOCHES: se pidieron $total y se jugaron $played (un proceso no cargó el script o se cortó; revisa $out)"
+	status=1
+fi
 # Con coverage=1, la cobertura de todos los procesos, sumada.
 cat "$out"/part_*.txt | tr -d '\r' | grep "cobertura |" | awk '{
 	line = $0; sub(/^ *cobertura \| /, "", line); n = split(line, a, ": "); value = a[n]

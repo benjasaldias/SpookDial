@@ -72,6 +72,30 @@ class Result:
 	func ok() -> bool:
 		return problems.is_empty()
 
+## El texto de cómo terminó una partida (un NightState.Ending o uno de los ENDED_*).
+static func ending_name(ending: int) -> String:
+	match ending:
+		ENDED_NONE:
+			return "SIN TERMINAR"
+		ENDED_MENU:
+			return "volvió al menú o cambió de noche"
+		ENDED_TUTORIAL:
+			return "tutorial terminado"
+		ENDED_SKIPPED:
+			return "tutorial saltado"
+	return NightState.Ending.keys()[ending]
+
+
+## Las opciones `nombre=valor` de la línea de comandos, después de `--`.
+static func parse_options(arguments: PackedStringArray) -> Dictionary:
+	var options := {}
+	for argument in arguments:
+		var parts := argument.split("=", true, 1)
+		if parts.size() == 2:
+			options[parts[0]] = parts[1]
+	return options
+
+
 ## Quién recibe los errores de script que imprime Godot.
 var error_tap: ErrorTap
 
@@ -101,7 +125,6 @@ var _think_left := 0.0
 var _chaos_left := 0.0
 ## El amigo cuya barra de descarga mantiene apretada el jugador, o -1.
 var _holding := -1
-var _paused_seconds := 0.0
 var _elapsed_prev := 0.0
 var _frozen_for := 0.0
 var _call_wait := 0.0
@@ -206,6 +229,8 @@ func play_game(difficulty: DifficultyData, seed_value: int, style: Style, nights
 			if is_instance_valid(scene) and _tree.current_scene == scene:
 				scene.menu_requested.emit()
 	_tree.node_added.disconnect(seeder)
+	if results.size() < nights:
+		_flow_problem(results, "la partida se atascó: jugó %d de las %d noches pedidas" % [results.size(), nights])
 	Engine.time_scale = 1.0
 	_tree.paused = false
 	var last := _tree.current_scene
@@ -306,7 +331,6 @@ func _attach(desk: Node2D) -> void:
 	_think_left = 0.0
 	_chaos_left = 0.0
 	_holding = -1
-	_paused_seconds = 0.0
 	_elapsed_prev = 0.0
 	_frozen_for = 0.0
 	_call_wait = 0.0
@@ -426,12 +450,8 @@ func _observe() -> void:
 	if state.asked < 0 or state.waited < 0.0:
 		_problem("la cuenta de pedidos de ayuda quedó negativa")
 	# La pausa congela la noche.
-	if _tree.paused:
-		_paused_seconds += _dt
-		if absf(state.elapsed - _elapsed_prev) > 0.000001:
-			_problem("la noche avanzó mientras estaba en pausa")
-	else:
-		_paused_seconds = 0.0
+	if _tree.paused and absf(state.elapsed - _elapsed_prev) > 0.000001:
+		_problem("la noche avanzó mientras estaba en pausa")
 	# La historia nunca hace perder: una decisión que se resuelve no deja a Trust bajo 1.
 	var decision_now := _decision_pending()
 	if _decision_open and not decision_now and _frame_finished == 0 and not _ended:
@@ -892,7 +912,8 @@ func _random_action() -> void:
 		24:
 			_desk._unhandled_input(_action_event(&"ui_cancel"))
 		25:
-			if _rng.randf() < 0.1:
+			# Volver al menú corta la noche: en una noche suelta casi nunca (así sigue jugando), en una partida más.
+			if _rng.randf() < (0.1 if _flow else 0.01):
 				_pause_menu.menu_pressed.emit()
 		26:
 			_pick_page(friend)
@@ -1017,8 +1038,6 @@ func _play_mixer() -> void:
 
 
 func _scroll_phone() -> void:
-	if not _requests.is_unlocked(TutorialChat.Unlock.NOTEBOOK) and _requests.is_tutorial():
-		return
 	if _requests.is_tutorial():
 		return
 	_desk.open_phone()

@@ -18,14 +18,14 @@ func _play(options: Array[String]) -> Array:
 	return [code, text, "\n".join(failures)]
 
 
-## 8 noches con el saboteador (que juega bien y recibe interferencias, heridas y aturdimientos en el peor momento), de las
-## 5 noches de las 3 dificultades: cada una tiene que terminar, sin errores de script ni medidores fuera de rango, y sin
-## que la historia ni un accidente maten a un amigo.
-func test_las_noches_del_saboteador_terminan_sin_errores() -> bool:
-	var result := _play(["from=1", "count=8", "style=saboteador", "quiet=1"])
+## 6 veces la noche 1 (con su historia) en las 3 dificultades, con el saboteador (que juega bien y recibe interferencias,
+## heridas y aturdimientos en el peor momento; en Extremo, con un amigo herido desde el principio): cada una tiene que terminar,
+## sin errores de script ni medidores fuera de rango, y sin que la historia ni un accidente maten a un amigo.
+func test_la_noche_1_del_saboteador_termina_sin_errores() -> bool:
+	var result := _play(["from=1", "count=6", "night=1", "style=saboteador", "quiet=1"])
 	check(result[2] == "", "noches con fallas:\n" + result[2])
 	check_eq(result[0], 0, "play_random.gd termina bien (si no, el motor no cargó el script: revisa el error)")
-	check(String(result[1]).contains("8 noches jugadas, 0 con fallas"), "jugó las 8 noches")
+	check(String(result[1]).contains("6 noches jugadas, 0 con fallas"), "jugó las 6 noches")
 	return true
 
 

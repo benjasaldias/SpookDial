@@ -18,11 +18,7 @@ func _initialize() -> void:
 
 
 func _run() -> void:
-	var options := {}
-	for argument in OS.get_cmdline_user_args():
-		var parts := argument.split("=", true, 1)
-		if parts.size() == 2:
-			options[parts[0]] = parts[1]
+	var options := RandomPlayer.parse_options(OS.get_cmdline_user_args())
 	var catalog: ContentCatalog = load("res://data/catalog.tres")
 	var tap := ErrorTap.new()
 	OS.add_logger(tap)
@@ -37,6 +33,10 @@ func _run() -> void:
 		var style := seed_value % RandomPlayer.STYLE_NAMES.size()
 		if options.has("style"):
 			style = RandomPlayer.STYLE_NAMES.find(options["style"])
+			if style < 0:
+				push_error("estilo desconocido: %s (usa %s)" % [options["style"], ", ".join(RandomPlayer.STYLE_NAMES)])
+				quit(2)
+				return
 		var results: Array[RandomPlayer.Result] = await player.play_game(difficulty, seed_value, style as RandomPlayer.Style, nights)
 		var game_failed := false
 		for result in results:
@@ -52,20 +52,8 @@ func _run() -> void:
 		else:
 			var story := []
 			for result in results:
-				story.append("%d:%s(%ds)" % [result.night, _ending_name(result.ending), int(result.game_seconds)])
+				story.append("%d:%s(%ds)" % [result.night, RandomPlayer.ending_name(result.ending), int(result.game_seconds)])
 			print("OK     partida %d (%s, %s): %s" % [seed_value, difficulty.id, RandomPlayer.STYLE_NAMES[style], ", ".join(story)])
 	print("\n%d partidas, %d noches jugadas, %d partidas con fallas" % [count, played, failed])
 	quit(1 if failed > 0 else 0)
 
-
-func _ending_name(ending: int) -> String:
-	match ending:
-		RandomPlayer.ENDED_NONE:
-			return "sin terminar"
-		RandomPlayer.ENDED_MENU:
-			return "menú o cambio"
-		RandomPlayer.ENDED_TUTORIAL:
-			return "tutorial"
-		RandomPlayer.ENDED_SKIPPED:
-			return "saltado"
-	return NightState.Ending.keys()[ending]

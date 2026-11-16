@@ -24,11 +24,15 @@ func _initialize() -> void:
 
 
 func _run() -> void:
-	var options := _options()
+	var options := RandomPlayer.parse_options(OS.get_cmdline_user_args())
 	var catalog: ContentCatalog = load("res://data/catalog.tres")
 	var tap := ErrorTap.new()
 	OS.add_logger(tap)
 	var combos := _combos(catalog, options)
+	if combos.is_empty():
+		push_error("ninguna combinación coincide con las opciones")
+		quit(2)
+		return
 	var first := int(options.get("from", 1))
 	var count := int(options.get("count", 8))
 	var quiet := int(options.get("quiet", 0)) == 1
@@ -44,7 +48,7 @@ func _run() -> void:
 	for seed_value in range(first, first + count):
 		var combo: Array = combos[seed_value % combos.size()]
 		var result: RandomPlayer.Result = await player.play(combo[1], combo[0], seed_value, combo[2])
-		var name := _ending_name(result.ending)
+		var name := RandomPlayer.ending_name(result.ending)
 		if baseline_nodes < 0:
 			baseline_nodes = int(Performance.get_monitor(Performance.OBJECT_NODE_COUNT))
 			baseline_orphans = int(Performance.get_monitor(Performance.OBJECT_ORPHAN_NODE_COUNT))
@@ -98,33 +102,10 @@ func _combos(catalog: ContentCatalog, options: Dictionary) -> Array:
 				if options.has("style") and styles[style] != options["style"]:
 					continue
 				combos.append([difficulty, night, style])
-	if combos.is_empty():
-		push_error("ninguna combinación coincide con las opciones")
-		quit(2)
 	return combos
 
-
-func _options() -> Dictionary:
-	var options := {}
-	for argument in OS.get_cmdline_user_args():
-		var parts := argument.split("=", true, 1)
-		if parts.size() == 2:
-			options[parts[0]] = parts[1]
-	return options
 
 
 func _notes_text(result: RandomPlayer.Result) -> String:
 	return "" if result.notes.is_empty() else "  [" + "; ".join(result.notes) + "]"
 
-
-func _ending_name(ending: int) -> String:
-	match ending:
-		RandomPlayer.ENDED_NONE:
-			return "SIN TERMINAR"
-		RandomPlayer.ENDED_MENU:
-			return "volvió al menú"
-		RandomPlayer.ENDED_TUTORIAL:
-			return "tutorial terminado"
-		RandomPlayer.ENDED_SKIPPED:
-			return "tutorial saltado"
-	return NightState.Ending.keys()[ending]
