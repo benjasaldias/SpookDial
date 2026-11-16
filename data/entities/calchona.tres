@@ -117,3 +117,6 @@ traits = Array[ExtResource("2_trait")]([SubResource("Trait_lone_bleat"), SubReso
 actions = Array[ExtResource("3_action")]([SubResource("Action_leave_food"), SubResource("Action_back_away"), SubResource("Action_walk_past"), SubResource("Action_see_her_face")])
 observations = Array[ExtResource("4_observation")]([SubResource("Observation_bleat_tone"), SubResource("Observation_approaching")])
 rules = Array[ExtResource("5_rule")]([SubResource("Rule_1"), SubResource("Rule_2"), SubResource("Rule_otherwise")])
+reaction_correct_key = "REACTION_CALCHONA_CORRECT"
+reaction_risky_key = "REACTION_CALCHONA_RISKY"
+reaction_wrong_key = "REACTION_CALCHONA_WRONG"

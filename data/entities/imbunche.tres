@@ -95,7 +95,8 @@ values = Dictionary[StringName, String]({
 [sub_resource type="Resource" id="Rule_1"]
 script = ExtResource("5_rule")
 conditions = Dictionary[StringName, StringName]({
-&"baby_cry": &"yes"
+&"baby_cry": &"yes",
+&"torches": &"lit"
 })
 correct_action_id = &"back_out"
 risky_action_id = &"go_deeper"
@@ -115,14 +116,14 @@ script = ExtResource("5_rule")
 conditions = Dictionary[StringName, StringName]({
 &"entrance": &"blocked"
 })
-correct_action_id = &"back_out"
-risky_action_id = &"offer_bread"
+correct_action_id = &"offer_bread"
+risky_action_id = &"go_deeper"
 text_key = "RULE_IMBUNCHE_3"
 
 [sub_resource type="Resource" id="Rule_otherwise"]
 script = ExtResource("5_rule")
-correct_action_id = &"offer_bread"
-risky_action_id = &"go_deeper"
+correct_action_id = &"back_out"
+risky_action_id = &"offer_bread"
 text_key = "RULE_OTHERWISE"
 
 [resource]
@@ -135,3 +136,6 @@ traits = Array[ExtResource("2_trait")]([SubResource("Trait_one_leg_hop"), SubRes
 actions = Array[ExtResource("3_action")]([SubResource("Action_back_out"), SubResource("Action_stay_outside"), SubResource("Action_offer_bread"), SubResource("Action_go_deeper")])
 observations = Array[ExtResource("4_observation")]([SubResource("Observation_baby_cry"), SubResource("Observation_torches"), SubResource("Observation_entrance")])
 rules = Array[ExtResource("5_rule")]([SubResource("Rule_1"), SubResource("Rule_2"), SubResource("Rule_3"), SubResource("Rule_otherwise")])
+reaction_correct_key = "REACTION_IMBUNCHE_CORRECT"
+reaction_risky_key = "REACTION_IMBUNCHE_RISKY"
+reaction_wrong_key = "REACTION_IMBUNCHE_WRONG"

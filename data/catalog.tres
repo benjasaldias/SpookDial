@@ -60,26 +60,26 @@ script = ExtResource("12_decoy")
 id = &"trunk_moss"
 category = 0
 text_key = "DECOY_TRUNK_MOSS"
-place_keys = Array[String](["PLACE_FOREST"])
+place_keys = Array[String](["PLACE_FOREST", "PLACE_CLEARING", "PLACE_WOODSHED", "PLACE_PASTURE"])
 
 [sub_resource type="Resource" id="Decoy_creaking_branches"]
 script = ExtResource("12_decoy")
 id = &"creaking_branches"
 category = 1
 text_key = "DECOY_CREAKING_BRANCHES"
-place_keys = Array[String](["PLACE_FOREST"])
+place_keys = Array[String](["PLACE_FOREST", "PLACE_CLEARING", "PLACE_YARD", "PLACE_DIRT_ROAD"])
 
 [sub_resource type="Resource" id="Decoy_hanging_laundry"]
 script = ExtResource("12_decoy")
 id = &"hanging_laundry"
 text_key = "DECOY_HANGING_LAUNDRY"
-place_keys = Array[String](["PLACE_YARD"])
+place_keys = Array[String](["PLACE_YARD", "PLACE_PASTURE", "PLACE_ABANDONED_HOUSE"])
 
 [sub_resource type="Resource" id="Decoy_barbed_fence"]
 script = ExtResource("12_decoy")
 id = &"barbed_fence"
 text_key = "DECOY_BARBED_FENCE"
-place_keys = Array[String](["PLACE_DIRT_ROAD", "PLACE_PASTURE"])
+place_keys = Array[String](["PLACE_DIRT_ROAD", "PLACE_PASTURE", "PLACE_YARD"])
 
 [sub_resource type="Resource" id="Decoy_lapping_water"]
 script = ExtResource("12_decoy")
@@ -93,14 +93,14 @@ script = ExtResource("12_decoy")
 id = &"creaking_door"
 category = 1
 text_key = "DECOY_CREAKING_DOOR"
-place_keys = Array[String](["PLACE_ABANDONED_HOUSE", "PLACE_HENHOUSE"])
+place_keys = Array[String](["PLACE_ABANDONED_HOUSE", "PLACE_HENHOUSE", "PLACE_WOODSHED", "PLACE_PASTURE"])
 
 [sub_resource type="Resource" id="Decoy_dripping_water"]
 script = ExtResource("12_decoy")
 id = &"dripping_water"
 category = 1
 text_key = "DECOY_DRIPPING_WATER"
-place_keys = Array[String](["PLACE_CAVE", "PLACE_CLIFF"])
+place_keys = Array[String](["PLACE_CAVE", "PLACE_CLIFF", "PLACE_DOCK", "PLACE_BRIDGE", "PLACE_ABANDONED_HOUSE"])
 
 [sub_resource type="Resource" id="Decoy_dog_prints"]
 script = ExtResource("12_decoy")

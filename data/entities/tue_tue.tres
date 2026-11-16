@@ -121,3 +121,6 @@ traits = Array[ExtResource("2_trait")]([SubResource("Trait_bird_with_face"), Sub
 actions = Array[ExtResource("3_action")]([SubResource("Action_cross_scissors"), SubResource("Action_stay_silent"), SubResource("Action_offer_salt"), SubResource("Action_mimic_cry")])
 observations = Array[ExtResource("4_observation")]([SubResource("Observation_circling"), SubResource("Observation_cries")])
 rules = Array[ExtResource("5_rule")]([SubResource("Rule_1"), SubResource("Rule_2"), SubResource("Rule_3"), SubResource("Rule_otherwise")])
+reaction_correct_key = "REACTION_TUE_TUE_CORRECT"
+reaction_risky_key = "REACTION_TUE_TUE_RISKY"
+reaction_wrong_key = "REACTION_TUE_TUE_WRONG"

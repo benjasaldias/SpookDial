@@ -108,3 +108,6 @@ traits = Array[ExtResource("2_trait")]([SubResource("Trait_floating_hide"), SubR
 actions = Array[ExtResource("3_action")]([SubResource("Action_throw_thorns"), SubResource("Action_stay_still"), SubResource("Action_leave_shore"), SubResource("Action_poke_hide")])
 observations = Array[ExtResource("4_observation")]([SubResource("Observation_position"), SubResource("Observation_whistle")])
 rules = Array[ExtResource("5_rule")]([SubResource("Rule_1"), SubResource("Rule_2"), SubResource("Rule_otherwise")])
+reaction_correct_key = "REACTION_CUERO_CORRECT"
+reaction_risky_key = "REACTION_CUERO_RISKY"
+reaction_wrong_key = "REACTION_CUERO_WRONG"

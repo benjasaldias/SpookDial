@@ -236,6 +236,50 @@ func _audio_changes_the_action(entity: EntityData, observation: ObservationData)
 	return false
 
 
+# --- Las criaturas como puzzles (sesión F2, docs/36). test/analyze_entities.gd mide el resto.
+
+
+## Cada criatura trae sus 3 reacciones: al acertar, con la calavera y al equivocarse (A6 de docs/22).
+func test_cada_criatura_tiene_sus_reacciones() -> bool:
+	var catalog: ContentCatalog = load(CATALOG_PATH)
+	for entity: EntityData in catalog.all_entities():
+		for key: String in [entity.reaction_correct_key, entity.reaction_risky_key, entity.reaction_wrong_key]:
+			check(not key.is_empty(), "a '%s' le falta una reacción" % entity.id)
+	return true
+
+
+## Quien responde sin preguntar nada (la acción correcta más común de la página) acierta a lo más la mitad de las veces:
+## si no, la tabla no hace falta.
+func test_ninguna_criatura_se_acierta_a_ciegas() -> bool:
+	var catalog: ContentCatalog = load(CATALOG_PATH)
+	for entity: EntityData in catalog.all_entities():
+		var situations := RuleEvaluator.all_situations(entity)
+		var counts := {}
+		for situation: Dictionary in situations:
+			var correct := RuleEvaluator.applicable_rule(entity, situation).correct_action_id
+			counts[correct] = counts.get(correct, 0) + 1
+		var best: int = counts.values().max()
+		check(best * 2 <= situations.size(), "'%s' se acierta a ciegas %d de %d veces" % [entity.id, best, situations.size()])
+	return true
+
+
+## Los señuelos no ayudan a identificar (decisión de Benja, 26-oct): uno que solo sale en ciertos lugares no puede
+## delatar a la criatura, así que en cada noche sus lugares son de 2 criaturas conocidas o más (o de ninguna).
+func test_ningun_senuelo_delata_a_la_criatura() -> bool:
+	var catalog: ContentCatalog = load(CATALOG_PATH)
+	for difficulty: DifficultyData in catalog.difficulties:
+		for night: NightData in difficulty.nights:
+			var known := catalog.known_entities(night.number, difficulty)
+			for decoy: DecoyData in catalog.decoys:
+				if decoy.place_keys.is_empty():
+					continue
+				var owners := known.filter(func(entity: EntityData) -> bool:
+					return decoy.place_keys.any(func(place: String) -> bool: return entity.place_keys.has(place)))
+				check(owners.size() != 1, "%s, noche %d: el señuelo '%s' solo sale donde está '%s'"
+						% [difficulty.id, night.number, decoy.id, owners[0].id if owners.size() == 1 else ""])
+	return true
+
+
 # --- La historia de la noche 1 (aprobada por Benja en S21b, docs/21 §4; Plan 9.7).
 
 const STORY_PATH := "res://data/story/night_1.tres"

@@ -128,3 +128,6 @@ traits = Array[ExtResource("2_trait")]([SubResource("Trait_black_veil"), SubReso
 actions = Array[ExtResource("3_action")]([SubResource("Action_pray"), SubResource("Action_keep_walking"), SubResource("Action_greet"), SubResource("Action_carry_her")])
 observations = Array[ExtResource("4_observation")]([SubResource("Observation_request"), SubResource("Observation_footprints"), SubResource("Observation_heels")])
 rules = Array[ExtResource("5_rule")]([SubResource("Rule_1"), SubResource("Rule_2"), SubResource("Rule_3"), SubResource("Rule_otherwise")])
+reaction_correct_key = "REACTION_VIUDA_CORRECT"
+reaction_risky_key = "REACTION_VIUDA_RISKY"
+reaction_wrong_key = "REACTION_VIUDA_WRONG"
