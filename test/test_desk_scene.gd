@@ -91,6 +91,24 @@ func test_la_entrada_avisa_un_accidente() -> bool:
 	return true
 
 
+## Al terminar la noche, las entradas con una consulta abierta no siguen pitando bajo la pantalla final (F1, docs/35): la noche
+## se detiene, pero la consulta que quedó abierta sigue en alerta.
+func test_las_alarmas_callan_al_terminar_la_noche() -> bool:
+	var desk := _make_desk()
+	var manager := desk.get_node("RequestManager")
+	manager.start_request(0)
+	desk._process(0.0)
+	var entry := desk.get_node("DeskPlane/Entries/EntryLeon")
+	check_eq(entry.state, ChatEntry.State.WARNING, "en alerta con la consulta abierta")
+	check(not entry.muted, "mientras la noche sigue, pita")
+	desk.get_node("NightManager").finish(NightState.Ending.TRUST)
+	desk._process(0.0)
+	check_eq(entry.state, ChatEntry.State.WARNING, "la consulta sigue abierta")
+	check(entry.muted, "pero la alarma calla: la noche terminó")
+	desk.free()
+	return true
+
+
 func test_todo_el_arte_cargado() -> bool:
 	var desk := _make_desk()
 	for sprite in desk.find_children("*", "AnimatedSprite2D", true, false):
