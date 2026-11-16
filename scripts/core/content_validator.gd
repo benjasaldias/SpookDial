@@ -329,6 +329,10 @@ static func _text_keys(catalog: ContentCatalog) -> Array[Array]:
 				keys.append(["%s, observación '%s' = '%s'" % [who, observation.id, value], observation.values[value]])
 		for index in entity.rules.size():
 			keys.append(["%s, regla %d" % [who, index + 1], entity.rules[index].text_key])
+		# Las reacciones propias son opcionales: sin ellas, el chat usa las genéricas.
+		for reaction_key: String in [entity.reaction_correct_key, entity.reaction_risky_key, entity.reaction_wrong_key]:
+			if not reaction_key.is_empty():
+				keys.append([who + ", reacción", reaction_key])
 	for decoy: DecoyData in catalog.decoys + _tutorial_decoys(catalog):
 		keys.append(["Señuelo '%s'" % decoy.id, decoy.text_key])
 	for index in catalog.greeting_keys.size():

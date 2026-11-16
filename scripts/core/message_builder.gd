@@ -118,13 +118,28 @@ static func player_answer(request: FriendRequest, translate: Callable) -> ChatMe
 
 
 ## Lo que cuenta el amigo después de la acción, la haya elegido Matías o él solo: según el resultado
-## y si quedó herido. La solicitud ya debe estar terminada.
+## y si quedó herido. Sin daño, la reacción propia de la criatura, si la trae (A6 de docs/22, sesión F2). La solicitud
+## ya debe estar terminada.
 static func reaction(request: FriendRequest, translate: Callable) -> ChatMessage:
 	var message := ChatMessage.new(ChatMessage.Sender.FRIEND, request)
 	var hurt := request.consequence != null and request.consequence.is_hurt()
-	var key: String = HURT_REACTION_KEYS[request.outcome] if hurt else REACTION_KEYS[request.outcome]
+	var key: String = HURT_REACTION_KEYS[request.outcome] if hurt else _own_reaction(request)
+	if key.is_empty():
+		key = REACTION_KEYS[request.outcome]
 	message.add_fragment(_text(translate, key))
 	return message
+
+
+## La reacción propia de la criatura para el resultado de la solicitud, o "" si no trae una.
+static func _own_reaction(request: FriendRequest) -> String:
+	if request.entity == null:
+		return ""
+	match request.outcome:
+		RuleEvaluator.Outcome.CORRECT:
+			return request.entity.reaction_correct_key
+		RuleEvaluator.Outcome.RISKY:
+			return request.entity.reaction_risky_key
+	return request.entity.reaction_wrong_key
 
 
 ## El aviso del juego, centrado y en rojo, cuando un amigo queda herido: "León recibió daño: 2/3"

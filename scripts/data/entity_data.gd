@@ -19,6 +19,13 @@ extends Resource
 @export var observations: Array[ObservationData] = []
 ## Hasta 3 con condiciones, más "en cualquier otro caso" al final.
 @export var rules: Array[RuleData] = []
+@export_group("Reacciones")
+## Lo que cuenta el amigo después de la acción, si no quedó herido: al acertar, con la calavera y al equivocarse (claves
+## de messages.csv; A6 de docs/22, sesión F2). Nunca nombran a la criatura y sirven para cualquier acción con ese
+## resultado, también cuando el amigo decide solo. Vacía: la genérica (REACTION_*). Herido, el grito es el de siempre.
+@export var reaction_correct_key: String
+@export var reaction_risky_key: String
+@export var reaction_wrong_key: String
 
 
 func find_action(action_id: StringName) -> ActionData:

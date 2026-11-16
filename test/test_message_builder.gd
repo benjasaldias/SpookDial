@@ -138,6 +138,36 @@ func test_la_reaccion_depende_del_resultado() -> bool:
 	return true
 
 
+## Cada criatura puede traer sus 3 reacciones (A6 de docs/22, sesión F2): acierto, calavera y error. Si no las trae, se
+## usan las genéricas.
+func test_la_reaccion_propia_de_la_criatura() -> bool:
+	var expected := {&"a1": "K_OWN_CORRECT.", &"a2": "K_OWN_RISKY.", &"a3": "K_OWN_WRONG."}
+	for action_id: StringName in expected:
+		var request := _make_request()
+		request.entity.reaction_correct_key = "K_OWN_CORRECT"
+		request.entity.reaction_risky_key = "K_OWN_RISKY"
+		request.entity.reaction_wrong_key = "K_OWN_WRONG"
+		request.finish(request.entity.find_action(action_id), true)
+		check_eq(MessageBuilder.reaction(request, _translate).plain_text(), expected[action_id], "reacción a %s" % action_id)
+	var partial := _make_request()
+	partial.entity.reaction_correct_key = "K_OWN_CORRECT"
+	partial.finish(partial.entity.find_action(&"a3"), true)
+	check_eq(MessageBuilder.reaction(partial, _translate).plain_text(), "REACTION_WRONG.", "sin la propia, la genérica")
+	return true
+
+
+## Con daño, el grito sigue siendo el de siempre ("¡ME ATACÓ!"), aunque la criatura traiga sus reacciones.
+func test_herido_no_usa_la_reaccion_propia() -> bool:
+	var balance := BalanceData.new()
+	balance.wrong_hurt_chance = 1.0
+	var request := _make_request()
+	request.entity.reaction_wrong_key = "K_OWN_WRONG"
+	request.finish(request.entity.find_action(&"a3"), true)
+	request.consequence = Consequence.new(request.outcome, true, balance, RandomNumberGenerator.new())
+	check_eq(MessageBuilder.reaction(request, _translate).plain_text(), "REACTION_WRONG_HURT.", "el grito de daño")
+	return true
+
+
 func test_si_quedo_herido_la_reaccion_cambia() -> bool:
 	# o1 = yes: a2 es la de mayor riesgo y a3, incorrecta. Con probabilidad 1, siempre hieren.
 	var balance := BalanceData.new()
