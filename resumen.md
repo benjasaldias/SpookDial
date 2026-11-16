@@ -4,6 +4,52 @@ La entrada más reciente va arriba, y sus listas de pendientes son la lista vige
 
 ---
 
+## Sesión F1 — 16 de noviembre de 2026 — Caza de errores: la noche que no termina y los estados cruzados
+
+Primera sesión de Fable 5.2 del audit (`docs/34` y `docs/35`), hecha en Sonnet 5.5 (el asesor, Fable 5.2, no llegó a responder). Benja autorizó los commits directo en `main` (sin push) y tenía el editor de Godot cerrado. **876 pruebas OK** (872 de antes y 4 nuevas), en 3 commits más uno con los `.uid`.
+
+### Realizado
+
+- **La prueba al azar: un jugador que juega noches enteras en el escritorio de verdad** (`test/random_player.gd`). Carga `desk.tscn`, deja correr los cuadros y toca lo que tocaría una persona: las entradas del PC, las preguntas, las frases, los audios y las respuestas del chat, el cuaderno, el mixer (con sus rondas), el celular, el flash, las cortinas, la descarga de videos, la pausa y Esc, y el menú. Tiene 5 estilos: **ideal** (responde bien y a tiempo), **torpe** (se equivoca y se descuida), **caótico** (toca de todo, a veces varias cosas por cuadro y con tirones de segundos), **ausente** (casi no hace nada) y **saboteador** (juega como el ideal mientras el azar le aturde, hiere o deja sin señal a los amigos que están en medio de algo). Cubre las noches 0 a 5 de las 3 dificultades, con opciones al azar (menos destellos, cámara fija, temporizadores ×1,5, subtítulos).
+- **Lo que comprueba:** que la noche termina (tope de 15 minutos de juego), que no hay errores de script (un `Logger`, `test/error_tap.gd`, los atribuye a la semilla), que los medidores quedan en su rango, que la pausa congela la noche, que un amigo no muere sin una consulta que lo explique (la regla 9: ni la historia ni un accidente matan), que ganar exige la cuota, que no queda nada vivo al quitar el escritorio y que la noche no se atasca (200 s sin que cambie nada de lo que la mueve) ni se congela (el tiempo no avanza sin pausa ni llamada por abrir).
+- **Cómo se corre:** `tools/play_random.sh [noches] [procesos] [semilla inicial] [opciones]` reparte las noches en varios procesos (400 noches en unos 100 s con 12) y junta lo que falla. Cada semilla elige una noche, una dificultad y un estilo, y **repite siempre la misma partida** (el motor corre con `--fixed-fps 20`: cada cuadro dura lo mismo). Para ver una que falló: `-s res://test/play_random.gd -- from=<semilla> count=1` con las mismas opciones. `coverage=1` suma cuántas veces pasó cada cosa que interesa (accidentes, decisiones, videos perdidos, amigos aturdidos o sin señal...).
+- **Partidas enteras:** `test/play_flow.gd` juega con el `GameState` y el menú de verdad (nueva partida, continuar, reintentar, siguiente, volver al menú desde la pausa o la pantalla final), con guardados aparte (`user://f1_save.cfg`), y comprueba que nada de la noche anterior sigue puesto.
+- **En `run_tests.gd`:** `test_random_play.gd` corre 6 noches de la noche 1 con el saboteador (con la historia, en las 3 dificultades) y el tutorial, en otro proceso (unos 20 s).
+- **La prueba mide lo que dice medir.** Quité a propósito la corrección del error 1 y el saboteador lo encontró en 2 de 360 noches (la noche 1 de Extremo). Con un director que nunca empieza la calma, 23 de 24 noches salieron como "atasco" o "no terminó".
+- **Dos errores encontrados, cada uno con su prueba y su corrección** (abajo).
+- Skills: `superpowers:systematic-debugging`, `godot:godot-gdscript-headless-testing` y `code-review` (high; sus 9 hallazgos se corrigieron, salvo uno que se dejó, abajo).
+
+### Errores encontrados
+
+- **1. Un accidente podía matar a un amigo (`NightState.injure`, commit `87243e3`).** Si una decisión de la historia le quitaba 1 de vida a un amigo mientras tenía un accidente abierto (la decisión de Agustín y León de la noche 1 tiene daño sobre 2 candidatos), la mala respuesta o el tiempo agotado del accidente lo dejaba en 0: se perdía la noche con "murió un amigo" sin ninguna consulta que lo explicara, contra la decisión del 7-nov (los accidentes nunca matan) y la regla 9. Es muy raro (una ventana de 15 s, y un amigo con 2 de vida). Lo encontré leyendo el código y lo comprobé con una prueba roja (`test_un_accidente_nunca_mata_aunque_la_historia_hiera_al_amigo`). Ahora un accidente no baja de 1 de vida: solo aturde. **Queda un detalle a propósito:** en ese caso el chat igual dice "recibió daño: 1/3" y las olas se atrasan 10 s, aunque no se perdió vida (el aturdimiento sí pasó).
+- **2. Las alarmas seguían pitando en la pantalla final (`desk.gd`, commit `9d9c9da`).** Al perder con una consulta abierta, la entrada seguía en alerta y pitaba cada medio segundo bajo la pantalla de derrota hasta que se reintentaba. Ahora las alarmas callan cuando la noche termina (`test_las_alarmas_callan_al_terminar_la_noche`).
+- **Lo que no apareció.** En más de 6.000 noches jugadas (la mayoría con una versión anterior de la prueba, y 1.500 más con la final), **ninguna noche dejó de terminar** por un atasco del director, de la historia, de los videos o de la llamada, y no hubo ningún error de script ni medidor fuera de rango. Las fallas que dio la prueba en el camino eran de la prueba misma (en el tutorial, el jugador caótico tocaba el ritmo del mixer con demasiado error; en las partidas enteras, una semilla que no cambiaba y una acción hecha después de volver al menú), y se corrigieron ahí.
+- **Una noche sí "se atasca" si Matías no hace lo que el juego le pide, y por diseño:** si un amigo se queda sin señal y nunca se sincroniza, su video o su decisión pendiente esperan para siempre, y la noche termina por Trust (baja 1 punto cada 4 s por amigo sin señal: unos 400 s). Es lo que pasó con los jugadores torpes y ausentes; no es un error, pero es lo que más se parece a "se quedó mirando un escritorio quieto".
+
+### Lo que conviene mirar en las pruebas con personas
+
+- **El primer minuto es lo más quieto de la noche:** un jugador que lo hace todo bien ve 59 s sin que cambie nada en casi todas las noches (la calma inicial), y el resto de los silencios es de 31 a 44 s en la noche 1 (por la historia) y de 59 a 75 s entre olas (Normal 2 llega a 75 s, Difícil 2 a 65 s). Ninguno pasa de 110 s.
+- **La duración de una noche jugada bien:** la mediana es de unos 4 min (3:55 a 4:35) en Normal y Difícil y de 4:45 a 5:30 en Extremo; el rango va de 2:36 a 5:50. No son los 7 minutos que dice `CLAUDE.md`: la noche termina cuando se completa.
+- **Que noten "SIN SEÑAL":** quien no sincroniza pierde por Trust sin entender por qué tarda en terminar; mirar si el botón de las barritas parpadeando y la entrada gris bastan.
+- **Al inicio de la noche con historia**, la noche espera a que se abra la llamada: mirar si las 3 entradas parpadeando se entienden (el jugador al azar abre una en medio segundo; una persona, no).
+- El jugador ideal de la prueba **no maneja Sanity bien** (a veces pierde en la noche 5 de Normal o en Extremo 3 por Sanity): no es una señal de equilibrio (eso lo mide `test_balance`).
+
+### Pendientes Código
+
+- [x] **F1** (esta sesión). Comprobar a mano, con la ventana, una noche de verdad: hecho (captura abajo).
+- [ ] **F2** (Fable 5.2 · high, antes del 21 de noviembre) y las demás sesiones de `docs/34` §4. Después de cada cambio de contenido o de reglas (S21m, F2, F3, S22), correr `tools/play_random.sh 400 12 1` y las pruebas.
+- [ ] **Para F7:** el daño que no puede matar está repartido: `RequestManager._story_damage_target` evita matar al elegir a quién herir, y `NightState.injure` ahora lo evita con el accidente. Conviene un solo lugar (herir sin matar) cuando se ordene `RequestManager`.
+- [ ] Menor: `ChatPanel._update_status` no actualiza `holding_download` en la llamada grupal; hoy no importa (no hay videos por descargar en la llamada), pero el valor podría quedar viejo.
+- Siguen abiertos todos los pendientes de las sesiones 21q, 21p y 21o, incluida **S21m** (la historia de la noche 2).
+
+### Pendientes Externos
+
+- [x] Commitear los cambios de S21p: ya estaban en `main` (v0.3.0).
+- [ ] Probar la noche 1 en las 3 dificultades mirando lo de arriba (`docs/04`, X y AB) y pasarle a Claude lo que cueste entender.
+- Siguen abiertos todos los pendientes externos de las sesiones 21q, 21p y 21o (aprobar el guion de la noche 2, los textos del Plan 9.9, etc.).
+
+---
+
 ## Sesión 21q — 16 de noviembre de 2026 — Audit para Fable 5.2 y los prompts de sus sesiones
 
 Benja pidió un audit de dónde puede mejorar el juego o le falta desarrollo, para dárselo a Fable 5.2 en sesiones separadas que usen las skills disponibles. Sesión de diseño, sin código, en Opus 5.5.
