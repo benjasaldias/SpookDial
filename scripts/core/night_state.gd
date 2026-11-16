@@ -118,9 +118,12 @@ func apply(friend_index: int, consequence: Consequence) -> void:
 		videos.add_extra(friend_index, elapsed)
 
 
-## Un accidente hirió al amigo `friend_index`: pierde vida y queda aturdido, sin que baje Trust.
+## Un accidente hirió al amigo `friend_index`: pierde vida y queda aturdido, sin que baje Trust. Un accidente nunca mata
+## (decisión de Benja, 7 de noviembre): si la historia ya lo había herido con el accidente abierto y le queda 1 de vida,
+## el accidente solo lo aturde.
 func injure(friend_index: int) -> void:
-	friends[friend_index].hurt(balance.incident_damage, balance.stun_seconds)
+	var friend := friends[friend_index]
+	friend.hurt(maxi(mini(balance.incident_damage, friend.health - 1), 0), balance.stun_seconds)
 
 
 ## Puede recibir solicitudes: está vivo y no está aturdido.

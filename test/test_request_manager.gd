@@ -1417,6 +1417,30 @@ func test_la_historia_nunca_mata() -> bool:
 	return true
 
 
+## Un accidente nunca mata a un amigo (decisión de Benja, 7 de noviembre), tampoco si la historia lo hirió mientras el
+## accidente seguía abierto: el amigo tenía 2 de vida al empezarlo y la decisión le quitó 1 (F1, docs/35).
+func test_un_accidente_nunca_mata_aunque_la_historia_hiera_al_amigo() -> bool:
+	var catalog := Fixtures.make_catalog()
+	catalog.incidents.append(Fixtures.make_incident())
+	var step := _decision_step(catalog)
+	var manager := _story_manager([step], false, catalog)
+	manager.advance(0.1)
+	manager.state.friends[2].health = 2
+	check(manager.start_incident(2) != null, "Agustín tiene un accidente, con 2 de vida")
+	manager.answer_incident(0, 1)
+	check_eq(manager.state.friends[2].health, 1, "la decisión lo hirió: queda con 1")
+	var incident := manager.incidents[2]
+	check(incident != null, "su accidente sigue abierto")
+	for option in incident.options.size():
+		if not incident.is_correct(option):
+			manager.answer_incident(2, option)
+			break
+	check(manager.state.friends[2].is_alive(), "la mala respuesta no lo mata")
+	check_eq(manager.incidents[2], null, "el accidente terminó")
+	manager.free()
+	return true
+
+
 ## Cada criatura nueva de la noche sale al menos una vez: se fuerza solo cuando quedan tantas consultas como criaturas
 ## que faltan (docs/21 §1).
 func test_cada_criatura_nueva_sale_al_menos_una_vez() -> bool:
