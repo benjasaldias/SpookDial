@@ -1,7 +1,9 @@
 extends SceneTree
 ## Mide las 7 criaturas como puzzles (sesión F2, docs/36). No es una prueba: imprime un informe para leer.
 ##
-##   ~/tools/godot-wsl.sh --headless --path "$PWD" -s res://test/analyze_entities.gd [-- out=<archivo.md>]
+##   ~/tools/godot-wsl.sh --headless --path "$PWD" -s res://test/analyze_entities.gd | tr -d '\r' > criaturas.md
+##
+## Con `-- out=<ruta>` lo guarda Godot mismo; la ruta es de Windows o de Godot (user://criaturas.md), no de Linux.
 ##
 ## Cuenta exacto, sin azar: enumera cada criatura, cada par de características, la pista, el lugar y cada situación,
 ## con las probabilidades del generador (RequestGenerator.build) y lo que cuenta cada pregunta (MessageBuilder.answer).

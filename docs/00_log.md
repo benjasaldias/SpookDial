@@ -6,20 +6,20 @@ Estados: ✅ completada · ▶ siguiente · ⏳ pendiente · ✏️ modificada �
 
 ---
 
-## ▶ Siguiente sesión: F2 — Las 7 criaturas como puzzles, en Fable 5.2 (`docs/35`)
+## ▶ Siguiente sesión: F3 — La historia de las noches 3 a 5, en Fable 5.2 (`docs/35`)
 
 | | |
 | --- | --- |
-| **Qué se hace** | Medir las 7 criaturas como puzzles de Keep Talking (se distinguen preguntando, sus filas se alcanzan y no son ambiguas, los señuelos y las variantes no se confunden con otra criatura), juzgar su folclore y sus reacciones, y dejar borradores mejores aplicados a los datos, con las pruebas en verde. Es la sesión F2 del audit `docs/34_audit_fable.md`. |
-| **Cuándo** | **Antes del 21 de noviembre**, para que corrijas los textos antes del congelamiento (25). |
-| **Tipo** | Análisis de contenido y borradores. |
+| **Qué se hace** | Cerrar contigo los "Por decidir" de `docs/21` §6 (de a una pregunta) y escribir los borradores completos de las noches 3 a 5 y su versión mínima, en el documento compartido. Es la sesión F3 del audit `docs/34_audit_fable.md`. |
+| **Cuándo** | **18 a 22 de noviembre**, después de probar la noche 1 con su historia (`docs/04`, X y AA). Puede ir junto a S21m. |
+| **Tipo** | Diseño narrativo y textos, sin código. |
 | **Modelo** | **Fable 5.2** |
 | **Esfuerzo** | **high** |
-| **Qué escribirle a Claude** | `Lee docs/35_prompts_fable.md y haz la sesión F2.` |
-| **Tu parte antes** | Tener el editor de Godot cerrado y decirle a Claude si autoriza los commits. |
-| **Está terminada cuando** | Cada criatura se distingue preguntando y no tiene filas ambiguas (o el informe explica por qué), las pruebas pasan y tienes una lista corta de lo que debes corregir. |
+| **Qué escribirle a Claude** | `Lee docs/35_prompts_fable.md y haz la sesión F3.` |
+| **Tu parte antes** | Probar la noche 1 con su historia y corregir los textos de F2 (`docs/36`, "Tu lista"). |
+| **Está terminada cuando** | Las noches 3 a 5 tienen su borrador y su versión mínima, y `docs/21` §6 está al día. |
 
-**En paralelo:** **S21m** (la noche 2 de la historia, Opus 5.5 · xhigh), que sigue esperando que apruebes su guion: `Lee docs/21_lore_por_noche.md y escribe y ejecuta el plan de la noche 2 de la historia.` Las demás sesiones de Fable (F0 y F3 a F8) y su calendario están en `docs/34` §4.
+**En paralelo:** **S21m** (la noche 2 de la historia, Opus 5.5 · xhigh), que sigue esperando que apruebes su guion: `Lee docs/21_lore_por_noche.md y escribe y ejecuta el plan de la noche 2 de la historia.` Las demás sesiones de Fable (F0 y F4 a F8) y su calendario están en `docs/34` §4.
 
 **Cada vez que cambie el contenido o las reglas** (S21m, F2, F3, S22), correr la prueba al azar de F1: `tools/play_random.sh 400 12 1` (unos 2 minutos, con el editor cerrado) y `~/tools/godot-wsl.sh --headless --path "$PWD" -s res://test/run_tests.gd`. Detalle en `CLAUDE.md`, "Entorno técnico".
 
@@ -34,6 +34,7 @@ Solo se ejecutan los documentos `docs/NN_plan_*.md` que **no** son hojas de ruta
 | Documento | Qué es | ¿Se ejecuta? |
 | --- | --- | --- |
 | `docs/00_log.md` | Este registro: qué sesión toca | — |
+| `docs/36_revision_criaturas.md` | Revisión de las 7 criaturas como puzzles (F2): lo medido, lo cambiado, el folclore y la lista de textos de Benja | No (referencia; Benja corrige los textos) |
 | `docs/35_prompts_fable.md` | Prompts de las sesiones de Fable 5.2 (F0 a F8) | Sí, uno por sesión ⏳ |
 | `docs/34_audit_fable.md` | Audit de Claude: qué le falta al juego y qué sesión de Fable lo resuelve, con el calendario | No (referencia; de aquí salen F0 a F8) |
 | `docs/33_plan_tiempo_y_nota.md` | **Plan 9.9**: la noche que termina cuando se acaba, las olas en cadena, la historia más lenta de leer, la nota S, A, B o C y las calmas calibradas, con las mediciones en "Resultado" | Ya ejecutado (S21o) ✅ |
@@ -119,10 +120,10 @@ Hay dos tipos de sesión, que se alternan:
 | **S21m** | Antes del 20 nov | **La historia de la noche 2** (cuando Benja apruebe su guion) | Plan y ejecución | **Opus 5.5 · xhigh** | Aprobar el guion de la noche 2; autorizar commits | ⏳ (espera el guion) |
 | S21q | 16 nov | Audit para Fable 5.2 (`docs/34`) y los prompts de sus sesiones (`docs/35`) | Diseño | Opus 5.5 | Elegir qué sesiones de Fable hacer | ✅ |
 | **F1** | 16 nov | **Caza de errores: la noche que no termina y los estados cruzados** (`docs/35`): la prueba al azar (`test/random_player.gd`, `tools/play_random.sh`) y 2 errores corregidos | Diagnóstico y correcciones | Sonnet 5.5 (pedida como Fable 5.2 · xhigh) | Autorizó los commits | ✅ |
-| **F2** | 17–21 nov | Las 7 criaturas como puzzles (`docs/35`) | Análisis y borradores | Fable 5.2 · high | Corregir los textos antes del 25 | ▶ |
+| **F2** | 16 nov | **Las 7 criaturas como puzzles** (`docs/35` → `docs/36`): el script que las mide, reglas nuevas del Basilisco y del Imbunche, los señuelos que delataban, los lugares compartidos y las reacciones propias | Análisis y borradores | Opus 5.5 (con Fable 5.2 de asesor) | Corregir los textos antes del 25 (`docs/36`, "Tu lista") | ✅ |
 | F0 | Cuando quieras | `CLAUDE.md` más liviano (opcional, `docs/35`) | Mantenimiento | Fable 5.2 · medium | Aprobar el cambio | ⏳ |
 | F5a | 18–22 nov | La versión para los testers, solo si juegan en itch.io (`docs/35`, F5) | Código y exportación | Fable 5.2 · high | Subir a itch.io | ⏳ |
-| F3 | 18–22 nov | La historia: borradores de las noches 3 a 5 y su versión mínima (`docs/35`) | Diseño narrativo | Fable 5.2 · high | Los "Por decidir" de `docs/21` §6 | ⏳ |
+| **F3** | 18–22 nov | La historia: borradores de las noches 3 a 5 y su versión mínima (`docs/35`) | Diseño narrativo | Fable 5.2 · high | Los "Por decidir" de `docs/21` §6 | ▶ |
 | S21c | 9 nov | Red social que imita a una real (`docs/20`) | Diseño y ejecución | Opus 5.5 · high (se adelantó a S21b) | Probar (`docs/04`, P); confirmar de dónde son las fotos | ✅ |
 | S21d | 10 nov | Pulir el arte y los sonidos de Claude (pedido de Benja, sin plan aparte) | Diseño y ejecución | Opus 5.5 | Escuchar los sonidos y revisar el arte (`docs/04`, Q); corregir los textos del Imbunche | ✅ |
 | S22 | 23–29 nov | Correcciones tras las pruebas con personas (contenido congelado el 25) | Corrección | Opus 5.5 · high | Pruebas con 3 a 5 personas | ⏳ |
@@ -141,6 +142,7 @@ Hay dos tipos de sesión, que se alternan:
 
 | Fecha | Cambio |
 | --- | --- |
+| 16-nov | ✏️ **F2 se hizo el mismo 16 de noviembre** (fecha objetivo: antes del 21), en Opus 5.5 con Fable 5.2 de asesor. Benja autorizó los commits y tenía el editor cerrado. Se midieron las 7 criaturas (`test/analyze_entities.gd`) y el informe quedó en **`docs/36`**. **Benja eligió compartir los lugares** (cada uno de 2 criaturas) y **las reacciones propias** (A6), y dejó la sal del Tue Tué como está. Reglas nuevas del Basilisco y del Imbunche, los señuelos ya no delatan y 3 contradicciones corregidas. 881 pruebas OK. **F3 es la siguiente** (S21m sigue esperando el guion). Detalle en `resumen.md`, Sesión F2. |
 | 16-nov | ✏️ **F1 se hizo el mismo 16 de noviembre** (fecha objetivo: 17 a 21), en Sonnet 5.5 en vez de Fable 5.2 · xhigh (el asesor, Fable 5.2, no llegó a responder). Benja autorizó los commits directo en `main` y tenía el editor cerrado. Se escribió **la prueba al azar** (`test/random_player.gd`, con `play_random.gd`, `play_flow.gd` y `tools/play_random.sh`): juega noches enteras en el escritorio real con 5 estilos, repetible por semilla, y se probó que detecta un error puesto a propósito. **Dos errores corregidos, cada uno con su prueba:** un accidente podía matar a un amigo si la historia lo había herido con el accidente abierto, y las alarmas de las entradas seguían pitando en la pantalla final. En más de 6.000 noches **ninguna dejó de terminar**. 876 pruebas OK. **F2 es la siguiente**; S21m sigue esperando el guion. Detalle en `resumen.md`, Sesión F1. |
 | 16-nov | ✏️ **S21q, nueva:** Benja pidió un audit de lo que le falta al juego, para dárselo a Fable 5.2 en sesiones separadas. Claude lo escribió en `docs/34` (14 hallazgos) y los prompts de 9 sesiones en `docs/35` (F0 a F8). **F1 (la caza de errores) pasa a ser la siguiente**, porque S21m sigue esperando el guion de la noche 2; F2 va en paralelo. Se propone que F4 escriba y ejecute el Plan 10 (en vez de S23 y S24) y que F7 y F8 vayan después de la entrega. Nada de esto cambia una decisión. Detalle en `resumen.md`, Sesión 21q. |
 | 15-nov | ✏️ **S21o se hizo el mismo 15 de noviembre**, en Sonnet 5.5 · high y con `superpowers:executing-plans`, como proponía el registro. Benja autorizó todos los commits directo en `main` y, al cerrar, que `docs/04` entrara con su sección Z. El Plan 9.9 (`docs/33`) se ejecutó tal como está escrito, con 4 ajustes que anota su sección "Resultado": una prueba roja de la Tarea 1 a la 4 (el modelo todavía corría hasta los 420 s), la prueba de las 06:30 borrada en la Tarea 4 en vez de en la 6, una prueba de la escena del escritorio que ganaba por reloj, y la calma de Difícil 5 (45 a 65 s, porque con 9 consultas su holgura era 0,92). 8 commits en `main`, de 851 a 866 pruebas OK. **S21m es la siguiente.** Detalle en `resumen.md`, Sesión 21o. |
@@ -220,6 +222,7 @@ Hay dos tipos de sesión, que se alternan:
 | S21h | 11-nov | Plan 9.3 escrito y ejecutado (`docs/27`): 661 pruebas OK, en 11 commits. Las preguntas muestran su costo y no se repiten salvo con estática, lo decisivo en azul (también en el cuaderno), el chat en bloques con las respuestas como hojas del cuaderno y la señal en barritas que parpadea sin señal, "Matías piensa" 2 s, los señuelos sin costo, la descarga que responde aunque el clic empiece antes de que aparezca la barra, y la noche ganada que se guarda. `docs/04`, T | `resumen.md`, Sesión 21h |
 | S21p | 15-nov | Ajustes tras probar la noche 1 (872 pruebas OK): la historia se lee a 5 palabras por segundo y 0,5 s (Difícil 1, con calma de 45 a 65 s), la llamada grupal solo entra con la ola terminada, una línea nueva y 3 s (`call_delay`), y los sonidos `request_correct` y `photo_shutter` al responder. Sin plan aparte. | Sigue S21m |
 | S21o | 15-nov | Plan 9.9 ejecutado (`docs/33`): 866 pruebas OK, en 8 commits. Las olas en cadena (ninguna se salta), la historia más lenta de leer, la noche que termina cuando se completa (la ola final, los videos y la historia, y 3 s) sin hora de término, el modelo de equilibrio corrido hasta que se completa, las calmas calibradas (Extremo 30 a 40 s; Normal 2, Normal 3, Difícil 2 y Difícil 5) y la nota S, A, B o C en la pantalla final. Capturas revisadas. `docs/04`, AA | `resumen.md`, Sesión 21o |
+| F2 | 16-nov | Las 7 criaturas como puzzles (`docs/36`): el script que las mide, reglas nuevas del Basilisco y del Imbunche, los señuelos que delataban, los lugares compartidos (de a 2 criaturas), 3 contradicciones corregidas y 21 reacciones propias. 881 pruebas OK | `resumen.md`, Sesión F2 |
 | F1 | 16-nov | Caza de errores (`docs/35`): la prueba al azar (`test/random_player.gd` con 5 estilos de jugador, `tools/play_random.sh`, `test/play_flow.gd` con el menú y `GameState`) y 2 errores corregidos (un accidente podía matar a un amigo si la historia lo había herido; las alarmas pitaban en la pantalla final). 876 pruebas OK. Ninguna noche dejó de terminar en más de 6.000 jugadas | `resumen.md`, Sesión F1 |
 | S21q | 16-nov | Audit para Fable 5.2 (`docs/34`): la noche que podría no terminar, las criaturas sin medir como puzzles, la historia de las noches 3 a 5, la versión publicable, el inglés, el código mezclado y la profundidad. Prompts de F0 a F8 (`docs/35`) | Sigue F2 |
 | S15 | 2-nov | Plan 6 ejecutado: 326 pruebas OK. La señal de cada amigo con interferencias, las reglas de un amigo sin señal, los avisos de videos y señal en el chat, la descarga en el chat, Audio Sync en el mixer (también con «Sincronizar»), el celular con su feed y 7 sonidos provisionales. Capturas del mixer, de la descarga y del celular revisadas. `docs/04`, J | `resumen.md`, Sesión 15 |

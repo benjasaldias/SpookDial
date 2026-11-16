@@ -7,7 +7,7 @@
 - El detalle de la mecánica central (reglas, valores numéricos, modelo de datos) está en `docs/02_bucle_central.md`.
 - El orden de trabajo y el calendario están en `docs/05_plan_produccion.md`.
 
-Última actualización: 14 de noviembre de 2026.
+Última actualización: 16 de noviembre de 2026.
 
 - 26 de octubre: identificación por características, acción de mayor riesgo y cuota cubierta por los envíos. En la sesión 8, señuelos, barra de identificación, estática por frase y preguntas con 5 s o menos.
 - 30 y 31 de octubre (sesión 10): el cuaderno a la derecha e independiente del chat, el celular y el mixer como modos exclusivos, y el cuaderno que vuelve al índice con cada solicitud nueva.
@@ -28,6 +28,7 @@
 - 12 de noviembre (S21l, `docs/31`): **la historia de la noche 1 se juega** en los 3 modos. La ola espera a la historia a lo más 45 s, y la historia no baja Trust de 1.
 - 12 de noviembre, después de probar la noche 1 (S21l, `docs/32`): **vlog o emergencia.** Un amigo sin nada que jugar está grabando ("• REC", sin preguntas ni respuestas); lo que pide ayuda va marcado en rojo. Una alarma distinta por amigo, con su propio ritmo; un aviso suave para lo demás; la línea de nuevos; un golpe al empezar cada ola y la música (de Benja). La noche con historia espera a que se abra la llamada, termina a las 06:30 y lleva la historia en su horario, más lenta, sin regalar tiempo.
 - 12 de noviembre (S21k, `docs/30`): **un tercer modo, Extremo**, que se desbloquea al terminar Difícil: olas más seguidas, menos tiempo, más obstrucciones, Trust por error ×1,5 y un amigo al azar que empieza cada noche con 1 de vida. Se gana jugando como experto.
+- 16 de noviembre (F2, `docs/36`): **las criaturas medidas como puzzles.** Cada lugar es de 2 criaturas, los señuelos ya no delatan a la criatura, las reglas del Basilisco y del Imbunche se reparten mejor, y cada criatura tiene sus 3 reacciones.
 - 14 de noviembre (S21n, `docs/33`), tras la segunda prueba de la noche 1: **la noche termina cuando se acaba**, con las olas en cadena y sin saltarse ninguna; la historia se lee más lento; una **nota S, A, B o C** al ganar cada noche, y Difícil 5 con 9 consultas.
 
 ---
@@ -157,7 +158,7 @@ Cada objeto cumple una función:
 
 ### 8.1 Flujo de una solicitud
 
-1. **Llega.** Un amigo pide ayuda con un mensaje corto: saluda ("¡Mati, ayuda!!", "¿Estás ahí?") y dice **qué le pasa** ("Me perdí.", "Algo me viene siguiendo.", "Creo que escuché algo."). **Dice dónde está solo a veces** (60 % en la noche 1 y cada vez menos, hasta 40 % en la 5; siempre en la noche 0), y a veces trae una pista (decisión de Benja, 11 de noviembre). Reconocer rápido a la criatura es parte de la habilidad, así que no importa que a veces el lugar la delate. **No describe lo que ve ni dice el nombre de la entidad**: el experto es Matías, y la información hay que preguntarla (§8.4). Empieza su temporizador.
+1. **Llega.** Un amigo pide ayuda con un mensaje corto: saluda ("¡Mati, ayuda!!", "¿Estás ahí?") y dice **qué le pasa** ("Me perdí.", "Algo me viene siguiendo.", "Creo que escuché algo."). **Dice dónde está solo a veces** (60 % en la noche 1 y cada vez menos, hasta 40 % en la 5; siempre en la noche 0), y a veces trae una pista (decisión de Benja, 11 de noviembre). Reconocer rápido a la criatura es parte de la habilidad, así que no importa que a veces el lugar la delate. **Desde el 16 de noviembre, cada lugar es de 2 criaturas** (decisión de Benja en F2, `docs/36`): el lugar acota, pero no decide. **No describe lo que ve ni dice el nombre de la entidad**: el experto es Matías, y la información hay que preguntarla (§8.4). Empieza su temporizador.
 2. **El jugador identifica la entidad**, de memoria o con las características que le cuenta el amigo al preguntar (§8.3).
 3. **Abre la página de esa entidad** en el cuaderno.
 4. **Aplica las reglas** de la página según lo que observa el amigo. Si le falta un dato, pregunta (§8.4).
@@ -178,7 +179,7 @@ Según la **señal de ese amigo** (§10), algunas palabras de su mensaje llegan 
 Lo que cuenta el amigo, al preguntar, es de tres tipos:
 
 - **Características.** Son fijas de cada entidad (por ejemplo, "un hombrecito" o "huele a azufre"). Aparecen **destacadas** y se pueden clickear. **Cada una se dice de varias formas** (decisión de Benja, 11 de noviembre): "un hombrecito" también puede ser "un enano" o "alguien chiquitito, como un niño viejo", y "neblina helada", "una niebla que te congela los huesos". Así hay que reconocerla de verdad. El cuaderno muestra siempre el mismo nombre (§12).
-- **Señuelos.** Aparecen destacados igual que las características, pero no ayudan a identificar: describen el lugar, un olor, un sonido o algo que se ve. Sirven para camuflar las características.
+- **Señuelos.** Aparecen destacados igual que las características, pero no ayudan a identificar: describen el lugar, un olor, un sonido o algo que se ve. Sirven para camuflar las características. Un señuelo que solo sale en ciertos lugares sale en lugares de 2 criaturas conocidas o más, así que tampoco delata a la criatura (F2).
 - **Observaciones.** Cambian en cada situación y deciden qué regla se aplica. **Van en azul** y no se clickean (decisión de Benja, 11 de noviembre, tras el primer testeo): lo amarillo dice qué criatura es y lo azul, qué hacer en la tabla. Un audio también va en azul, porque es una observación.
 
 Hay dos formas de identificar a la entidad:
@@ -259,6 +260,7 @@ Decisión de Benja, 7 de noviembre.
 - **Vida:** cada amigo tiene **3 PV por noche**, que se restauran al empezar la siguiente.
 - **Herido:** queda **aturdido 15 segundos**; en ese tiempo no pide ayuda ni envía nada. Si le tocaba enviar un video, lo envía apenas se recupera.
 - **En el chat:** el amigo herido grita ("¡ME ATACÓ! CONCÉNTRATE, MATI.") y el juego avisa en rojo cuánta vida le queda: "León recibió daño: 2/3".
+- **Si no quedó herido, cuenta cómo le fue con esa criatura** (decisión de Benja en F2, 16 de noviembre; A6 de `docs/22`): cada criatura tiene 3 reacciones propias, al acertar, con la calavera y al equivocarse ("Se hundió de vuelta en el agua. No lo veo más."). Nunca la nombran.
 - **Muerte:** con 0 PV el amigo muere y **se pierde la noche**.
 
 | Elección | Daño | Trust | Contenido |

@@ -4,6 +4,46 @@ La entrada más reciente va arriba, y sus listas de pendientes son la lista vige
 
 ---
 
+## Sesión F2 — 16 de noviembre de 2026 — Las 7 criaturas como puzzles
+
+Segunda sesión de Fable 5.2 del audit (`docs/34` y `docs/35`), hecha en Opus 5.5 con Fable 5.2 como asesor. Benja autorizó los commits directo en `main` (sin push) y tenía el editor de Godot cerrado. **881 pruebas OK** (876 de antes y 5 nuevas) y la prueba al azar (400 noches) sin fallas. El informe completo, con lo medido, el folclore con fuentes y la lista de textos para corregir, está en **`docs/36_revision_criaturas.md`**.
+
+### Realizado
+
+- **El script que mide las criaturas** (`test/analyze_entities.gd`): cuenta exacto, sin azar, cuánto sale cada fila, cuánto se acierta a ciegas (la acción y la calavera), qué filas se tapan, si el audio decide, cuántas preguntas hacen falta (con la mejor estrategia, para el jugador de Normal y para el experto), cuántas veces el primer mensaje o un señuelo delatan a la criatura por modo y noche, y qué textos pueden contradecirse o confundirse. Se vuelve a correr cuando Benja corrija.
+- **Las 7 se distinguen preguntando y ninguna tiene filas ambiguas** (las filas que se tapan son la trampa de orden, y el cuaderno dice que vale la primera).
+- **El Basilisco y el Imbunche** se acertaban a ciegas el 63 % de las veces y su calavera, el 88 %: eran los más fáciles, siendo los del final. **Reglas nuevas:** 38 % y 50 % a ciegas, 63 % y 75 % la calavera, y ahora piden "¿Qué ves?" primero (en las otras 5, el audio de la fila 1 resuelve la mitad de las consultas).
+- **Los señuelos ya no delatan a la criatura** (antes, hasta el 57 % de las consultas): 6 señuelos salen ahora en lugares de 2 criaturas o más (`data/catalog.tres`).
+- **Los lugares se comparten** (elección de Benja): cada uno es de 2 criaturas (`place_keys` de las 7). Desde la noche 3 de Difícil y Extremo, el primer mensaje ya casi nunca delata a la criatura.
+- **Tres respuestas que se contradecían**, corregidas (el Tue Tué "se oye un grito" con "no se oye ningún grito", el Cuero "flota" con "está en la orilla", la Viuda "solo me mira" con el velo), y 2 confusiones con señuelos.
+- **Reacciones propias (A6):** `EntityData` tiene 3 claves opcionales (acierto, calavera y error), `MessageBuilder.reaction()` las usa si la criatura las trae y el validador las revisa; con daño sigue el grito de siempre. 21 borradores en `messages.csv` (`REACTION_<CRIATURA>_*`).
+- **Folclore revisado con fuentes** (Wikipedia, Plath en la U. de Chile, Memoria Chilena): 5 fieles, la Viuda sin fuente chilena verificada y el pelo largo del Trauco sin fuente. La sal del Tue Tué queda igual (Benja).
+- 5 pruebas nuevas: la reacción propia y la del amigo herido (`test_message_builder`), y en `test_catalog`, que cada criatura tiene sus reacciones, que **ninguna se acierta a ciegas más de la mitad de las veces** y que **ningún señuelo delata a la criatura**.
+- Captura del cuaderno con las 2 páginas cambiadas (`test/capture_f2.gd`, en `C:\dev\capturas\f2_*.png`): la tabla cabe y se lee.
+- Skills: `disciplines:level-design` y `godot:godot-resources`.
+
+### Errores encontrados
+
+- **Tres contradicciones en una misma respuesta** y **los señuelos que delataban el lugar** (arriba). La de los señuelos contradecía la decisión del 26-oct.
+- **Tropiezo de Claude:** el primer modelo del "experto" suponía que siempre pregunta "¿Qué oyes?" primero; con las reglas nuevas del Basilisco y del Imbunche eso ya no es lo mejor, y la columna se corrigió para tomar la mejor estrategia.
+- `out=` del script de análisis no escribe en rutas de Linux (Godot es de Windows): conviene redirigir la salida con `>`.
+
+### Pendientes Código
+
+- [x] **F2** (esta sesión).
+- [ ] Si Benja cambia el pelo largo del Trauco por algo fiel que comparta con la Calchona (`docs/36` §7): 2 `.tres` y unos 5 textos.
+- [ ] **Ideas para F8** (`docs/36` §7): "¿Qué oyes?" resuelve la mitad de las consultas en 5 criaturas, la calavera se adivina en la Calchona y el Cuero, y el experto se salta las características reconociendo el audio.
+- Siguen abiertos todos los pendientes de las sesiones F1, 21q, 21p y 21o, incluida **S21m** (la historia de la noche 2). Después de cada cambio de contenido, `tools/play_random.sh 400 12 1`, las pruebas y ahora también `test/analyze_entities.gd`.
+
+### Pendientes Externos
+
+- [ ] **Corregir los textos de F2 antes del 25** (`docs/36`, "Tu lista"): las 21 reacciones, los 16 textos cambiados (sobre todo las reglas nuevas del Basilisco y del Imbunche) y, si quieres, la voz de las características.
+- [ ] **Decidir el pelo largo del Trauco** (`docs/36` §7).
+- [ ] Commitear tu cambio en `CLAUDE.md` (las ventanas de Godot en la pantalla 1): quedó sin commitear, separado de los de F2.
+- Siguen abiertos todos los pendientes externos de las sesiones F1, 21q, 21p y 21o.
+
+---
+
 ## Sesión F1 — 16 de noviembre de 2026 — Caza de errores: la noche que no termina y los estados cruzados
 
 Primera sesión de Fable 5.2 del audit (`docs/34` y `docs/35`), hecha en Sonnet 5.5 (el asesor, Fable 5.2, no llegó a responder). Benja autorizó los commits directo en `main` (sin push) y tenía el editor de Godot cerrado. **876 pruebas OK** (872 de antes y 4 nuevas), en 3 commits más uno con los `.uid`.
