@@ -363,6 +363,46 @@ func test_el_video_llega_poco_despues_de_responder() -> bool:
 	return true
 
 
+## Lo que trajo la ola y Matías todavía no termina (un accidente o un video por descargar) la mantiene: la calma, y con
+## ella la historia, empieza cuando no queda nada abierto (pedido de Benja en F3: la historia de la calma le llegaba
+## mientras descargaba un video).
+func test_la_ola_no_termina_con_algo_abierto() -> bool:
+	var director := _director(_night())
+	var time := 0.0
+	while director.waves_started == 0 or not director.pending.is_empty():
+		director.advance(time, 0)
+		while director.request_due(time):
+			director.request_started(time)
+		time += 0.5
+	var beat := director.advance(time, 0, 1)
+	check(not beat.calm_started, "las consultas se respondieron, pero queda algo abierto: la ola sigue")
+	director.advance(time + 20.0, 0, 1)
+	check_eq(director.phase, PacingDirector.Phase.WAVE, "aunque pase el tiempo")
+	beat = director.advance(time + 25.0, 0, 0)
+	check(beat.calm_started, "cuando se cierra, empieza la calma")
+	return true
+
+
+## El video que suelta una ola llega como oferta en el paso siguiente: la calma no empieza en el mismo paso, sino cuando
+## el video se descargó o se perdió (lo cuenta RequestManager entre lo abierto).
+func test_la_calma_no_empieza_al_soltar_el_video_de_la_ola() -> bool:
+	for seed_value in 5:
+		var director := _director(_plan_night(), seed_value)
+		var time := 0.0
+		var released := false
+		while not released and time < 200.0:
+			var beat := director.advance(time, 0)
+			while director.request_due(time):
+				director.request_started(time)
+			if not beat.videos.is_empty():
+				released = true
+				check(not beat.calm_started, "semilla %d: la ola no termina en el paso que suelta su video" % seed_value)
+			time += 0.5
+		check(released, "semilla %d: la ola soltó su video" % seed_value)
+		check_eq(director.phase, PacingDirector.Phase.WAVE, "semilla %d: la ola sigue" % seed_value)
+	return true
+
+
 func test_las_consultas_de_una_ola_planeada_se_separan() -> bool:
 	for seed_value in 5:
 		var result := _run(_director(_plan_night(), seed_value), _plan_night(), 20.0)
@@ -371,12 +411,13 @@ func test_las_consultas_de_una_ola_planeada_se_separan() -> bool:
 	return true
 
 
-## La calma empieza cuando llegó todo lo de la ola y se respondió, y dura lo que dice la ola siguiente.
+## La calma empieza cuando llegó todo lo de la ola y se respondió, y dura lo que dice la ola siguiente. El video de la ola
+## se cuenta como abierto desde el paso siguiente (F3): sin nadie que lo descargue, como aquí, la calma empieza en ese paso.
 func test_la_calma_entre_olas_planeadas() -> bool:
 	for seed_value in 5:
 		var result := _run(_director(_plan_night(), seed_value), _plan_night(), 20.0)
 		var calm: float = result["calms"][0]
-		check_eq(calm, result["videos"][0], "semilla %d: la calma empieza con el video" % seed_value)
+		check_eq(calm, result["videos"][0] + 0.5, "semilla %d: la calma empieza en el paso después del video" % seed_value)
 		var wait: float = result["arrivals"][1] - calm
 		check(wait >= 30.0 and wait <= 45.5, "semilla %d: %s s de calma" % [seed_value, wait])
 	return true

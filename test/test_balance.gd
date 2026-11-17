@@ -574,7 +574,10 @@ func test_la_noche_termina_cuando_se_acaba() -> bool:
 				for task: Dictionary in result["tasks"]:
 					last = maxf(last, task["end"])
 				var dead: float = result["end"] - last
-				check(dead <= outro + catalog.balance.end_pause + 1.0, "%s, noche %d, semilla %d: %.1f s después de lo último"
+				# El cierre espera call_delay para leer cómo le fue al último amigo (como en el juego; desde F3 el modelo
+				# también lo cuenta).
+				check(dead <= outro + catalog.balance.call_delay + catalog.balance.end_pause + 1.0,
+						"%s, noche %d, semilla %d: %.1f s después de lo último"
 						% [difficulty.id, night.number, seed_value + 1, dead])
 	TranslationServer.set_locale(previous)
 	return true

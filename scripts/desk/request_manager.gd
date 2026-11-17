@@ -569,7 +569,7 @@ func _finish_chat_script_if_done() -> void:
 ## video de una calma lo manda un amigo al azar.
 func _follow_director() -> void:
 	director.story_hold = story != null and story.holds()
-	var beat := director.advance(_elapsed, active_count())
+	var beat := director.advance(_elapsed, active_count(), _open_count())
 	if beat.wave_started >= 0:
 		wave_started.emit(beat.finale_started)
 	var friend_count := catalog.friends.size()
@@ -577,6 +577,12 @@ func _follow_director() -> void:
 		state.interferences.add(rng.randi_range(0, friend_count - 1), time)
 	for time: float in beat.videos:
 		state.videos.release(rng.randi_range(0, friend_count - 1), time)
+
+
+## Lo que Matías todavía no termina, además de las consultas: accidentes, decisiones y videos por descargar. La ola no
+## termina mientras quede algo (pedido de Benja en F3).
+func _open_count() -> int:
+	return incidents.size() - incidents.count(null) + state.videos.offers.size()
 
 
 ## Se abrió la llamada: la noche empieza (Plan 9.8).
@@ -605,17 +611,19 @@ func _wave_over() -> bool:
 	return director.phase != PacingDirector.Phase.WAVE and director.phase != PacingDirector.Phase.FINALE
 
 
-## Cuenta el tiempo sin nada que jugar y mete la llamada a la vista cuando llegó una línea nueva y se puede.
+## Cuenta el tiempo sin nada que jugar y mete la llamada a la vista cuando llegó una línea nueva y se puede. El tiempo se
+## cuenta también con los amigos separados: lo que cuenta la historia al terminar una ola espera call_delay segundos
+## (pedido de Benja en F3).
 func _update_call(delta: float) -> void:
+	var idle := _nothing_to_play()
+	_idle_seconds = _idle_seconds + delta if idle else 0.0
 	if not _together():
 		_call_shown = false
 		_call_news = false
 		return
-	if not _nothing_to_play():
+	if not idle:
 		_call_shown = false
-		_idle_seconds = 0.0
 		return
-	_idle_seconds += delta
 	if not _wave_over():
 		_call_shown = false
 	elif _call_shown:

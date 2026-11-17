@@ -166,6 +166,27 @@ func test_despues_de_la_primera_ola_en_la_primera_calma() -> bool:
 	return true
 
 
+## Lo que cuenta la historia al terminar una ola espera a que Matías pueda leerlo (sin nada que jugar y con tiempo para
+## leer cómo le fue al amigo), también con los amigos separados (pedido de Benja en F3: le llegaba mientras seguía con la
+## ola). Mientras espera, la ola siguiente también.
+func test_lo_de_despues_de_una_ola_espera_a_que_se_pueda_leer() -> bool:
+	var moments := [StoryBeatData.Moment.AFTER_FIRST_WAVE, StoryBeatData.Moment.AFTER_LAST_WAVE]
+	for calm_index in moments.size():
+		var sim := _sim(_story(moments[calm_index], [_line(0, "K_A")], false))
+		sim.call_free = false
+		while sim.calm_times.size() <= calm_index and sim.time < 600.0:
+			sim.run_until(sim.time + STEP)
+		check_eq(sim.calm_times.size(), calm_index + 1, "llegó la calma %d" % calm_index)
+		sim.run_until(sim.time + 10.0)
+		check_eq(sim.time_of("K_A"), -1.0, "calma %d: sin poder leer, la línea espera, aunque estén separados" % calm_index)
+		check(sim.runner.holds(), "calma %d: y la ola siguiente también" % calm_index)
+		sim.call_free = true
+		var ready_at := sim.time
+		sim.run_until(sim.time + 1.0)
+		check_eq(sim.time_of("K_A"), ready_at, "calma %d: llega cuando se puede leer" % calm_index)
+	return true
+
+
 func test_la_reunion_en_la_calma_antes_de_la_final() -> bool:
 	var sim := _sim(Fixtures.make_story(_catalog))
 	sim.run_until(420.0)

@@ -8,7 +8,8 @@ extends RefCounted
 ##   final llegara encima de la ola 2, se reunirían solos: decisión de Benja, S21l; desde el Plan 9.9 la final espera a la ola 2 y ya no llega encima).
 ## - **Dónde:** con los 3 juntos, las líneas van a la llamada grupal, y esperan a que se vea (sin nada que jugar);
 ##   separados, al chat de quien habla. Cada línea espera lo que tarda en escribirse y en leerse, por sus palabras, más
-##   una pausa (line_seconds; pedidos de Benja en los planes 9.8 y 9.9).
+##   una pausa (line_seconds; pedidos de Benja en los planes 9.8 y 9.9). Un momento que empieza al terminar una ola
+##   espera, también separados, a que Matías termine lo que jugaba y lea cómo le fue (`ready`; pedido de Benja en F3).
 ## - **El horario:** story_needs() dice cuánto dura cada momento, y el director lo deja en el horario (Plan 9.8). Un
 ##   momento "antes de" una ola empieza lo que dura antes de ella (más 2 s), y nunca menos que su lead_seconds.
 ## - **Las decisiones** esperan a que su amigo esté libre y con señal; después, la respuesta de Matías (o que se acabe su
@@ -158,10 +159,12 @@ func holds() -> bool:
 	return started and not is_done()
 
 
-## Avanza `delta` segundos a la hora `now`. `busy`: hay consultas, accidentes o decisiones abiertas; `call_open`: la
-## llamada se puede ver (además, sin videos por descargar); `is_free(amigo)`: el amigo puede decidir (libre, despierto y
-## con señal). Devuelve lo que hay que hacer ahora, en orden.
-func advance(delta: float, now: float, director: PacingDirector, busy: bool, call_open: bool,
+## Avanza `delta` segundos a la hora `now`. `busy`: hay consultas, accidentes o decisiones abiertas; `ready`: Matías puede
+## leer (no hay nada que jugar, tampoco videos por descargar, la ola terminó y pasaron call_delay segundos desde lo último
+## que jugó): la llamada se puede ver, y lo que cuenta un momento que empieza al terminar una ola puede empezar, también
+## con los amigos separados (pedido de Benja en F3); `is_free(amigo)`: el amigo puede decidir (libre, despierto y con
+## señal). Devuelve lo que hay que hacer ahora, en orden.
+func advance(delta: float, now: float, director: PacingDirector, busy: bool, ready: bool,
 		is_free: Callable) -> Array[Item]:
 	_wait = maxf(_wait - delta, 0.0)
 	var items: Array[Item] = []
@@ -186,6 +189,10 @@ func advance(delta: float, now: float, director: PacingDirector, busy: bool, cal
 			continue
 		if _wait > 0.0:
 			break
+		# Al terminar una ola, la historia espera a que Matías termine lo que jugaba y lea cómo le fue. El momento ya
+		# empezó, así que la ola siguiente espera con él.
+		if step_index == 0 and beat.is_after_wave() and not ready:
+			break
 		if step_index >= beat.steps.size():
 			finished_beats.append(beat_index)
 			_next_beat()
@@ -200,7 +207,7 @@ func advance(delta: float, now: float, director: PacingDirector, busy: bool, cal
 			together = true
 			step_index += 1
 		elif step.kind == StoryStepData.Kind.LINE:
-			if together and not call_open:
+			if together and not ready:
 				break
 			items.append(_line(_friends.find(step.speaker), step.text_key))
 			step_index += 1

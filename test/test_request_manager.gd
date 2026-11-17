@@ -1245,6 +1245,62 @@ func test_con_una_linea_nueva_vuelve_a_la_llamada_tras_la_espera() -> bool:
 	return true
 
 
+## Separados, lo que cuenta la historia al terminar una ola también espera call_delay segundos para leer cómo le fue al
+## amigo (pedido de Benja en F3: le llegaban mensajes mientras seguía con la ola).
+func test_separados_lo_de_despues_de_la_ola_espera_la_lectura() -> bool:
+	var catalog := Fixtures.make_catalog()
+	var manager := _story_manager([], false, catalog)
+	manager.night().story.beats.append(Fixtures.make_beat(StoryBeatData.Moment.AFTER_FIRST_WAVE,
+			[Fixtures.make_line(catalog.friends[0], "K_B")]))
+	manager.advance(0.1)
+	manager.director.phase = PacingDirector.Phase.WAVE
+	manager.start_request(2)
+	manager.advance(0.1)
+	manager.answer(2, _correct_action(manager, 2))
+	manager.director.phase = PacingDirector.Phase.CALM
+	manager.director.calms_started = 1
+	var events := []
+	_record(manager, events)
+	var told := func() -> bool:
+		return _texts(_messages(events)).has("K_B")
+	manager.advance(0.1)
+	manager.advance(0.1)
+	check(not told.call(), "la línea espera a que Matías lea cómo le fue")
+	var waited := 0.2
+	while waited < 10.0 and not told.call():
+		manager.advance(0.25)
+		waited += 0.25
+	check(waited >= manager.balance.call_delay - 0.3, "no antes de call_delay: %.2f s" % waited)
+	check(waited <= manager.balance.call_delay + 1.0, "y enseguida: %.2f s" % waited)
+	manager.free()
+	return true
+
+
+## La ola no termina mientras Matías tiene algo de ella abierto: un video por descargar o un accidente (pedido de Benja
+## en F3: la historia de la calma le llegaba mientras descargaba).
+func test_la_ola_no_termina_con_un_video_o_un_accidente_abierto() -> bool:
+	var catalog := Fixtures.make_catalog()
+	catalog.incidents.append(Fixtures.make_incident())
+	var manager := _make_manager(catalog)
+	manager.requests_arrive = true
+	manager.director.phase = PacingDirector.Phase.WAVE
+	manager.director.pending.clear()
+	manager.state.videos.release(1, 0.0)
+	manager.state.videos.advance(0.0, 0.0, manager.state.friends, -1)
+	check(manager.state.videos.offer_for(1) != null, "Gonzalo manda un video")
+	manager.advance(0.5)
+	check_eq(manager.director.phase, PacingDirector.Phase.WAVE, "con el video por descargar, la ola sigue")
+	manager.state.videos.offers.clear()
+	check(manager.start_incident(0) != null, "León tiene un accidente")
+	manager.advance(0.5)
+	check_eq(manager.director.phase, PacingDirector.Phase.WAVE, "con el accidente abierto, también")
+	manager.incidents[0] = null
+	manager.advance(0.5)
+	check_eq(manager.director.phase, PacingDirector.Phase.CALM, "sin nada abierto, empieza la calma")
+	manager.free()
+	return true
+
+
 ## Sin historia o con los amigos separados nunca hay llamada.
 func test_la_llamada_no_vuelve_mientras_la_ola_no_termina() -> bool:
 	var catalog := Fixtures.make_catalog()

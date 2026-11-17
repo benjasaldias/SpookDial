@@ -2,7 +2,8 @@ extends RefCounted
 ## El director de ritmo (diseño §5 y §11; decisiones de Benja, 2 y 11 de noviembre): decide cuándo llega cada
 ## solicitud y qué pasa en cada momento de la noche.
 ## La noche empieza con un minuto de silencio. Después llegan olas: las solicitudes de una ola llegan juntas, con pocos
-## segundos de diferencia, y cuando se resuelven todas viene una calma de verdad.
+## segundos de diferencia, y cuando se resuelven todas viene una calma de verdad. Desde F3 (pedido de Benja), la ola
+## termina cuando tampoco queda un accidente, una decisión ni un video por descargar.
 ## Desde el Plan 9.9 (docs/33; decisión de Benja, 14 de noviembre) las olas van en cadena: cada una, también la final
 ## (la más grande, el clímax), llega cuando pasa su calma desde que se resolvió la anterior. Ninguna se salta, y no hay
 ## hora de término: la noche se completa cuando se resuelve la final (RequestManager.night_complete), así que jugar
@@ -123,9 +124,12 @@ func _init(night: NightData, balance: BalanceData, rng: RandomNumberGenerator, n
 
 
 
-## Avanza hasta `now`, con `active` solicitudes abiertas. Empieza la ola que toca o, cuando se resuelve la ola en
-## curso, su calma. Devuelve lo que empezó.
-func advance(now: float, active: int) -> Beat:
+## Avanza hasta `now`, con `active` solicitudes abiertas y `open` cosas más que Matías todavía no termina (accidentes,
+## decisiones y videos por descargar). Empieza la ola que toca o, cuando la ola en curso se resuelve entera (llegó todo y
+## no queda nada abierto), su calma. Devuelve lo que empezó.
+## El video que la ola suelta en un paso llega como oferta en el siguiente, y ahí se cuenta en `open`: la calma no empieza
+## en el mismo paso (pedido de Benja en F3: la historia de la calma le llegaba mientras descargaba).
+func advance(now: float, active: int, open := 0) -> Beat:
 	var beat := Beat.new()
 	match phase:
 		Phase.SILENCE, Phase.CALM:
@@ -133,7 +137,7 @@ func advance(now: float, active: int) -> Beat:
 				_start_wave(now, beat)
 		Phase.WAVE:
 			_advance_video(now, active, beat)
-			if pending.is_empty() and active == 0:
+			if pending.is_empty() and active == 0 and open == 0 and beat.videos.is_empty():
 				_start_calm(now, beat)
 		Phase.FINALE:
 			_advance_video(now, active, beat)

@@ -184,15 +184,20 @@ static func simulate(night: NightData, balance: BalanceData, seed_value: int,
 	var next_sample := 0.0
 	## Desde qué hora está completa la noche, o -1.
 	var complete_at := -1.0
+	## Segundos sin nada que jugar: lo de después de una ola espera call_delay, como en el juego (F3). La noche empieza
+	## con la espera cumplida, como RequestManager.
+	var idle := balance.call_delay
 	while time < MAX_NIGHT_SECONDS:
 		var active := open.filter(func(task: Dictionary) -> bool: return task["kind"] == "request").size()
+		# La ola termina cuando no queda nada de ella abierto: accidentes, decisiones y videos (F3; la Mano no cuenta).
+		var other := open.filter(func(task: Dictionary) -> bool: return task["kind"] in ["incident", "decision", "video"]).size()
 		if story != null:
 			director.story_hold = story.holds()
 			var waiting := director.phase in [PacingDirector.Phase.SILENCE, PacingDirector.Phase.CALM] \
 					and director.wave_index < director.waves.size() and time >= director.next_at
 			if director.story_hold and waiting:
 				result["story_hold"] = maxf(result["story_hold"], time - director.next_at)
-		var beat := director.advance(time, active)
+		var beat := director.advance(time, active, other)
 		if beat.wave_started >= 0:
 			result["waves"].append([time, beat.finale_started])
 		if beat.calm_started:
@@ -227,11 +232,13 @@ static func simulate(night: NightData, balance: BalanceData, seed_value: int,
 			result["scares"].append([time, director.next_is_jumpscare()])
 			director.scare_started(time)
 		if story != null:
-			_advance_story(story, open, busy, time, director)
+			_advance_story(story, open, busy, time, director, idle >= balance.call_delay)
 		var closed_before: int = result["tasks"].size()
 		_work(open, busy, result, balance, time)
 		if story != null:
 			_resolve_decisions(story, result, closed_before, friends, penalty)
+		var playing := open.any(func(task: Dictionary) -> bool: return task["kind"] != "hand")
+		idle = 0.0 if playing else idle + STEP
 		if time >= next_sample:
 			result["load"].append(open.size())
 			next_sample += 1.0
@@ -261,14 +268,15 @@ static func _complete(director: PacingDirector, open: Array[Dictionary], pending
 	return story == null or story.is_done()
 
 
-## La historia avanza: con consultas, accidentes o decisiones abiertas está ocupada; la llamada se ve sin eso y sin videos
-## por descargar. Una decisión llega como un accidente (15 s, 4 s de atención) y ocupa a su amigo.
+## La historia avanza: con consultas, accidentes o decisiones abiertas está ocupada; se puede leer sin eso, sin videos
+## por descargar y `rested` (pasaron call_delay segundos desde lo último que se jugó). Una decisión llega como un
+## accidente (15 s, 4 s de atención) y ocupa a su amigo.
 static func _advance_story(story: StoryRunner, open: Array[Dictionary], busy: Array[bool], time: float,
-		director: PacingDirector) -> void:
+		director: PacingDirector, rested: bool) -> void:
 	var playing := open.filter(func(task: Dictionary) -> bool: return task["kind"] != "hand")
 	var engaged := playing.any(func(task: Dictionary) -> bool: return task["kind"] != "video")
 	var is_free := func(friend: int) -> bool: return not busy[friend]
-	for item: StoryRunner.Item in story.advance(STEP, time, director, engaged, playing.is_empty(), is_free):
+	for item: StoryRunner.Item in story.advance(STEP, time, director, engaged, playing.is_empty() and rested, is_free):
 		if item.command != StoryRunner.Command.DECISION:
 			continue
 		busy[item.friend] = true

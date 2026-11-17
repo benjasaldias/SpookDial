@@ -32,3 +32,8 @@ enum Moment {
 ## Es un momento "antes de" una ola: usa lead_seconds.
 func is_before_wave() -> bool:
 	return moment in [Moment.BEFORE_FIRST_WAVE, Moment.BEFORE_LAST_WAVE, Moment.BEFORE_FINALE]
+
+
+## Es un momento que empieza al terminar una ola: espera a que Matías pueda leerlo (StoryRunner).
+func is_after_wave() -> bool:
+	return moment in [Moment.AFTER_FIRST_WAVE, Moment.AFTER_LAST_WAVE, Moment.AFTER_FINALE]
