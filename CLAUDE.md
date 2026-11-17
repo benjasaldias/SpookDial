@@ -195,6 +195,8 @@ No se vuelven a discutir salvo que Benja lo pida. El detalle de cada una está e
 
   **No usar `--import` mientras Benja tiene el editor abierto en el mismo proyecto.**
 
+  Todo comando sin `--headless` se abre en la pantalla 1 de Windows (`--screen 0`), porque Benja juega en la 2. Para elegir otra: `GODOT_SCREEN=1 ~/tools/godot-wsl.sh …`, o pasar `--screen` en el comando (16-nov).
+
 - **MCP `godot`:** configuración local para esta carpeta, con `GODOT_MCP_ROOT` igual a la ruta del proyecto y `GODOT_EXECUTABLE=~/tools/godot-wsl.sh`. Los otros proyectos de `~/godot-games` usan la configuración global, que no se tocó. El servidor no activa plugins: eso lo hace Benja en Project Settings > Plugins.
 - **Aseprite (Steam):** `C:\Program Files (x86)\Steam\steamapps\common\Aseprite\Aseprite.exe` (versión 1.3.18). El plugin **Aseprite Wizard 9.8.0** está instalado, activado y con la ruta correcta (corregida por Claude el 26-10-2026). Los 16 sprites importan bien.
 - **Reimportar un `.aseprite`:** Godot no reintenta un archivo cuyo `.import` quedó con `valid=false`. Para forzar la reimportación, hay que borrar su `.import` (o su `.md5` y su `.res` en `.godot/imported/`) y correr `godot-wsl.sh --headless --path "$PWD" --import` con el editor cerrado.
