@@ -976,3 +976,13 @@ Igual que en la guía anterior: **Add… > Windows Desktop**, **Binary Format > 
 **Si quieres ajustar algo**, en Godot:
 - **Los 3 s antes de volver a la llamada:** panel **FileSystem** > doble clic en `data/balance.tres` > **Inspector** > sección **Director** > **Call Delay** (en segundos). Guarda con `Ctrl+S`. **Verifica:** resuelve una consulta con una línea de la llamada por llegar y mira cuánto tarda en volver.
 - **El volumen de los sonidos:** en `tools/make_sounds.py`, las recetas `request_correct()` y `photo_shutter()` fijan su RMS al final (−26 y −22); un número más bajo suena más suave. Después, `/usr/bin/python3 tools/make_sounds.py request_correct photo_shutter` con el editor cerrado.
+
+## AC. Probar la ola que termina cuando terminaste todo (F3)
+
+**Estado: pendiente.** Unos 5 minutos, en la noche 1 de Normal.
+
+1. **El video de la ola 1.** Responde la primera consulta y espera su video. Mientras lo descargas, **verifica:** no llega ninguna línea del vlog a ningún chat. Las líneas de la calma ("Ya, mientras tanto les muestro el establo...") empiezan unos 3 s después de que termina la descarga (o de que se pierde el video).
+2. **Un accidente al final de una ola** (en Difícil, que tiene accidentes desde la noche 1). Si queda un accidente abierto cuando ya respondiste las consultas, la ola sigue hasta que lo respondes, y la historia espera 3 s más.
+3. **La reacción del amigo.** Al responder la última consulta de una ola, alcanzas a leer cómo le fue al amigo antes de que lleguen las líneas de la calma, también con los amigos separados.
+
+**Si quieres ajustar algo**, en Godot: los 3 s son los mismos de la sección AB (**Call Delay**, en `data/balance.tres`, sección **Director**). **Verifica:** responde la última consulta de una ola y mira cuánto tardan en llegar las líneas de la calma.

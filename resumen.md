@@ -4,6 +4,44 @@ La entrada más reciente va arriba, y sus listas de pendientes son la lista vige
 
 ---
 
+## Sesión F3 — 17 de noviembre de 2026 — La historia de las noches 3 a 5 (y la ola que terminaba antes de tiempo)
+
+Tercera sesión de Fable 5.2 del audit (`docs/34` y `docs/35`), hecha en Opus 5.5. Benja autorizó los commits directo en `main` (sin push) y pidió commitear aparte su cambio de `CLAUDE.md` (las ventanas de Godot en la pantalla 1). Antes de seguir con F3 pidió corregir un error que vio al probar la noche 1. **886 pruebas OK** (881 de antes y 5 nuevas), y 600 noches al azar sin fallas.
+
+### Realizado
+
+- **La ola que terminaba antes de tiempo (pedido de Benja).** Mientras Benja descargaba un video o respondía algo, la ola ya se daba por terminada y la historia de la calma le llenaba los chats. **Causa:** el director terminaba la ola apenas no quedaban *consultas* abiertas, sin mirar los accidentes, las decisiones ni los videos por descargar; en la noche 1 de Normal, la calma empezaba en el mismo instante en que llegaba el video de la ola 1. Además, con los amigos separados, las líneas de la historia no esperaban nada (la llamada sí esperaba los 3 s de `call_delay`, desde el 15-nov). **Corrección:** `PacingDirector.advance(now, active, open)` termina la ola solo cuando no queda nada abierto y nunca en el paso que suelta un video; los momentos que empiezan al terminar una ola (después de una ola, antes de la final y al cerrar) esperan a que Matías pueda leer (nada que jugar y `call_delay` s), también separados. El modelo de equilibrio juega igual. 5 pruebas nuevas (2 del director, 1 de la historia y 2 del escritorio), las 886 en verde, 400 noches al azar y 200 de la noche 1 sin fallas. Commit `11d2637`.
+- **Los "Por decidir" de `docs/21` §6, cerrados con Benja** en 8 preguntas (10 decisiones, en `docs/21` §1): en la noche 3 caen Gonzalo y Agustín a un hoyo, y León no; salen con 2 decisiones, una por calma. En la noche 4 León miente y es canon: 3 respuestas "No bajen", una interferencia breve que congela el chat y la llamada con "El Mati dice que bajemos" (idea de Benja); el sótano es solo historia, y ahí está el lore de los brujos de Chiloé, que mandan a las criaturas (idea de Benja). La noche 5 es toda en la cueva, con sus propios lugares. El Imbunche se queda en la noche 4, y su acción letal entra (también para el amigo que decide solo). El final: salen los 3, con León lúcido por un rato, y "Ellos te quieren a ti, Matías" da paso a la cinemática final, que Benja describió.
+- **Los guiones completos de las noches 3 a 5 y su versión mínima**, en el documento compartido "Spook Dial — Guiones de las 5 noches", con el arco, las semillas de León, los 4 lugares de la cueva y sus señuelos, la cinemática final y 5 puntos nuevos en "Por confirmar". La sección "Cómo funciona" explica la espera después de cada ola. Duración medida con la fórmula del juego: el silencio inicial pide de 39 a 46 s, las 2 primeras calmas caben en los 3 modos, y la calma antes de la final pide de 53 a 58 s (en Extremo se alarga, como en la noche 1).
+- **`docs/21`** al día: §1 con las decisiones, §2 con la espera después de una ola, §6 con el resumen de los borradores y §7 con todo lo que necesita la sesión que los implemente (S21r): los momentos, la interferencia, los lugares por noche, la acción letal con un borrador de las reglas del Imbunche (las mismas acciones correctas de F2; solo cambian las calaveras) y los textos del Imbunche sin la cueva.
+- El diseño v2 (§8.6, §8.7, §14 y §15), `CLAUDE.md` (las decisiones del 17-nov y el fin de la ola en "Entorno técnico"), `docs/05` (10ter), `docs/04` (sección AC, para probar la corrección) y `docs/00_log.md`.
+- Skills: `superpowers:systematic-debugging`, `superpowers:test-driven-development` y `superpowers:brainstorming`.
+
+### Errores encontrados
+
+- **La ola terminaba con algo abierto** (arriba): era un error de diseño del director desde el Plan 7, que solo contaba las consultas. Con los videos dentro de la ola (Plan 9.4) y la historia separada (Plan 9.7) empezó a notarse.
+- **Tres pruebas describían el comportamiento viejo o un modelo que no imitaba al juego,** y se corrigieron: la calma de la ola planeada empezaba "con el video"; el modelo de equilibrio empezaba la noche sin los 3 s de espera que el juego ya da, y no contaba los 3 s que la llamada esperaba antes de despedirse (la cota de `test_la_noche_termina_cuando_se_acaba` suma ahora `call_delay`).
+- OneDrive respondió "no such file" a 4 ediciones del diseño; todas habían quedado escritas (se verificó con `grep`).
+
+### Pendientes Código
+
+- [x] **F3** (esta sesión).
+- [ ] **S21r** (Opus 5.5 · xhigh, 19 a 24 de noviembre): implementar las noches 3 a 5 con los guiones corregidos, la interferencia de la noche 4, los lugares por noche (la cueva fuera de las noches 1 a 4 y sus 4 lugares en la noche 5), la acción letal del Imbunche y sus textos sin la cueva (`docs/21` §7). Si Benja aprobó la noche 2, también (absorbe a S21m). Si no alcanza antes del 25, la versión mínima.
+- [ ] **Para F7:** `RequestManager._call_ready()` ahora también dice si la historia de después de una ola se puede leer (conviene otro nombre), y `_idle_seconds` se cuenta con los amigos separados.
+- [ ] Menor, de antes: un accidente que la ola programó pero que todavía no empezó (porque no había un amigo libre) puede llegar en la calma; no es nuevo y no traba la noche.
+- Siguen abiertos los pendientes de código de F2 (el pelo del Trauco si Benja lo cambia, las ideas para F8), de F1 (el daño que no mata en un solo lugar, `holding_download` en la llamada), de 21q, 21p y 21o.
+
+### Pendientes Externos
+
+- [ ] **Corregir los guiones de las noches 3 a 5** en el documento compartido y contestar sus "Por confirmar" (los castigos de las decisiones, los 3 s de la interferencia, los lugares de la cueva y el símbolo de la acción letal).
+- [ ] **Probar la corrección de la ola** en la noche 1 (`docs/04`, AC).
+- [ ] Escribir el guion de la cinemática final (prioridad 2; la idea está en el documento compartido).
+- [ ] De F2: con la noche 5 en la cueva, ya no sale la cueva antes de la noche 5; **sigue abierto si la casa abandonada sale desde la noche 1** (el gallinero del Tue Tué) y lo demás de "Tu lista" (`docs/36`).
+- [ ] Aprobar el guion de la noche 2 (S21m), si quieres que entre con S21r.
+- Siguen abiertos los pendientes externos de F2, F1, 21q, 21p y 21o.
+
+---
+
 ## Sesión F2 — 16 de noviembre de 2026 — Las 7 criaturas como puzzles
 
 Segunda sesión de Fable 5.2 del audit (`docs/34` y `docs/35`), hecha en Opus 5.5 con Fable 5.2 como asesor. Benja autorizó los commits directo en `main` (sin push) y tenía el editor de Godot cerrado. **881 pruebas OK** (876 de antes y 5 nuevas) y la prueba al azar (400 noches) sin fallas. El informe completo, con lo medido, el folclore con fuentes y la lista de textos para corregir, está en **`docs/36_revision_criaturas.md`**.

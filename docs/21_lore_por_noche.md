@@ -5,7 +5,7 @@ Sesión S21b, 12 de noviembre de 2026, con Benja. Es un documento de contenido, 
 - **La noche 1 está aprobada** por Benja, con sus textos corregidos, e **implementada en S21l** (Plan 9.7, `docs/31`), en los 3 modos.
 - **Después de probarla** (Plan 9.8, `docs/32`): un amigo sin nada que jugar está grabando ("• REC"), lo que pide ayuda va marcado en rojo, la noche espera a que se abra la llamada, el vlog va al doble de lento y la noche con historia termina a las 06:30.
 - **La noche 2 queda pospuesta:** el borrador está escrito, pero Benja no alcanzó a revisarlo, y no se implementa hasta que lo apruebe.
-- **Las noches 3 a 5 son un esquema** con las ideas de Benja, para detallar después de probar las noches 1 y 2.
+- **Las noches 3 a 5 tienen borrador completo y versión mínima** (F3, 17-nov): Benja cerró los "Por decidir" (§1 y §6) y Claude escribió los guiones en el documento compartido. Benja los corrige ahí; después se implementan (§7).
 
 Los guiones se trabajan en el documento compartido **"Spook Dial — Guiones de las 5 noches"** (https://claude.ai/artifact/6FbUx39GCLyCPsjrJA7Aqo). Ahí Benja edita los textos. Este archivo copia lo aprobado y fija las reglas; si los dos no coinciden, manda la última versión que aprobó Benja.
 
@@ -24,6 +24,17 @@ Los guiones se trabajan en el documento compartido **"Spook Dial — Guiones de 
 | — | La regla 9 | Enmendada (abajo). |
 | — | Personalidades | Aprobadas como las propuso Claude (§3). |
 | — | Las líneas *[semilla]* (pistas de la traición de León) | Van: Benja corrigió la de la noche 1. |
+| 7 | Noche 3: ¿quién cae en la trampa? (F3, 17-nov) | **Gonzalo y Agustín** caen a un hoyo; León iba adelante y no cae (semilla). |
+| 8 | Noche 3: ¿cómo salen? | **2 decisiones, una por calma:** tras la ola 1, alguien camina arriba del hoyo y Gonzalo pregunta si le habla (lo bueno es callarse); tras la última ola común, León vuelve con una cuerda y Matías le dice cómo sacarlos (2 buenas con su costo y 2 malas). |
+| 9 | Noche 4: ¿qué hace León sin que lo noten? | **Miente, y es canon** (idea de Benja): le dice a Matías "El Gonza dice que bajemos al sótano. Bajamos?", con 3 respuestas iguales ("No bajen"); después, una **interferencia breve congela el chat**, y la llamada vuelve con León diciéndoles "El Mati dice que bajemos". El jugador ve la traición y no la puede evitar. |
+| 10 | Noche 4: ¿el sótano tiene consecuencia en el juego? | **Solo historia:** ahí está el lore de los brujos (el libro con las criaturas, el mapa a la cueva y un papel con el nombre de Matías). Las 3 respuestas y no contestar terminan igual, sin efecto. |
+| 11 | Noche 4: el lore | **Los brujos de Chiloé están detrás de todo** (Benja): mandan a las criaturas, que los siguen noche a noche, y la noche 4 lo revela. **No se llega a la cueva antes de la noche 5.** |
+| 12 | Noche 5: ¿cómo encaja "todos los lugares"? | **Toda la noche en la cueva, y la cueva trae sus lugares:** las consultas dicen partes de la cueva, cada una de 2 criaturas, con señuelos de cueva. Todas las criaturas están ahí porque los brujos las trajeron. Reemplaza a "Todos los lugares" del diseño §14. |
+| 13 | ¿El Imbunche pasa a la noche 5? | **No: se queda en la noche 4**, en la casa (lo mandaron los brujos), y sus consultas de la noche 4 no dicen la cueva. |
+| 14 | La opción letal del Imbunche | **Entra:** "Entrar a grabar hasta el fondo" mata al amigo en todas las filas (nunca es correcta ni calavera), con su propio símbolo en el cuaderno. **Un amigo que decide solo también la puede elegir** (sin respuesta, 1 de cada 4; sin señal, 1 de cada 3). Es una regla de la criatura, no de la historia: cambia la decisión del 26-oct ("las otras dos son incorrectas"), solo para el Imbunche. |
+| 15 | Noche 5: ¿cómo termina lo de León? | Antes de la final se dan cuenta y lo sacan a la fuerza; **salen los 3, con León lúcido por un rato**, y su último mensaje, "Ellos te quieren a ti, Matías", da paso a la cinemática final. |
+| 16 | La cinemática final (idea de Benja) | Los brujos invaden la base de Matías; los 3 amigos llegan y lo salvan (León lúcido por un rato); León empieza a actuar raro y lo amarran; Matías, Gonzalo y Agustín van a la cueva a terminar el ritual y salvar a León, y Matías cierra su viaje del héroe arriesgando su vida por su amigo. Está en el documento compartido. |
+| — | La espera después de una ola (pedido de Benja en F3, tras probar la noche 1) | **La ola termina cuando Matías terminó todo** (consultas, accidentes, decisiones y videos por descargar), y lo que cuenta la historia al terminar una ola **espera 3 s para leer cómo le fue al amigo, también separados**. Implementado en F3 (§2). |
 
 **La regla 9, enmendada:**
 
@@ -47,6 +58,7 @@ Los guiones se trabajan en el documento compartido **"Spook Dial — Guiones de 
 
   **Nunca en medio de una ola**, salvo las decisiones. En Extremo, que tiene más olas, los momentos se anclan a la primera ola, a la última ola común y a la final; las del medio no tienen historia.
 - **Los mensajes de historia** marcan el chat como no leído, **sin alarma** (la alarma sigue siendo solo para lo que se juega). Son cortos y leerlos es opcional.
+- **Al terminar una ola** (pedido de Benja, F3): la ola termina cuando no queda nada abierto (consultas, accidentes, decisiones y videos por descargar), y lo que cuenta la historia en ese momento (después de una ola, antes de la final y al cerrar) espera a que pasen `call_delay` segundos (3) sin nada que jugar, también con los amigos separados. Por eso lo de cada calma va corto, escalonado y, si es largo, en la llamada.
 - **Las decisiones** llegan como un accidente: con alarma, 15 s y sus opciones. No contestar cuenta como la peor.
 - **La historia nunca mata:** un daño de la historia, como el de un accidente, no le quita vida a un amigo que tiene 1.
 - **Las consultas no cambian:** la criatura y el lugar siguen saliendo al azar. Cada criatura nueva de la noche sale al menos una vez, y **solo se fuerza cuando hace falta:** si quedan tantas consultas como criaturas nuevas que todavía no salieron, las que quedan son esas. Así siguen siendo casi igual de probables (sin esto, en la noche 2 de Normal el Cuero faltaría en un 18 % de las noches).
@@ -145,15 +157,21 @@ Borrador de Claude, **sin revisar por Benja**: no se implementa hasta que lo apr
 - **Ola 2:** Gonzalo va a ver algo en el muelle y **se queda sin señal**. Encontrarlo es sincronizarlo. Si llega la calma antes de la final y sigue sin señal, León dice que lo encontraron pero que su celular no conecta.
 - **Ola final, juntos,** y el cierre del vlog.
 
-## 6. Noches 3 a 5 (esquema)
+## 6. Noches 3 a 5 (borradores de F3)
 
-Solo las ideas de Benja; los textos se escriben después de probar las noches 1 y 2.
+Benja cerró los "Por decidir" en F3 (17-nov; §1, decisiones 7 a 16), y Claude escribió los guiones completos y su versión mínima. **Los textos están en el documento compartido** (secciones "Arco de las noches 3 a 5", "Noche 3", "Noche 4", "Noche 5", "Versión mínima" y "Cinemática final"), donde Benja los corrige; manda la última versión de ese documento. Aquí queda el resumen y lo que hay que implementar.
 
-| Noche | Lugar | Criaturas nuevas | Ideas de Benja | Por decidir |
+**El arco:** los brujos de Chiloé están detrás de todo. Mandan a las criaturas y las van soltando donde graban los amigos, porque quieren a Matías. León los oye desde la primera noche ("Escuché mi nombre") y los va llevando hacia su cueva.
+
+| Noche | Lugar | Criaturas nuevas | Qué pasa | Decisiones |
 | --- | --- | --- | --- | --- |
-| 3 | El bosque | El Trauco | Se quedan atrapados o caen en una trampa | Quién cae, cómo salen y con qué mecánica |
-| 4 | La casa abandonada | El Basilisco (y el Imbunche, según el diseño §14) | León los traiciona y no se dan cuenta | Qué hace León sin que lo noten, sin falsear pistas |
-| 5 | La cueva del Imbunche | — | León los traiciona y se dan cuenta. El Imbunche es especialmente fuerte y tiene una **opción LETAL**, además de la calavera, que mata al instante. Antes del encuentro: "Mati, yo creo que esa wea nos toca y cagamos. Mantennos lejos de eso" (tal cual) | Si el Imbunche pasa de la noche 4 a la 5. La opción letal cambia una regla de la entidad, no la historia: propuesta de Claude, que sea siempre la misma acción en todas las filas y que el cuaderno la marque distinto de la calavera |
+| 3 | El bosque | El Trauco | León toma un atajo; **Gonzalo y Agustín caen a un hoyo**, y él no. León va por una cuerda y la encuentra amarrada a un árbol, "como si alguien la hubiera dejado". Antes de la final están juntos. | Tras la ola 1, Gonzalo: alguien camina arriba, ¿le habla? (✓ callarse). Tras la última ola común, León: cómo sacarlos con la cuerda (2 buenas con su costo, 2 malas con daño). |
+| 4 | La casa abandonada | El Basilisco y el Imbunche | Se separan para grabar la casa: velas, caras raspadas, un calendario de 1987 y un sótano con candado nuevo. Se reúnen en la puerta del sótano y Gonzalo dice que no bajaría. **León miente** (canon) y bajan. En el sótano, el libro de los brujos, el mapa a la cueva y un papel con el nombre de Matías. | León: "El Gonza dice que bajemos al sótano. Bajamos?", con 3 respuestas "No bajen", sin efecto. Después, la interferencia breve y la llamada con "El Mati dice que bajemos". |
+| 5 | La cueva de los brujos | — | Toda la noche en la cueva, con todas las criaturas. León ya no dice "Holaaa" y le dice "Matías". Se separan por 3 túneles; Agustín y Gonzalo se dan cuenta de lo de León; en la sala grande lo sacan a la fuerza y salen los 3, con León lúcido por un rato. Último mensaje, en el chat de León: "Ellos te quieren a ti, Matías". | Tras la ola 1, Gonzalo: "Tú dijiste que bajáramos al sótano?" (✓ la verdad; mentir o no contestar, Trust −10). Tras la última ola común, Gonzalo: "El León se quiere quedar con ellos" (✓ sacarlo a la fuerza; dejarlo o grabarlo, Trust −20; terminan igual). |
+
+**La versión mínima** (si no alcanza la completa): la intro y el cierre del vlog en la llamada, con los 3 juntos toda la noche y sin decisiones. El cierre de cada noche cuenta lo esencial (el hoyo, el libro de los brujos y la mentira, y "Ellos te quieren a ti, Matías"). Los lugares de la cueva y la acción letal no dependen de la historia: entran con cualquiera de las 2.
+
+**Lo que se midió** (con la fórmula de `StoryRunner.line_seconds()`): el silencio inicial necesita de 39 a 46 s (la primera ola llega a los 60), la calma después de la ola 1, de 15 a 32 s, la de antes de la última ola común, 15 s, y la de antes de la final, de 53 a 58 s. Las 2 primeras caben en los 3 modos. La de antes de la final alarga unos segundos las calmas de Normal y Difícil (40 a 65 s) y entre 15 y 25 s las de Extremo (30 a 40 s), como ya pasa en la noche 1. El director las alarga solo (Plan 9.8).
 
 ## 7. Lo que necesita la implementación (para el plan)
 
@@ -172,6 +190,43 @@ Implementado en S21l (Plan 9.7, `docs/31`), salvo lo de la noche 2, al final de 
 
 Para la noche 2 (cuando se apruebe): un amigo inconsciente (sin consultas ni accidentes), una decisión que daña a otro amigo, y cortar la señal de un amigo a propósito.
 
+### Para las noches 3 a 5 (F3)
+
+Lo que necesita el plan que las implemente, sin volver a preguntar lo de §6. Los guiones están en el documento compartido. Cada momento de sus tablas corresponde a un `StoryBeatData.Moment`: "00:00" es `NIGHT_START`; "15 s antes de la ola 1" y "Al separarse", `BEFORE_FIRST_WAVE` (con `SEPARATE` en medio); "Al terminar la ola 1", `AFTER_FIRST_WAVE`; "15 s antes de la última ola común", `BEFORE_LAST_WAVE`; "Al terminar la última ola común", `AFTER_LAST_WAVE`; "15 s antes de la ola final", `BEFORE_FINALE`, y "Después de la ola final", `AFTER_FINALE`. La noche 3 no necesita nada nuevo: usa lo de la noche 1 (líneas, separarse, reunirse y decisiones con daño, Trust y segundos menos).
+
+| Pieza | Qué hace | Base que ya existe |
+| --- | --- | --- |
+| Los guiones | `data/story/night_3.tres`, `night_4.tres` y `night_5.tres`, iguales en los 3 modos, con sus textos `STORY_N3_*`, `STORY_N4_*` y `STORY_N5_*` en `messages.csv`. La noche 5 termina con `SEPARATE` y la línea de León en su chat. | `data/story/night_1.tres` |
+| La decisión sin efecto (noche 4) | 3 opciones con la misma etiqueta ("No bajen"), sin respuestas ni efecto; no contestar, igual. | `StoryDecisionData` (ya alcanza) |
+| La interferencia breve (noche 4) | Un paso nuevo de la historia (`StoryStepData.Kind`) con sus segundos (3): las 3 entradas y el chat con estática y sin nada nuevo. Después, las líneas de la llamada aparecen de golpe, sin escribirse (opcional). No cambia la señal, Trust ni la espera de la nota. | La estática de las interferencias (`ChatStatic`) |
+| Los lugares por noche | Antes de la noche 5, ninguna consulta dice la cueva: se quitan `PLACE_CAVE` y `PLACE_CLIFF` (al Trauco le quedan el bosque, el claro y la leñera; al Cuero, el lago, el muelle y el puente, y al Imbunche, la casa y el muelle; cada lugar sigue siendo de 2 criaturas). En la noche 5, solo los 4 lugares de la cueva y sus 4 señuelos (abajo). El plan elige cómo; por ejemplo, `EntityData.cave_place_keys` y `NightData.in_cave`. El validador revisa que cada lugar de la cueva sea de 2 criaturas. | `RequestGenerator` (el lugar), `ContentCatalog.decoys_for_place` |
+| La acción letal del Imbunche | La misma acción en todas sus filas (`go_deeper`). La regla la marca; `RuleEvaluator` devuelve un resultado nuevo, letal, y la consecuencia le quita toda la vida al amigo: muere y se pierde la noche, como con cualquier muerte. El cuaderno la muestra con su propio símbolo (propuesta: una lápida roja, pixel art de Claude en `art/ui/`) y una leyenda ("mata al amigo"). Un amigo que decide solo la puede elegir: sin respuesta, al azar entre las 4 acciones; sin señal, entre las 3 que no son la correcta. El validador, `test/analyze_entities.gd` y `test_catalog` la cuentan (ninguna criatura se acierta a ciegas más de la mitad de las veces), y el modelo de equilibrio nunca la elige. | `RuleEvaluator`, `Consequence`, el cuaderno, `ContentValidator` |
+| Los textos del Imbunche sin la cueva | En la noche 4 aparece en la casa: `OBS_IMBUNCHE_TORCHES_Q` pasa a "¿Hay luces adentro?" y `ACTION_IMBUNCHE_GO_DEEPER`, a "Entrar a grabar hasta el fondo" (borradores de Claude, a la lista de Benja). | `notebook.csv` |
+
+**Las reglas del Imbunche con la acción letal** (borrador de Claude): las acciones correctas son las de F2 (`docs/36`); solo cambian las calaveras, porque "Entrar a grabar hasta el fondo" deja de ser calavera y pasa a ser letal en las 4 filas.
+
+| Fila | Condición | ✓ Correcta | Calavera | ✗ Incorrecta | Letal |
+| --- | --- | --- | --- | --- | --- |
+| 1 | Se oye un llanto y hay luces adentro | Salir retrocediendo | Dejarle pan | Quedarse afuera | Entrar a grabar hasta el fondo |
+| 2 | Hay luces adentro | Quedarse afuera | Salir retrocediendo | Dejarle pan | Ídem |
+| 3 | La entrada está tapada | Dejarle pan | Quedarse afuera | Salir retrocediendo | Ídem |
+| 4 | En cualquier otro caso | Salir retrocediendo | Quedarse afuera | Dejarle pan | Ídem |
+
+A ciegas se acierta el 50 % (salir retrocediendo, 2 filas de 4), como en F2, y la calavera también el 50 % (quedarse afuera); hay que volver a medirlo con `test/analyze_entities.gd`.
+
+**Los lugares de la cueva** (noche 5; borradores de Claude):
+
+| Clave propuesta | Texto | Criaturas |
+| --- | --- | --- |
+| `PLACE_CAVE` (ya existe) | Estoy en la entrada de la cueva. | El Imbunche y el Trauco |
+| `PLACE_CAVE_TUNNEL` | Estoy en un túnel angosto de la cueva. | El Basilisco y el Imbunche |
+| `PLACE_CAVE_LAGOON` | Estoy en la laguna de adentro de la cueva. | El Cuero y la Viuda |
+| `PLACE_CAVE_HALL` | Estoy en la sala grande de la cueva. | El Tue Tué y la Calchona (en el folclore, brujos que se transforman) |
+
+Señuelos de la cueva, que salen en los 4 lugares: `DECOY_DRIPPING_WATER` (ya existe: "*Gotea agua* desde arriba") y 3 nuevos: "*El eco* repite lo que digo", "Hay *murciélagos* colgando del techo" y "*Las paredes están mojadas*". Ninguno puede parecerse a una característica (lo revisa `test_catalog`).
+
+**Después de implementarlas:** `test_balance` (las calmas de las noches 3 a 5 se alargan con la historia), `tools/play_random.sh 400 12 1`, `test/analyze_entities.gd` y una noche de cada una jugada de verdad. Si no alcanza antes del congelamiento (25-nov), va la versión mínima.
+
 ## 8. Alcance
 
-El lore pasa a la v1 como el punto **10ter** de `docs/05`, en este orden: el sistema y la noche 1 primero; la noche 2 cuando Benja la apruebe, y las noches 3 a 5 después de probar. **Si falta tiempo,** el mínimo es la intro y el cierre del vlog en la llamada grupal de cada noche, sin decisiones. Las cinemáticas quedan en prioridad 2, solo la intro y el final.
+El lore pasa a la v1 como el punto **10ter** de `docs/05`, en este orden: el sistema y la noche 1 primero; la noche 2 cuando Benja la apruebe, y las noches 3 a 5 cuando Benja corrija sus borradores (F3, 17-nov). **Si falta tiempo,** el mínimo es la intro y el cierre del vlog en la llamada grupal de cada noche, sin decisiones. Las cinemáticas quedan en prioridad 2, solo la intro y el final.

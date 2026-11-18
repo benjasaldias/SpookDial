@@ -229,11 +229,13 @@ Cada página del cuaderno tiene:
 
   Las otras dos acciones son incorrectas.
 
+  **Salvo el Imbunche** (decisión de Benja, 17 de noviembre; `docs/21` §7): una de sus 4 acciones, "Entrar a grabar hasta el fondo", es **letal en todas sus filas**. Nunca es la correcta ni la de mayor riesgo, el cuaderno la marca con su propio símbolo, y elegirla mata al amigo: se pierde la noche, como con cualquier muerte. Las otras dos de cada fila son la de mayor riesgo y una incorrecta.
+
 Las observaciones cambian en cada solicitud, así que la misma entidad pide acciones distintas. Lo que se pone a prueba es leer la página bajo presión, no adivinar.
 
 ### 8.7 Si no hay respuesta
 
-Si el temporizador llega a 0, el amigo decide solo (al azar entre sus 4 acciones) y la consecuencia se resuelve igual. Además baja Trust por no contestar. Un amigo sin señal también decide solo al acabarse su tiempo, pero elige mal (al azar entre las 3 acciones que no son la correcta), y esa decisión no baja Trust (§10.1).
+Si el temporizador llega a 0, el amigo decide solo (al azar entre sus 4 acciones) y la consecuencia se resuelve igual. Además baja Trust por no contestar. Un amigo sin señal también decide solo al acabarse su tiempo, pero elige mal (al azar entre las 3 acciones que no son la correcta), y esa decisión no baja Trust (§10.1). **Con el Imbunche, el amigo que decide solo también puede elegir la acción letal** (decisión de Benja, 17 de noviembre): no contestar una de sus consultas puede matar.
 
 ### 8.8 Audios en «¿Qué oyes?»
 
@@ -408,8 +410,8 @@ Siete criaturas del folclore chileno, con la plantilla de `docs/02`. Desde la se
 | 1 | Alrededores de la cabaña | El Tue Tué, La Calchona | Solicitudes, reglas, recibir videos, cuota y Trust, ya sin ayuda. La señal baja un poco, con 1 interferencia y Audio Sync de 4 aplausos, y hay 2 screamers ambientales, 1 accidente y 1 visita de la Mano. El mensaje inicial siempre trae una pista. |
 | 2 | Camino y lago | El Cuero, La Viuda | Señal por amigo, interferencias, Audio Sync de 4 tiempos, estática y screamers regulares. |
 | 3 | Bosque | El Trauco | Sin pista en el mensaje inicial: preguntar es necesario. El Trauco comparte 2 características con La Calchona. |
-| 4 | Casa abandonada y cueva | El Basilisco, El Imbunche | Audio Sync de 8 aplausos (2 rondas de 4) y varias solicitudes a la vez. |
-| 5 | Todos los lugares | — | Todo a la vez, al máximo. |
+| 4 | Casa abandonada | El Basilisco, El Imbunche | Audio Sync de 8 aplausos (2 rondas de 4) y varias solicitudes a la vez. El Imbunche llega a la casa, mandado por los brujos: ninguna consulta dice la cueva antes de la noche 5 (decisión de Benja, 17 de noviembre). |
+| 5 | La cueva de los brujos | — | Todo a la vez, al máximo, y toda la noche en la cueva: las consultas dicen partes de la cueva (la entrada, un túnel angosto, la laguna de adentro y la sala grande, cada una de 2 criaturas), con señuelos de cueva. Están todas las criaturas porque los brujos las trajeron (decisión de Benja, 17 de noviembre; antes, "todos los lugares"). |
 
 **Normal y Difícil** (§5) tienen las mismas entidades en las mismas noches, pero cada modo tiene sus valores (`docs/02` §6; `data/nights/normal/` y `data/nights/hard/`). La tabla de arriba describe Difícil, que es el juego de antes del primer testeo. Normal es una curva más suave:
 
@@ -444,7 +446,9 @@ Siete criaturas del folclore chileno, con la plantilla de `docs/02`. Desde la se
 - **la historia nunca hace perder:** su daño no le quita vida a quien tiene 1, y Trust no baja de 1 por ella (decisión de Benja, S21l);
 - **vlog o emergencia** (pedidos de Benja después de probar la noche 1, `docs/32`): un amigo sin nada que jugar está grabando, y su chat no muestra preguntas ni respuestas, sino "• REC · LEÓN ESTÁ GRABANDO". Lo que pide ayuda (el mensaje inicial, las respuestas, un accidente y la pregunta de una decisión) lleva "▲" y la barra en rojo, y una línea "▲ LEÓN PIDE AYUDA" lo separa del vlog. Las líneas del vlog que llegan a un chat que no se mira suenan con un "pop" suave y marcan la entrada con un "•"; al abrir un chat, una línea "NUEVOS" dice dónde empezar. Un golpe de sonido marca el inicio de cada ola, y la música cambia entre la calma y las olas (las pistas las consigue Benja);
 - **la historia se lee en vivo:** la noche espera congelada a que se abra la llamada, y cada línea queda lo que se tarda en leerla: desde el 14 de noviembre, lo que tarda en escribirse, 3,5 palabras por segundo y 1 s (antes, 15 letras por segundo). El director pone la historia en su horario (la primera ola llega cuando terminó el susto y cada calma dura lo que cuenta). Del 12 al 14 de noviembre, una noche con historia terminaba a las 06:30 para no regalar tiempo; desde el 14 (`docs/33`), toda noche termina cuando se acaba, también la historia;
-- la noche 1 está escrita, aprobada e implementada (S21l, `docs/31`); la noche 2, pospuesta, y las noches 3 a 5, en esquema (`docs/21`).
+- **al terminar una ola** (pedido de Benja, 17 de noviembre): la ola termina cuando no queda nada abierto (consultas, accidentes, decisiones y videos por descargar), y lo que cuenta la historia en ese momento espera 3 s sin nada que jugar para que se lea cómo le fue al amigo, también con los amigos separados;
+- **el arco de las noches 3 a 5** (decisiones de Benja en F3, 17 de noviembre; `docs/21` §6): los brujos de Chiloé están detrás de todo y mandan a las criaturas, porque quieren a Matías. En la noche 3, Gonzalo y Agustín caen a un hoyo por el atajo de León; en la 4, León miente en una decisión que el jugador no puede evitar (las 3 respuestas dicen "No bajen", una interferencia breve congela el chat y la llamada vuelve con "El Mati dice que bajemos"), y en el sótano está el lore de los brujos; en la 5, toda en la cueva, se dan cuenta, sacan a León a la fuerza y salen los 3, con León lúcido por un rato. Su último mensaje, "Ellos te quieren a ti, Matías", da paso a la cinemática final;
+- la noche 1 está escrita, aprobada e implementada (S21l, `docs/31`); la noche 2, pospuesta, y las noches 3 a 5, con borrador completo y versión mínima en el documento compartido (F3), para que Benja las corrija.
 
 **Las cinemáticas opcionales** (introducción y final), basadas en la versión Twine:
 
@@ -452,6 +456,8 @@ Siete criaturas del folclore chileno, con la plantilla de `docs/02`. Desde la se
 - Los Brujos de Chiloé se interesan cada vez más en él.
 - León termina poseído.
 - Lo que Matías realmente buscaba no era contenido, sino amistad.
+
+**La cinemática final** (idea de Benja, 17 de noviembre): los brujos y sus criaturas invaden la base de Matías; llegan los 3 amigos y lo salvan, con León lúcido por un rato; León empieza a actuar raro y lo amarran; Matías, Gonzalo y Agustín van a la cueva a terminar el ritual de los brujos y salvar a León, y Matías cierra su viaje del héroe arriesgando su vida por su amigo.
 
 El guion de las cinemáticas lo escribe Benja. Los guiones del chat se trabajan en un documento compartido (enlazado en `docs/21`).
 
