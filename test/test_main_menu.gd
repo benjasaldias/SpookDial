@@ -228,3 +228,16 @@ func test_sus_textos_existen() -> bool:
 	check(String(TranslationServer.translate("MENU_LOCKED")).contains("{difficulty}"), "MENU_LOCKED dice cuál terminar")
 	menu.free()
 	return true
+
+
+## Desde el 25-nov, las opciones no llevan descripción (pedido de Benja): los únicos textos de la lista son los botones y
+## lo que falta para desbloquear una dificultad.
+func test_sin_descripciones() -> bool:
+	var menu := _make_menu(-1)
+	_button(menu, "NewGame").pressed.emit()
+	var labels := menu.get_node("Center/Box/Difficulty/Options").get_children().filter(func(node: Node) -> bool:
+		return node is Label)
+	check_eq(labels.map(func(label: Label) -> String: return label.text),
+			[String(tr("MENU_LOCKED")).format({"difficulty": tr(_normal().name_key)})], "solo el candado de Difícil")
+	menu.free()
+	return true

@@ -25,7 +25,6 @@ const TEXT_KEYS := {
 	"Continue": "MENU_CONTINUE",
 	"NewGame": "MENU_NEW_GAME",
 	"Tutorial": "MENU_TUTORIAL",
-	"TutorialInfo": "MENU_TUTORIAL_INFO",
 	"Options": "MENU_OPTIONS",
 	"Quit": "MENU_QUIT",
 	"Question": "MENU_CONFIRM_NEW",
@@ -142,20 +141,25 @@ func _build_choice(difficulties: Array[DifficultyData], locked: Array[Difficulty
 	_difficulty_buttons.clear()
 	_tutorial_button = null
 	if with_tutorial:
-		_tutorial_button = _add_option(tr(TEXT_KEYS["Tutorial"]), tr(TEXT_KEYS["TutorialInfo"]), false)
+		_tutorial_button = _add_option(tr(TEXT_KEYS["Tutorial"]), false)
 	for difficulty: DifficultyData in difficulties:
 		var is_locked := locked.has(difficulty)
-		var button := _add_option(tr(difficulty.name_key), tr(difficulty.description_key), is_locked)
+		var button := _add_option(tr(difficulty.name_key), is_locked)
 		_difficulty_buttons.append(button)
 		if is_locked and difficulty.unlocked_by != null:
-			var lock := _choice_options.get_child(-1).duplicate() as Label
+			var lock := Label.new()
 			lock.text = tr(TEXT_KEYS["Locked"]).format({"difficulty": tr(difficulty.unlocked_by.name_key)})
+			lock.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+			lock.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+			lock.custom_minimum_size = Vector2(440, 0)
+			lock.add_theme_font_size_override(&"font_size", INFO_FONT_SIZE)
 			lock.add_theme_color_override(&"font_color", LOCKED_COLOR)
 			_choice_options.add_child(lock)
 
 
-## Una opción de la lista: el botón con `text` y, debajo, su descripción `info`. Una bloqueada lleva el candado.
-func _add_option(text: String, info_text: String, is_locked: bool) -> Button:
+## Una opción de la lista: el botón con `text`. Una bloqueada lleva el candado. Desde el 25-nov no lleva descripción
+## (pedido de Benja).
+func _add_option(text: String, is_locked: bool) -> Button:
 	var marked := get_theme_stylebox(&"hover", &"Button")
 	var marked_color := get_theme_color(&"font_hover_color", &"Button")
 	var button := Button.new()
@@ -174,13 +178,6 @@ func _add_option(text: String, info_text: String, is_locked: bool) -> Button:
 		button.add_theme_constant_override(&"icon_max_width",
 				PixelText.icon_size_for(LOCK_PIXELS, PixelText.size(OPTION_FONT_SIZE)))
 	_choice_options.add_child(button)
-	var info := Label.new()
-	info.text = info_text
-	info.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	info.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	info.custom_minimum_size = Vector2(440, 0)
-	info.add_theme_font_size_override(&"font_size", INFO_FONT_SIZE)
-	_choice_options.add_child(info)
 	return button
 
 

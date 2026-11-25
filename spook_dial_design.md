@@ -76,7 +76,7 @@ Durante cinco noches tiene que hacer cuatro cosas:
 
 - **Menú principal:** Continuar (solo si hay una partida en curso; dice la noche y la dificultad: "Continuar: noche 3 · Normal"), Nueva partida, Opciones y Salir.
 - **Dos modos: Normal y Difícil** (decisiones de Benja tras el primer testeo, 11 de noviembre; `docs/26` §3). Todo lo que baja la dificultad va a Normal, y el juego de antes del testeo es Difícil:
-  - **se eligen solo al empezar una partida nueva:** "Nueva partida" muestra la lista, con una línea que describe cada opción; con una partida guardada, después de elegir pide confirmar que se borra. Desde el 25 de noviembre, **la lista empieza con el Tutorial** (decisión de Benja), que viene marcado mientras no se haya terminado (después, Normal);
+  - **se eligen solo al empezar una partida nueva:** "Nueva partida" muestra la lista (desde el 25 de noviembre, sin la línea que describía cada opción; una bloqueada sigue diciendo qué falta); con una partida guardada, después de elegir pide confirmar que se borra. Desde el 25 de noviembre, **la lista empieza con el Tutorial** (decisión de Benja), que viene marcado mientras no se haya terminado (después, Normal);
   - **Difícil se desbloquea al terminar Normal** (al ganar su noche 5): mientras tanto aparece con un candado y "Termina Normal para desbloquearla.", y al terminar Normal el resumen de la victoria lo avisa;
   - **todos los modos empiezan en la noche 1** (desde el 25 de noviembre; antes, Normal empezaba en la noche 0, el tutorial);
   - **cada modo tiene sus 5 noches** (§14), con las mismas entidades en las mismas noches;

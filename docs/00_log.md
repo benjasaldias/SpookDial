@@ -16,7 +16,7 @@ Estados: ✅ completada · ▶ siguiente · ⏳ pendiente · ✏️ modificada �
 | **Modelo** | **Opus 5.5** |
 | **Esfuerzo** | **xhigh** |
 | **Qué escribirle a Claude** | `Lee docs/21_lore_por_noche.md (§5 y §7) y el guion de la noche 2 del documento compartido, y escribe y ejecuta el plan de la historia de la noche 2.` |
-| **Tu parte antes** | Probar el borrador oficial (`docs/04`, AE; Godot ya está repuesto) y la letra con el tutorial aparte (`docs/04`, AF). Si quieres que Claude te guíe en esas pruebas, basta una sesión corta en **Sonnet 5.5 · medium**, con el mismo pedido de S21t. Decidir si la noche 3 lleva una segunda pregunta; corregir los textos de F2, S21r y S21t (`docs/36`, "Tu lista", y `MENU_TUTORIAL_INFO` y `OPTIONS_TEXT_SIZE` en `ui.csv`). |
+| **Tu parte antes** | Probar el borrador oficial (`docs/04`, AE; Godot ya está repuesto) y la letra con el tutorial aparte (`docs/04`, AF). Si quieres que Claude te guíe en esas pruebas, basta una sesión corta en **Sonnet 5.5 · medium**, con el mismo pedido de S21t. Decidir si la noche 3 lleva una segunda pregunta; corregir los textos de F2, S21r y S21t (`docs/36`, "Tu lista", y `OPTIONS_TEXT_SIZE` en `ui.csv`). |
 | **Está terminada cuando** | La noche 2 se juega con su historia en los 3 modos, `test_balance` pasa y la prueba al azar no falla. |
 
 **En paralelo:** F5a (la versión para los testers, solo si juegan en itch.io) y las demás sesiones de Fable (F0 y F4 a F8), con su calendario en `docs/34` §4.

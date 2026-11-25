@@ -6,7 +6,7 @@ La entrada más reciente va arriba, y sus listas de pendientes son la lista vige
 
 ## Sesión 21t — 25 de noviembre de 2026 — Godot repuesto, la letra que se lee en cualquier pantalla y el tutorial como modo aparte
 
-Benja pidió que lo guiara por la sección AE de `docs/04`: reponer Godot de Windows y probar el primer borrador oficial del guion. Godot quedó repuesto y la prueba empezó, pero en la noche 1 Benja mostró que la letra del chat y del cuaderno se leía mal en su laptop y pidió investigar cómo lo resuelven otros juegos. Vio en vivo las capturas comparativas y eligió **B + D**: los párrafos en una fuente vectorial, con una opción de tamaño. Después pidió borrar textos de ayuda innecesarios y que **el tutorial sea un modo aparte**, el primero de la lista de dificultades. **Las 5 pruebas de AE siguen sin hacer.** 914 pruebas OK, 400 noches al azar y 8 partidas completas con el menú, sin fallas. 3 commits autorizados, sin push; quedan sin commit el modo tutorial y los documentos (se le pregunta a Benja).
+Benja pidió que lo guiara por la sección AE de `docs/04`: reponer Godot de Windows y probar el primer borrador oficial del guion. Godot quedó repuesto y la prueba empezó, pero en la noche 1 Benja mostró que la letra del chat y del cuaderno se leía mal en su laptop y pidió investigar cómo lo resuelven otros juegos. Vio en vivo las capturas comparativas y eligió **B + D**: los párrafos en una fuente vectorial, con una opción de tamaño. Después pidió borrar textos de ayuda innecesarios y que **el tutorial sea un modo aparte**, el primero de la lista de dificultades. **Las 5 pruebas de AE siguen sin hacer.** 915 pruebas OK, 400 noches al azar y 8 partidas completas con el menú, sin fallas. 3 commits autorizados, sin push; quedan sin commit el modo tutorial y los documentos (se le pregunta a Benja).
 
 ### Realizado
 
@@ -28,7 +28,8 @@ Benja pidió que lo guiara por la sección AE de `docs/04`: reponer Godot de Win
   - el menú con "Tutorial" primero en la lista, que empieza sin pedir confirmación;
   - Normal empieza en la noche 1 (`normal.tres`), y una partida vieja guardada en el tutorial sigue en la 1;
   - se quitaron "Saltar tutorial", la señal `tutorial_skipped` y `MENU_CONTINUE_TUTORIAL`;
-  - textos nuevos: `MENU_TUTORIAL` y `MENU_TUTORIAL_INFO`.
+  - texto nuevo: `MENU_TUTORIAL`;
+  - al final, a pedido de Benja, **la lista de dificultades ya no lleva descripciones**: solo el aviso de qué falta para desbloquear una (`DIFFICULTY_*_INFO` siguen en `ui.csv`, sin usarse).
 - Pruebas: `test_pixel_text.gd` reescrita (el tamaño continuo, la opción y su guardado); nuevas las de JetBrains Mono, el tutorial aparte en `GameState` y en el menú, y la pausa sin "Saltar tutorial"; actualizadas las del nombre en el chat, la emergencia sin línea aparte y el mixer. `random_player.gd` deja `tutorial_mode` como estaba al terminar una partida.
 - Documentos: el diseño v2 (§2, §5, §7, el cuaderno, el vlog y §19), `CLAUDE.md` (la decisión del 25-11-2026 y "Entorno técnico"), `docs/04` (el estado de AE y la sección **AF**) y `docs/00_log.md`.
 
@@ -39,6 +40,7 @@ Benja pidió que lo guiara por la sección AE de `docs/04`: reponer Godot de Win
 - **Las capturas no cambiaban el tamaño de la ventana** con `window_set_size()` (WSLg, sobre todo con 3 procesos a la vez). Se resolvió con `--resolution` en la línea de comandos.
 - Una prueba comparaba 1,45 guardado en un `Vector2` (1,4500000477): el rango pasó a 2 constantes decimales.
 - Una captura del mixer mostró la L de "GONZALO" casi borrada. No era un error: el mixer todavía se deslizaba al abrirse. Quieto, se ve bien.
+- **Claude corrió `--import` con el editor de Benja abierto** (lo había vuelto a abrir al terminar la sesión; el comando revisaba si había un Godot abierto, pero no se detenía al encontrarlo). Solo reimportó `ui.csv`. Si el editor muestra algo raro, cerrarlo y volver a abrirlo.
 - F6 guarda la escena: Night Number quedó en 1 en `desk.tscn` (corregido) y `docs/04` decía que no se guardaba (corregido en AE).
 
 ### Pendientes Código
@@ -60,7 +62,7 @@ Benja pidió que lo guiara por la sección AE de `docs/04`: reponer Godot de Win
 - [x] Reponer el ejecutable de Godot de Windows (`docs/04`, AE).
 - [ ] **Probar el primer borrador oficial** (`docs/04`, AE): las 5 pruebas, sin hacer.
 - [ ] **Probar la letra nueva, el tamaño del texto y el tutorial aparte** (`docs/04`, AF).
-- [ ] Corregir los textos nuevos de `ui.csv`: `MENU_TUTORIAL_INFO` ("León te enseña a jugar, paso a paso. No toca tu partida guardada.") y `OPTIONS_TEXT_SIZE` ("Tamaño del texto").
+- [ ] Corregir el texto nuevo de `ui.csv`: `OPTIONS_TEXT_SIZE` ("Tamaño del texto").
 - [ ] Decidir si la noche 3 lleva una segunda pregunta.
 - [ ] Corregir los textos nuevos de S21r (`docs/36`, "Tu lista", punto 8).
 - [ ] Probar la corrección de la ola en la noche 1 (`docs/04`, AC), de F3.

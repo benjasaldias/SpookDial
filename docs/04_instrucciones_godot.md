@@ -1027,7 +1027,7 @@ Unos 30 minutos, una noche de cada una, en Normal. Para jugar una noche sin pasa
 
 **Estado: pendiente.** Unos 15 minutos. Cierra el editor y abre el juego, o ejecútalo con **F5** desde el editor (parte en el menú).
 
-1. **El menú.** Presiona **Nueva partida**. **Verifica:** la lista dice **Tutorial**, Normal, Difícil y Extremo, en ese orden, y Tutorial viene marcado (mientras no lo hayas terminado). Si tienes una partida guardada, elegir Tutorial **no** pregunta si quieres borrarla.
+1. **El menú.** Presiona **Nueva partida**. **Verifica:** la lista dice **Tutorial**, Normal, Difícil y Extremo, en ese orden, sin descripciones (solo el aviso de qué falta para desbloquear), y Tutorial viene marcado (mientras no lo hayas terminado). Si tienes una partida guardada, elegir Tutorial **no** pregunta si quieres borrarla.
 2. **El tutorial.** Juégalo hasta el final de las tarjetas. **Verifica:** en la pausa (`Esc`) ya no está "Saltar tutorial"; mientras esperas a Gonzalo, el título de las respuestas dice solo "RESPONDER", sin "Mira qué pasa si no contestas"; al terminar la última tarjeta vuelves a la lista de dificultades, ahora con **Normal** marcada, y "Continuar" sigue diciendo la partida que tenías.
 3. **Normal empieza en la noche 1.** Elige Normal y **Empezar**. **Verifica:** parte la noche 1, sin pasar por el tutorial.
 4. **La letra.** En el chat, **verifica:** los mensajes van en una letra limpia (JetBrains Mono) y los nombres ("LEÓN:", "MATÍAS:"), los botones y las pestañas siguen en la letra pixel. Una emergencia ya no lleva la línea "── ▲ LEÓN PIDE AYUDA ──": la marcan el "▲" y la barra roja. En el cuaderno, la descripción, las características y la tabla también van en JetBrains Mono.
