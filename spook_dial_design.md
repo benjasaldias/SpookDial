@@ -7,8 +7,9 @@
 - El detalle de la mecánica central (reglas, valores numéricos, modelo de datos) está en `docs/02_bucle_central.md`.
 - El orden de trabajo y el calendario están en `docs/05_plan_produccion.md`.
 
-Última actualización: 16 de noviembre de 2026.
+Última actualización: 25 de noviembre de 2026.
 
+- 25 de noviembre (decisiones de Benja, tras ver la letra en una laptop): **los párrafos del chat y del cuaderno van en JetBrains Mono** y lo corto sigue en Departure Mono; la letra cambia de tamaño sin saltos y hay una opción "Tamaño del texto"; se borran la línea "▲ LEÓN PIDE AYUDA" y las ayudas de abajo del mixer. **El tutorial es un modo aparte**, el primero de la lista de dificultades, y Normal empieza en la noche 1.
 - 26 de octubre: identificación por características, acción de mayor riesgo y cuota cubierta por los envíos. En la sesión 8, señuelos, barra de identificación, estática por frase y preguntas con 5 s o menos.
 - 30 y 31 de octubre (sesión 10): el cuaderno a la derecha e independiente del chat, el celular y el mixer como modos exclusivos, y el cuaderno que vuelve al índice con cada solicitud nueva.
 - 31 de octubre (sesión 12): cada dial conserva el color de su aguja, y el video de un amigo aturdido llega cuando se recupera. Después de probar el juego: el chat con estilo de terminal, los textos reales en primera persona y el aviso de daño en el chat.
@@ -40,7 +41,7 @@
 - **Género:** terror psicológico, simulación de escritorio, puzzle de reglas bajo presión.
 - **Audiencia:** 13 años o más.
 - **Motor:** Godot 4.7.2.
-- **Arte:** pixel art 2D a 1280×720, hecho en Aseprite. Tipografía: Departure Mono, una fuente pixel monoespaciada con licencia libre (OFL).
+- **Arte:** pixel art 2D a 1280×720, hecho en Aseprite. Tipografía: Departure Mono, una fuente pixel monoespaciada con licencia libre (OFL), para lo corto (nombres, botones, pestañas y títulos), y JetBrains Mono (OFL) para los párrafos del chat y del cuaderno, que se lee bien en cualquier pantalla (decisión de Benja, 25 de noviembre).
 - **Idioma:** español. Se agrega inglés antes de la entrega si alcanza el tiempo; los textos se preparan para traducir desde el primer día.
 - **Entrega:** 10 de diciembre de 2026. Debe estar completo y jugable.
 
@@ -75,9 +76,9 @@ Durante cinco noches tiene que hacer cuatro cosas:
 
 - **Menú principal:** Continuar (solo si hay una partida en curso; dice la noche y la dificultad: "Continuar: noche 3 · Normal"), Nueva partida, Opciones y Salir.
 - **Dos modos: Normal y Difícil** (decisiones de Benja tras el primer testeo, 11 de noviembre; `docs/26` §3). Todo lo que baja la dificultad va a Normal, y el juego de antes del testeo es Difícil:
-  - **se eligen solo al empezar una partida nueva:** "Nueva partida" muestra las dos, con Normal marcada y una línea que describe cada una; con una partida guardada, después de elegir pide confirmar que se borra;
+  - **se eligen solo al empezar una partida nueva:** "Nueva partida" muestra la lista, con una línea que describe cada opción; con una partida guardada, después de elegir pide confirmar que se borra. Desde el 25 de noviembre, **la lista empieza con el Tutorial** (decisión de Benja), que viene marcado mientras no se haya terminado (después, Normal);
   - **Difícil se desbloquea al terminar Normal** (al ganar su noche 5): mientras tanto aparece con un candado y "Termina Normal para desbloquearla.", y al terminar Normal el resumen de la victoria lo avisa;
-  - **Normal empieza en la noche 0 (el tutorial) y Difícil en la noche 1**, sin tutorial;
+  - **todos los modos empiezan en la noche 1** (desde el 25 de noviembre; antes, Normal empezaba en la noche 0, el tutorial);
   - **cada modo tiene sus 5 noches** (§14), con las mismas entidades en las mismas noches;
   - **en Difícil se identifica leyendo** (§8.3).
 - **Un tercer modo, Extremo** (pedido de Benja, 12 de noviembre; `docs/30`), más exigente que Difícil, pero que se puede ganar de verdad:
@@ -87,7 +88,7 @@ Durante cinco noches tiene que hacer cuatro cosas:
   - **cada error baja Trust ×1,5:** una respuesta incorrecta −22,5, la de mayor riesgo −30, sin respuesta −22,5 más y un video perdido −15. Tardar en contestar no cambia;
   - **cada noche, un amigo al azar empieza con 1 de vida** (de 3), y su chat lo avisa en rojo al empezar. Con él no se puede fallar, y la acción de mayor riesgo es una apuesta mortal. Los accidentes no le tocan, porque nunca matan;
   - **se gana jugando como experto:** a Extremo solo llega quien terminó Difícil, y la prueba de equilibrio comprueba que cada noche se gana resolviendo cada consulta en unos 11 s (Difícil pide 14), con tiempo libre para sincronizar y scrollear (§14).
-- **Noche 0 (tutorial)** antes de la noche 1 (decisión de Benja, sesión 16), **sin perder** (sesión 18). Desde el 11 de noviembre no es un onboarding con un aviso arriba: **León enseña en su chat**, de forma natural, con chistes y sin entidades reales. Desde el 12 de noviembre (S21j, tras el primer testeo), **solo funciona lo que León va enseñando**, cuando terminó de escribir, y **eso parpadea** hasta que se aprieta. Al empezar solo responden su entrada y la pausa; el cuaderno se desbloquea con el nombre, Gonzalo en su parte y el mixer cuando hay que sincronizar; el celular, las cortinas y Agustín, nunca. Los pasos:
+- **Noche 0 (tutorial)**, **sin perder** (sesión 18). Desde el 25 de noviembre (decisión de Benja) **es un modo aparte**: se elige primero en la lista de dificultades, no toca la partida guardada y, al terminar sus tarjetas, el juego vuelve a la lista de dificultades. Antes iba antes de la noche 1 (sesión 16). Desde el 11 de noviembre no es un onboarding con un aviso arriba: **León enseña en su chat**, de forma natural, con chistes y sin entidades reales. Desde el 12 de noviembre (S21j, tras el primer testeo), **solo funciona lo que León va enseñando**, cuando terminó de escribir, y **eso parpadea** hasta que se aprieta. Al empezar solo responden su entrada y la pausa; el cuaderno se desbloquea con el nombre, Gonzalo en su parte y el mixer cuando hay que sincronizar; el celular, las cortinas y Agustín, nunca. Los pasos:
   - **describe a Gonzalo** ("usa lentes", "huele mal"), y el cuaderno tiene una sola página, la suya, con su tabla de decisiones;
   - hay que preguntarle qué ve, y León explica que **cada pregunta cuesta 5 s**; después, marcar lo amarillo (un señuelo, "un polerón rojo", no sirve);
   - León explica que **lo azul no se clickea pero decide la fila de la tabla**, y pide preguntarle qué oye: manda **un audio, las tripas de Gonzalo** (tiene hambre), que hay que escuchar;
@@ -97,9 +98,9 @@ Durante cinco noches tiene que hacer cuatro cosas:
   - **Gonzalo muestra qué pasa si nadie contesta** (decisión de Benja, D6): pide ayuda en su chat con **15 s reales**, que corren desde que se abre, sin poder preguntar ni responder. Al llegar a 0 decide solo, se pega con la puerta y sale el aviso de daño, sin efecto real. De vuelta con León, explica que si no contestas a tiempo deciden solos, casi siempre mal, y baja Trust;
   - **la estática:** la señal de León baja y un mensaje llega con una de cada 3 palabras tapadas, siempre igual; León explica que con poca señal sus mensajes llegan tapados;
   - **se le corta la señal** y hay que sincronizarlo con el botón de las barritas (en el mixer parpadea su canal y, en tu turno, tu VU-metro). Al volver, se abre su chat, dice que ya estás listo y se despide;
-  - después aparecen **4 tarjetas, cada una con un video del juego**: los medidores y cómo baja cada uno, el celular y Sanity, la sombra en la ventana y la cortina, y la Mano con el flash. Desde el 12 de noviembre van **en viñetas, con Connection en verde, Sanity en rojo y Trust en amarillo** (el color de su aguja) y lo importante en ámbar. "Siguiente" pasa de una a otra, y la última empieza la noche 1;
+  - después aparecen **4 tarjetas, cada una con un video del juego**: los medidores y cómo baja cada uno, el celular y Sanity, la sombra en la ventana y la cortina, y la Mano con el flash. Desde el 12 de noviembre van **en viñetas, con Connection en verde, Sanity en rojo y Trust en amarillo** (el color de su aguja) y lo importante en ámbar. "Siguiente" pasa de una a otra, y la última vuelve a la lista de dificultades (desde el 25 de noviembre; antes empezaba la noche 1);
   - el tiempo para responder no corre solo, el plazo del video espera, nadie sale herido y Trust no baja;
-  - "Nueva partida" en Normal empieza en la noche 0, y "Saltar tutorial" está en la pausa (`Esc`); las tarjetas tienen su propio "Saltar". Difícil no tiene noche 0.
+  - se juega eligiendo "Tutorial" en la lista de dificultades; para salir está "Volver al menú" en la pausa (`Esc`), y las tarjetas tienen su propio "Saltar". Desde el 25 de noviembre ya no hay "Saltar tutorial" en la pausa. Mientras se espera a Gonzalo, el título de las respuestas ya no explica "Mira qué pasa si no contestas".
 - **5 noches.** El reloj va de las **00:00 a las 06:00** (formato de 24 horas) en **7 minutos reales**, pero desde el 14 de noviembre (decisión de Benja, S21n, `docs/33`) **la noche no termina a una hora: termina cuando se acaba**, cuando la ola final se resolvió, no queda nada abierto ni videos por recibir, la historia terminó de contarse y pasaron 3 s. Jugar rápido la acorta. El reloj sigue a la misma velocidad y marca cuándo terminaron ("Llegaste a las 04:52"); alguien lento puede pasar de las 06:00.
 - **Ritmo de la noche: olas de verdad** (decisiones de Benja, sesión 16 y 11 de noviembre):
   - **el primer minuto es de silencio;**
@@ -151,7 +152,7 @@ Cada objeto cumple una función:
 - **El celular (redes sociales) y el mixer (Audio Sync) son modos exclusivos:** se usan sin ningún otro panel ni objeto abierto. Ese es el costo de oportunidad.
 - **Mensajes:** aparecen escritos progresivamente, con un sonido breve por mensaje.
 - **El chat se ve como una terminal:** cada mensaje lleva el nombre de quien escribe ("LEÓN:", "MATÍAS:") en su color, y los avisos del juego, como el de daño, van en rojo y centrados.
-- **La letra se ve nítida en cualquier pantalla** (pedido de Benja, 11 de noviembre): Departure Mono solo es nítida si su tamaño real es múltiplo de 11 px. En pantalla completa a 1080p, la letra común pasa de 11 a 15 px (22 reales), un poco más grande; a 1280×720, 1440p y 4K queda igual.
+- **La letra se lee en cualquier pantalla** (decisión de Benja, 25 de noviembre; reemplaza la letra nítida del 11 de noviembre, que saltaba de 11 a 22 px y en una laptop quedaba chica): los párrafos del chat y del cuaderno van en **JetBrains Mono**, que se ve nítida en cualquier tamaño, y los nombres ("LEÓN:"), los botones, las pestañas y los títulos siguen en **Departure Mono**, suavizada. El tamaño **cambia sin saltos** con la pantalla, y la opción "Tamaño del texto" (§19) lo agranda de 100 a 145 %, con **125 % por defecto**. Las barras, el celular, el mixer y las entradas y la hora del PC no crecen con la opción, porque su arte tiene medidas fijas.
 - **Alarma:** cuando un amigo espera respuesta, su entrada parpadea y suena una alarma.
 
 ## 8. Mecánica central: solicitudes y reglas
@@ -376,7 +377,7 @@ Decisión de Benja, 7 de noviembre.
 
 ## 12. El cuaderno
 
-- **Se ve como un cuaderno universitario** (decisión de Benja, 10 de noviembre): hoja cuadriculada con margen rojo y espiral, la tapa verde del cuaderno del escritorio, una mancha de café y garabatos a lápiz. Las pestañas son notas adhesivas. La letra es Departure Mono, la del chat, para que se lea rápido.
+- **Se ve como un cuaderno universitario** (decisión de Benja, 10 de noviembre): hoja cuadriculada con margen rojo y espiral, la tapa verde del cuaderno del escritorio, una mancha de café y garabatos a lápiz. Las pestañas son notas adhesivas. La letra es la del chat, para que se lea rápido: desde el 25 de noviembre, JetBrains Mono, con las pestañas en Departure Mono.
 - **Índice:** una pestaña con el nombre de cada entidad conocida.
 - **Página de una entidad:**
   - folclore breve y un boceto;
@@ -447,7 +448,7 @@ Siete criaturas del folclore chileno, con la plantilla de `docs/02`. Desde la se
 - va igual en los 3 modos y se repite igual al perder una noche;
 - **la ola espera a la historia** mientras cuenta algo antes de ella, a lo más 45 s (decisión de Benja, S21l): jugando bien nunca espera. Si la ola final llegaba encima de la ola anterior, lo que iba antes de ella se saltaba (las decisiones también), pero los amigos se reunían igual; desde el 14 de noviembre ya no pasa, porque la final espera a que se resuelva la ola anterior;
 - **la historia nunca hace perder:** su daño no le quita vida a quien tiene 1, y Trust no baja de 1 por ella (decisión de Benja, S21l);
-- **vlog o emergencia** (pedidos de Benja después de probar la noche 1, `docs/32`): un amigo sin nada que jugar está grabando, y su chat no muestra preguntas ni respuestas, sino "• REC · LEÓN ESTÁ GRABANDO". Lo que pide ayuda (el mensaje inicial, las respuestas, un accidente y la pregunta de una decisión) lleva "▲" y la barra en rojo, y una línea "▲ LEÓN PIDE AYUDA" lo separa del vlog. Las líneas del vlog que llegan a un chat que no se mira suenan con un "pop" suave y marcan la entrada con un "•"; al abrir un chat, una línea "NUEVOS" dice dónde empezar. Un golpe de sonido marca el inicio de cada ola, y la música cambia entre la calma y las olas (las pistas las consigue Benja);
+- **vlog o emergencia** (pedidos de Benja después de probar la noche 1, `docs/32`): un amigo sin nada que jugar está grabando, y su chat no muestra preguntas ni respuestas, sino "• REC · LEÓN ESTÁ GRABANDO". Lo que pide ayuda (el mensaje inicial, las respuestas, un accidente y la pregunta de una decisión) lleva "▲" y la barra en rojo (desde el 25 de noviembre, sin la línea "▲ LEÓN PIDE AYUDA" que lo separaba del vlog: decisión de Benja). Las líneas del vlog que llegan a un chat que no se mira suenan con un "pop" suave y marcan la entrada con un "•"; al abrir un chat, una línea "NUEVOS" dice dónde empezar. Un golpe de sonido marca el inicio de cada ola, y la música cambia entre la calma y las olas (las pistas las consigue Benja);
 - **la historia se lee en vivo:** la noche espera congelada a que se abra la llamada, y cada línea queda lo que se tarda en leerla: desde el 14 de noviembre, lo que tarda en escribirse, 3,5 palabras por segundo y 1 s (antes, 15 letras por segundo). El director pone la historia en su horario (la primera ola llega cuando terminó el susto y cada calma dura lo que cuenta). Del 12 al 14 de noviembre, una noche con historia terminaba a las 06:30 para no regalar tiempo; desde el 14 (`docs/33`), toda noche termina cuando se acaba, también la historia;
 - **al terminar una ola** (pedido de Benja, 17 de noviembre): la ola termina cuando no queda nada abierto (consultas, accidentes, decisiones y videos por descargar), y lo que cuenta la historia en ese momento espera 3 s sin nada que jugar para que se lea cómo le fue al amigo, también con los amigos separados;
 - **el arco de las noches 3 a 5** (decisiones de Benja en F3, 17 de noviembre; `docs/21` §6): los brujos de Chiloé están detrás de todo y mandan a las criaturas, porque quieren a Matías. En la noche 3, Gonzalo y Agustín caen a un hoyo por el atajo de León; en la 4, León miente en una decisión que el jugador no puede evitar (las 3 respuestas dicen "No bajen", una interferencia breve congela el chat y la llamada vuelve con "El Mati dice que bajemos"), y en el sótano está el lore de los brujos; en la 5, toda en la cueva, se dan cuenta, sacan a León a la fuerza y salen los 3, con León lúcido por un rato. Su último mensaje, "Ellos te quieren a ti, Matías", da paso a la cinemática final;
@@ -494,6 +495,7 @@ El guion de las cinemáticas lo escribe Benja. Los guiones del chat se trabajan 
 - Temporizadores ×1,5: alarga solo el tiempo para responder una solicitud (decisión de Benja, sesión 18).
 - Ninguna información crítica depende solo del color.
 - **Subtítulos de los audios** (Plan 9, para quien no pueda oírlos): el mensaje con audio muestra qué se oye.
+- **Tamaño del texto** (decisión de Benja, 25 de noviembre): de 100 a 145 %, con 125 % por defecto. Agranda la letra común del chat, del cuaderno y de los menús; con más de 145 %, las respuestas largas del chat ya no caben.
 
 ## 20. Por confirmar
 

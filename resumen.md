@@ -4,6 +4,72 @@ La entrada más reciente va arriba, y sus listas de pendientes son la lista vige
 
 ---
 
+## Sesión 21t — 25 de noviembre de 2026 — Godot repuesto, la letra que se lee en cualquier pantalla y el tutorial como modo aparte
+
+Benja pidió que lo guiara por la sección AE de `docs/04`: reponer Godot de Windows y probar el primer borrador oficial del guion. Godot quedó repuesto y la prueba empezó, pero en la noche 1 Benja mostró que la letra del chat y del cuaderno se leía mal en su laptop y pidió investigar cómo lo resuelven otros juegos. Vio en vivo las capturas comparativas y eligió **B + D**: los párrafos en una fuente vectorial, con una opción de tamaño. Después pidió borrar textos de ayuda innecesarios y que **el tutorial sea un modo aparte**, el primero de la lista de dificultades. **Las 5 pruebas de AE siguen sin hacer.** 914 pruebas OK, 400 noches al azar y 8 partidas completas con el menú, sin fallas. 3 commits autorizados, sin push; quedan sin commit el modo tutorial y los documentos (se le pregunta a Benja).
+
+### Realizado
+
+- **Godot 4.7.2 de Windows, repuesto:** Benja descargó el zip oficial de godotengine.org y copió los 2 `.exe` a su carpeta. Claude verificó que son idénticos a los del zip (SHA-256) y que responden `4.7.2.stable.official`. El Project Manager abre Spook Dial y el proyecto carga sin líneas rojas.
+- **Commit de S21r y S21s** (`74e466d`), antes de abrir el editor, para separar lo que el editor reescribiera.
+- **El diagnóstico de la letra:** Departure Mono está dibujada en una grilla de 11 px, y `PixelText` la ajustaba a múltiplos de 11 px reales. Por eso saltaba de 11 a 22 px entre 1600×900 y 1920×1080, en 1440×900 y 1600×900 se **achicaba** a 11 px, y en 1366×768 y 1536×864 quedaba con trazos disparejos. Una fuente pixel solo es nítida en tamaños discretos: para un tamaño continuo hacen falta bordes suaves o una fuente vectorial. Referencias: las guías de accesibilidad de Xbox (26 px a 1080p en consola; 14 de mínimo y 18 recomendados en pantallas de mano), Celeste (texto en alta resolución sobre el pixel art) y Pentiment (la opción de letra fácil de leer).
+- **Capturas comparativas** en una copia del proyecto en el scratchpad, con el Godot de Linux: el estado de hoy, A (Departure Mono suavizada) y B (con JetBrains Mono, IBM Plex Mono o Share Tech Mono), al 100 y 125 %. Benja eligió **JetBrains Mono**, con los nombres en Departure Mono.
+- **La letra nueva** (`74393b1`):
+  - `fonts/jetbrains_mono/` (con su `OFL.txt`) y `fonts/body_font.tres`, con Departure Mono de respaldo para ▲, ► y ▒, en los párrafos de los temas del chat y del cuaderno;
+  - los nombres, en `[font=…]` dentro del mensaje (`ChatMessageView.SPEAKER_FONT`);
+  - Departure Mono importada con suavizado;
+  - `PixelText` sin el ajuste a múltiplos de 11 y con la opción **"Tamaño del texto"** (de 100 a 145 %, 125 % por defecto), en `GameSettings` (`text_scale` y `apply_text()`) y en las opciones;
+  - las barras, el celular, el mixer y las entradas y la hora del PC no crecen con la opción (`metadata/fixed_text_size` y el tamaño fijo en el código);
+  - se borraron, a pedido de Benja, la línea "── ▲ LEÓN PIDE AYUDA ──", las 2 líneas de ayuda de abajo del mixer ("Elige un canal" y "Espacio/clic…"; los avisos de la ronda se quedan) y, en la demostración de Gonzalo, la explicación del título de las respuestas;
+  - `test/capture_text_size.gd` saca las capturas de revisión. Se revisaron en 1366×768, 1600×900 y 1920×1080, al 100, 125, 135, 145 y 150 %.
+- **Lo que el editor reescribió** (`f6e03bc`): al presionar F6, el editor guardó 19 recursos con sus `uid`, los `unique_id` y su propio orden, sin cambiar el contenido. Night Number volvió a 3.
+- **El tutorial como modo aparte** (pedido de Benja, con 3 respuestas: no toca la partida guardada, se quita "Saltar tutorial" y viene marcado hasta terminarlo):
+  - `GameState.start_tutorial()`, `tutorial_mode`, `tutorial_done()` (en el progreso, con el id `tutorial`), `continue_night()` y `menu_opens_choice`;
+  - el menú con "Tutorial" primero en la lista, que empieza sin pedir confirmación;
+  - Normal empieza en la noche 1 (`normal.tres`), y una partida vieja guardada en el tutorial sigue en la 1;
+  - se quitaron "Saltar tutorial", la señal `tutorial_skipped` y `MENU_CONTINUE_TUTORIAL`;
+  - textos nuevos: `MENU_TUTORIAL` y `MENU_TUTORIAL_INFO`.
+- Pruebas: `test_pixel_text.gd` reescrita (el tamaño continuo, la opción y su guardado); nuevas las de JetBrains Mono, el tutorial aparte en `GameState` y en el menú, y la pausa sin "Saltar tutorial"; actualizadas las del nombre en el chat, la emergencia sin línea aparte y el mixer. `random_player.gd` deja `tutorial_mode` como estaba al terminar una partida.
+- Documentos: el diseño v2 (§2, §5, §7, el cuaderno, el vlog y §19), `CLAUDE.md` (la decisión del 25-11-2026 y "Entorno técnico"), `docs/04` (el estado de AE y la sección **AF**) y `docs/00_log.md`.
+
+### Errores encontrados
+
+- **La letra se leía mal en una laptop** (la captura de Benja en la noche 1): era el ajuste a múltiplos de 11 px. Se corrigió con la letra nueva.
+- **Con 150 % no cabía todo:** las etiquetas de las barras se montaban sobre las barras, la barra superior del celular y las ayudas del mixer se desbordaban, el "80" de las entradas tocaba su borde y la cuarta respuesta del chat quedaba cortada. Se corrigió con las piezas de medidas fijas que no crecen y con el tope en 145 %.
+- **Las capturas no cambiaban el tamaño de la ventana** con `window_set_size()` (WSLg, sobre todo con 3 procesos a la vez). Se resolvió con `--resolution` en la línea de comandos.
+- Una prueba comparaba 1,45 guardado en un `Vector2` (1,4500000477): el rango pasó a 2 constantes decimales.
+- Una captura del mixer mostró la L de "GONZALO" casi borrada. No era un error: el mixer todavía se deslizaba al abrirse. Quieto, se ve bien.
+- F6 guarda la escena: Night Number quedó en 1 en `desk.tscn` (corregido) y `docs/04` decía que no se guardaba (corregido en AE).
+
+### Pendientes Código
+
+- [x] **S21t** (esta sesión).
+- [ ] **Commit del tutorial como modo aparte y de los documentos de esta sesión** (preguntarle a Benja).
+- [ ] **S21m** (Opus 5.5 · xhigh): la noche 2 de la historia.
+- [ ] Menor, de antes: "Videos: 0 de 2" queda pegado al borde de arriba de la pantalla del PC. Se ve en las capturas de 1366×768 y 1920×1080.
+- [ ] Si Benja lo pide: las tarjetas del tutorial, la pantalla final y los menús siguen en Departure Mono. Solo el chat y el cuaderno pasaron a JetBrains Mono.
+- [ ] **La noche 3 no tiene segunda pregunta:** Benja decide después de probar.
+- [ ] Si Benja corrige el guion en el documento compartido, copiar sus cambios a `messages.csv`.
+- [ ] La batería de Extremo 4 y 5 en el modelo (99 y 100 %).
+- [ ] Para F7: `RequestManager._call_ready()` y `_idle_seconds` (de F3).
+- [ ] Menor: un accidente programado que llega en la calma (hoy ninguna noche tiene accidentes).
+- Siguen abiertos los pendientes de código de F2, F1, 21q, 21p y 21o.
+
+### Pendientes Externos
+
+- [x] Reponer el ejecutable de Godot de Windows (`docs/04`, AE).
+- [ ] **Probar el primer borrador oficial** (`docs/04`, AE): las 5 pruebas, sin hacer.
+- [ ] **Probar la letra nueva, el tamaño del texto y el tutorial aparte** (`docs/04`, AF).
+- [ ] Corregir los textos nuevos de `ui.csv`: `MENU_TUTORIAL_INFO` ("León te enseña a jugar, paso a paso. No toca tu partida guardada.") y `OPTIONS_TEXT_SIZE` ("Tamaño del texto").
+- [ ] Decidir si la noche 3 lleva una segunda pregunta.
+- [ ] Corregir los textos nuevos de S21r (`docs/36`, "Tu lista", punto 8).
+- [ ] Probar la corrección de la ola en la noche 1 (`docs/04`, AC), de F3.
+- [ ] Escribir el guion de la cinemática final (prioridad 2).
+- [ ] De F2: si la casa abandonada sale desde la noche 1 y lo demás de "Tu lista" (`docs/36`).
+- Siguen abiertos los pendientes externos de F2, F1, 21q, 21p y 21o.
+
+---
+
 ## Sesión 21s — 24 y 25 de noviembre de 2026 — Las decisiones que no son de sentido común, y el primer borrador oficial del guion
 
 Benja pidió revisar las preguntas de ayuda de la historia, que se respondían con sentido común. Claude propuso un set nuevo en el chat (sin tocar nada), Benja lo corrigió en 4 rondas y Claude escribió el guion en el documento compartido, donde Benja lo terminó de corregir. Con el primer borrador oficial listo (25-nov), Benja pidió pasarlo al juego. Contestó 3 preguntas: la noche 2 queda para S21m, el mensaje único se envía solo a los 5 s y se quitan los accidentes comunes. El ejecutable principal de Godot de Windows desapareció de su carpeta, y Benja autorizó usar el Godot 4.7.2 oficial para Linux. **910 pruebas OK** (907 de antes, 3 nuevas y las del guion reescritas) y 800 noches al azar sin fallas (400 de todas y 100 de cada una de las noches 1, 3, 4 y 5). Sin commits todavía: se le pregunta a Benja (regla 11).

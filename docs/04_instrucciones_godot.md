@@ -32,6 +32,8 @@ Pasos que conviene que hagas tú en la interfaz de Godot (o en Windows). Hacerlo
 | **Y.** Poner la música de la noche (Plan 9.8) | ⬜ Pendiente: cuando tengas las 2 pistas |
 | **AA.** Probar la noche que termina cuando se acaba, y la nota (Plan 9.9) | ⬜ Pendiente (unos 25 minutos) |
 | **AB.** Probar la llamada que no se roba el chat, la lectura más rápida y los sonidos de respuesta (S21p) | ⬜ Pendiente (unos 10 minutos) |
+| **AE.** Probar el primer borrador oficial del guion (S21s) | ⬜ Pendiente: Godot ya está repuesto (25-nov); las 5 pruebas, sin hacer |
+| **AF.** Probar la letra nueva, el tamaño del texto y el tutorial como modo aparte (25-nov) | ⬜ Pendiente (unos 15 minutos) |
 | Importar `hand_sprite` con Aseprite Wizard | ✅ Hecho por Claude (11-11-2026): animación `default`, 3 cuadros de 319×81 |
 | **H.** Probar el cuaderno (Plan 4) | ⬜ Pendiente (unos 10 minutos) |
 | **I.** Probar la noche (Plan 5) | ⬜ Pendiente (unos 15 minutos) |
@@ -1005,7 +1007,7 @@ Igual que en la guía anterior: **Add… > Windows Desktop**, **Binary Format > 
 
 ## AE. Probar el primer borrador oficial del guion: las noches 1, 3, 4 y 5 (S21s)
 
-**Estado: pendiente.** **Antes de empezar:** en la carpeta `C:\Users\benja\OneDrive\Desktop\Godot_v4.7.2-stable_win64.exe\` solo quedó `Godot_v4.7.2-stable_win64_console.exe`; falta el ejecutable principal, `Godot_v4.7.2-stable_win64.exe` (la carpeta cambió el 24-nov a las 12:33; puede ser OneDrive o el antivirus). Sin él no se abre el editor. Descarga **Godot 4.7.2 estable para Windows** desde godotengine.org (el mismo de antes) y pon los 2 archivos en esa carpeta. **Verifica:** al hacer doble clic en `Godot_v4.7.2-stable_win64.exe` se abre el Project Manager y aparece Spook Dial.
+**Estado: pendiente.** Godot quedó repuesto el 25-nov (los 2 `.exe` oficiales de 4.7.2, verificados contra el zip, y el Project Manager abre Spook Dial). Las 5 pruebas siguen sin hacer: la sesión se desvió a la letra (sección AF). **Ojo:** presionar **F6** guarda la escena, así que **Night Number** queda guardado; al terminar, vuélvelo a 3 y guarda (Claude revisa con git que la escena quede igual). Lo de antes: en la carpeta `C:\Users\benja\OneDrive\Desktop\Godot_v4.7.2-stable_win64.exe\` solo quedó `Godot_v4.7.2-stable_win64_console.exe`; falta el ejecutable principal, `Godot_v4.7.2-stable_win64.exe` (la carpeta cambió el 24-nov a las 12:33; puede ser OneDrive o el antivirus). Sin él no se abre el editor. Descarga **Godot 4.7.2 estable para Windows** desde godotengine.org (el mismo de antes) y pon los 2 archivos en esa carpeta. **Verifica:** al hacer doble clic en `Godot_v4.7.2-stable_win64.exe` se abre el Project Manager y aparece Spook Dial.
 
 Unos 30 minutos, una noche de cada una, en Normal. Para jugar una noche sin pasar por las anteriores, igual que en AD: en **FileSystem** abre `scenes/desk/desk.tscn`, en **Scene** selecciona **RequestManager**, en el **Inspector** cambia **Night Number** (1, 3, 4 o 5) y presiona **F6**. Al terminar, vuelve a dejar **Night Number** en 3 y no guardes la escena.
 
@@ -1020,3 +1022,19 @@ Unos 30 minutos, una noche de cada una, en Normal. Para jugar una noche sin pasa
 - **Los textos** están en `data/text/messages.csv` (`STORY_N1_*`, `STORY_N3_*`, `STORY_N4_*` y `STORY_N5_*`, en el orden del guion). Lo que escribe Matías al elegir un botón son las claves que terminan en `_SAID`. Si los corriges en el documento compartido, dile a Claude que los copie.
 - **Los 5 s del mensaje único:** en `data/story/night_3.tres` (o `night_5.tres`), **Inspector** → **Beats** → el momento → **Steps** → el paso con **Kind** = *Decision* → **Decision** → **Seconds**. Guarda con **Ctrl+S**.
 - **Lo que escribe Matías en una opción:** en la misma ruta, **Options** → la opción → **Said Key** (vacío: escribe lo del botón, **Label Key**).
+
+## AF. Probar la letra nueva, el tamaño del texto y el tutorial como modo aparte (25-nov)
+
+**Estado: pendiente.** Unos 15 minutos. Cierra el editor y abre el juego, o ejecútalo con **F5** desde el editor (parte en el menú).
+
+1. **El menú.** Presiona **Nueva partida**. **Verifica:** la lista dice **Tutorial**, Normal, Difícil y Extremo, en ese orden, y Tutorial viene marcado (mientras no lo hayas terminado). Si tienes una partida guardada, elegir Tutorial **no** pregunta si quieres borrarla.
+2. **El tutorial.** Juégalo hasta el final de las tarjetas. **Verifica:** en la pausa (`Esc`) ya no está "Saltar tutorial"; mientras esperas a Gonzalo, el título de las respuestas dice solo "RESPONDER", sin "Mira qué pasa si no contestas"; al terminar la última tarjeta vuelves a la lista de dificultades, ahora con **Normal** marcada, y "Continuar" sigue diciendo la partida que tenías.
+3. **Normal empieza en la noche 1.** Elige Normal y **Empezar**. **Verifica:** parte la noche 1, sin pasar por el tutorial.
+4. **La letra.** En el chat, **verifica:** los mensajes van en una letra limpia (JetBrains Mono) y los nombres ("LEÓN:", "MATÍAS:"), los botones y las pestañas siguen en la letra pixel. Una emergencia ya no lleva la línea "── ▲ LEÓN PIDE AYUDA ──": la marcan el "▲" y la barra roja. En el cuaderno, la descripción, las características y la tabla también van en JetBrains Mono.
+5. **Sin saltos.** Si juegas en ventana, cambia su tamaño (maximiza y restaura). **Verifica:** la letra crece y se achica de a poco, sin saltar al doble.
+6. **El tamaño del texto.** En la pausa → **Opciones** → **Tamaño del texto**, mueve el deslizador de un extremo al otro. **Verifica:** la letra del chat y del cuaderno cambia al tiro (de 100 a 145 %; empieza en 125 %), las 4 respuestas del chat caben siempre, y las barras de arriba, el celular, el mixer y las entradas del PC no cambian. Al cerrar y volver a abrir el juego, el tamaño se mantiene.
+7. **El mixer.** Ábrelo. **Verifica:** abajo ya no dice "Elige un canal: clic en su fader" ni "Espacio/clic: ritmo · Clic derecho: salir"; al empezar una ronda siguen apareciendo "Escucha a León", "¡Repite el ritmo!" y el resultado.
+
+**Si algo se desborda:** dile a Claude qué texto y en qué pantalla. Si se puede borrar, Claude te pregunta; si no, se achica un poco la letra.
+
+Los videos de las tarjetas del tutorial no cambian: no muestran el chat, el cuaderno ni el mixer, y se graban a 1280×720, donde Departure Mono se ve igual que antes.
