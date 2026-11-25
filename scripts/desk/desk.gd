@@ -28,8 +28,6 @@ extends Node2D
 ## empezar una ola suena un golpe, y una entrada muestra un "•" si su chat (o la llamada) tiene algo sin leer. La música
 ## (MusicPlayer, con las pistas de Benja) cambia entre la calma y las olas.
 
-## Se apretó "Saltar tutorial": el juego pasa a la noche 1.
-signal tutorial_skipped
 ## Los botones de la pantalla final: empezar la noche siguiente, reintentar la noche o volver al menú.
 ## Los atiende GameState.
 signal next_night_requested
@@ -147,8 +145,6 @@ func _ready() -> void:
 		_requests.tutorial_finished.connect(_on_tutorial_finished)
 		_requests.tutorial_chat_requested.connect(_on_tutorial_chat_requested)
 		_tutorial_cards.finished.connect(next_night_requested.emit)
-	_pause_menu.allow_skip_tutorial(_requests.night().is_tutorial())
-	_pause_menu.skip_tutorial_pressed.connect(tutorial_skipped.emit)
 	_pause_menu.resumed.connect(func() -> void: get_tree().paused = false)
 	_pause_menu.menu_pressed.connect(menu_requested.emit)
 	_pause_menu.settings_changed.connect(_on_pause_settings_changed)

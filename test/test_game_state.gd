@@ -10,14 +10,19 @@ const TEST_SAVE := "user://test_game_save.cfg"
 const TEST_PROGRESS := "user://test_game_progress.cfg"
 
 
-## GameState sin cambiar de escena: guarda el escritorio que iba a mostrar.
+## GameState sin cambiar de escena: guarda el escritorio que iba a mostrar, y si volvió al menú.
 class ShownGame extends "res://scripts/autoload/game_state.gd":
 	var shown: Node
+	var went_to_menu := false
 
 	func _show(scene: Node) -> void:
 		if shown != null:
 			shown.free()
 		shown = scene
+
+	func go_to_menu() -> void:
+		tutorial_mode = false
+		went_to_menu = true
 
 
 func _make_game() -> Node:
@@ -95,15 +100,37 @@ func test_ganar_una_noche_guarda_la_siguiente() -> bool:
 	return true
 
 
-## Cuando León se despide en la noche 0, el tutorial terminó: se guarda la noche 1, para que salir en las tarjetas no
-## obligue a repetirlo.
-func test_al_despedirse_leon_se_guarda_la_noche_1() -> bool:
+## El tutorial es un modo aparte (decisión de Benja, 25-nov): juega la noche 0 sin tocar la partida guardada, al
+## despedirse León queda terminado en el progreso, y al final de las tarjetas vuelve al menú, en la lista de
+## dificultades.
+func test_el_tutorial_es_un_modo_aparte() -> bool:
 	var game := _make_game()
-	var desk: Node = game.prepare_night(0)
-	check_eq(game.save.stored_night(), 0, "el tutorial, al empezar")
-	desk.get_node("RequestManager").tutorial_finished.emit()
-	check_eq(game.save.stored_night(), 1, "la noche 1, al despedirse León")
-	desk.free()
+	game.save.store(3, &"hard")
+	check(not game.tutorial_done(), "todavía no se hizo")
+	game.start_tutorial()
+	check(game.tutorial_mode, "en el tutorial")
+	check_eq(game.night_number, 0, "juega la noche 0")
+	check_eq(game.shown.get_node("RequestManager").night_number, 0, "el escritorio, también")
+	check_eq(game.save.stored_night(), 3, "la partida guardada no se toca")
+	check_eq(game.save.stored_difficulty(), &"hard", "ni su dificultad")
+	game.shown.get_node("RequestManager").tutorial_finished.emit()
+	check(game.tutorial_done(), "al despedirse León, queda terminado")
+	check_eq(game.save.stored_night(), 3, "y la partida sigue igual")
+	game.next_night()
+	check(game.went_to_menu and game.menu_opens_choice, "las tarjetas vuelven al menú, en la lista de dificultades")
+	check(not game.tutorial_mode, "fuera del tutorial")
+	_free(game)
+	return true
+
+
+## Una partida guardada en el tutorial, de antes del 25-nov, sigue en la noche 1.
+func test_una_partida_vieja_en_el_tutorial_sigue_en_la_1() -> bool:
+	var game := _make_game()
+	check_eq(game.continue_night(), -1, "sin partida, nada")
+	game.save.store(0, &"normal")
+	check_eq(game.continue_night(), 1, "la noche 1")
+	game.continue_game()
+	check_eq(game.night_number, 1, "Continuar la juega")
 	_free(game)
 	return true
 
@@ -118,7 +145,7 @@ func test_las_opciones_de_la_pausa_se_guardan() -> bool:
 	return true
 
 
-## Una partida nueva empieza en la noche de su dificultad: Normal en el tutorial y Difícil en la noche 1 (D5).
+## Una partida nueva empieza en la noche de su dificultad: desde el 25-nov, la 1 en todas (antes, Normal en el tutorial, D5).
 func test_nueva_partida_empieza_en_la_noche_de_su_dificultad() -> bool:
 	var game := _make_game()
 	var hard: DifficultyData = game.catalog.find_difficulty(&"hard")
@@ -129,7 +156,7 @@ func test_nueva_partida_empieza_en_la_noche_de_su_dificultad() -> bool:
 	check_eq(manager.night_number, 1, "el escritorio juega la noche 1")
 	check_eq(manager.difficulty, hard, "en Difícil")
 	game.new_game(game.catalog.find_difficulty(&"normal"))
-	check_eq(game.night_number, 0, "Normal empieza en el tutorial")
+	check_eq(game.night_number, 1, "Normal también: el tutorial es aparte (25-nov)")
 	_free(game)
 	return true
 

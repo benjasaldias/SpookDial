@@ -3,11 +3,16 @@ extends Control
 ## Desde S21i, Nueva partida pide elegir la dificultad (docs/26 §3.5): Normal viene marcada, y Difícil sale con un candado
 ## mientras no se termine Normal. Con una partida guardada, después de elegir pide confirmar, porque la borra. Continuar
 ## dice la noche y la dificultad de la partida guardada. Lo atiende GameState.
+## Desde el 25-nov (decisión de Benja), el tutorial es un modo aparte: es la primera opción de la lista, viene marcada
+## mientras no se haya terminado, no pide confirmar (no toca la partida guardada) y, al terminarlo, el menú vuelve a abrirse
+## en esta lista.
 ## Es provisional hasta el arte del menú y el logo (docs/06 §3).
 
 signal continue_pressed
 ## Se eligió empezar una partida nueva en `difficulty`.
 signal new_game_pressed(difficulty: DifficultyData)
+## Se eligió el tutorial.
+signal tutorial_pressed
 signal quit_pressed
 ## Cambió una opción: hay que guardarla.
 signal settings_changed(settings: GameSettings)
@@ -18,8 +23,9 @@ const PixelText := preload("res://scripts/ui/pixel_text.gd")
 ## Los textos (ui.csv), por el nombre de su nodo. MENU_CONTINUE lleva {night}.
 const TEXT_KEYS := {
 	"Continue": "MENU_CONTINUE",
-	"ContinueTutorial": "MENU_CONTINUE_TUTORIAL",
 	"NewGame": "MENU_NEW_GAME",
+	"Tutorial": "MENU_TUTORIAL",
+	"TutorialInfo": "MENU_TUTORIAL_INFO",
 	"Options": "MENU_OPTIONS",
 	"Quit": "MENU_QUIT",
 	"Question": "MENU_CONFIRM_NEW",
@@ -60,6 +66,9 @@ var _saved_night := -1
 var _difficulties: Array[DifficultyData] = []
 var _difficulty_buttons: Array[Button] = []
 var _group := ButtonGroup.new()
+## El botón del tutorial, primero en la lista (null si la lista no lo lleva), y si ya se terminó.
+var _tutorial_button: Button
+var _tutorial_done := false
 ## La dificultad elegida, que espera la confirmación.
 var _chosen: DifficultyData
 
@@ -92,10 +101,15 @@ func _ready() -> void:
 	_options.changed.connect(settings_changed.emit)
 	if use_game_state:
 		var game := get_node("/root/GameState")
-		setup(game.save.stored_night(), game.settings, game.catalog.find_difficulty(game.save.stored_difficulty()),
-				game.catalog.difficulties, game.locked_difficulties())
+		setup(game.continue_night(), game.settings, game.catalog.find_difficulty(game.save.stored_difficulty()),
+				game.catalog.difficulties, game.locked_difficulties(), true, game.tutorial_done())
 		continue_pressed.connect(game.continue_game)
 		new_game_pressed.connect(game.new_game)
+		tutorial_pressed.connect(game.start_tutorial)
+		# Al terminar el tutorial, el menú vuelve a la elección de dificultad.
+		if game.menu_opens_choice:
+			game.menu_opens_choice = false
+			_show_choice()
 		quit_pressed.connect(get_tree().quit)
 		settings_changed.connect(func(_settings_changed: GameSettings) -> void: game.save_settings())
 	else:
@@ -103,70 +117,84 @@ func _ready() -> void:
 
 
 ## Muestra Continuar si hay una partida guardada (`saved_night`, o -1, en `saved_difficulty`), usa `settings` en las
-## opciones y arma la elección con `difficulties`, de las que `locked` todavía no se pueden elegir.
+## opciones y arma la elección con `difficulties`, de las que `locked` todavía no se pueden elegir. Con `with_tutorial`,
+## la lista empieza con el tutorial, que viene marcado mientras no esté `tutorial_done`.
 func setup(saved_night: int, settings: GameSettings, saved_difficulty: DifficultyData = null,
-		difficulties: Array[DifficultyData] = [], locked: Array[DifficultyData] = []) -> void:
+		difficulties: Array[DifficultyData] = [], locked: Array[DifficultyData] = [], with_tutorial := false,
+		tutorial_done := false) -> void:
 	_saved_night = saved_night
 	_settings = settings
+	_tutorial_done = tutorial_done
 	_continue.visible = saved_night >= 0
-	if saved_night == 0:
-		_continue.text = tr(TEXT_KEYS["ContinueTutorial"])
-	else:
-		_continue.text = tr(TEXT_KEYS["Continue"]).format({"night": saved_night})
+	_continue.text = tr(TEXT_KEYS["Continue"]).format({"night": saved_night})
 	if saved_difficulty != null:
 		_continue.text += DIFFICULTY_SEPARATOR + tr(saved_difficulty.name_key)
-	_build_choice(difficulties, locked)
+	_build_choice(difficulties, locked, with_tutorial)
 
 
 ## Una opción por dificultad, con su descripción debajo. La marcada se ve iluminada (como al pasar el mouse), y una
 ## bloqueada, hundida: no se puede elegir, lleva el candado y dice, en ámbar, qué dificultad hay que terminar.
-func _build_choice(difficulties: Array[DifficultyData], locked: Array[DifficultyData]) -> void:
+func _build_choice(difficulties: Array[DifficultyData], locked: Array[DifficultyData], with_tutorial := false) -> void:
 	for child: Node in _choice_options.get_children():
 		_choice_options.remove_child(child)
 		child.queue_free()
 	_difficulties = difficulties.duplicate()
 	_difficulty_buttons.clear()
-	var icon_side := PixelText.icon_size_for(LOCK_PIXELS, PixelText.size(OPTION_FONT_SIZE))
-	var marked := get_theme_stylebox(&"hover", &"Button")
-	var marked_color := get_theme_color(&"font_hover_color", &"Button")
+	_tutorial_button = null
+	if with_tutorial:
+		_tutorial_button = _add_option(tr(TEXT_KEYS["Tutorial"]), tr(TEXT_KEYS["TutorialInfo"]), false)
 	for difficulty: DifficultyData in difficulties:
 		var is_locked := locked.has(difficulty)
-		var button := Button.new()
-		button.toggle_mode = true
-		button.button_group = _group
-		button.text = tr(difficulty.name_key)
-		button.disabled = is_locked
-		button.add_theme_font_size_override(&"font_size", OPTION_FONT_SIZE)
-		for state: StringName in [&"pressed", &"hover_pressed"]:
-			button.add_theme_stylebox_override(state, marked)
-		for state: StringName in [&"font_pressed_color", &"font_hover_pressed_color"]:
-			button.add_theme_color_override(state, marked_color)
-		if is_locked:
-			button.icon = LOCK_ICON
-			button.expand_icon = true
-			button.add_theme_constant_override(&"icon_max_width", icon_side)
-		_choice_options.add_child(button)
+		var button := _add_option(tr(difficulty.name_key), tr(difficulty.description_key), is_locked)
 		_difficulty_buttons.append(button)
-		var info := Label.new()
-		info.text = tr(difficulty.description_key)
-		info.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-		info.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-		info.custom_minimum_size = Vector2(440, 0)
-		info.add_theme_font_size_override(&"font_size", INFO_FONT_SIZE)
-		_choice_options.add_child(info)
 		if is_locked and difficulty.unlocked_by != null:
-			var lock := info.duplicate() as Label
+			var lock := _choice_options.get_child(-1).duplicate() as Label
 			lock.text = tr(TEXT_KEYS["Locked"]).format({"difficulty": tr(difficulty.unlocked_by.name_key)})
 			lock.add_theme_color_override(&"font_color", LOCKED_COLOR)
 			_choice_options.add_child(lock)
 
 
-## Nueva partida: esconde los botones del menú y muestra la elección, con la primera dificultad libre marcada (Normal).
+## Una opción de la lista: el botón con `text` y, debajo, su descripción `info`. Una bloqueada lleva el candado.
+func _add_option(text: String, info_text: String, is_locked: bool) -> Button:
+	var marked := get_theme_stylebox(&"hover", &"Button")
+	var marked_color := get_theme_color(&"font_hover_color", &"Button")
+	var button := Button.new()
+	button.toggle_mode = true
+	button.button_group = _group
+	button.text = text
+	button.disabled = is_locked
+	button.add_theme_font_size_override(&"font_size", OPTION_FONT_SIZE)
+	for state: StringName in [&"pressed", &"hover_pressed"]:
+		button.add_theme_stylebox_override(state, marked)
+	for state: StringName in [&"font_pressed_color", &"font_hover_pressed_color"]:
+		button.add_theme_color_override(state, marked_color)
+	if is_locked:
+		button.icon = LOCK_ICON
+		button.expand_icon = true
+		button.add_theme_constant_override(&"icon_max_width",
+				PixelText.icon_size_for(LOCK_PIXELS, PixelText.size(OPTION_FONT_SIZE)))
+	_choice_options.add_child(button)
+	var info := Label.new()
+	info.text = info_text
+	info.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	info.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	info.custom_minimum_size = Vector2(440, 0)
+	info.add_theme_font_size_override(&"font_size", INFO_FONT_SIZE)
+	_choice_options.add_child(info)
+	return button
+
+
+## Nueva partida: esconde los botones del menú y muestra la elección. Viene marcado el tutorial mientras no se haya
+## terminado y, si no, la primera dificultad libre (Normal).
 func _show_choice() -> void:
 	_set_main_visible(false)
 	_confirm.hide()
 	_choice.show()
-	for button: Button in _difficulty_buttons:
+	var candidates: Array[Button] = []
+	if _tutorial_button != null and not _tutorial_done:
+		candidates.append(_tutorial_button)
+	candidates.append_array(_difficulty_buttons)
+	for button: Button in candidates:
 		if not button.disabled:
 			button.button_pressed = true
 			button.grab_focus()
@@ -194,6 +222,10 @@ func _can_quit() -> bool:
 
 ## Empezar con la dificultad marcada: sin partida guardada, al tiro; con una, primero pregunta, porque se borra.
 func _on_start_pressed() -> void:
+	# El tutorial no toca la partida guardada: empieza sin preguntar.
+	if _tutorial_button != null and _tutorial_button.button_pressed:
+		tutorial_pressed.emit()
+		return
 	_chosen = _marked_difficulty()
 	if _chosen == null:
 		return

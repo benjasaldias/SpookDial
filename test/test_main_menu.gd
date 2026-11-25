@@ -79,9 +79,38 @@ func test_continuar_dice_la_dificultad() -> bool:
 	var expected := "%s · %s" % [String(tr("MENU_CONTINUE")).format({"night": 2}), tr(_hard().name_key)]
 	check_eq(_button(menu, "Continue").text, expected, "la noche 2 en Difícil")
 	menu.free()
-	menu = _make_menu(0)
-	check_eq(_button(menu, "Continue").text, "%s · %s" % [tr("MENU_CONTINUE_TUTORIAL"), tr(_normal().name_key)],
-			"el tutorial, en Normal")
+	return true
+
+
+## El tutorial es la primera opción de la lista (decisión de Benja, 25-nov): viene marcado mientras no se haya terminado
+## y empieza sin pedir confirmación, porque no toca la partida guardada.
+func test_el_tutorial_va_primero() -> bool:
+	_catalog = Fixtures.make_catalog()
+	Fixtures.add_hard(_catalog)
+	var menu := MENU.instantiate()
+	menu.use_game_state = false
+	(Engine.get_main_loop() as SceneTree).root.add_child(menu)
+	var locked: Array[DifficultyData] = [_hard()]
+	menu.setup(3, GameSettings.new(), _normal(), _catalog.difficulties, locked, true, false)
+	var pressed := []
+	_record(menu, pressed)
+	menu.tutorial_pressed.connect(func() -> void: pressed.append("tutorial_pressed"))
+	_button(menu, "NewGame").pressed.emit()
+	check_eq(_options(menu).map(func(option: Button) -> String: return option.text),
+			[tr("MENU_TUTORIAL"), tr(_normal().name_key), tr(_hard().name_key)], "Tutorial, Normal y Difícil")
+	check((_options(menu)[0] as Button).button_pressed, "el tutorial, marcado")
+	_button(menu, "Difficulty/Buttons/Start").pressed.emit()
+	check_eq(pressed, ["tutorial_pressed"], "empieza el tutorial, sin confirmar")
+	check(not (menu.get_node("Center/Box/Confirm") as Control).visible, "no pregunta")
+	menu.free()
+	# Ya terminado, viene marcada Normal.
+	menu = MENU.instantiate()
+	menu.use_game_state = false
+	(Engine.get_main_loop() as SceneTree).root.add_child(menu)
+	menu.setup(-1, GameSettings.new(), null, _catalog.difficulties, locked, true, true)
+	_button(menu, "NewGame").pressed.emit()
+	check(not (_options(menu)[0] as Button).button_pressed and (_options(menu)[1] as Button).button_pressed,
+			"terminado el tutorial, Normal")
 	menu.free()
 	return true
 

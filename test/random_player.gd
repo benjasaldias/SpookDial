@@ -27,7 +27,6 @@ const STYLE_NAMES: Array[String] = ["ideal", "torpe", "caotico", "ausente", "sab
 const ENDED_NONE := -1
 const ENDED_MENU := -2
 const ENDED_TUTORIAL := -3
-const ENDED_SKIPPED := -4
 
 ## Tope de tiempo de juego de una noche, en segundos (15 minutos): si pasa, la noche no termina.
 const MAX_GAME_SECONDS := 900.0
@@ -81,8 +80,6 @@ static func ending_name(ending: int) -> String:
 			return "volvió al menú o cambió de noche"
 		ENDED_TUTORIAL:
 			return "tutorial terminado"
-		ENDED_SKIPPED:
-			return "tutorial saltado"
 	return NightState.Ending.keys()[ending]
 
 
@@ -242,6 +239,9 @@ func play_game(difficulty: DifficultyData, seed_value: int, style: Style, nights
 	game.progress = real_progress
 	game.difficulty = real_difficulty
 	game.night_number = real_night
+	# El tutorial es un modo aparte (25-nov): la partida pudo terminar en él o con el menú por abrirse en la lista.
+	game.tutorial_mode = false
+	game.menu_opens_choice = false
 	DirAccess.remove_absolute(ProjectSettings.globalize_path(FLOW_SAVE))
 	DirAccess.remove_absolute(ProjectSettings.globalize_path(FLOW_PROGRESS))
 	if _tree.root.get_child_count() > nodes_before + 1:
@@ -371,7 +371,6 @@ func _attach(desk: Node2D) -> void:
 		_desk.retry_requested.connect(func() -> void: _end(ENDED_MENU))
 		_desk.next_night_requested.connect(func() -> void: _end(ENDED_TUTORIAL if night_number == 0 else ENDED_MENU))
 		_desk.menu_requested.connect(func() -> void: _end(ENDED_MENU))
-		_desk.tutorial_skipped.connect(func() -> void: _end(ENDED_SKIPPED))
 	_trust_before = _requests.state.trust
 	_requests.request_finished.connect(func(_friend: int, request: FriendRequest) -> void:
 		_count("consulta resuelta por el jugador" if request.answered_by_player else "consulta resuelta sola")

@@ -73,7 +73,7 @@ func test_normal_y_dificil() -> bool:
 	var hard := catalog.difficulties[1]
 	check_eq(normal.id, &"normal", "Normal primero")
 	check_eq(hard.id, &"hard", "después Difícil")
-	check_eq(normal.first_night, 0, "Normal empieza en el tutorial")
+	check_eq(normal.first_night, 1, "Normal empieza en la noche 1: el tutorial es aparte (25-nov)")
 	check_eq(hard.first_night, 1, "Difícil, en la noche 1")
 	check(normal.highlights, "Normal guía la identificación")
 	check(not hard.highlights, "en Difícil se lee")

@@ -10,8 +10,6 @@ signal resumed
 signal menu_pressed
 ## Cambió una opción.
 signal settings_changed(settings: GameSettings)
-## Se eligió saltar el tutorial.
-signal skip_tutorial_pressed
 
 const GameSettings := preload("res://scripts/core/game_settings.gd")
 
@@ -20,7 +18,6 @@ const TEXT_KEYS := {
 	"Title": "PAUSE_TITLE",
 	"Resume": "PAUSE_RESUME",
 	"Options": "PAUSE_OPTIONS",
-	"SkipTutorial": "PAUSE_SKIP_TUTORIAL",
 	"Menu": "PAUSE_MENU",
 }
 
@@ -36,14 +33,7 @@ func _ready() -> void:
 	($Center/Box/Resume as Button).pressed.connect(resume)
 	($Center/Box/Options as Button).pressed.connect(func() -> void: _options.open(_settings))
 	($Center/Box/Menu as Button).pressed.connect(menu_pressed.emit)
-	($Center/Box/SkipTutorial as Button).pressed.connect(skip_tutorial_pressed.emit)
-	allow_skip_tutorial(false)
 	_options.changed.connect(settings_changed.emit)
-
-
-## Muestra "Saltar tutorial" solo en la noche 0.
-func allow_skip_tutorial(allowed: bool) -> void:
-	($Center/Box/SkipTutorial as Button).visible = allowed
 
 
 ## Aparece, con `settings` para sus opciones.

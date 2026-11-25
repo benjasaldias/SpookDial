@@ -13,7 +13,8 @@ extends Resource
 @export var description_key: String
 ## Las noches 1 a 5, en orden. La noche 0 (el tutorial) es una sola, la del catálogo.
 @export var nights: Array[NightData] = []
-## En qué noche empieza una partida nueva: 0 en Normal (el tutorial) y 1 en Difícil (decisión de Benja, D5).
+## En qué noche empieza una partida nueva: la 1 en las 3 dificultades desde el 25-nov, porque el tutorial es un modo
+## aparte (decisión de Benja; antes, Normal empezaba en la 0, D5). Normal sigue teniendo la noche 0, que juega el tutorial.
 @export_range(0, 1) var first_night := 0
 ## La identificación es guiada: las características y los señuelos en amarillo y clickeables, las observaciones en azul
 ## y "Matías piensa" con el nombre de la entidad. Sin esto (Difícil), nada se destaca ni se clickea, salvo el audio:

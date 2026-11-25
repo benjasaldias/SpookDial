@@ -1,10 +1,13 @@
 extends Node
 ## El juego de punta a punta (diseño §5), como autoload: el menú, las noches en orden desde la primera de la dificultad
-## (la 0, el tutorial, en Normal; la 1 en Difícil), el guardado (al comienzo de cada noche, al ganarla y al terminar el
-## tutorial), el paso a la siguiente, reintentar una noche y volver al menú.
+## (la 1; el tutorial es aparte), el guardado (al comienzo de cada noche y al ganarla), el paso a la siguiente,
+## reintentar una noche y volver al menú.
 ## Desde S21i, la partida tiene su dificultad, Normal o Difícil, que se elige al empezarla. Al ganar la noche 5, la
 ## dificultad queda terminada en el progreso, y así se desbloquea Difícil (decisiones de Benja, 11 de noviembre).
 ## También tiene las opciones del jugador (diseño §19), que se leen al empezar y se guardan al cambiarlas.
+## Desde el 25-nov (decisión de Benja), el tutorial (la noche 0) es un modo aparte, que se elige primero en la lista de
+## dificultades: no toca la partida guardada, al terminarlo queda marcado en el progreso y el menú vuelve a abrirse en la
+## lista. Normal empieza en la noche 1, como las demás.
 
 const GameProgress := preload("res://scripts/core/game_progress.gd")
 const GameSettings := preload("res://scripts/core/game_settings.gd")
@@ -19,6 +22,8 @@ const PROGRESS_PATH := "user://progress.cfg"
 const SETTINGS_PATH := "user://settings.cfg"
 ## Al ganar la última noche, el juego termina (diseño §5).
 const LAST_NIGHT := 5
+## Con este id, el progreso guarda que se terminó el tutorial, junto a las dificultades terminadas.
+const TUTORIAL_ID := &"tutorial"
 
 var settings := GameSettings.new()
 var save := SaveGame.new(SAVE_PATH)
@@ -29,6 +34,10 @@ var catalog: ContentCatalog = load(CATALOG_PATH)
 var difficulty: DifficultyData
 ## La noche que se está jugando.
 var night_number := 0
+## Se está jugando el tutorial: no se guarda nada de la partida.
+var tutorial_mode := false
+## El menú se abre en la lista de dificultades (al terminar el tutorial). El menú lo apaga al leerlo.
+var menu_opens_choice := false
 
 
 func _ready() -> void:
@@ -37,17 +46,39 @@ func _ready() -> void:
 	settings.apply_text()
 
 
-## Nueva partida en `chosen` (sin elegir, la de por defecto): empieza en su primera noche, el tutorial en Normal y la
-## noche 1 en Difícil (decisión de Benja, D5).
+## Nueva partida en `chosen` (sin elegir, la de por defecto): empieza en su primera noche, la 1 (desde el 25-nov, el
+## tutorial es aparte).
 func new_game(chosen: DifficultyData = null) -> void:
+	tutorial_mode = false
 	difficulty = chosen if chosen != null else catalog.default_difficulty()
 	start_night(difficulty.first_night)
 
 
+## El tutorial: la noche 0 de la dificultad de por defecto, sin tocar la partida guardada.
+func start_tutorial() -> void:
+	tutorial_mode = true
+	difficulty = catalog.default_difficulty()
+	start_night(0)
+
+
+## Ya se terminó el tutorial alguna vez.
+func tutorial_done() -> bool:
+	return progress.has_finished(TUTORIAL_ID)
+
+
 ## Continuar: vuelve a empezar la noche guardada, en su dificultad.
 func continue_game() -> void:
+	tutorial_mode = false
 	difficulty = catalog.find_difficulty(save.stored_difficulty())
-	start_night(maxi(save.stored_night(), difficulty.first_night))
+	start_night(continue_night())
+
+
+## La noche que retoma Continuar, o -1 sin partida guardada. Una partida guardada en el tutorial (de antes del 25-nov)
+## sigue en la primera noche de su dificultad.
+func continue_night() -> int:
+	if not save.has_game():
+		return -1
+	return maxi(save.stored_night(), catalog.find_difficulty(save.stored_difficulty()).first_night)
 
 
 ## Las dificultades que todavía no se pueden elegir: Difícil, mientras no se termine Normal (decisión de Benja, D1).
@@ -85,8 +116,13 @@ func retry() -> void:
 	start_night(night_number)
 
 
-## Empieza la noche siguiente o, después de la última, vuelve al menú.
+## Empieza la noche siguiente o, después de la última, vuelve al menú. Después del tutorial, vuelve al menú en la
+## lista de dificultades.
 func next_night() -> void:
+	if tutorial_mode:
+		go_to_menu()
+		menu_opens_choice = true
+		return
 	var next := next_night_number(night_number)
 	if next < 0:
 		go_to_menu()
@@ -95,6 +131,7 @@ func next_night() -> void:
 
 
 func go_to_menu() -> void:
+	tutorial_mode = false
 	get_tree().paused = false
 	get_tree().change_scene_to_file(MENU_SCENE)
 
@@ -108,18 +145,18 @@ func next_night_number(number: int) -> int:
 	return number + 1 if number < LAST_NIGHT else -1
 
 
-## Guarda la noche `number` con su dificultad (se guarda al comienzo, diseño §5) y arma su escritorio, con las
-## opciones del jugador y sus botones conectados: saltar el tutorial, seguir, reintentar y volver al menú. Las opciones
+## Guarda la noche `number` con su dificultad (se guarda al comienzo, diseño §5; el tutorial no se guarda) y arma su
+## escritorio, con las opciones del jugador y sus botones conectados: seguir, reintentar y volver al menú. Las opciones
 ## que se cambian en la pausa se guardan.
 func prepare_night(number: int) -> Node:
 	night_number = number
-	save.store(number, current_difficulty().id)
+	if not tutorial_mode:
+		save.store(number, current_difficulty().id)
 	var desk := DESK_SCENE.instantiate()
 	desk.get_node("RequestManager").night_number = number
 	desk.get_node("RequestManager").difficulty = current_difficulty()
 	desk.unlocks_on_win = unlocked_by_winning(number)
 	desk.ready.connect(func() -> void: desk.apply_settings(settings), CONNECT_ONE_SHOT)
-	desk.tutorial_skipped.connect(start_night.bind(1))
 	desk.next_night_requested.connect(next_night)
 	desk.retry_requested.connect(retry)
 	desk.menu_requested.connect(go_to_menu)
@@ -134,7 +171,7 @@ func prepare_night(number: int) -> Node:
 ## (observación 11 del primer testeo). Al ganar la última, el juego terminó: la partida se borra y la dificultad queda
 ## terminada en el progreso.
 func _on_night_ended(ending: NightState.Ending, _fatal_request: RefCounted) -> void:
-	if ending != NightState.Ending.WON:
+	if ending != NightState.Ending.WON or tutorial_mode:
 		return
 	var next := next_night_number(night_number)
 	if next < 0:
@@ -144,9 +181,10 @@ func _on_night_ended(ending: NightState.Ending, _fatal_request: RefCounted) -> v
 		save.store(next, current_difficulty().id)
 
 
-## León se despidió en la noche 0: el tutorial terminó, y salir en las tarjetas ya no obliga a repetirlo.
+## León se despidió en la noche 0: el tutorial terminó y queda en el progreso (desde ahí, la lista de dificultades ya
+## no lo marca). La partida guardada no se toca.
 func _on_tutorial_finished() -> void:
-	save.store(next_night_number(0), current_difficulty().id)
+	progress.mark_finished(TUTORIAL_ID)
 
 
 func _show(scene: Node) -> void:
