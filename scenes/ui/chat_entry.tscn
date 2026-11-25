@@ -19,6 +19,7 @@ offset_right = 94.0
 offset_bottom = 23.0
 theme_override_fonts/font = ExtResource("font")
 theme_override_font_sizes/font_size = 11
+metadata/fixed_text_size = true
 text = "AMIGO"
 
 [node name="Signal" type="HBoxContainer" parent="."]
@@ -44,4 +45,5 @@ offset_right = 236.0
 offset_bottom = 23.0
 theme_override_fonts/font = ExtResource("font")
 theme_override_font_sizes/font_size = 11
+metadata/fixed_text_size = true
 horizontal_alignment = 2

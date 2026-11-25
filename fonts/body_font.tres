@@ -1,0 +1,8 @@
+[gd_resource type="FontVariation" format=3]
+
+[ext_resource type="FontFile" path="res://fonts/jetbrains_mono/JetBrainsMono-Variable.ttf" id="jetbrains"]
+[ext_resource type="FontFile" uid="uid://b63ns5mvcbpwv" path="res://fonts/departure_mono/DepartureMono-Regular.otf" id="departure"]
+
+[resource]
+fallbacks = Array[Font]([ExtResource("departure")])
+base_font = ExtResource("jetbrains")

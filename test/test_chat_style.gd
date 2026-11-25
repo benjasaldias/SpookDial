@@ -9,17 +9,38 @@ const FONT_PATH := "res://fonts/departure_mono/DepartureMono-Regular.otf"
 func test_la_fuente_del_chat_es_pixel() -> bool:
 	var font := THEME.default_font as FontFile
 	check(font != null and font.resource_path == FONT_PATH, "Departure Mono")
-	check_eq(THEME.default_font_size % 11, 0, "se ve nítida en múltiplos de 11 px")
 	if font != null:
-		check_eq(font.antialiasing, TextServer.FONT_ANTIALIASING_NONE, "sin suavizado, como el pixel art")
+		# Desde el 25-nov, suavizada: en las escalas enteras se ve igual, y en las demás, pareja (decisión de Benja).
+		check_eq(font.antialiasing, TextServer.FONT_ANTIALIASING_GRAY, "suavizada, para verse pareja a cualquier escala")
 		check(font.has_char(0x2592), "tiene ▒ para la estática")
 		for character: String in "áéíóúñÑ¿¡…•":
 			check(font.has_char(character.unicode_at(0)), "tiene %s" % character)
 	return true
 
 
+## Los párrafos del chat y del cuaderno van en JetBrains Mono, con Departure Mono de respaldo para los símbolos que no
+## tenga (decisión de Benja, 25-nov).
+func test_los_parrafos_van_en_jetbrains_mono() -> bool:
+	var notebook_theme: Theme = load("res://scenes/ui/notebook_theme.tres")
+	for pair: Array in [[THEME, &"RichTextLabel", &"normal_font"], [notebook_theme, &"RichTextLabel", &"normal_font"],
+			[notebook_theme, &"Label", &"font"]]:
+		var theme: Theme = pair[0]
+		var body := theme.get_font(pair[2], pair[1]) as FontVariation
+		check(body != null and body.resource_path == "res://fonts/body_font.tres", "%s de %s" % [pair[1], theme.resource_path])
+	var body_font: FontVariation = load("res://fonts/body_font.tres")
+	var base := body_font.base_font as FontFile
+	check(base != null and base.resource_path.ends_with("JetBrainsMono-Variable.ttf"), "la fuente es JetBrains Mono")
+	check(body_font.fallbacks.size() == 1 and body_font.fallbacks[0].resource_path == FONT_PATH,
+			"con Departure Mono de respaldo")
+	if base != null:
+		for character: String in "áéíóúñÑ¿¡…•":
+			check(base.has_char(character.unicode_at(0)), "JetBrains Mono tiene %s" % character)
+	return true
+
+
 func test_la_licencia_de_la_fuente_va_con_ella() -> bool:
 	check(FileAccess.file_exists("res://fonts/departure_mono/OFL.txt"), "la licencia OFL pide incluirla")
+	check(FileAccess.file_exists("res://fonts/jetbrains_mono/OFL.txt"), "la de JetBrains Mono, también")
 	return true
 
 

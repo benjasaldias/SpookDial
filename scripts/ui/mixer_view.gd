@@ -16,20 +16,18 @@ const RequestManager := preload("res://scripts/desk/request_manager.gd")
 const Highlight := preload("res://scripts/ui/highlight.gd")
 const TutorialChat := preload("res://scripts/core/tutorial_chat.gd")
 const FONT := preload("res://fonts/departure_mono/DepartureMono-Regular.otf")
-const PixelText := preload("res://scripts/ui/pixel_text.gd")
 const BODY_TEXTURE := preload("res://art/ui/mixer_body.png")
 const FADER_CAP := preload("res://art/ui/mixer_fader_cap.png")
 
-## Textos del mixer (ui.csv). MIXER_LISTEN y MIXER_SUCCESS llevan {friend}.
+## Textos del mixer (ui.csv). MIXER_LISTEN y MIXER_SUCCESS llevan {friend}. Desde el 25-nov (pedido de Benja), abajo ya
+## no dice "Elige un canal" ni "Espacio/clic: ritmo · Clic derecho: salir".
 const TITLE_KEY := "MIXER_TITLE"
 const YOU_KEY := "MIXER_YOU"
-const PICK_KEY := "MIXER_PICK"
 const COUNT_IN_KEY := "MIXER_COUNT_IN"
 const LISTEN_KEY := "MIXER_LISTEN"
 const YOUR_TURN_KEY := "MIXER_YOUR_TURN"
 const SUCCESS_KEY := "MIXER_SUCCESS"
 const FAIL_KEY := "MIXER_FAIL"
-const HINT_KEY := "MIXER_HINT"
 const NO_SYNC_KEY := "MIXER_NO_SYNC"
 ## MIXER_ROUND lleva {round} y {total}.
 const ROUND_KEY := "MIXER_ROUND"
@@ -241,7 +239,7 @@ func status_text() -> String:
 	if beats() <= 0:
 		return tr(NO_SYNC_KEY)
 	if sync_round == null:
-		return tr(PICK_KEY)
+		return ""
 	var round_label := ""
 	if rounds_total() > 1:
 		round_label = tr(ROUND_KEY).format({"round": round_index + 1, "total": rounds_total()}) + " · "
@@ -392,7 +390,6 @@ func _draw() -> void:
 		_draw_channel(index)
 	_draw_guide()
 	_draw_text_centered(status_text().to_upper(), SIZE.x / 2.0, 394, DISPLAY_COLOR)
-	_draw_text_centered(tr(HINT_KEY).to_upper(), SIZE.x / 2.0, 414, DIM_COLOR)
 
 
 ## La aguja de un VU-metro: se levanta con cada golpe y vuelve a caer. Sale de debajo de la tapa negra, que es
@@ -478,11 +475,11 @@ func _draw_led(top_left: Vector2, color: Color, lit: float) -> void:
 
 
 func _draw_text(text: String, baseline_left: Vector2, color: Color) -> void:
-	draw_string(FONT, baseline_left, text, HORIZONTAL_ALIGNMENT_LEFT, -1, PixelText.size(FONT_SIZE), color)
+	draw_string(FONT, baseline_left, text, HORIZONTAL_ALIGNMENT_LEFT, -1, FONT_SIZE, color)
 
 
 func _draw_text_centered(text: String, center_x: float, baseline: float, color: Color) -> void:
-	var width := FONT.get_string_size(text, HORIZONTAL_ALIGNMENT_LEFT, -1, PixelText.size(FONT_SIZE)).x
+	var width := FONT.get_string_size(text, HORIZONTAL_ALIGNMENT_LEFT, -1, FONT_SIZE).x
 	_draw_text(text, Vector2(roundf(center_x - width / 2.0), baseline), color)
 
 

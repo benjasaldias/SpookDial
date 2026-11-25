@@ -140,11 +140,9 @@ const ENTITY_FONT_SIZE := 22
 const CALL_TITLE_KEY := "CHAT_CALL_TITLE"
 const CALL_SYNC_KEY := "CHAT_CALL_SYNC"
 const CALL_ICON_PIXELS := 11
-## El modo vlog (ui.csv): lo que dice la barra REC (lleva {friend}). La línea antes de una emergencia (lleva {friend}).
+## El modo vlog (ui.csv): lo que dice la barra REC (lleva {friend}). Desde el 25-nov, una emergencia ya no lleva la línea
+## "── ▲ LEÓN PIDE AYUDA ──" antes (decisión de Benja): la marcan el "▲" del nombre y la barra roja.
 const VLOG_KEY := "CHAT_VLOG_REC"
-const HELP_DIVIDER_KEY := "CHAT_HELP_DIVIDER"
-## La línea de la emergencia, en el rojo de los avisos.
-const HELP_DIVIDER_COLOR := Color(1.0, 0.3, 0.37)
 ## El "pop" del aviso suave suena a lo más una vez cada tantos segundos.
 const NOTIFY_GAP := 2.0
 ## La línea antes del primer mensaje sin leer (ui.csv), en el color de la terminal.
@@ -684,8 +682,9 @@ func _update_answers() -> void:
 		return
 	var page := _memory.page_for(selected_friend)
 	_answers.visible = page != null
+	# En la demostración de Gonzalo, el título ya no explica "Mira qué pasa si no contestas" (pedido de Benja, 25-nov).
 	if _is_demo_waiting():
-		_answer_title.text = _title(ANSWER_TITLE_KEY, tr(TutorialChat.GONZALO_WATCH_KEY))
+		_answer_title.text = _title(ANSWER_TITLE_KEY)
 	elif not online:
 		_answer_title.text = _title(ANSWER_TITLE_KEY, tr(OFFLINE_KEY))
 	elif page == null:
@@ -837,9 +836,6 @@ func _on_message_added(friend_index: int, message: ChatMessage) -> void:
 		view.wait_for = _last_typed[friend_index]
 		_last_typed[friend_index] = view
 	var first: Node = view
-	if message.opens_help:
-		first = _help_divider(friend_index)
-		_lists[friend_index].add_child(first)
 	if message.opens_chat and visible:
 		_focus_friend = friend_index
 	_lists[friend_index].add_child(view)
@@ -907,17 +903,6 @@ func _on_call_letter_typed(letter: String, speaker: int) -> void:
 	_voice.stream = _voice_streams[speaker]
 	_voice.pitch_scale = pitch
 	_voice.play()
-
-
-## La línea roja antes de una emergencia: "── ▲ GONZALO PIDE AYUDA ──" (Plan 9.8).
-func _help_divider(friend_index: int) -> Label:
-	var divider := Label.new()
-	divider.name = "HelpDivider"
-	divider.text = "── ▲ %s ──" % tr(HELP_DIVIDER_KEY).format({"friend": _friend_names[friend_index]}).to_upper()
-	divider.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	divider.add_theme_color_override(&"font_color", HELP_DIVIDER_COLOR)
-	divider.mouse_filter = Control.MOUSE_FILTER_PASS
-	return divider
 
 
 ## Suena la voz del amigo que está escribiendo, si se está viendo su chat. No tapa un audio, que hay que oír.

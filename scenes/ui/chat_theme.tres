@@ -5,6 +5,7 @@
 [ext_resource type="Texture2D" uid="uid://csjk4cftn75ar" path="res://art/ui/chat_answer_normal.png" id="answer_normal"]
 [ext_resource type="Texture2D" uid="uid://c21n8rlo47uae" path="res://art/ui/chat_answer_pressed.png" id="answer_pressed"]
 [ext_resource type="FontFile" uid="uid://b63ns5mvcbpwv" path="res://fonts/departure_mono/DepartureMono-Regular.otf" id="font"]
+[ext_resource type="FontVariation" path="res://fonts/body_font.tres" id="body_font"]
 [ext_resource type="Texture2D" uid="uid://c3ocvj1p3qjk8" path="res://art/ui/notebook_tab.png" id="postit"]
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_postit"]
@@ -249,6 +250,7 @@ border_color = Color(0.25, 0.76, 0.79, 1)
 [resource]
 default_font = ExtResource("font")
 default_font_size = 11
+RichTextLabel/fonts/normal_font = ExtResource("body_font")
 AnswerNumber/base_type = &"PanelContainer"
 AnswerNumber/styles/panel = SubResource("StyleBoxTexture_postit")
 AnswerSheet/base_type = &"Button"

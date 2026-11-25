@@ -82,6 +82,24 @@ size_flags_vertical = 4
 step = 5.0
 value = 100.0
 
+[node name="Text" type="HBoxContainer" parent="Center/Box"]
+layout_mode = 2
+theme_override_constants/separation = 22
+
+[node name="Label" type="Label" parent="Center/Box/Text"]
+custom_minimum_size = Vector2(220, 0)
+layout_mode = 2
+theme_override_font_sizes/font_size = 22
+
+[node name="Slider" type="HSlider" parent="Center/Box/Text"]
+custom_minimum_size = Vector2(220, 22)
+layout_mode = 2
+size_flags_vertical = 4
+min_value = 100.0
+max_value = 145.0
+step = 5.0
+value = 125.0
+
 [node name="Flashes" type="CheckBox" parent="Center/Box"]
 layout_mode = 2
 theme_override_font_sizes/font_size = 22

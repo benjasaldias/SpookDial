@@ -131,7 +131,9 @@ func test_el_nombre_de_quien_escribe() -> bool:
 	(Engine.get_main_loop() as SceneTree).root.add_child(view)
 	var label := _label(view)
 	check(label.get_parsed_text().begins_with("LEÓN: [PROTO] Hay un pelaje"), "el nombre antes del mensaje: %s" % label.get_parsed_text())
-	check(label.text.begins_with("[color=#%s]LEÓN:[/color] " % color.to_html(false)), "en el color del amigo: %s" % label.text)
+	# Desde el 25-nov, el nombre va en Departure Mono y el mensaje en la fuente de los párrafos (JetBrains Mono).
+	check(label.text.begins_with("[font=%s][color=#%s]LEÓN:[/color][/font] " % [ChatMessageView.SPEAKER_FONT,
+			color.to_html(false)]), "en el color del amigo y en la fuente pixel: %s" % label.text)
 	check_eq(label.visible_characters, "LEÓN: ".length(), "el nombre se ve antes de que empiece a escribir")
 	var style := (view.get_node("Bubble") as PanelContainer).get_theme_stylebox(&"panel") as StyleBoxFlat
 	check(style != null and style.border_color == color, "la barra de la izquierda, del color del amigo")

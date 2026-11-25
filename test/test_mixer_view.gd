@@ -65,7 +65,7 @@ func test_se_abre_en_el_canal_con_menos_senal() -> bool:
 	check(mixer.visible, "se abre")
 	check_eq(mixer.selected_friend, 2, "en el canal de Agustín, el de menos señal")
 	check(mixer.sync_round == null, "sin ronda hasta que Matías la empiece")
-	check_eq(mixer.status_text(), tr("MIXER_PICK"), "pide elegir un canal")
+	check_eq(mixer.status_text(), "", "abajo no dice nada hasta que empieza la ronda")
 	_free(mixer)
 	return true
 
@@ -173,9 +173,9 @@ func test_sus_textos_existen() -> bool:
 	var previous := TranslationServer.get_locale()
 	TranslationServer.set_locale("es")
 	var mixer_script := preload("res://scripts/ui/mixer_view.gd")
-	for key: String in [mixer_script.TITLE_KEY, mixer_script.YOU_KEY, mixer_script.PICK_KEY, mixer_script.COUNT_IN_KEY,
+	for key: String in [mixer_script.TITLE_KEY, mixer_script.YOU_KEY, mixer_script.COUNT_IN_KEY,
 			mixer_script.LISTEN_KEY, mixer_script.YOUR_TURN_KEY, mixer_script.SUCCESS_KEY, mixer_script.FAIL_KEY,
-			mixer_script.HINT_KEY, mixer_script.NO_SYNC_KEY]:
+			mixer_script.NO_SYNC_KEY]:
 		check(String(TranslationServer.translate(key)) != key, "falta %s en ui.csv" % key)
 	for key: String in [mixer_script.LISTEN_KEY, mixer_script.SUCCESS_KEY]:
 		check(String(TranslationServer.translate(key)).contains("{friend}"), "%s debe tener {friend}" % key)

@@ -162,6 +162,7 @@ offset_bottom = 20.0
 theme_override_colors/font_color = Color(0.76, 0.835, 0.929, 1)
 theme_override_fonts/font = ExtResource("pixel_font")
 theme_override_font_sizes/font_size = 11
+metadata/fixed_text_size = true
 text = "00:00"
 horizontal_alignment = 1
 vertical_alignment = 1
@@ -198,6 +199,7 @@ offset_bottom = 22.0
 theme_override_colors/font_color = Color(0.75, 0.8, 0.9, 1)
 theme_override_fonts/font = ExtResource("pixel_font")
 theme_override_font_sizes/font_size = 11
+metadata/fixed_text_size = true
 horizontal_alignment = 2
 vertical_alignment = 1
 

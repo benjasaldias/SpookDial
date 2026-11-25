@@ -14,6 +14,8 @@ extends MarginContainer
 ## latir (subrayadas, con "Reducir destellos"); lo mismo con el audio, que después se puede volver a escuchar.
 ## Desde el Plan 9.8, lo que pide ayuda (ChatMessage.urgent) lleva "▲" antes del nombre y la barra izquierda en rojo, para
 ## distinguirlo del vlog.
+## Desde el 25-nov (decisión de Benja), el mensaje va en JetBrains Mono (la fuente de los párrafos del tema del chat), que
+## se lee bien en cualquier pantalla, y el nombre sigue en Departure Mono, la fuente pixel.
 
 signal clue_clicked(view: Node, clue_id: StringName)
 ## Clic en el audio del mensaje.
@@ -49,6 +51,8 @@ const DANGER_COLOR := "ff4d5e"
 const GOOD_COLOR := "7ee08a"
 ## Lo que va antes del nombre en un mensaje que pide ayuda.
 const URGENT_MARK := "▲ "
+## La fuente pixel del nombre ("▲ LEÓN:").
+const SPEAKER_FONT := "res://fonts/departure_mono/DepartureMono-Regular.otf"
 
 var message: ChatMessage
 ## Quién escribe, en mayúsculas ("LEÓN"), y su color. Sin nombre, el mensaje va sin etiqueta.
@@ -190,9 +194,10 @@ func refresh() -> void:
 		return
 	var parts := PackedStringArray()
 	if not speaker.is_empty():
+		var name_part := _colored(speaker + ":", speaker_color.to_html(false))
 		if message.urgent:
-			parts.append(_colored(URGENT_MARK, DANGER_COLOR))
-		parts.append(_colored(speaker + ":", speaker_color.to_html(false)) + " ")
+			name_part = _colored(URGENT_MARK, DANGER_COLOR) + name_part
+		parts.append("[font=%s]%s[/font] " % [SPEAKER_FONT, name_part])
 	for token: ChatMessage.Token in message.tokens:
 		parts.append(_token_bbcode(token))
 	_label.text = "".join(parts)

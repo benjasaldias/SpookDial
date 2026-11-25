@@ -1088,17 +1088,14 @@ func test_sin_nada_que_jugar_el_amigo_graba() -> bool:
 	return true
 
 
-## Lo primero de una emergencia lleva antes una línea roja "▲ GONZALO PIDE AYUDA", que no cuenta como mensaje.
-func test_la_emergencia_se_separa_del_vlog() -> bool:
+## Desde el 25-nov, una emergencia ya no lleva la línea "▲ GONZALO PIDE AYUDA" antes (decisión de Benja): el mensaje
+## inicial es lo primero de la lista, y lo marca el "▲" del nombre.
+func test_la_emergencia_sin_linea_aparte() -> bool:
 	var panel := _make_panel()
 	_manager.start_request(1)
-	var list: Node = panel.message_views(1)[0].get_parent()
-	var divider := list.get_child(0) as Label
-	check(divider != null and divider.name.begins_with("HelpDivider"), "una línea antes del mensaje inicial")
-	if divider != null:
-		check(divider.text.contains(tr("CHAT_HELP_DIVIDER").format({"friend": tr(_manager.catalog.friends[1].name_key)}).to_upper()),
-				"dice quién pide ayuda: %s" % divider.text)
-	check_eq(panel.message_views(1).size(), 1, "los mensajes no la cuentan")
+	var view: Node = panel.message_views(1)[0]
+	check_eq(view.get_parent().get_child(0), view, "el mensaje inicial va primero, sin una línea antes")
+	check(view.message.urgent, "y va marcado como emergencia")
 	_free(panel)
 	return true
 

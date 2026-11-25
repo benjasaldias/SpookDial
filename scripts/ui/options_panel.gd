@@ -20,6 +20,7 @@ const TEXT_KEYS := {
 	"Camera": "OPTIONS_STILL_CAMERA",
 	"Timers": "OPTIONS_SLOW_TIMERS",
 	"Captions": "OPTIONS_AUDIO_CAPTIONS",
+	"Text": "OPTIONS_TEXT_SIZE",
 	"Back": "OPTIONS_BACK",
 }
 
@@ -30,6 +31,8 @@ var settings: GameSettings
 @onready var _camera: CheckBox = $Center/Box/Camera
 @onready var _timers: CheckBox = $Center/Box/Timers
 @onready var _captions: CheckBox = $Center/Box/Captions
+## El tamaño del texto, en porcentaje (decisión de Benja, 25-nov).
+@onready var _text_slider: HSlider = $Center/Box/Text/Slider
 
 
 func _ready() -> void:
@@ -39,6 +42,8 @@ func _ready() -> void:
 		var row := _box.get_node(String(bus))
 		(row.get_node("Label") as Label).text = tr(TEXT_KEYS[String(bus)])
 		(row.get_node("Slider") as HSlider).value_changed.connect(_on_volume_changed.bind(bus))
+	(_box.get_node("Text/Label") as Label).text = tr(TEXT_KEYS["Text"])
+	_text_slider.value_changed.connect(_on_text_size_changed)
 	for check_name: String in ["Flashes", "Camera", "Timers", "Captions"]:
 		var check_box := _box.get_node(check_name) as CheckBox
 		check_box.text = tr(TEXT_KEYS[check_name])
@@ -57,6 +62,7 @@ func open(game_settings: GameSettings) -> void:
 	_camera.button_pressed = game_settings.still_camera
 	_timers.button_pressed = game_settings.slow_timers
 	_captions.button_pressed = game_settings.audio_captions
+	_text_slider.value = game_settings.text_scale * 100.0
 	# Recién ahora: así, mostrar los valores no cuenta como un cambio.
 	settings = game_settings
 	show()
@@ -86,6 +92,14 @@ func _on_volume_changed(value: float, bus: StringName) -> void:
 		return
 	settings.volumes[bus] = value / 100.0
 	settings.apply_audio()
+	changed.emit(settings)
+
+
+func _on_text_size_changed(value: float) -> void:
+	if settings == null:
+		return
+	settings.text_scale = value / 100.0
+	settings.apply_text()
 	changed.emit(settings)
 
 

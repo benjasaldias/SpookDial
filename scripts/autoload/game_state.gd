@@ -34,6 +34,7 @@ var night_number := 0
 func _ready() -> void:
 	settings.read(SETTINGS_PATH)
 	settings.apply_audio()
+	settings.apply_text()
 
 
 ## Nueva partida en `chosen` (sin elegir, la de por defecto): empieza en su primera noche, el tutorial en Normal y la
