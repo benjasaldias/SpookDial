@@ -39,6 +39,11 @@ static func for_decision(story_decision: StoryDecisionData, friend: int, seconds
 	return incident
 
 
+## Es el mensaje único de Matías: una sola respuesta, sin alarma, que se envía sola al acabarse el tiempo.
+func is_single() -> bool:
+	return decision != null and decision.single
+
+
 func advance(delta: float) -> void:
 	time_left = maxf(time_left - delta, 0.0)
 

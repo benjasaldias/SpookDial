@@ -12,3 +12,13 @@ extends Resource
 @export var options: Array[StoryOptionData] = []
 ## Lo que pasa si nadie contesta a tiempo.
 @export var no_answer: StoryOptionData
+## El mensaje único de Matías (guion de Benja, 25-nov): una sola opción, sin pregunta (message_key vacío) ni alarma, que
+## no cuenta como pedido de ayuda. Si el jugador no la presiona a tiempo, Matías la envía igual.
+@export var single := false
+## Segundos para responder. 0: los de un accidente.
+@export var seconds := 0.0
+
+
+## Los segundos para responder: los suyos, o `default` (los de un accidente) si no tiene.
+func time(default: float) -> float:
+	return seconds if seconds > 0.0 else default

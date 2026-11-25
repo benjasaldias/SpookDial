@@ -53,3 +53,20 @@ func test_todas_las_situaciones() -> bool:
 	]:
 		check(situations.has(expected), "falta la situación %s" % expected)
 	return true
+
+
+## La acción letal (decisión de Benja en F3, solo el Imbunche): una regla puede marcar una acción que mata al amigo. No
+## cambia la correcta ni la calavera.
+func test_la_accion_letal() -> bool:
+	var entity := Fixtures.make_entity()
+	entity.rules[0].lethal_action_id = &"a4"
+	var situation := {&"o1": &"yes", &"o2": &"no"}
+	var outcome := func(action_id: StringName) -> RuleEvaluator.Outcome:
+		return RuleEvaluator.outcome(entity, situation, entity.find_action(action_id))
+	check_eq([outcome.call(&"a1"), outcome.call(&"a2"), outcome.call(&"a3"), outcome.call(&"a4")],
+			[RuleEvaluator.Outcome.CORRECT, RuleEvaluator.Outcome.RISKY, RuleEvaluator.Outcome.WRONG,
+			RuleEvaluator.Outcome.LETHAL], "a4 mata; las demás, como siempre")
+	var other := {&"o1": &"no", &"o2": &"yes"}
+	check_eq(RuleEvaluator.outcome(entity, other, entity.find_action(&"a4")), RuleEvaluator.Outcome.RISKY,
+			"en otra fila sin acción letal, a4 es la calavera")
+	return true

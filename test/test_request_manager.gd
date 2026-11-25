@@ -1393,6 +1393,75 @@ func test_responder_la_decision_aplica_su_opcion() -> bool:
 	return true
 
 
+## El botón dice poco y Matías escribe la frase completa (said_key; decisión de Benja, 24-nov).
+func test_la_respuesta_se_amplia_al_enviarse() -> bool:
+	var catalog := Fixtures.make_catalog()
+	var step := _decision_step(catalog)
+	step.decision.options[0].said_key = "K_STORY_GOOD_SAID"
+	var manager := _story_manager([step], false, catalog)
+	manager.advance(0.1)
+	check_eq(manager.incidents[0].options, ["K_STORY_GOOD", "K_STORY_BAD"], "los botones dicen lo corto")
+	var events := []
+	_record(manager, events)
+	manager.answer_incident(0, 0)
+	check_eq(_texts(_messages(events)).slice(0, 1), [tr("K_STORY_GOOD_SAID")], "Matías escribe lo largo")
+	manager.free()
+	return true
+
+
+## El mensaje único de Matías (guion de Benja, 25-nov): una sola opción, sin pregunta ni alarma, que no cuenta como pedido
+## de ayuda; si no se presiona en 5 s, Matías lo envía igual.
+func _single_step(catalog: ContentCatalog) -> StoryStepData:
+	var option := StoryOptionData.new()
+	option.label_key = "K_SINGLE"
+	option.good = true
+	option.reply_keys = ["K_SINGLE_REPLY"]
+	var decision := StoryDecisionData.new()
+	decision.friend = catalog.friends[0]
+	decision.options = [option]
+	decision.no_answer = option
+	decision.single = true
+	decision.seconds = 5.0
+	var step := Fixtures.make_step(StoryStepData.Kind.DECISION)
+	step.decision = decision
+	return step
+
+
+func test_el_mensaje_unico_no_pide_ayuda() -> bool:
+	var catalog := Fixtures.make_catalog()
+	var manager := _story_manager([_single_step(catalog)], false, catalog)
+	var events := []
+	_record(manager, events)
+	manager.advance(0.1)
+	var incident := manager.incidents[0]
+	check(incident != null and incident.is_single(), "León espera el mensaje de Matías")
+	if incident != null:
+		check_eq(incident.options, ["K_SINGLE"], "una sola opción")
+		check_eq(incident.time_left, 5.0, "5 s")
+	check(_messages(events).is_empty(), "sin pregunta")
+	check_eq(manager.state.asked, 0, "no cuenta como pedido de ayuda")
+	check_eq(manager.waiting_count(), 0, "ni en la espera de la nota")
+	manager.free()
+	return true
+
+
+func test_el_mensaje_unico_se_envia_solo() -> bool:
+	var catalog := Fixtures.make_catalog()
+	var manager := _story_manager([_single_step(catalog)], false, catalog)
+	manager.advance(0.1)
+	var events := []
+	_record(manager, events)
+	manager.advance(5.1)
+	check(manager.incidents[0] == null, "se acabó el tiempo")
+	var messages := _messages(events)
+	check_eq(_texts(messages).slice(0, 1), [tr("K_SINGLE")], "Matías lo envía igual")
+	if not messages.is_empty():
+		check_eq((messages[0] as ChatMessage).sender, ChatMessage.Sender.PLAYER, "es de Matías")
+	check_eq(manager.state.trust, 100.0, "sin efecto")
+	manager.free()
+	return true
+
+
 func test_sin_respuesta_cuenta_como_la_peor() -> bool:
 	var catalog := Fixtures.make_catalog()
 	var manager := _story_manager([_decision_step(catalog)], false, catalog)
@@ -1691,5 +1760,53 @@ func test_la_meta_de_espera_es_la_de_la_dificultad() -> bool:
 	manager.requests_arrive = false
 	(Engine.get_main_loop() as SceneTree).root.add_child(manager)
 	check_eq(manager.state.wait_goal, 20.0, "la de Difícil")
+	manager.free()
+	return true
+
+
+## La interferencia breve de la historia (noche 4, decisión de Benja en F3): mientras dura, story_jammed(); no cambia la
+## señal ni Trust. Las líneas que aparecen de golpe llegan a la llamada marcadas `instant`.
+func test_la_interferencia_de_la_historia() -> bool:
+	var catalog := Fixtures.make_catalog()
+	var jam := Fixtures.make_step(StoryStepData.Kind.INTERFERENCE)
+	jam.seconds = 3.0
+	var line := Fixtures.make_line(catalog.friends[0], "K_A")
+	line.instant = true
+	var manager := _story_manager([jam, line], true, catalog)
+	var calls := []
+	_record_call(manager, calls)
+	check(not manager.story_jammed(), "sin interferencia al empezar")
+	manager.advance(0.1)
+	check(manager.story_jammed(), "empieza la interferencia")
+	check(calls.is_empty(), "no llega nada mientras dura")
+	manager.advance(2.0)
+	check(manager.story_jammed(), "sigue a los 2 s")
+	manager.advance(1.0)
+	check(not manager.story_jammed(), "termina a los 3 s")
+	manager.advance(0.1)
+	check_eq(calls.size(), 1, "después, la línea")
+	if calls.size() == 1:
+		check((calls[0][1] as ChatMessage).instant, "de golpe")
+	check_eq(manager.state.trust, 100.0, "Trust igual")
+	for friend: FriendState in manager.state.friends:
+		check_eq(friend.signal_level, 100.0, "la señal igual")
+	manager.free()
+	return true
+
+
+## Una línea con `opens_chat` llega al chat de su amigo marcada para abrirlo.
+func test_una_linea_que_abre_su_chat() -> bool:
+	var catalog := Fixtures.make_catalog()
+	var line := Fixtures.make_line(catalog.friends[0], "K_A")
+	line.opens_chat = true
+	var manager := _story_manager([line], false, catalog)
+	var events := []
+	_record(manager, events)
+	manager.advance(0.1)
+	var messages := events.filter(func(entry: Array) -> bool: return entry[0] == "message_added")
+	check_eq(messages.size(), 1, "una línea")
+	if messages.size() == 1:
+		check_eq(messages[0][1], 0, "en el chat de León")
+		check((messages[0][2] as ChatMessage).opens_chat, "lo abre")
 	manager.free()
 	return true

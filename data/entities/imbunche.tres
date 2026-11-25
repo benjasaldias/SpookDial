@@ -99,7 +99,8 @@ conditions = Dictionary[StringName, StringName]({
 &"torches": &"lit"
 })
 correct_action_id = &"back_out"
-risky_action_id = &"go_deeper"
+risky_action_id = &"offer_bread"
+lethal_action_id = &"go_deeper"
 text_key = "RULE_IMBUNCHE_1"
 
 [sub_resource type="Resource" id="Rule_2"]
@@ -108,7 +109,8 @@ conditions = Dictionary[StringName, StringName]({
 &"torches": &"lit"
 })
 correct_action_id = &"stay_outside"
-risky_action_id = &"go_deeper"
+risky_action_id = &"back_out"
+lethal_action_id = &"go_deeper"
 text_key = "RULE_IMBUNCHE_2"
 
 [sub_resource type="Resource" id="Rule_3"]
@@ -117,13 +119,15 @@ conditions = Dictionary[StringName, StringName]({
 &"entrance": &"blocked"
 })
 correct_action_id = &"offer_bread"
-risky_action_id = &"go_deeper"
+risky_action_id = &"stay_outside"
+lethal_action_id = &"go_deeper"
 text_key = "RULE_IMBUNCHE_3"
 
 [sub_resource type="Resource" id="Rule_otherwise"]
 script = ExtResource("5_rule")
 correct_action_id = &"back_out"
-risky_action_id = &"offer_bread"
+risky_action_id = &"stay_outside"
+lethal_action_id = &"go_deeper"
 text_key = "RULE_OTHERWISE"
 
 [resource]
@@ -131,7 +135,8 @@ script = ExtResource("1_entity")
 id = &"imbunche"
 name_key = "ENTITY_IMBUNCHE_NAME"
 lore_key = "ENTITY_IMBUNCHE_LORE"
-place_keys = Array[String](["PLACE_CAVE", "PLACE_CLIFF", "PLACE_ABANDONED_HOUSE", "PLACE_DOCK"])
+place_keys = Array[String](["PLACE_ABANDONED_HOUSE", "PLACE_DOCK"])
+cave_place_keys = Array[String](["PLACE_CAVE", "PLACE_CAVE_TUNNEL"])
 traits = Array[ExtResource("2_trait")]([SubResource("Trait_one_leg_hop"), SubResource("Trait_hoarse_grunts"), SubResource("Trait_stale_air"), SubResource("Trait_shed_skin")])
 actions = Array[ExtResource("3_action")]([SubResource("Action_back_out"), SubResource("Action_stay_outside"), SubResource("Action_offer_bread"), SubResource("Action_go_deeper")])
 observations = Array[ExtResource("4_observation")]([SubResource("Observation_baby_cry"), SubResource("Observation_torches"), SubResource("Observation_entrance")])

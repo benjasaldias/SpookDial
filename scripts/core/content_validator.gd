@@ -92,6 +92,7 @@ static func validate_catalog(catalog: ContentCatalog) -> Array[String]:
 		errors.append_array(validate_entity(entity))
 	_check_shared_traits(errors, entities)
 	_check_decoys(errors, catalog, entities)
+	_check_cave(errors, catalog, entities)
 	_check_incidents(errors, catalog)
 	_check_phone_posts(errors, "Publicación", catalog.phone_posts)
 	_check_phone_posts(errors, "Publicación perturbadora", catalog.phone_disturbing_posts)
@@ -168,6 +169,9 @@ static func _check_story_step(errors: Array[String], catalog: ContentCatalog, wh
 		StoryStepData.Kind.LINE:
 			if not catalog.friends.has(step.speaker):
 				errors.append(who + ": quien habla no es un amigo del catálogo")
+		StoryStepData.Kind.INTERFERENCE:
+			if step.seconds <= 0.0:
+				errors.append(who + ": la interferencia tiene que durar más de 0 s")
 		StoryStepData.Kind.DECISION:
 			var decision := step.decision
 			if decision == null:
@@ -186,6 +190,10 @@ static func _check_story_step(errors: Array[String], catalog: ContentCatalog, wh
 				if option.label_key.is_empty():
 					errors.append(where + ": falta lo que responde Matías")
 				_check_story_option(errors, catalog, where, option)
+			if decision.single and decision.options.size() != 1:
+				errors.append(who + ": el mensaje único de Matías tiene una sola opción")
+			if not decision.single and decision.message_key.is_empty():
+				errors.append(who + ": falta la pregunta")
 			if decision.no_answer == null:
 				errors.append(who + ": falta lo que pasa sin respuesta")
 			else:
@@ -315,6 +323,8 @@ static func _text_keys(catalog: ContentCatalog) -> Array[Array]:
 		keys.append([who + ", folclore", entity.lore_key])
 		for place_key: String in entity.place_keys:
 			keys.append([who + ", lugar", place_key])
+		for place_key: String in entity.cave_place_keys:
+			keys.append([who + ", lugar de la cueva", place_key])
 		for trait_data: TraitData in entity.traits:
 			var trait_who := "%s, característica '%s'" % [who, trait_data.id]
 			keys.append([trait_who, trait_data.text_key])
@@ -362,11 +372,14 @@ static func _story_keys(keys: Array[Array], who: String, story: StoryData) -> vo
 			if step.kind == StoryStepData.Kind.LINE:
 				keys.append([where, step.text_key])
 			elif step.kind == StoryStepData.Kind.DECISION and step.decision != null:
-				keys.append([where + ", la pregunta", step.decision.message_key])
+				if not step.decision.single:
+					keys.append([where + ", la pregunta", step.decision.message_key])
 				for option_index in step.decision.options.size():
 					var option := step.decision.options[option_index]
 					if option != null:
 						keys.append(["%s, opción %d" % [where, option_index + 1], option.label_key])
+						if not option.said_key.is_empty():
+							keys.append(["%s, opción %d, lo que escribe Matías" % [where, option_index + 1], option.said_key])
 						_reply_keys(keys, "%s, opción %d" % [where, option_index + 1], option)
 				if step.decision.no_answer != null:
 					_reply_keys(keys, where + ", sin respuesta", step.decision.no_answer)
@@ -487,6 +500,11 @@ static func _check_rule(errors: Array[String], who: String, entity: EntityData, 
 		for action_id: StringName in [rule.correct_action_id, rule.risky_action_id]:
 			if entity.find_action(action_id) == null:
 				errors.append("%s: la acción '%s' no existe" % [where, action_id])
+	if not rule.lethal_action_id.is_empty():
+		if rule.lethal_action_id in [rule.correct_action_id, rule.risky_action_id]:
+			errors.append("%s: la acción letal no puede ser la correcta ni la de mayor riesgo" % where)
+		elif entity.find_action(rule.lethal_action_id) == null:
+			errors.append("%s: la acción letal '%s' no existe" % [where, rule.lethal_action_id])
 	for observation_id: StringName in rule.conditions:
 		var observation := entity.find_observation(observation_id)
 		var value: StringName = rule.conditions[observation_id]
@@ -559,8 +577,30 @@ static func _append_contained(errors: Array[String], contained: EntityData, cont
 			% [contained.id, container.id])
 
 
-## Los señuelos tienen ids únicos y distintos de los de las características, sus lugares existen,
-## y en cada noche cada lugar tiene los señuelos que la noche pide.
+## La cueva de los brujos (decisión de Benja en F3): cada lugar de la cueva es de exactamente 2 criaturas, como los demás
+## lugares (F2), y en una noche que pasa en la cueva cada criatura conocida tiene sus lugares de la cueva.
+static func _check_cave(errors: Array[String], catalog: ContentCatalog, entities: Array[EntityData]) -> void:
+	var owners := {}
+	for entity: EntityData in entities:
+		for place_key: String in entity.cave_place_keys:
+			owners[place_key] = int(owners.get(place_key, 0)) + 1
+	for place_key: String in owners:
+		var count: int = owners[place_key]
+		if count != 2:
+			errors.append("Lugar de la cueva '%s': es de %d %s y debe ser de 2"
+					% [place_key, count, "criatura" if count == 1 else "criaturas"])
+	for difficulty: DifficultyData in catalog.difficulties:
+		for night: NightData in difficulty.nights:
+			if night == null or not night.in_cave:
+				continue
+			for entity: EntityData in catalog.known_entities(night.number, difficulty):
+				if entity != null and entity.cave_place_keys.is_empty():
+					errors.append("Dificultad '%s', noche %d: pasa en la cueva y '%s' no tiene lugares de la cueva"
+							% [difficulty.id, night.number, entity.id])
+
+
+## Los señuelos tienen ids únicos y distintos de los de las características, sus lugares existen (también los de la
+## cueva), y en cada noche cada lugar tiene los señuelos que la noche pide (en la cueva, sus lugares).
 static func _check_decoys(errors: Array[String], catalog: ContentCatalog, entities: Array[EntityData]) -> void:
 	if catalog.decoys.has(null):
 		errors.append("Catálogo: hay un espacio vacío en 'decoys'")
@@ -572,7 +612,7 @@ static func _check_decoys(errors: Array[String], catalog: ContentCatalog, entiti
 		for trait_data: TraitData in entity.traits:
 			if trait_data != null:
 				trait_ids[trait_data.id] = true
-		for place_key: String in entity.place_keys:
+		for place_key: String in entity.place_keys + entity.cave_place_keys:
 			places[place_key] = true
 	for decoy: DecoyData in catalog.decoys:
 		if trait_ids.has(decoy.id):
@@ -581,12 +621,16 @@ static func _check_decoys(errors: Array[String], catalog: ContentCatalog, entiti
 			if not places.has(place_key):
 				errors.append("Señuelo '%s': el lugar '%s' no es de ninguna entidad" % [decoy.id, place_key])
 	for difficulty: DifficultyData in catalog.difficulties:
-		var known_places := {}  # lugares de las entidades conocidas hasta la noche que se revisa
+		var known_entities: Array[EntityData] = []  # las entidades conocidas hasta la noche que se revisa
 		for night: NightData in difficulty.nights:
 			for entity: EntityData in night.new_entities:
 				if entity != null:
-					for place_key: String in entity.place_keys:
-						known_places[place_key] = true
+					known_entities.append(entity)
+			# Los lugares de las entidades conocidas en esta noche (en la cueva, los de la cueva).
+			var known_places := {}
+			for entity: EntityData in known_entities:
+				for place_key: String in entity.places_for(night):
+					known_places[place_key] = true
 			for place_key: String in known_places:
 				var count := catalog.decoys_for_place(place_key).size()
 				if count < night.decoys_per_request:

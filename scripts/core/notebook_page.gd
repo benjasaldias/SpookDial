@@ -3,12 +3,13 @@ extends RefCounted
 ## características con su nombre, las reglas en una tabla y las 4 acciones numeradas (pedido de Benja, 11 de
 ## noviembre). La tabla tiene una fila por regla, en orden, con su condición y una marca por acción: ✓ la correcta,
 ## una calavera la de mayor riesgo y ✗ las otras. Las marcas son íconos, porque la fuente no tiene esos símbolos.
+## La acción letal del Imbunche (decisión de Benja en F3) lleva su propia marca, una lápida roja, y su leyenda.
 ## Con los colores del chat (pregunta de S21h a Benja): las condiciones en lápiz pasta azul, como las observaciones, que
 ## deciden la fila, y los nombres de las características con destacador amarillo, como en el chat: dicen qué página es.
 ## `translate` recibe una clave y devuelve su texto, como TranslationServer.translate.
 
 ## Cómo marca la tabla cada acción de una regla.
-enum Mark { CORRECT, RISKY, WRONG }
+enum Mark { CORRECT, RISKY, WRONG, LETHAL }
 
 ## Títulos y textos de la página (notebook.csv).
 const TRAITS_KEY := "NOTEBOOK_TRAITS"
@@ -18,11 +19,14 @@ const ACTIONS_KEY := "NOTEBOOK_ACTIONS"
 const CONDITION_KEY := "NOTEBOOK_CONDITION"
 ## Bajo la tabla: qué significa la calavera.
 const RISK_LEGEND_KEY := "NOTEBOOK_RISK_LEGEND"
+## Bajo la tabla, si alguna fila tiene una acción letal: qué significa la lápida.
+const LETHAL_LEGEND_KEY := "NOTEBOOK_LETHAL_LEGEND"
 ## Los íconos de las marcas (art/ui/, pixel art de Claude que genera tools/make_ui_art.py).
 const MARK_TEXTURES := {
 	Mark.CORRECT: "res://art/ui/mark_check.png",
 	Mark.RISKY: "res://art/ui/mark_risk.png",
 	Mark.WRONG: "res://art/ui/mark_cross.png",
+	Mark.LETHAL: "res://art/ui/mark_lethal.png",
 }
 ## El lado de los íconos en el arte, en píxeles.
 const MARK_PIXELS := 9
@@ -45,6 +49,8 @@ static func bbcode(entity: EntityData, translate: Callable, icon_size := MARK_PI
 	lines.append(_heading(translate, RULES_KEY))
 	lines.append(_table(entity, translate, icon_size))
 	lines.append("%s %s" % [_icon(Mark.RISKY, icon_size), _escape(_text(translate, RISK_LEGEND_KEY))])
+	if entity.rules.any(func(rule: RuleData) -> bool: return not rule.lethal_action_id.is_empty()):
+		lines.append("%s %s" % [_icon(Mark.LETHAL, icon_size), _escape(_text(translate, LETHAL_LEGEND_KEY))])
 	lines.append(_heading(translate, ACTIONS_KEY))
 	for index in entity.actions.size():
 		lines.append("%d. %s" % [index + 1, _escape(_text(translate, entity.actions[index].label_key))])
@@ -59,6 +65,8 @@ static func marks(entity: EntityData, rule: RuleData) -> Array[Mark]:
 			result.append(Mark.CORRECT)
 		elif action.id == rule.risky_action_id:
 			result.append(Mark.RISKY)
+		elif not rule.lethal_action_id.is_empty() and action.id == rule.lethal_action_id:
+			result.append(Mark.LETHAL)
 		else:
 			result.append(Mark.WRONG)
 	return result

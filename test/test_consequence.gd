@@ -2,6 +2,7 @@ extends "res://test/test_case.gd"
 
 const Consequence := preload("res://scripts/core/consequence.gd")
 const RuleEvaluator := preload("res://scripts/core/rule_evaluator.gd")
+const FriendState := preload("res://scripts/core/friend_state.gd")
 
 
 ## Equilibrio por defecto, pero con la probabilidad de herir fija: 1 (siempre) o 0 (nunca).
@@ -84,4 +85,24 @@ func test_en_el_tutorial_no_hay_consecuencias() -> bool:
 			check_eq(consequence.damage, 0, "sin daño")
 			check_eq(consequence.trust_change, 0.0, "Trust igual")
 			check(not consequence.risky, "sin video extra")
+	return true
+
+
+## La acción letal (decisión de Benja en F3): le quita toda la vida al amigo, baja Trust como una incorrecta y nunca da
+## un video. En el tutorial no hay consecuencias.
+func test_la_accion_letal_mata() -> bool:
+	var lethal := _roll(RuleEvaluator.Outcome.LETHAL, true, 0.0)
+	check(lethal.lethal, "es letal")
+	check(lethal.damage >= Consequence.LETHAL_DAMAGE and lethal.is_hurt(), "le quita toda la vida, aunque no haya suerte")
+	check_eq(lethal.trust_change, BalanceData.new().wrong_trust, "Trust baja como una incorrecta")
+	check(not lethal.risky, "no da video")
+	var alone := _roll(RuleEvaluator.Outcome.LETHAL, false, 0.0)
+	check_eq(alone.trust_change, BalanceData.new().wrong_trust + BalanceData.new().no_answer_trust,
+			"si nadie respondió, Trust baja además")
+	var friend := FriendState.new(3)
+	friend.hurt(lethal.damage, 5.0)
+	check(not friend.is_alive(), "el amigo muere")
+	var tutorial := Consequence.new(RuleEvaluator.Outcome.LETHAL, true, _balance(1.0), RandomNumberGenerator.new(),
+			false, true)
+	check(not tutorial.lethal and tutorial.damage == 0, "en el tutorial, nada")
 	return true

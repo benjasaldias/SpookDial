@@ -30,11 +30,13 @@ const REACTION_KEYS := {
 	RuleEvaluator.Outcome.CORRECT: "REACTION_CORRECT",
 	RuleEvaluator.Outcome.RISKY: "REACTION_RISKY",
 	RuleEvaluator.Outcome.WRONG: "REACTION_WRONG",
+	RuleEvaluator.Outcome.LETHAL: "REACTION_LETHAL",
 }
-## Lo que cuenta si quedó herido. La acción correcta nunca hiere (messages.csv).
+## Lo que cuenta si quedó herido. La acción correcta nunca hiere, y la letal mata: es su último mensaje (messages.csv).
 const HURT_REACTION_KEYS := {
 	RuleEvaluator.Outcome.RISKY: "REACTION_RISKY_HURT",
 	RuleEvaluator.Outcome.WRONG: "REACTION_WRONG_HURT",
+	RuleEvaluator.Outcome.LETHAL: "REACTION_LETHAL",
 }
 ## El aviso del juego cuando un amigo queda herido (ui.csv). Lleva {friend}, {health} y {max}.
 const DAMAGE_KEY := "CHAT_DAMAGE"

@@ -1,0 +1,429 @@
+[gd_resource type="Resource" script_class="StoryData" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/story_data.gd" id="story_script"]
+[ext_resource type="Script" path="res://scripts/data/story_beat_data.gd" id="beat_script"]
+[ext_resource type="Script" path="res://scripts/data/story_step_data.gd" id="step_script"]
+[ext_resource type="Script" path="res://scripts/data/story_decision_data.gd" id="decision_script"]
+[ext_resource type="Script" path="res://scripts/data/story_option_data.gd" id="option_script"]
+[ext_resource type="Script" path="res://scripts/data/friend_data.gd" id="friend_script"]
+[ext_resource type="Resource" path="res://data/friends/leon.tres" id="leon"]
+[ext_resource type="Resource" path="res://data/friends/gonzalo.tres" id="gonzalo"]
+[ext_resource type="Resource" path="res://data/friends/agustin.tres" id="agustin"]
+
+[sub_resource type="Resource" id="Resource_1"]
+script = ExtResource("step_script")
+speaker = ExtResource("leon")
+text_key = "STORY_N5_INTRO_1"
+
+[sub_resource type="Resource" id="Resource_2"]
+script = ExtResource("step_script")
+speaker = ExtResource("leon")
+text_key = "STORY_N5_INTRO_2"
+
+[sub_resource type="Resource" id="Resource_3"]
+script = ExtResource("step_script")
+speaker = ExtResource("gonzalo")
+text_key = "STORY_N5_INTRO_3"
+
+[sub_resource type="Resource" id="Resource_4"]
+script = ExtResource("step_script")
+speaker = ExtResource("agustin")
+text_key = "STORY_N5_INTRO_4"
+
+[sub_resource type="Resource" id="Resource_5"]
+script = ExtResource("step_script")
+speaker = ExtResource("leon")
+text_key = "STORY_N5_INTRO_5"
+
+[sub_resource type="Resource" id="Resource_6"]
+script = ExtResource("step_script")
+speaker = ExtResource("agustin")
+text_key = "STORY_N5_INTRO_SMOKE"
+
+[sub_resource type="Resource" id="Resource_7"]
+script = ExtResource("step_script")
+speaker = ExtResource("gonzalo")
+text_key = "STORY_N5_INTRO_ENTER"
+
+[sub_resource type="Resource" id="Resource_8"]
+script = ExtResource("step_script")
+speaker = ExtResource("gonzalo")
+text_key = "STORY_N5_ENTRY_1"
+
+[sub_resource type="Resource" id="Resource_9"]
+script = ExtResource("step_script")
+speaker = ExtResource("agustin")
+text_key = "STORY_N5_ENTRY_2"
+
+[sub_resource type="Resource" id="Resource_10"]
+script = ExtResource("step_script")
+speaker = ExtResource("leon")
+text_key = "STORY_N5_ENTRY_3"
+
+[sub_resource type="Resource" id="Resource_11"]
+script = ExtResource("step_script")
+speaker = ExtResource("gonzalo")
+text_key = "STORY_N5_ENTRY_4"
+
+[sub_resource type="Resource" id="Resource_12"]
+script = ExtResource("step_script")
+speaker = ExtResource("agustin")
+text_key = "STORY_N5_ENTRY_5"
+
+[sub_resource type="Resource" id="Resource_13"]
+script = ExtResource("step_script")
+speaker = ExtResource("gonzalo")
+text_key = "STORY_N5_IMBUNCHE_1"
+
+[sub_resource type="Resource" id="Resource_14"]
+script = ExtResource("step_script")
+speaker = ExtResource("agustin")
+text_key = "STORY_N5_IMBUNCHE_2"
+
+[sub_resource type="Resource" id="Resource_15"]
+script = ExtResource("step_script")
+speaker = ExtResource("leon")
+text_key = "STORY_N5_IMBUNCHE_3"
+
+[sub_resource type="Resource" id="Resource_16"]
+script = ExtResource("step_script")
+speaker = ExtResource("gonzalo")
+text_key = "STORY_N5_IMBUNCHE_4"
+
+[sub_resource type="Resource" id="Resource_17"]
+script = ExtResource("step_script")
+speaker = ExtResource("gonzalo")
+text_key = "STORY_N5_IMBUNCHE_5"
+
+[sub_resource type="Resource" id="Resource_18"]
+script = ExtResource("step_script")
+speaker = ExtResource("agustin")
+text_key = "STORY_N5_SPLIT_1"
+
+[sub_resource type="Resource" id="Resource_19"]
+script = ExtResource("beat_script")
+steps = Array[ExtResource("step_script")]([SubResource("Resource_1"), SubResource("Resource_2"), SubResource("Resource_3"), SubResource("Resource_4"), SubResource("Resource_5"), SubResource("Resource_6"), SubResource("Resource_7"), SubResource("Resource_8"), SubResource("Resource_9"), SubResource("Resource_10"), SubResource("Resource_11"), SubResource("Resource_12"), SubResource("Resource_13"), SubResource("Resource_14"), SubResource("Resource_15"), SubResource("Resource_16"), SubResource("Resource_17"), SubResource("Resource_18")])
+
+[sub_resource type="Resource" id="Resource_20"]
+script = ExtResource("step_script")
+speaker = ExtResource("gonzalo")
+text_key = "STORY_N5_CHANT_1"
+
+[sub_resource type="Resource" id="Resource_21"]
+script = ExtResource("step_script")
+speaker = ExtResource("agustin")
+text_key = "STORY_N5_CHANT_2"
+
+[sub_resource type="Resource" id="Resource_22"]
+script = ExtResource("step_script")
+speaker = ExtResource("leon")
+text_key = "STORY_N5_CHANT_3"
+
+[sub_resource type="Resource" id="Resource_23"]
+script = ExtResource("step_script")
+speaker = ExtResource("gonzalo")
+text_key = "STORY_N5_CHANT_4"
+
+[sub_resource type="Resource" id="Resource_24"]
+script = ExtResource("step_script")
+speaker = ExtResource("agustin")
+text_key = "STORY_N5_CHANT_5"
+
+[sub_resource type="Resource" id="Resource_25"]
+script = ExtResource("step_script")
+kind = 4
+seconds = 3.0
+
+[sub_resource type="Resource" id="Resource_26"]
+script = ExtResource("step_script")
+kind = 1
+
+[sub_resource type="Resource" id="Resource_27"]
+script = ExtResource("step_script")
+speaker = ExtResource("gonzalo")
+text_key = "STORY_N5_WAKE_GONZALO_1"
+
+[sub_resource type="Resource" id="Resource_28"]
+script = ExtResource("step_script")
+speaker = ExtResource("gonzalo")
+text_key = "STORY_N5_WAKE_GONZALO_2"
+
+[sub_resource type="Resource" id="Resource_29"]
+script = ExtResource("step_script")
+speaker = ExtResource("agustin")
+text_key = "STORY_N5_WAKE_AGUSTIN"
+
+[sub_resource type="Resource" id="Resource_30"]
+script = ExtResource("step_script")
+speaker = ExtResource("leon")
+text_key = "STORY_N5_WAKE_LEON"
+
+[sub_resource type="Resource" id="Resource_31"]
+script = ExtResource("step_script")
+speaker = ExtResource("gonzalo")
+text_key = "STORY_N5_WAKE_MAP"
+
+[sub_resource type="Resource" id="Resource_32"]
+script = ExtResource("option_script")
+label_key = "STORY_N5_RELAY_AGUSTIN"
+good = true
+reply_keys = Array[String](["STORY_N5_RELAY_AGUSTIN_REPLY"])
+
+[sub_resource type="Resource" id="Resource_33"]
+script = ExtResource("decision_script")
+friend = ExtResource("agustin")
+options = Array[ExtResource("option_script")]([SubResource("Resource_32")])
+no_answer = SubResource("Resource_32")
+single = true
+seconds = 5.0
+
+[sub_resource type="Resource" id="Resource_34"]
+script = ExtResource("step_script")
+kind = 3
+decision = SubResource("Resource_33")
+
+[sub_resource type="Resource" id="Resource_35"]
+script = ExtResource("option_script")
+label_key = "STORY_N5_RELAY_LEON"
+good = true
+reply_keys = Array[String](["STORY_N5_RELAY_LEON_REPLY"])
+
+[sub_resource type="Resource" id="Resource_36"]
+script = ExtResource("decision_script")
+friend = ExtResource("leon")
+options = Array[ExtResource("option_script")]([SubResource("Resource_35")])
+no_answer = SubResource("Resource_35")
+single = true
+seconds = 5.0
+
+[sub_resource type="Resource" id="Resource_37"]
+script = ExtResource("step_script")
+kind = 3
+decision = SubResource("Resource_36")
+
+[sub_resource type="Resource" id="Resource_38"]
+script = ExtResource("step_script")
+speaker = ExtResource("gonzalo")
+text_key = "STORY_N5_TUNNEL_GONZALO"
+
+[sub_resource type="Resource" id="Resource_39"]
+script = ExtResource("step_script")
+speaker = ExtResource("agustin")
+text_key = "STORY_N5_TUNNEL_AGUSTIN"
+
+[sub_resource type="Resource" id="Resource_40"]
+script = ExtResource("step_script")
+speaker = ExtResource("leon")
+text_key = "STORY_N5_TUNNEL_LEON"
+
+[sub_resource type="Resource" id="Resource_41"]
+script = ExtResource("beat_script")
+moment = 1
+steps = Array[ExtResource("step_script")]([SubResource("Resource_20"), SubResource("Resource_21"), SubResource("Resource_22"), SubResource("Resource_23"), SubResource("Resource_24"), SubResource("Resource_25"), SubResource("Resource_26"), SubResource("Resource_27"), SubResource("Resource_28"), SubResource("Resource_29"), SubResource("Resource_30"), SubResource("Resource_31"), SubResource("Resource_34"), SubResource("Resource_37"), SubResource("Resource_38"), SubResource("Resource_39"), SubResource("Resource_40")])
+
+[sub_resource type="Resource" id="Resource_42"]
+script = ExtResource("step_script")
+speaker = ExtResource("agustin")
+text_key = "STORY_N5_CALM_AGUSTIN"
+
+[sub_resource type="Resource" id="Resource_43"]
+script = ExtResource("step_script")
+speaker = ExtResource("gonzalo")
+text_key = "STORY_N5_TRUTH_ASK"
+
+[sub_resource type="Resource" id="Resource_44"]
+script = ExtResource("option_script")
+label_key = "STORY_N5_TRUTH_NO"
+good = true
+reply_keys = Array[String](["STORY_N5_TRUTH_NO_REPLY"])
+
+[sub_resource type="Resource" id="Resource_45"]
+script = ExtResource("decision_script")
+friend = ExtResource("gonzalo")
+options = Array[ExtResource("option_script")]([SubResource("Resource_44")])
+no_answer = SubResource("Resource_44")
+single = true
+seconds = 5.0
+
+[sub_resource type="Resource" id="Resource_46"]
+script = ExtResource("step_script")
+kind = 3
+decision = SubResource("Resource_45")
+
+[sub_resource type="Resource" id="Resource_47"]
+script = ExtResource("beat_script")
+moment = 2
+steps = Array[ExtResource("step_script")]([SubResource("Resource_42"), SubResource("Resource_43"), SubResource("Resource_46")])
+
+[sub_resource type="Resource" id="Resource_48"]
+script = ExtResource("step_script")
+speaker = ExtResource("leon")
+text_key = "STORY_N5_BUILDUP_LEON"
+
+[sub_resource type="Resource" id="Resource_49"]
+script = ExtResource("step_script")
+speaker = ExtResource("gonzalo")
+text_key = "STORY_N5_BUILDUP_GONZALO"
+
+[sub_resource type="Resource" id="Resource_50"]
+script = ExtResource("step_script")
+speaker = ExtResource("agustin")
+text_key = "STORY_N5_BUILDUP_AGUSTIN"
+
+[sub_resource type="Resource" id="Resource_51"]
+script = ExtResource("beat_script")
+moment = 3
+steps = Array[ExtResource("step_script")]([SubResource("Resource_48"), SubResource("Resource_49"), SubResource("Resource_50")])
+
+[sub_resource type="Resource" id="Resource_52"]
+script = ExtResource("step_script")
+kind = 2
+
+[sub_resource type="Resource" id="Resource_53"]
+script = ExtResource("step_script")
+speaker = ExtResource("gonzalo")
+text_key = "STORY_N5_HALL_1"
+
+[sub_resource type="Resource" id="Resource_54"]
+script = ExtResource("step_script")
+speaker = ExtResource("gonzalo")
+text_key = "STORY_N5_HALL_2"
+
+[sub_resource type="Resource" id="Resource_55"]
+script = ExtResource("step_script")
+speaker = ExtResource("leon")
+text_key = "STORY_N5_HALL_3"
+
+[sub_resource type="Resource" id="Resource_56"]
+script = ExtResource("step_script")
+speaker = ExtResource("agustin")
+text_key = "STORY_N5_HALL_4"
+
+[sub_resource type="Resource" id="Resource_57"]
+script = ExtResource("option_script")
+label_key = "STORY_N5_STAY_SALT"
+said_key = "STORY_N5_STAY_SALT_SAID"
+reply_keys = Array[String](["STORY_N5_STAY_SALT_REPLY"])
+trust_change = -10.0
+
+[sub_resource type="Resource" id="Resource_58"]
+script = ExtResource("option_script")
+label_key = "STORY_N5_STAY_FIRE"
+said_key = "STORY_N5_STAY_FIRE_SAID"
+good = true
+reply_keys = Array[String](["STORY_N5_STAY_FIRE_REPLY"])
+sets_flag = &"leon_burned"
+
+[sub_resource type="Resource" id="Resource_59"]
+script = ExtResource("option_script")
+label_key = "STORY_N5_STAY_CROSS"
+said_key = "STORY_N5_STAY_CROSS_SAID"
+reply_keys = Array[String](["STORY_N5_STAY_CROSS_REPLY"])
+trust_change = -10.0
+
+[sub_resource type="Resource" id="Resource_60"]
+script = ExtResource("option_script")
+label_key = "STORY_N5_STAY_WATER"
+said_key = "STORY_N5_STAY_WATER_SAID"
+reply_keys = Array[String](["STORY_N5_STAY_WATER_REPLY"])
+trust_change = -20.0
+damage = 1
+damage_candidates = Array[ExtResource("friend_script")]([ExtResource("gonzalo"), ExtResource("agustin")])
+
+[sub_resource type="Resource" id="Resource_61"]
+script = ExtResource("option_script")
+reply_keys = Array[String](["STORY_N5_STAY_NO_ANSWER"])
+trust_change = -10.0
+
+[sub_resource type="Resource" id="Resource_62"]
+script = ExtResource("decision_script")
+friend = ExtResource("gonzalo")
+message_key = "STORY_N5_STAY_ASK"
+options = Array[ExtResource("option_script")]([SubResource("Resource_57"), SubResource("Resource_58"), SubResource("Resource_59"), SubResource("Resource_60")])
+no_answer = SubResource("Resource_61")
+
+[sub_resource type="Resource" id="Resource_63"]
+script = ExtResource("step_script")
+kind = 3
+decision = SubResource("Resource_62")
+
+[sub_resource type="Resource" id="Resource_64"]
+script = ExtResource("step_script")
+speaker = ExtResource("leon")
+text_key = "STORY_N5_STAY_LEON_FIRE"
+requires_flag = &"leon_burned"
+
+[sub_resource type="Resource" id="Resource_65"]
+script = ExtResource("step_script")
+speaker = ExtResource("leon")
+text_key = "STORY_N5_STAY_LEON"
+unless_flag = &"leon_burned"
+
+[sub_resource type="Resource" id="Resource_66"]
+script = ExtResource("beat_script")
+moment = 4
+steps = Array[ExtResource("step_script")]([SubResource("Resource_52"), SubResource("Resource_53"), SubResource("Resource_54"), SubResource("Resource_55"), SubResource("Resource_56"), SubResource("Resource_63"), SubResource("Resource_64"), SubResource("Resource_65")])
+
+[sub_resource type="Resource" id="Resource_67"]
+script = ExtResource("step_script")
+speaker = ExtResource("gonzalo")
+text_key = "STORY_N5_FINALE_1"
+
+[sub_resource type="Resource" id="Resource_68"]
+script = ExtResource("step_script")
+speaker = ExtResource("agustin")
+text_key = "STORY_N5_FINALE_2"
+
+[sub_resource type="Resource" id="Resource_69"]
+script = ExtResource("step_script")
+speaker = ExtResource("leon")
+text_key = "STORY_N5_FINALE_3"
+
+[sub_resource type="Resource" id="Resource_70"]
+script = ExtResource("beat_script")
+moment = 5
+steps = Array[ExtResource("step_script")]([SubResource("Resource_67"), SubResource("Resource_68"), SubResource("Resource_69")])
+
+[sub_resource type="Resource" id="Resource_71"]
+script = ExtResource("step_script")
+speaker = ExtResource("gonzalo")
+text_key = "STORY_N5_OUTRO_1"
+
+[sub_resource type="Resource" id="Resource_72"]
+script = ExtResource("step_script")
+speaker = ExtResource("leon")
+text_key = "STORY_N5_OUTRO_2"
+
+[sub_resource type="Resource" id="Resource_73"]
+script = ExtResource("step_script")
+speaker = ExtResource("gonzalo")
+text_key = "STORY_N5_OUTRO_OK"
+
+[sub_resource type="Resource" id="Resource_74"]
+script = ExtResource("step_script")
+speaker = ExtResource("agustin")
+text_key = "STORY_N5_OUTRO_3"
+
+[sub_resource type="Resource" id="Resource_75"]
+script = ExtResource("step_script")
+speaker = ExtResource("gonzalo")
+text_key = "STORY_N5_OUTRO_4"
+
+[sub_resource type="Resource" id="Resource_76"]
+script = ExtResource("step_script")
+kind = 1
+
+[sub_resource type="Resource" id="Resource_77"]
+script = ExtResource("step_script")
+speaker = ExtResource("leon")
+text_key = "STORY_N5_LAST"
+opens_chat = true
+
+[sub_resource type="Resource" id="Resource_78"]
+script = ExtResource("beat_script")
+moment = 6
+steps = Array[ExtResource("step_script")]([SubResource("Resource_71"), SubResource("Resource_72"), SubResource("Resource_73"), SubResource("Resource_74"), SubResource("Resource_75"), SubResource("Resource_76"), SubResource("Resource_77")])
+
+[resource]
+script = ExtResource("story_script")
+beats = Array[ExtResource("beat_script")]([SubResource("Resource_19"), SubResource("Resource_41"), SubResource("Resource_47"), SubResource("Resource_51"), SubResource("Resource_66"), SubResource("Resource_70"), SubResource("Resource_78")])

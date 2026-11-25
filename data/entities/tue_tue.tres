@@ -117,6 +117,7 @@ id = &"tue_tue"
 name_key = "ENTITY_TUE_TUE_NAME"
 lore_key = "ENTITY_TUE_TUE_LORE"
 place_keys = Array[String](["PLACE_YARD", "PLACE_WOODSHED", "PLACE_FOREST", "PLACE_HENHOUSE"])
+cave_place_keys = Array[String](["PLACE_CAVE_HALL"])
 traits = Array[ExtResource("2_trait")]([SubResource("Trait_bird_with_face"), SubResource("Trait_two_note_cry"), SubResource("Trait_ointment_smell")])
 actions = Array[ExtResource("3_action")]([SubResource("Action_cross_scissors"), SubResource("Action_stay_silent"), SubResource("Action_offer_salt"), SubResource("Action_mimic_cry")])
 observations = Array[ExtResource("4_observation")]([SubResource("Observation_circling"), SubResource("Observation_cries")])

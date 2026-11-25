@@ -146,6 +146,8 @@ var _call_shown := false
 var _call_news := false
 ## Segundos sin nada que jugar: la llamada espera call_delay para que Matías lea cómo le fue a su amigo.
 var _idle_seconds := 0.0
+## Lo que le queda a la interferencia breve de la historia (noche 4).
+var _jam_left := 0.0
 
 
 func _ready() -> void:
@@ -226,7 +228,8 @@ func impatient_count() -> int:
 ## Los pedidos de ayuda abiertos: consultas, accidentes y decisiones de la historia. Con ellos se mide la espera de la
 ## nota (Plan 9.9).
 func waiting_count() -> int:
-	return active_count() + incidents.size() - incidents.count(null)
+	return active_count() + incidents.filter(func(incident: FriendIncident) -> bool:
+		return incident != null and not incident.is_single()).size()
 
 
 ## La noche se completó (Plan 9.9): la ola final llegó entera, no queda nada abierto (consultas, accidentes ni
@@ -248,6 +251,7 @@ func advance(delta: float) -> void:
 		for friend_index: int in wounded:
 			_add_wounded_notice(friend_index)
 	_elapsed += delta
+	_jam_left = maxf(_jam_left - delta, 0.0)
 	for index in requests.size():
 		var request := requests[index]
 		if request == null:
@@ -465,7 +469,10 @@ func _advance_incidents(delta: float) -> void:
 			continue
 		incident.advance(delta)
 		if incident.is_out_of_time():
-			if incident.decision != null:
+			if incident.decision != null and incident.decision.single:
+				# El mensaje único: si no lo presionó a tiempo, Matías lo envía igual (decisión de Benja, 25-nov).
+				_resolve_decision(index, incident.decision.options[0], true)
+			elif incident.decision != null:
 				_resolve_decision(index, incident.decision.no_answer, false)
 			else:
 				_incident_hurts(index, MessageBuilder.INCIDENT_NO_ANSWER_KEY)
@@ -666,6 +673,12 @@ func _forced_entities() -> Array[EntityData]:
 	return missing
 
 
+## La interferencia breve de la historia está en curso (noche 4; decisión de Benja en F3): las 3 entradas del PC titilan y
+## el chat se llena de estática. No cambia la señal, Trust ni la espera de la nota.
+func story_jammed() -> bool:
+	return _jam_left > 0.0
+
+
 ## Avanza la historia y cumple lo que pide. Un amigo puede decidir si está libre, despierto y con señal.
 func _advance_story(delta: float) -> void:
 	if story == null:
@@ -676,20 +689,29 @@ func _advance_story(delta: float) -> void:
 		_do_story(item)
 
 
-## Una línea en el chat de un amigo o en la llamada (con la estática de quien habla), o una decisión, que llega como un
-## accidente: la pregunta en el chat del amigo y sus opciones en las respuestas.
+## Una línea en el chat de un amigo o en la llamada (con la estática de quien habla), una decisión, que llega como un
+## accidente (la pregunta en el chat del amigo y sus opciones en las respuestas), o la interferencia breve (S21r).
 func _do_story(item: StoryRunner.Item) -> void:
 	match item.command:
 		StoryRunner.Command.LINE:
-			_add_friend_message(item.friend, MessageBuilder.line(ChatMessage.Sender.FRIEND, item.key, tr))
+			var message := MessageBuilder.line(ChatMessage.Sender.FRIEND, item.key, tr)
+			message.instant = item.instant
+			message.opens_chat = item.opens_chat
+			_add_friend_message(item.friend, message)
 		StoryRunner.Command.CALL_LINE:
 			var message := MessageBuilder.line(ChatMessage.Sender.FRIEND, item.key, tr)
+			message.instant = item.instant
 			ChatStatic.apply(message, state.friends[item.friend].signal_level, rng)
 			_call_news = true
 			call_message_added.emit(item.friend, message)
+		StoryRunner.Command.INTERFERENCE:
+			_jam_left = item.seconds
 		StoryRunner.Command.DECISION:
 			incidents[item.friend] = FriendIncident.for_decision(item.decision, item.friend,
-					catalog.balance.incident_seconds * timer_scale) as FriendIncident
+					item.decision.time(catalog.balance.incident_seconds * timer_scale)) as FriendIncident
+			# El mensaje único de Matías no pide ayuda: no tiene pregunta ni cuenta en la nota.
+			if item.decision.single:
+				return
 			state.asked += 1
 			# La pregunta pide ayuda, como un accidente (Plan 9.8).
 			var question := MessageBuilder.line(ChatMessage.Sender.FRIEND, item.key, tr)
@@ -703,7 +725,7 @@ func _do_story(item: StoryRunner.Item) -> void:
 func _resolve_decision(friend_index: int, option: StoryOptionData, answered: bool) -> void:
 	incidents[friend_index] = null
 	if answered:
-		message_added.emit(friend_index, MessageBuilder.line(ChatMessage.Sender.PLAYER, option.label_key, tr))
+		message_added.emit(friend_index, MessageBuilder.line(ChatMessage.Sender.PLAYER, option.said(), tr))
 	if story != null:
 		# Lo que contesta el amigo es el resultado de la decisión: se ve enseguida, sin la espera de call_delay.
 		_idle_seconds = balance.call_delay

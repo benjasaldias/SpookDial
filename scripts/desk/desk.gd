@@ -342,7 +342,8 @@ func _refresh_entries() -> void:
 			entry_state = ChatEntry.State.SELECTED
 		elif not friend.is_online():
 			entry_state = ChatEntry.State.DISCONNECTED
-		elif request != null or incident != null or offer != null or _requests.chat_script_reply(index) != null:
+		elif request != null or (incident != null and not incident.is_single()) or offer != null \
+				or _requests.chat_script_reply(index) != null:
 			entry_state = ChatEntry.State.WARNING
 		elif friend.is_stunned():
 			entry_state = ChatEntry.State.STUNNED
@@ -354,7 +355,8 @@ func _refresh_entries() -> void:
 		# La llamada sin leer marca las 3 entradas, pero solo mientras se puede ver.
 		entry.set_unread(_chat_panel.has_unread(index) or (call and _chat_panel.has_unread_call()))
 		entry.set_signal(friend.signal_level)
-		var warning := state.interference_warning(index)
+		# La interferencia breve de la historia (noche 4, S21r) hace titilar las 3 entradas, como el aviso de una interferencia.
+		var warning := state.interference_warning(index) or _requests.story_jammed()
 		entry.set_interference_warning(warning)
 		if warning and not _warned[index]:
 			_interference_sound.play()

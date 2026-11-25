@@ -2,7 +2,8 @@ extends RefCounted
 ## Aplica las reglas de una entidad a una situación. Lógica pura, sin nodos.
 ## Una situación es un Dictionary: id de observación → valor en esta solicitud.
 
-enum Outcome { CORRECT, RISKY, WRONG }
+## LETHAL: la acción letal de la regla, que mata al amigo (solo el Imbunche; decisión de Benja en F3).
+enum Outcome { CORRECT, RISKY, WRONG, LETHAL }
 
 
 ## La primera regla que se cumple, o null si ninguna (la entidad está mal armada).
@@ -22,6 +23,8 @@ static func outcome(entity: EntityData, situation: Dictionary, action: ActionDat
 		return Outcome.CORRECT
 	if action.id == rule.risky_action_id:
 		return Outcome.RISKY
+	if not rule.lethal_action_id.is_empty() and action.id == rule.lethal_action_id:
+		return Outcome.LETHAL
 	return Outcome.WRONG
 
 

@@ -5,12 +5,18 @@ extends RefCounted
 
 const RuleEvaluator := preload("res://scripts/core/rule_evaluator.gd")
 
+## Lo que quita la acción letal: toda la vida (FriendState.hurt nunca baja de 0). El amigo muere y se pierde la noche,
+## como con cualquier muerte (decisión de Benja en F3).
+const LETHAL_DAMAGE := 99
+
 ## Vida que pierde el amigo. Con más de 0 queda herido (y aturdido, si sobrevive).
 var damage := 0
 ## Cuánto cambia Trust (0 o negativo). Baja según el riesgo de lo elegido, no según la suerte (diseño §9).
 var trust_change := 0.0
 ## Fue la acción de mayor riesgo.
 var risky := false
+## Fue la acción letal: el amigo muere.
+var lethal := false
 
 
 ## Tira la consecuencia de `outcome` con las probabilidades de `balance`. `answered_by_player` es false
@@ -31,6 +37,10 @@ func _init(outcome: RuleEvaluator.Outcome, answered_by_player: bool, balance: Ba
 			trust_change = balance.wrong_trust
 			if rng.randf() < balance.wrong_hurt_chance:
 				damage = balance.wrong_damage
+		RuleEvaluator.Outcome.LETHAL:
+			lethal = true
+			trust_change = balance.wrong_trust
+			damage = LETHAL_DAMAGE
 	if offline:
 		trust_change = 0.0
 	elif not answered_by_player:

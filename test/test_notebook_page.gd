@@ -113,3 +113,30 @@ func test_las_caracteristicas_con_destacador() -> bool:
 		check(page.contains("[bgcolor=#%s]K_LABEL_%s[/bgcolor]" % [NotebookPage.HIGHLIGHT_COLOR, trait_id]),
 				"destacada: %s" % trait_id)
 	return true
+
+
+## La acción letal del Imbunche (decisión de Benja en F3): su propia marca, una lápida, en todas las filas que la tienen, y
+## una leyenda bajo la de la calavera. Una página sin acción letal no la muestra.
+func test_la_accion_letal_tiene_su_marca() -> bool:
+	var entity := Fixtures.make_entity()
+	# Una letal por fila, que no sea la correcta ni la calavera (en la fila 2, a4 es la calavera).
+	entity.rules[0].lethal_action_id = &"a4"
+	entity.rules[1].lethal_action_id = &"a1"
+	entity.rules[2].lethal_action_id = &"a4"
+	check_eq(NotebookPage.marks(entity, entity.rules[0]),
+			[NotebookPage.Mark.CORRECT, NotebookPage.Mark.RISKY, NotebookPage.Mark.WRONG, NotebookPage.Mark.LETHAL],
+			"regla 1: a4 es letal")
+	var page := NotebookPage.bbcode(entity, _translate, 12)
+	var lethal_icon := "[img=12x12]%s[/img]" % NotebookPage.MARK_TEXTURES[NotebookPage.Mark.LETHAL]
+	check_eq(page.count(lethal_icon), 3 + 1, "una lápida por fila, y la de su leyenda")
+	check(_plain(page).contains(NotebookPage.LETHAL_LEGEND_KEY), "la leyenda de la lápida")
+	check(ResourceLoader.exists(NotebookPage.MARK_TEXTURES[NotebookPage.Mark.LETHAL]), "existe la lápida")
+	var plain := NotebookPage.bbcode(Fixtures.make_entity(), _translate, 12)
+	check(not plain.contains(lethal_icon) and not plain.contains(NotebookPage.LETHAL_LEGEND_KEY),
+			"sin acción letal, ni marca ni leyenda")
+	var previous := TranslationServer.get_locale()
+	TranslationServer.set_locale("es")
+	check(String(TranslationServer.translate(NotebookPage.LETHAL_LEGEND_KEY)) != NotebookPage.LETHAL_LEGEND_KEY,
+			"existe su texto en notebook.csv")
+	TranslationServer.set_locale(previous)
+	return true

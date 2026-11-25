@@ -116,3 +116,18 @@ func test_variantes_de_las_caracteristicas() -> bool:
 	entity.traits[1].variant_keys.assign(["K_A", "K_B", "K_C", "K_D", "K_E"])
 	check_contains(ContentValidator.validate_entity(entity), "tiene 5 formas más de decirse")
 	return true
+
+
+## La acción letal, si la regla tiene una, existe y no es la correcta ni la calavera.
+func test_la_accion_letal_de_una_regla() -> bool:
+	var entity := Fixtures.make_entity()
+	entity.rules[0].lethal_action_id = &"a4"
+	check(ContentValidator.validate_entity(entity).is_empty(), "a4 letal en la regla 1 es válida")
+	entity.rules[0].lethal_action_id = &"a1"
+	entity.rules[1].lethal_action_id = &"a4"
+	entity.rules[2].lethal_action_id = &"a9"
+	var errors := ContentValidator.validate_entity(entity)
+	check_contains(errors, "regla 1: la acción letal no puede ser la correcta ni la de mayor riesgo")
+	check_contains(errors, "regla 2: la acción letal no puede ser la correcta ni la de mayor riesgo")
+	check_contains(errors, "regla 3: la acción letal 'a9' no existe")
+	return true

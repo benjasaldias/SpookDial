@@ -398,3 +398,44 @@ func test_un_momento_largo_empieza_antes() -> bool:
 	check_eq(sim.time_of("K_0"), 60.0 - 10 * LINE_SECONDS - 2.0, "42 s antes de la ola")
 	check_eq(sim.wave_times[0], 60.0, "y la ola no espera")
 	return true
+
+
+## La interferencia breve de la noche 4 (decisión de Benja en F3): un paso que dura sus segundos, sin líneas, y lo que
+## sigue espera. Las líneas que se dijeron durante la interferencia aparecen de golpe, juntas, y lo que sigue espera lo que
+## se tarda en leerlas (sin escribirse).
+func test_la_interferencia_y_las_lineas_de_golpe() -> bool:
+	var jam := Fixtures.make_step(StoryStepData.Kind.INTERFERENCE)
+	jam.seconds = 3.0
+	var steps: Array = [jam]
+	for key: String in ["K_A", "K_B", "K_C"]:
+		var line := _line(0, key)
+		line.instant = true
+		steps.append(line)
+	steps.append(_line(1, "K_D"))
+	var sim := _sim(_story(StoryBeatData.Moment.NIGHT_START, steps))
+	sim.run_until(30.0)
+	var first: StoryRunner.Item = sim.items[0][1]
+	check_eq([sim.items[0][0], first.command, first.seconds], [0.0, StoryRunner.Command.INTERFERENCE, 3.0],
+			"la interferencia, al empezar, con sus segundos")
+	var read := StoryRunner.read_seconds(LINE_TEXT)
+	check_eq(read, 2.5, "una línea de golpe se lee en 2 s y espera 0,5")
+	check_eq([sim.time_of("K_A"), sim.time_of("K_B"), sim.time_of("K_C")], [3.0, 3.0, 3.0],
+			"las 3 de golpe, cuando termina la interferencia")
+	check_eq(sim.time_of("K_D"), 3.0 + 3 * read, "la siguiente espera que se lean")
+	check_eq([sim.item_of("K_A").instant, sim.item_of("K_C").instant, sim.item_of("K_D").instant], [true, true, false],
+			"solo las de golpe")
+	var translate := func(_key: String) -> String: return LINE_TEXT
+	var beat: StoryBeatData = sim.runner.data.beats[0]
+	check_eq(StoryRunner.beat_seconds(beat, translate, 15.0), 3.0 + 3 * read + LINE_SECONDS,
+			"el momento dura la interferencia, la lectura de las de golpe y la última línea")
+	return true
+
+
+## El último mensaje de la noche 5 abre el chat de León (S21r): la línea lleva `opens_chat`.
+func test_una_linea_que_abre_su_chat() -> bool:
+	var line := _line(0, "K_LAST")
+	line.opens_chat = true
+	var sim := _sim(_story(StoryBeatData.Moment.NIGHT_START, [_line(1, "K_A"), line], false))
+	sim.run_until(10.0)
+	check_eq([sim.item_of("K_A").opens_chat, sim.item_of("K_LAST").opens_chat], [false, true], "solo la que lo pide")
+	return true

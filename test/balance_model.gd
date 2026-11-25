@@ -35,6 +35,8 @@ const SYNC_OVERHEAD := 2.0
 const SYNC_ROUND_STEPS := 24
 const QUESTIONS := 2
 const INCIDENT_ATTENTION := 4.0
+## El mensaje único de Matías: leerlo y presionar su botón.
+const SINGLE_ATTENTION := 1.0
 const HAND_ATTENTION := 4.0
 const VIDEO_ATTENTION := 10.0
 const CREATURE_REACTION := 3.0
@@ -190,7 +192,7 @@ static func simulate(night: NightData, balance: BalanceData, seed_value: int,
 	while time < MAX_NIGHT_SECONDS:
 		var active := open.filter(func(task: Dictionary) -> bool: return task["kind"] == "request").size()
 		# La ola termina cuando no queda nada de ella abierto: accidentes, decisiones y videos (F3; la Mano no cuenta).
-		var other := open.filter(func(task: Dictionary) -> bool: return task["kind"] in ["incident", "decision", "video"]).size()
+		var other := open.filter(func(task: Dictionary) -> bool: return task["kind"] in ["incident", "decision", "single", "video"]).size()
 		if story != null:
 			director.story_hold = story.holds()
 			var waiting := director.phase in [PacingDirector.Phase.SILENCE, PacingDirector.Phase.CALM] \
@@ -280,7 +282,10 @@ static func _advance_story(story: StoryRunner, open: Array[Dictionary], busy: Ar
 		if item.command != StoryRunner.Command.DECISION:
 			continue
 		busy[item.friend] = true
-		var task := _task("decision", time, time + BalanceData.new().incident_seconds, INCIDENT_ATTENTION, item.friend)
+		# El mensaje único de Matías: 1 s de atención y no cuenta como pedido de ayuda.
+		var kind := "single" if item.decision.single else "decision"
+		var attention := SINGLE_ATTENTION if item.decision.single else INCIDENT_ATTENTION
+		var task := _task(kind, time, time + item.decision.time(BalanceData.new().incident_seconds), attention, item.friend)
 		task["decision"] = item.decision
 		open.append(task)
 
@@ -290,7 +295,7 @@ static func _advance_story(story: StoryRunner, open: Array[Dictionary], busy: Ar
 static func _resolve_decisions(story: StoryRunner, result: Dictionary, closed_before: int, friends: Array[FriendData],
 		penalty: Array[float]) -> void:
 	for task: Dictionary in result["tasks"].slice(closed_before):
-		if task["kind"] != "decision":
+		if task["kind"] not in ["decision", "single"]:
 			continue
 		var decision: StoryDecisionData = task["decision"]
 		var option := decision.no_answer if task["work"] > 0.0 else worst_good_option(decision)

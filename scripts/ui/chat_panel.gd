@@ -29,6 +29,8 @@ extends Control
 ## Una línea que no es una emergencia y llega a una conversación que no se ve hace un "pop" suave (a lo más uno cada 2 s),
 ## y el panel dice qué conversaciones tienen mensajes sin leer, para el punto de las entradas del PC. Al ver una
 ## conversación con mensajes sin leer, una línea "── NUEVOS ──" marca dónde empezar.
+## Desde S21r (las noches 3 a 5, docs/37), la interferencia breve de la historia tapa la conversación con estática, y el
+## último mensaje de la noche 5 abre el chat de León cuando se corta la llamada.
 ## Se cierra con clic derecho; Esc y un clic fuera de los paneles los cierran desde el escritorio.
 
 ## Clic en el nombre de la entidad: el cuaderno abre su página.
@@ -114,6 +116,9 @@ const OFFLINE_KEY := "CHAT_OFFLINE"
 ## Sobre las opciones de un accidente (ui.csv).
 const INCIDENT_HINT_KEY := "CHAT_INCIDENT_HINT"
 const ChatVoice := preload("res://scripts/core/chat_voice.gd")
+## La estática de la interferencia breve de la historia (noche 4, S21r), sobre la conversación, y lo rápido que cambia.
+const STATIC_SHADER := preload("res://shaders/static_noise.gdshader")
+const STATIC_SPEED := 18.0
 ## La ayuda del botón que abre el mixer en el canal del amigo (ui.csv).
 const SYNC_KEY := "CHAT_SYNC"
 ## El botón de sincronizar muestra la señal del amigo elegido (docs/26 §2.3): 5 cuadros de 0 a 4 barritas, en 3 filas
@@ -209,6 +214,10 @@ var _last_notify := -INF
 ## "NUEVOS" (se crea la primera vez que hace falta).
 var _unread_from: Array[Node] = [null, null, null, null]
 var _unread_dividers: Array[Label] = [null, null, null, null]
+## La estática que tapa la conversación durante la interferencia breve de la historia (S21r).
+var _static_overlay: ColorRect
+## Un mensaje pidió abrir el chat de este amigo (el último de la noche 5): se abre cuando se corta la llamada. -1: ninguno.
+var _focus_friend := -1
 
 @onready var _panel: TextureRect = $Panel
 @onready var _layout: VBoxContainer = $Panel/Layout
@@ -337,6 +346,15 @@ func setup(manager: RequestManager, friends: Array[FriendData], memory: Notebook
 	_call_scroll.add_child(_call_list)
 	_call_scroll.get_v_scroll_bar().changed.connect(_scroll_to_bottom.bind(_call_scroll))
 	_conversation_area.add_child(_call_scroll)
+	_static_overlay = ColorRect.new()
+	_static_overlay.name = "StaticOverlay"
+	_static_overlay.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	_static_overlay.mouse_filter = Control.MOUSE_FILTER_STOP
+	var static_material := ShaderMaterial.new()
+	static_material.shader = STATIC_SHADER
+	_static_overlay.material = static_material
+	_static_overlay.visible = false
+	_conversation_area.add_child(_static_overlay)
 	for index in friends.size():
 		_add_call_sync(index)
 	manager.call_message_added.connect(_on_call_message_added)
@@ -432,6 +450,13 @@ func _update_status() -> void:
 	if _manager == null:
 		return
 	_update_call_mode()
+	_update_static()
+	if _focus_friend >= 0 and not _call_mode:
+		var friend_index := _focus_friend
+		_focus_friend = -1
+		if visible:
+			_select(friend_index)
+			return
 	if visible:
 		# Lo que se ve, se leyó: la línea "NUEVOS" queda antes de lo que no se había leído.
 		if _call_mode:
@@ -452,6 +477,14 @@ func _update_status() -> void:
 	_update_download()
 	_update_tutorial()
 	_update_vlog()
+
+
+## La interferencia breve de la historia (noche 4, S21r): la estática tapa la conversación mientras dura; con "Reducir
+## destellos", quieta.
+func _update_static() -> void:
+	_static_overlay.visible = _manager.story_jammed()
+	if _static_overlay.visible:
+		(_static_overlay.material as ShaderMaterial).set_shader_parameter(&"speed", 0.0 if reduce_flashes else STATIC_SPEED)
 
 
 ## Sin nada que jugar, el amigo está grabando el vlog (Plan 9.8): no hay preguntas ni respuestas, y la barra REC lo dice.
@@ -807,6 +840,8 @@ func _on_message_added(friend_index: int, message: ChatMessage) -> void:
 	if message.opens_help:
 		first = _help_divider(friend_index)
 		_lists[friend_index].add_child(first)
+	if message.opens_chat and visible:
+		_focus_friend = friend_index
 	_lists[friend_index].add_child(view)
 	if message.sender != ChatMessage.Sender.PLAYER and not (visible and not _call_mode and friend_index == selected_friend):
 		_unread[friend_index] = true

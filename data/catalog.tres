@@ -54,6 +54,7 @@ script = ExtResource("12_decoy")
 id = &"wet_grass"
 category = 3
 text_key = "DECOY_WET_GRASS"
+place_keys = Array[String](["PLACE_FOREST", "PLACE_YARD", "PLACE_WOODSHED", "PLACE_DIRT_ROAD", "PLACE_PASTURE", "PLACE_LAKE_SHORE", "PLACE_DOCK", "PLACE_BRIDGE", "PLACE_CLEARING", "PLACE_ABANDONED_HOUSE", "PLACE_HENHOUSE"])
 
 [sub_resource type="Resource" id="Decoy_trunk_moss"]
 script = ExtResource("12_decoy")
@@ -100,7 +101,7 @@ script = ExtResource("12_decoy")
 id = &"dripping_water"
 category = 1
 text_key = "DECOY_DRIPPING_WATER"
-place_keys = Array[String](["PLACE_CAVE", "PLACE_CLIFF", "PLACE_DOCK", "PLACE_BRIDGE", "PLACE_ABANDONED_HOUSE"])
+place_keys = Array[String](["PLACE_DOCK", "PLACE_BRIDGE", "PLACE_ABANDONED_HOUSE", "PLACE_CAVE", "PLACE_CAVE_TUNNEL", "PLACE_CAVE_LAGOON", "PLACE_CAVE_HALL"])
 
 [sub_resource type="Resource" id="Decoy_dog_prints"]
 script = ExtResource("12_decoy")
@@ -113,6 +114,26 @@ script = ExtResource("12_decoy")
 id = &"smoke_smell"
 category = 2
 text_key = "DECOY_SMOKE_SMELL"
+
+[sub_resource type="Resource" id="Decoy_echo"]
+script = ExtResource("12_decoy")
+id = &"echo"
+category = 1
+text_key = "DECOY_ECHO"
+place_keys = Array[String](["PLACE_CAVE", "PLACE_CAVE_TUNNEL", "PLACE_CAVE_LAGOON", "PLACE_CAVE_HALL"])
+
+[sub_resource type="Resource" id="Decoy_bats"]
+script = ExtResource("12_decoy")
+id = &"bats"
+text_key = "DECOY_BATS"
+place_keys = Array[String](["PLACE_CAVE", "PLACE_CAVE_TUNNEL", "PLACE_CAVE_LAGOON", "PLACE_CAVE_HALL"])
+
+[sub_resource type="Resource" id="Decoy_wet_walls"]
+script = ExtResource("12_decoy")
+id = &"wet_walls"
+category = 2
+text_key = "DECOY_WET_WALLS"
+place_keys = Array[String](["PLACE_CAVE", "PLACE_CAVE_TUNNEL", "PLACE_CAVE_LAGOON", "PLACE_CAVE_HALL"])
 
 [sub_resource type="Resource" id="Incident_cut"]
 script = ExtResource("16_incident")
@@ -217,7 +238,7 @@ picture = ExtResource("disturbing_4")
 script = ExtResource("1_catalog")
 friends = Array[ExtResource("2_friend")]([ExtResource("4_leon"), ExtResource("5_gonzalo"), ExtResource("6_agustin")])
 difficulties = Array[ExtResource("3_difficulty")]([ExtResource("7_normal"), ExtResource("8_hard"), ExtResource("9_extreme")])
-decoys = Array[ExtResource("12_decoy")]([SubResource("Decoy_cold_breath"), SubResource("Decoy_distant_dog"), SubResource("Decoy_flickering_light"), SubResource("Decoy_wet_grass"), SubResource("Decoy_trunk_moss"), SubResource("Decoy_creaking_branches"), SubResource("Decoy_hanging_laundry"), SubResource("Decoy_barbed_fence"), SubResource("Decoy_lapping_water"), SubResource("Decoy_creaking_door"), SubResource("Decoy_dripping_water"), SubResource("Decoy_dog_prints"), SubResource("Decoy_smoke_smell")])
+decoys = Array[ExtResource("12_decoy")]([SubResource("Decoy_cold_breath"), SubResource("Decoy_distant_dog"), SubResource("Decoy_flickering_light"), SubResource("Decoy_wet_grass"), SubResource("Decoy_trunk_moss"), SubResource("Decoy_creaking_branches"), SubResource("Decoy_hanging_laundry"), SubResource("Decoy_barbed_fence"), SubResource("Decoy_lapping_water"), SubResource("Decoy_creaking_door"), SubResource("Decoy_dripping_water"), SubResource("Decoy_dog_prints"), SubResource("Decoy_smoke_smell"), SubResource("Decoy_echo"), SubResource("Decoy_bats"), SubResource("Decoy_wet_walls")])
 tutorial = ExtResource("15_night_0")
 incidents = Array[ExtResource("16_incident")]([SubResource("Incident_cut"), SubResource("Incident_ankle"), SubResource("Incident_soaked"), SubResource("Incident_bump"), SubResource("Incident_thorn")])
 greeting_keys = Array[String](["FIRST_CALL_1", "FIRST_CALL_2", "FIRST_CALL_3", "FIRST_CALL_4", "FIRST_CALL_5", "FIRST_CALL_6"])

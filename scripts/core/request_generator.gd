@@ -39,7 +39,8 @@ static func generate_tutorial(catalog: ContentCatalog, night: NightData, data: T
 	return request
 
 
-## Arma la solicitud de `entity` para el amigo `friend_index`.
+## Arma la solicitud de `entity` para el amigo `friend_index`. El lugar es uno de los de la criatura en esa noche (en la
+## cueva, los de la cueva).
 static func build(catalog: ContentCatalog, night: NightData, friend_index: int, entity: EntityData,
 		rng: RandomNumberGenerator, trust := 100.0, together := false) -> FriendRequest:
 	var known := catalog.known_entities(night.number)
@@ -48,7 +49,8 @@ static func build(catalog: ContentCatalog, night: NightData, friend_index: int, 
 	request.entity = entity
 	if not catalog.greeting_keys.is_empty():
 		request.greeting_key = catalog.greeting_keys[rng.randi_range(0, catalog.greeting_keys.size() - 1)]
-	request.place_key = entity.place_keys[rng.randi_range(0, entity.place_keys.size() - 1)]
+	var places := entity.places_for(night)
+	request.place_key = places[rng.randi_range(0, places.size() - 1)]
 	for observation: ObservationData in entity.observations:
 		var values := observation.value_ids()
 		request.situation[observation.id] = values[rng.randi_range(0, values.size() - 1)]

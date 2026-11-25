@@ -4,6 +4,102 @@ La entrada más reciente va arriba, y sus listas de pendientes son la lista vige
 
 ---
 
+## Sesión 21s — 24 y 25 de noviembre de 2026 — Las decisiones que no son de sentido común, y el primer borrador oficial del guion
+
+Benja pidió revisar las preguntas de ayuda de la historia, que se respondían con sentido común. Claude propuso un set nuevo en el chat (sin tocar nada), Benja lo corrigió en 4 rondas y Claude escribió el guion en el documento compartido, donde Benja lo terminó de corregir. Con el primer borrador oficial listo (25-nov), Benja pidió pasarlo al juego. Contestó 3 preguntas: la noche 2 queda para S21m, el mensaje único se envía solo a los 5 s y se quitan los accidentes comunes. El ejecutable principal de Godot de Windows desapareció de su carpeta, y Benja autorizó usar el Godot 4.7.2 oficial para Linux. **910 pruebas OK** (907 de antes, 3 nuevas y las del guion reescritas) y 800 noches al azar sin fallas (400 de todas y 100 de cada una de las noches 1, 3, 4 y 5). Sin commits todavía: se le pregunta a Benja (regla 11).
+
+### Realizado
+
+- **El criterio de las decisiones** (Benja, 24-nov): la respuesta sale de lo que contó antes otro amigo en su chat, el mismo amigo o el lore de una noche anterior, y la de sentido común es el señuelo. Una pregunta forzada se quita: la de primeros auxilios de la noche 2 pasó a ser diálogo, y la de la cuerda de la noche 3, el enlesamiento de León (folclore chilote: los brujos desorientan en el camino), sin decisión. Quedó en el documento compartido ("Cómo funciona la historia") y en el diseño v2 (§15).
+- **El folclore del kalkutún**, investigado en el *Diccionario de la brujería en Chiloé* de Manuel Romo (Memoria Chilena) y en Wikipedia: el pelo arrancado de raíz (*laucar*), la lagartija con la aguja en los ojos, el nombre de pila para dormir a alguien, la lámpara de aceite humano, los *manda'o*, el *velichiche* y el *poetón*, el brujo que lleva volando a alguien una cuadra. Con eso se escribieron el sótano de la noche 4 y el canto de la noche 5; la llama en la mano es invención de Benja.
+- **El guion de las noches 1, 3, 4 y 5 en el juego**, tal como está en el documento compartido (versión 3881): `data/story/night_1.tres`, `night_3.tres`, `night_4.tres` y `night_5.tres`, y 228 textos `STORY_N*` en `messages.csv`. Los generó un script de una vez (en el scratchpad, sin entrar al proyecto) desde una especificación del guion.
+- **El botón corto que se amplía:** `StoryOptionData.said_key` (y `said()`), lo que Matías escribe al elegir la opción; el botón sigue siendo `label_key`. El validador revisa sus textos.
+- **El mensaje único de Matías:** `StoryDecisionData.single` y `seconds` (5 s). Llega como una decisión de una opción, sin pregunta ni alarma, no cuenta en la nota ni en la espera, y si no se presiona, Matías lo envía solo al acabarse el tiempo. Lo usa la noche 3 (a León) y la 5 (los 2 avisos de Gonzalo y la respuesta sobre el sótano). El modelo de equilibrio lo cuenta como 1 s de atención.
+- **La noche 4:** la mentira de León tiene un solo "No bajen" (Benja).
+- **Sin accidentes comunes** en las 15 noches (`incident_count = 0`). Sin ellos, Normal 2 y Difícil 1 terminaban antes de las 04:30: sus calmas pasan a 80 a 100 s y 50 a 70 s. Extremo 5, con la historia más larga, pedía 103 % de batería: su calma pasa a 24 a 34 s (holgura 1,20; la referencia, Difícil 5, es 1,04).
+- 3 pruebas nuevas en `test_request_manager.gd` (el texto ampliado, el mensaje único que no pide ayuda y el que se envía solo); las de las historias en `test_catalog.gd` y las de los accidentes y las calmas en `test_balance.gd`, reescritas.
+- `tools/play_random.sh` acepta otro ejecutable con `GODOT=`.
+- Documentos: el documento compartido (las propuestas, las 4 rondas y el guion), el diseño v2 (§8.9 y §15), `CLAUDE.md` (decisión del 25-11-2026 y el Godot de Linux), `docs/21`, `docs/04` (sección AE) y `docs/00_log.md`.
+- Skills: `anthropic-skills:docs` para leer y escribir el documento compartido.
+
+### Errores encontrados
+
+- **Falta el ejecutable principal de Godot de Windows** (`Godot_v4.7.2-stable_win64.exe`): en su carpeta del Escritorio solo quedó el de consola, y la carpeta cambió el 24-nov a las 12:33. Las pruebas corrieron con el Godot 4.7.2 oficial para Linux (`~/tools/godot-4.7.2-linux/`). Benja tiene que reponerlo para abrir el editor (`docs/04`, AE).
+- Al reescribir la prueba de la noche 5, el reemplazo cortó la función vieja en su primer `return true` y dejó un resto que no compilaba; se borró.
+- Al escribir el guion en el documento, 2 búsquedas no encontraron su texto (una por buscar dentro de la celda equivocada) y se rehicieron; nada quedó a medias.
+
+### Pendientes Código
+
+- [x] **S21s** (esta sesión).
+- [ ] **S21m** (Opus 5.5 · xhigh): la noche 2 de la historia, con su guion del documento compartido (ya es parte del primer borrador oficial): Agustín inconsciente sin consultas, Gonzalo sin señal desde la ola 2 y sus líneas tapadas hasta sincronizarlo, y la decisión de dónde está Gonzalo.
+- [ ] **La noche 3 no tiene segunda pregunta** (la de la cuerda se quitó): Benja decide después de probar si se agrega una.
+- [ ] **Si Benja corrige el guion en el documento compartido**, copiar sus cambios a `messages.csv` (y a los `.tres` si cambia el orden o los efectos), y volver a correr las pruebas y la prueba al azar.
+- [ ] La batería de Extremo 4 queda al 99 % y la de Extremo 5 al 100 % en el modelo: mirarlas si algo alarga esas noches.
+- [ ] **Para F7** (de F3): `RequestManager._call_ready()` también dice si la historia de después de una ola se puede leer (conviene otro nombre), y `_idle_seconds` se cuenta con los amigos separados.
+- [ ] Menor, de antes: un accidente que la ola programó pero que todavía no empezó puede llegar en la calma. Hoy ninguna noche tiene accidentes.
+- Siguen abiertos los pendientes de código de F2 (el pelo del Trauco si Benja lo cambia, las ideas para F8), de F1 (el daño que no mata en un solo lugar, `holding_download` en la llamada), de 21q, 21p y 21o.
+
+### Pendientes Externos
+
+- [ ] **Reponer el ejecutable de Godot de Windows** (`docs/04`, AE, "Antes de empezar").
+- [ ] **Probar el primer borrador oficial** (`docs/04`, AE): el botón que se amplía, el mensaje único, las noches sin accidentes y las noches 3 a 5 nuevas.
+- [ ] Decidir si la noche 3 lleva una segunda pregunta.
+- [ ] Probar las noches 3 a 5 (`docs/04`, AD): ahora va dentro de AE.
+- [ ] Corregir los textos nuevos de S21r (`docs/36`, "Tu lista", punto 8).
+- [ ] Probar la corrección de la ola en la noche 1 (`docs/04`, AC), de F3.
+- [ ] Escribir el guion de la cinemática final (prioridad 2).
+- [ ] De F2: si la casa abandonada sale desde la noche 1 (el gallinero del Tue Tué) y lo demás de "Tu lista" (`docs/36`).
+- Siguen abiertos los pendientes externos de F2, F1, 21q, 21p y 21o.
+
+---
+
+## Sesión 21r — 17 de noviembre de 2026 — La historia de las noches 3 a 5 (Plan 9.11)
+
+Benja pidió escribir y ejecutar el plan de las noches 3 a 5 (`docs/21` §6 y §7) el mismo día de F3, sin agregar la noche 2. El documento compartido estaba en la versión 1019, sin nada marcado en "Por confirmar": se implementaron los borradores de F3 tal cual, y lo que faltaba confirmar, con la propuesta de Claude. El plan, **`docs/37`** (Plan 9.11), se escribió y se ejecutó en la sesión. **907 pruebas OK** (886 de antes y 21 nuevas) y 700 noches al azar sin fallas (400 de todas y 100 de cada una de las noches 3 a 5). Sin commits todavía: se le pregunta a Benja (regla 11).
+
+### Realizado
+
+- **Las noches 3, 4 y 5 tienen su historia en los 3 modos** (`data/story/night_3.tres` a `night_5.tres`, con 125 textos `STORY_N3_*` a `STORY_N5_*` en `messages.csv`): el hoyo y la cuerda, la mentira de León con su interferencia, y la cueva hasta "Ellos te quieren a ti, Matías". Las 5 decisiones tienen los efectos del guion.
+- **La interferencia breve de la noche 4:** un paso nuevo de la historia (`StoryStepData.Kind.INTERFERENCE`) que dura 3 s. Las 3 entradas del PC titilan, suena la estática y el chat se cubre de ruido (`shaders/static_noise.gdshader`, quieto con "Reducir destellos"), sin cambiar la señal ni Trust. Las 4 líneas que se dijeron durante ella aparecen de golpe en la llamada, sin escribirse ni sonar (`instant`).
+- **El último mensaje de la noche 5 abre el chat de León** (`opens_chat`), para que se lea antes de la pantalla final.
+- **La cueva:** ninguna consulta dice la cueva ni el acantilado antes de la noche 5, y en la noche 5 (`NightData.in_cave`) todas dicen una de sus 4 partes (`EntityData.cave_place_keys`), cada una de 2 criaturas. Hay 3 señuelos nuevos de cueva más "Gotea agua", y "El pasto está mojado" ya no sale en la cueva. El validador revisa los lugares de la cueva y los señuelos de cada noche.
+- **La acción letal del Imbunche:** "Entrar a grabar hasta el fondo" en sus 4 filas (`RuleData.lethal_action_id`, `RuleEvaluator.Outcome.LETHAL`). Mata al amigo y se pierde la noche, también cuando el amigo decide solo. En el cuaderno lleva una lápida roja (`art/ui/mark_lethal.png`), con la leyenda "letal: mata a tu amigo", y la pantalla final agrega que esa acción siempre mata. Las calaveras del Imbunche son las del borrador de `docs/21` §7. Se sigue acertando a ciegas el 50 %, y la calavera, el 50 %.
+- **Los textos del Imbunche sin la cueva** ("¿Hay luces adentro?" y "Entrar a grabar hasta el fondo") y los nombres de las noches 4 y 5 en el resumen entre noches ("Casa abandonada" y "La cueva de los brujos").
+- **Extremo 3 pasa de 40 a 41 s para responder** (ver "Errores encontrados").
+- `test/analyze_entities.gd` cuenta la acción letal y usa los lugares de cada noche; `test/capture_s21r.gd` captura la lápida, la estática y la llamada de golpe (revisadas a ojo).
+- Documentos: `docs/37`, `docs/21` (§6 y §7, implementado), `docs/36` ("Tu lista", punto 8), `docs/04` (sección AD), `docs/05` (10ter), el diseño v2, `CLAUDE.md` y `docs/00_log.md`.
+- Skills: `superpowers:writing-plans` (adaptado: el plan va en `docs/`, en español) y `anthropic-skills:docs` para leer el documento compartido.
+
+### Errores encontrados
+
+- **En Extremo 3, la ola final quedaba justa por menos de 1 s** en 4 de 20 semillas del modelo de equilibrio. El modelo elige la buena opción más cara de cada decisión, y la de la cuerda ("Que suba el Gonza y saque al Agus") baja Trust 10, lo que acorta un 4 % los temporizadores. Se subió el tiempo para responder de Extremo 3 a 41 s, en vez de cambiar los castigos del guion, que Benja todavía revisa.
+- **9 pruebas del escritorio suelto** (la noche 3 por defecto) se congelaban porque esa noche ahora espera a que se abra la llamada: abren la llamada al empezar, como ya hacía una prueba con la noche 1.
+- Un error de una prueba nueva (la lápida en una fila donde esa acción era la calavera), corregido antes de implementar.
+- El primer reemplazo del bloque de la siguiente sesión en `docs/00_log.md` cortó en el `---` de una tabla; se arregló.
+
+### Pendientes Código
+
+- [x] **S21r** (esta sesión).
+- [ ] **S21m** (Opus 5.5 · xhigh, antes del 25): la noche 2 de la historia, si Benja aprueba su guion. Si no, la noche 2 queda sin historia y sigue S22.
+- [ ] **Si Benja corrige los guiones en el documento compartido**, copiar sus cambios a `messages.csv` (y a los `.tres` si cambian los castigos o el orden), y volver a correr `test_balance` y la prueba al azar.
+- [ ] La batería de Extremo 4 y 5 queda al 98 % en el modelo (antes 95 %): mirarla si algo alarga esas noches.
+- [ ] **Para F7** (de F3): `RequestManager._call_ready()` también dice si la historia de después de una ola se puede leer (conviene otro nombre), y `_idle_seconds` se cuenta con los amigos separados.
+- [ ] Menor, de antes: un accidente que la ola programó pero que todavía no empezó (porque no había un amigo libre) puede llegar en la calma; no es nuevo y no traba la noche.
+- Siguen abiertos los pendientes de código de F2 (el pelo del Trauco si Benja lo cambia, las ideas para F8), de F1 (el daño que no mata en un solo lugar, `holding_download` en la llamada), de 21q, 21p y 21o.
+
+### Pendientes Externos
+
+- [ ] **Probar las noches 3 a 5** (`docs/04`, AD): la mentira de la noche 4 con la interferencia, la lápida del Imbunche y la cueva de la noche 5.
+- [ ] **Corregir los textos de las noches 3 a 5** en `messages.csv` (o en el documento compartido, y pedir que se copien), y lo que queda "Por confirmar" (los castigos, los 3 s de la interferencia, los lugares de la cueva y la lápida): todo se cambia en los datos.
+- [ ] **Corregir los textos nuevos de S21r** (`docs/36`, "Tu lista", punto 8).
+- [ ] Probar la corrección de la ola en la noche 1 (`docs/04`, AC), de F3.
+- [ ] Aprobar el guion de la noche 2 (S21m), si quieres que entre antes del 25.
+- [ ] Escribir el guion de la cinemática final (prioridad 2).
+- [ ] De F2: si la casa abandonada sale desde la noche 1 (el gallinero del Tue Tué) y lo demás de "Tu lista" (`docs/36`).
+- Siguen abiertos los pendientes externos de F2, F1, 21q, 21p y 21o.
+
+---
+
 ## Sesión F3 — 17 de noviembre de 2026 — La historia de las noches 3 a 5 (y la ola que terminaba antes de tiempo)
 
 Tercera sesión de Fable 5.2 del audit (`docs/34` y `docs/35`), hecha en Opus 5.5. Benja autorizó los commits directo en `main` (sin push) y pidió commitear aparte su cambio de `CLAUDE.md` (las ventanas de Godot en la pantalla 1). Antes de seguir con F3 pidió corregir un error que vio al probar la noche 1. **886 pruebas OK** (881 de antes y 5 nuevas), y 600 noches al azar sin fallas.

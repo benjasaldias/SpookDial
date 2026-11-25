@@ -173,20 +173,20 @@ func test_mantenimiento_de_cada_noche() -> bool:
 		check_eq(night.audio_sync_beats, beats[index], who + ": aplausos de Audio Sync")
 		check_eq(night.audio_sync_bpm, bpms[index], who + ": golpes por minuto de Audio Sync")
 	check_eq(nights.map(func(night: NightData) -> Vector2: return night.wave_calm),
-			[Vector2(45, 65), Vector2(65, 85), Vector2.ZERO, Vector2.ZERO, Vector2(45, 65)],
-			"las calmas de Difícil (Plan 9.9: la noche 2 terminaba muy temprano y la 5 se quedaba sin holgura; Plan 9.10: la 1, con la historia más corta de leer)")
+			[Vector2(50, 70), Vector2(65, 85), Vector2.ZERO, Vector2.ZERO, Vector2(45, 65)],
+			"las calmas de Difícil (Plan 9.9: la noche 2 terminaba muy temprano y la 5 se quedaba sin holgura; Plan 9.10: la 1, con la historia más corta de leer; 25-nov: la 1, sin accidentes)")
 	return true
 
 
-## Los accidentes de los amigos (decisión de Benja, 7 de noviembre).
+## Los accidentes de los amigos (decisión de Benja, 7 de noviembre). Desde el 25-nov ninguna noche los tiene: las
+## decisiones de la historia toman su lugar (decisión de Benja).
 func test_accidentes() -> bool:
 	var catalog: ContentCatalog = load("res://data/catalog.tres")
 	check_eq(catalog.balance.incident_seconds, 15.0, "15 s para responder un accidente")
 	check_eq(catalog.balance.incident_damage, 1, "una mala respuesta: −1 PV")
-	var counts := [1, 1, 2, 2, 3]
-	var nights := _nights(catalog, &"hard")
-	for index in nights.size():
-		check_eq(nights[index].incident_count, counts[index], "noche %d: accidentes" % (index + 1))
+	for difficulty: DifficultyData in catalog.difficulties:
+		for night: NightData in difficulty.nights:
+			check_eq(night.total_incidents(), 0, "%s, noche %d: sin accidentes" % [difficulty.id, night.number])
 	check_eq(catalog.tutorial.incident_count, 0, "en la noche 0 no hay")
 	return true
 
@@ -378,7 +378,6 @@ func test_valores_de_normal() -> bool:
 		"decoys_per_request": [1, 2, 2, 3],
 		"first_hint_chance": [1.0, 0.75, 0.5, 0.35],
 		"place_chance": [0.75, 0.7, 0.65, 0.6],
-		"incident_count": [1, 1, 2, 2],
 		"interference_count": [2, 2, 3, 4],
 		"hand_visits": [1, 1, 2, 2],
 		"creature_visits": [1, 1, 2, 2],
@@ -386,8 +385,9 @@ func test_valores_de_normal() -> bool:
 		"audio_sync_beats": [4, 4, 4, 8],
 		"content_quota": [2, 3, 3, 4],
 		"scare_count": [4, 4, 5, 6],
-		# Las noches que, en cadena, terminaban antes de las 04:30 (Plan 9.9): sus calmas son más largas.
-		"wave_calm": [Vector2(75, 95), Vector2(45, 65), Vector2.ZERO, Vector2.ZERO],
+		# Las noches que, en cadena, terminaban antes de las 04:30 (Plan 9.9 y, sin accidentes, 25-nov): sus calmas son
+		# más largas.
+		"wave_calm": [Vector2(80, 100), Vector2(45, 65), Vector2.ZERO, Vector2.ZERO],
 	}
 	for index in range(1, nights.size()):
 		var night := nights[index]
@@ -464,12 +464,13 @@ func test_valores_de_extremo() -> bool:
 	var nights := _nights(catalog, &"extreme")
 	var expected := {
 		"requests_total": [11, 13, 13, 15, 15],
-		"base_decision_time": [45.0, 42.0, 40.0, 40.0, 38.0],
+		# La noche 3, 41 s desde S21r: con la historia, quien elige la buena opción más cara de la cuerda (Trust −10) tiene
+		# los temporizadores un 4 % más cortos, y con 40 s la ola final le vencía en 4 de 20 semillas por menos de 1 s.
+		"base_decision_time": [45.0, 42.0, 41.0, 40.0, 38.0],
 		"interference_count": [4, 5, 6, 7, 8],
 		"hand_visits": [2, 2, 2, 3, 3],
 		"creature_visits": [1, 2, 2, 3, 3],
 		"scare_count": [4, 5, 5, 6, 6],
-		"incident_count": [2, 2, 3, 3, 4],
 		"decoys_per_request": [3, 3, 4, 4, 4],
 		"place_chance": [0.4, 0.35, 0.3, 0.25, 0.2],
 		"audio_sync_bpm": [115.0, 125.0, 135.0, 145.0, 150.0],
@@ -480,7 +481,9 @@ func test_valores_de_extremo() -> bool:
 		var who := "noche %d" % night.number
 		for property: String in expected:
 			check_eq(night.get(property), expected[property][index], "%s: %s" % [who, property])
-		check_eq(night.wave_calm, Vector2(30, 40), who + ": calma de 30 a 40 s (Plan 9.9: sin el tiempo muerto del final hacía falta más holgura)")
+		# La noche 5, con la historia más larga del guion del 25-nov, pedía más batería de la que hay.
+		var calm := Vector2(24, 34) if night.number == 5 else Vector2(30, 40)
+		check_eq(night.wave_calm, calm, who + ": calma de 30 a 40 s (Plan 9.9: sin el tiempo muerto del final hacía falta más holgura)")
 		check_eq([night.wave_size, night.finale_size, night.max_simultaneous], [2, 3, 3], who + ": olas de 2, la final de 3")
 		check_eq(night.first_hint_chance, 0.0, who + ": sin pista")
 		check_eq(night.audio_sync_beats, 8, who + ": 8 aplausos")

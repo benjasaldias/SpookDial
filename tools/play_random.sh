@@ -15,7 +15,7 @@ start="${3:-1}"
 shift 3 2>/dev/null || shift $# 2>/dev/null
 extra=("$@")
 project="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
-godot="$HOME/tools/godot-wsl.sh"
+godot="${GODOT:-$HOME/tools/godot-wsl.sh}"  # GODOT=otro ejecutable (por ejemplo, el de Linux)
 out="$(mktemp -d)"
 per=$(( (total + procs - 1) / procs ))
 pids=()

@@ -697,7 +697,7 @@ def menu_button(state):
 # --- Todo junto -----------------------------------------------------------------------------------------------------
 
 # Las marcas de la tabla de reglas del cuaderno (Plan 9.2): ✓ la acción correcta, ✗ las incorrectas y una calavera la de
-# mayor riesgo. 9×9, en el lápiz pasta de la página: verde, gris y rojo.
+# mayor riesgo; desde S21r, una lápida la acción letal. 9×9, en el lápiz pasta de la página: verde, gris y rojo.
 MARKS = {
     "mark_check": ("#1d5a2c", [
         ".........",
@@ -730,6 +730,18 @@ MARKS = {
         ".#######.",
         "..#.#.#..",
         "..#.#.#..",
+        ".........",
+    ]),
+    # La acción letal del Imbunche (decisión de Benja en F3): una lápida roja con una cruz calada, distinta de la calavera.
+    "mark_lethal": ("#a32222", [
+        "..#####..",
+        ".#######.",
+        ".###.###.",
+        ".##...##.",
+        ".###.###.",
+        ".###.###.",
+        ".#######.",
+        "#########",
         ".........",
     ]),
 }

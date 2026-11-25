@@ -12,6 +12,9 @@ func _make_desk(night_number := 3) -> Node2D:
 	desk.get_node("RequestManager").night_number = night_number
 	desk.get_node("RequestManager").random_seed = 11
 	(Engine.get_main_loop() as SceneTree).root.add_child(desk)
+	# Las noches 1, 3, 4 y 5 tienen historia y esperan la llamada (Plan 9.8; desde S21r): estas pruebas no son de la
+	# historia, así que empieza ya.
+	desk.get_node("RequestManager").call_opened()
 	return desk
 
 

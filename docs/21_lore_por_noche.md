@@ -5,7 +5,9 @@ Sesión S21b, 12 de noviembre de 2026, con Benja. Es un documento de contenido, 
 - **La noche 1 está aprobada** por Benja, con sus textos corregidos, e **implementada en S21l** (Plan 9.7, `docs/31`), en los 3 modos.
 - **Después de probarla** (Plan 9.8, `docs/32`): un amigo sin nada que jugar está grabando ("• REC"), lo que pide ayuda va marcado en rojo, la noche espera a que se abra la llamada, el vlog va al doble de lento y la noche con historia termina a las 06:30.
 - **La noche 2 queda pospuesta:** el borrador está escrito, pero Benja no alcanzó a revisarlo, y no se implementa hasta que lo apruebe.
-- **Las noches 3 a 5 tienen borrador completo y versión mínima** (F3, 17-nov): Benja cerró los "Por decidir" (§1 y §6) y Claude escribió los guiones en el documento compartido. Benja los corrige ahí; después se implementan (§7).
+- **Las noches 3 a 5 tienen borrador completo y versión mínima** (F3, 17-nov): Benja cerró los "Por decidir" (§1 y §6) y Claude escribió los guiones en el documento compartido.
+- **Las noches 3 a 5 están implementadas** (S21r, 17-nov, Plan 9.11, `docs/37`), completas y en los 3 modos, con la versión 1019 del documento compartido: sus textos son los borradores de F3 y Benja los corrige en `messages.csv` (`STORY_N3_*`, `STORY_N4_*` y `STORY_N5_*`). Lo que quedaba "Por confirmar" se implementó con la propuesta de Claude (`docs/37` §1).
+- **El primer borrador oficial de Benja de las noches 1, 3, 4 y 5 está en el juego** (S21s, 25-nov): las decisiones ya no se responden con sentido común (la pista está en otro chat, antes o en una noche anterior), el botón dice poco y Matías lo amplía, el mensaje único de Matías (noches 3 y 5, 5 s y se envía solo) y ninguna noche tiene accidentes comunes. Detalle en `CLAUDE.md` (decisión del 25-11-2026) y en `resumen.md`, Sesión 21s. El guion de cada noche manda tal como está en el documento compartido; la noche 2 todavía no está en el juego.
 
 Los guiones se trabajan en el documento compartido **"Spook Dial — Guiones de las 5 noches"** (https://claude.ai/artifact/6FbUx39GCLyCPsjrJA7Aqo). Ahí Benja edita los textos. Este archivo copia lo aprobado y fija las reglas; si los dos no coinciden, manda la última versión que aprobó Benja.
 
@@ -159,7 +161,7 @@ Borrador de Claude, **sin revisar por Benja**: no se implementa hasta que lo apr
 
 ## 6. Noches 3 a 5 (borradores de F3)
 
-Benja cerró los "Por decidir" en F3 (17-nov; §1, decisiones 7 a 16), y Claude escribió los guiones completos y su versión mínima. **Los textos están en el documento compartido** (secciones "Arco de las noches 3 a 5", "Noche 3", "Noche 4", "Noche 5", "Versión mínima" y "Cinemática final"), donde Benja los corrige; manda la última versión de ese documento. Aquí queda el resumen y lo que hay que implementar.
+Benja cerró los "Por decidir" en F3 (17-nov; §1, decisiones 7 a 16), y Claude escribió los guiones completos y su versión mínima. **Implementados en S21r** (`docs/37`): la versión completa, así que la mínima no se usa. **Los textos están en el documento compartido** (secciones "Arco de las noches 3 a 5", "Noche 3", "Noche 4", "Noche 5", "Versión mínima" y "Cinemática final"), donde Benja los corrige; manda la última versión de ese documento. Aquí queda el resumen y lo que hay que implementar.
 
 **El arco:** los brujos de Chiloé están detrás de todo. Mandan a las criaturas y las van soltando donde graban los amigos, porque quieren a Matías. León los oye desde la primera noche ("Escuché mi nombre") y los va llevando hacia su cueva.
 
@@ -191,6 +193,8 @@ Implementado en S21l (Plan 9.7, `docs/31`), salvo lo de la noche 2, al final de 
 Para la noche 2 (cuando se apruebe): un amigo inconsciente (sin consultas ni accidentes), una decisión que daña a otro amigo, y cortar la señal de un amigo a propósito.
 
 ### Para las noches 3 a 5 (F3)
+
+**Implementado en S21r** (Plan 9.11, `docs/37`), tal como dice esta sección, salvo 3 cosas que el plan agregó: el último mensaje de la noche 5 abre el chat de León (`StoryStepData.opens_chat`); "El pasto está mojado" ya no sale en la cueva, y el tiempo para responder de Extremo 3 sube de 40 a 41 s (con la historia, la buena opción más cara de la cuerda baja Trust 10 y la ola final quedaba justa por menos de 1 s).
 
 Lo que necesita el plan que las implemente, sin volver a preguntar lo de §6. Los guiones están en el documento compartido. Cada momento de sus tablas corresponde a un `StoryBeatData.Moment`: "00:00" es `NIGHT_START`; "15 s antes de la ola 1" y "Al separarse", `BEFORE_FIRST_WAVE` (con `SEPARATE` en medio); "Al terminar la ola 1", `AFTER_FIRST_WAVE`; "15 s antes de la última ola común", `BEFORE_LAST_WAVE`; "Al terminar la última ola común", `AFTER_LAST_WAVE`; "15 s antes de la ola final", `BEFORE_FINALE`, y "Después de la ola final", `AFTER_FINALE`. La noche 3 no necesita nada nuevo: usa lo de la noche 1 (líneas, separarse, reunirse y decisiones con daño, Trust y segundos menos).
 

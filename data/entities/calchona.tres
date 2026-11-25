@@ -113,6 +113,7 @@ id = &"calchona"
 name_key = "ENTITY_CALCHONA_NAME"
 lore_key = "ENTITY_CALCHONA_LORE"
 place_keys = Array[String](["PLACE_DIRT_ROAD", "PLACE_PASTURE", "PLACE_YARD", "PLACE_CLEARING"])
+cave_place_keys = Array[String](["PLACE_CAVE_HALL"])
 traits = Array[ExtResource("2_trait")]([SubResource("Trait_lone_bleat"), SubResource("Trait_long_tangled_hair"), SubResource("Trait_ointment_smell"), SubResource("Trait_snagged_threads")])
 actions = Array[ExtResource("3_action")]([SubResource("Action_leave_food"), SubResource("Action_back_away"), SubResource("Action_walk_past"), SubResource("Action_see_her_face")])
 observations = Array[ExtResource("4_observation")]([SubResource("Observation_bleat_tone"), SubResource("Observation_approaching")])

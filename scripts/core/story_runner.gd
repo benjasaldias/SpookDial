@@ -12,6 +12,8 @@ extends RefCounted
 ##   espera, también separados, a que Matías termine lo que jugaba y lea cómo le fue (`ready`; pedido de Benja en F3).
 ## - **El horario:** story_needs() dice cuánto dura cada momento, y el director lo deja en el horario (Plan 9.8). Un
 ##   momento "antes de" una ola empieza lo que dura antes de ella (más 2 s), y nunca menos que su lead_seconds.
+## - **La interferencia breve** (noche 4; decisión de Benja en F3) es un paso que dura sus segundos, y las líneas que se
+##   dijeron durante ella aparecen de golpe, juntas (S21r, docs/37).
 ## - **Las decisiones** esperan a que su amigo esté libre y con señal; después, la respuesta de Matías (o que se acabe su
 ##   tiempo). La opción deja su marca, que eligen los pasos que siguen, y el amigo contesta.
 ## - **Mientras cuenta algo, la próxima ola espera** (holds), a lo más BalanceData.story_hold_limit segundos.
@@ -20,8 +22,8 @@ extends RefCounted
 
 const PacingDirector := preload("res://scripts/core/pacing_director.gd")
 
-## Lo que hay que hacer: una línea en el chat de un amigo, una línea en la llamada o una decisión.
-enum Command { LINE, CALL_LINE, DECISION }
+## Lo que hay que hacer: una línea en el chat de un amigo, una línea en la llamada, una decisión o una interferencia breve.
+enum Command { LINE, CALL_LINE, DECISION, INTERFERENCE }
 
 ## Una línea queda lo que tarda en escribirse, lo que se tarda en leerla y una pausa: se escribe a TYPING_CHARS_PER_SECOND
 ## letras por segundo (lo mismo que el chat, ChatMessageView.CHARS_PER_SECOND), se lee a READING_WORDS_PER_SECOND palabras
@@ -43,6 +45,12 @@ class Item:
 	## La clave del texto: la línea o la pregunta de la decisión.
 	var key := ""
 	var decision: StoryDecisionData
+	## La línea aparece de golpe, sin escribirse (StoryStepData.instant).
+	var instant := false
+	## La línea abre el chat de quien habla (StoryStepData.opens_chat).
+	var opens_chat := false
+	## INTERFERENCE: cuánto dura.
+	var seconds := 0.0
 
 	func _init(item_command: Command, item_friend: int, item_key: String, item_decision: StoryDecisionData = null) -> void:
 		command = item_command
@@ -95,8 +103,13 @@ static func line_seconds(text: String) -> float:
 	return maxf(typing + reading + LINE_PAUSE, MIN_LINE_SECONDS)
 
 
-## Lo que dura `beat`: sus líneas y, por cada decisión, la pregunta, `decision_seconds` y la respuesta más larga. De los
-## pasos con una marca y los que van sin ella (que se excluyen), cuenta lo más largo.
+## Lo que tarda en leerse una línea que aparece de golpe: sus palabras y la pausa, sin escribirse.
+static func read_seconds(text: String) -> float:
+	return maxf(text.split(" ", false).size() / READING_WORDS_PER_SECOND + LINE_PAUSE, MIN_LINE_SECONDS)
+
+
+## Lo que dura `beat`: sus líneas, sus interferencias y, por cada decisión, la pregunta, `decision_seconds` y la
+## respuesta más larga. De los pasos con una marca y los que van sin ella (que se excluyen), cuenta lo más largo.
 static func beat_seconds(beat: StoryBeatData, translate: Callable, decision_seconds: float) -> float:
 	var total := 0.0
 	## Por marca: [lo que dura con ella, lo que dura sin ella].
@@ -134,7 +147,10 @@ static func story_needs(story: StoryData, translate: Callable, decision_seconds:
 
 static func _step_seconds(step: StoryStepData, translate: Callable, decision_seconds: float) -> float:
 	if step.kind == StoryStepData.Kind.LINE:
-		return line_seconds(String(translate.call(step.text_key)))
+		var text := String(translate.call(step.text_key))
+		return read_seconds(text) if step.instant else line_seconds(text)
+	if step.kind == StoryStepData.Kind.INTERFERENCE:
+		return step.seconds
 	if step.kind != StoryStepData.Kind.DECISION or step.decision == null:
 		return 0.0
 	var longest := 0.0
@@ -147,7 +163,10 @@ static func _step_seconds(step: StoryStepData, translate: Callable, decision_sec
 		for key: String in option.reply_keys:
 			replies += line_seconds(String(translate.call(key)))
 		longest = maxf(longest, replies)
-	return line_seconds(String(translate.call(step.decision.message_key))) + decision_seconds + longest
+	var question := 0.0
+	if not step.decision.message_key.is_empty():
+		question = line_seconds(String(translate.call(step.decision.message_key)))
+	return question + step.decision.time(decision_seconds) + longest
 
 
 func is_done() -> bool:
@@ -209,7 +228,16 @@ func advance(delta: float, now: float, director: PacingDirector, busy: bool, rea
 		elif step.kind == StoryStepData.Kind.LINE:
 			if together and not ready:
 				break
-			items.append(_line(_friends.find(step.speaker), step.text_key))
+			if step.instant:
+				items.append_array(_instant_lines(beat))
+			else:
+				items.append(_line(_friends.find(step.speaker), step.text_key, step.opens_chat))
+				step_index += 1
+		elif step.kind == StoryStepData.Kind.INTERFERENCE:
+			var jam := Item.new(Command.INTERFERENCE, -1, "")
+			jam.seconds = step.seconds
+			items.append(jam)
+			_wait = step.seconds
 			step_index += 1
 		elif step.kind == StoryStepData.Kind.DECISION:
 			var friend := _friends.find(step.decision.friend)
@@ -242,9 +270,33 @@ func decided(option: StoryOptionData) -> Array[Item]:
 
 
 ## Una línea de `friend`: en la llamada si están juntos. Lo siguiente espera lo que tarda en escribirse.
-func _line(friend: int, key: String) -> Item:
+func _line(friend: int, key: String, opens_chat := false) -> Item:
 	_wait = _seconds(key)
-	return Item.new(Command.CALL_LINE if together else Command.LINE, friend, key)
+	var item := Item.new(Command.CALL_LINE if together else Command.LINE, friend, key)
+	item.opens_chat = opens_chat
+	return item
+
+
+## Las líneas de golpe seguidas desde el paso en curso de `beat` (las que aplican): salen juntas, y lo siguiente espera lo
+## que se tarda en leerlas.
+func _instant_lines(beat: StoryBeatData) -> Array[Item]:
+	var items: Array[Item] = []
+	var total := 0.0
+	while step_index < beat.steps.size():
+		var step := beat.steps[step_index]
+		if step != null and not step.applies(flags):
+			step_index += 1
+			continue
+		if step == null or step.kind != StoryStepData.Kind.LINE or not step.instant:
+			break
+		var item := Item.new(Command.CALL_LINE if together else Command.LINE, _friends.find(step.speaker), step.text_key)
+		item.instant = true
+		item.opens_chat = step.opens_chat
+		items.append(item)
+		total += read_seconds(String(_translate.call(step.text_key)))
+		step_index += 1
+	_wait = total
+	return items
 
 
 func _seconds(key: String) -> float:

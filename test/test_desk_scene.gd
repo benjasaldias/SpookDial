@@ -35,6 +35,9 @@ const POSITIONS := {
 func _make_desk() -> Node2D:
 	var desk := DESK.instantiate()
 	(Engine.get_main_loop() as SceneTree).root.add_child(desk)
+	# La noche 3 tiene historia y espera la llamada (Plan 9.8; desde S21r): estas pruebas no son de la historia, así que
+	# empieza ya.
+	desk.get_node("RequestManager").call_opened()
 	return desk
 
 
@@ -628,6 +631,9 @@ func test_al_ganar_el_resumen_dice_las_paginas_nuevas() -> bool:
 	videos.pending.clear()
 	videos.received = videos.quota
 	desk.get_node("RequestManager").director.phase = PacingDirector.Phase.DONE
+	# La noche 3 tiene historia (S21r): se da por contada, como el resto de la noche.
+	var story = desk.get_node("RequestManager").story
+	story.beat_index = story.data.beats.size()
 	desk.get_node("NightManager").advance(3.0)
 	var body := (desk.get_node("Overlay/EndScreen/Center/Box/Body") as RichTextLabel).text
 	var pages := ", ".join(PackedStringArray([TranslationServer.translate("ENTITY_BASILISCO_NAME"),

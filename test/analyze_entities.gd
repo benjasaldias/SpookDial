@@ -117,14 +117,19 @@ func _decision_section(catalog: ContentCatalog) -> void:
 		for action: ActionData in entity.actions:
 			var correct := 0
 			var risky := 0
+			var lethal := 0
 			for situation: Dictionary in situations:
 				var rule := RuleEvaluator.applicable_rule(entity, situation)
 				if rule.correct_action_id == action.id:
 					correct += 1
 				elif rule.risky_action_id == action.id:
 					risky += 1
-			parts.append("%s (✓ %s, ☠ %s)" % [_t(action.label_key), _pct(float(correct) / situations.size()),
-					_pct(float(risky) / situations.size())])
+				elif rule.lethal_action_id == action.id:
+					lethal += 1
+			# La acción letal (solo el Imbunche, S21r) se marca con ⚰ y su porcentaje.
+			var lethal_text := ", ⚰ %s" % _pct(float(lethal) / situations.size()) if lethal > 0 else ""
+			parts.append("%s (✓ %s, ☠ %s%s)" % [_t(action.label_key), _pct(float(correct) / situations.size()),
+					_pct(float(risky) / situations.size()), lethal_text])
 		_out("- %s: %s" % [_t(entity.name_key), "; ".join(parts)])
 
 
@@ -336,11 +341,12 @@ func _unique(trait_data: TraitData, entity: EntityData, known: Array[EntityData]
 ## Probabilidad de que el mensaje inicial deje una sola criatura posible: el lugar (si lo dice) y la pista.
 func _first_message_identifies(entity: EntityData, known: Array[EntityData], night: NightData, hint: TraitData) -> float:
 	var total := 0.0
-	for place_key: String in entity.place_keys:
+	var places := entity.places_for(night)
+	for place_key: String in places:
 		for says in [true, false]:
-			var weight := (night.place_chance if says else 1.0 - night.place_chance) / entity.place_keys.size()
+			var weight := (night.place_chance if says else 1.0 - night.place_chance) / places.size()
 			var candidates := known.filter(func(other: EntityData) -> bool:
-				if says and not other.place_keys.has(place_key):
+				if says and not other.places_for(night).has(place_key):
 					return false
 				return hint == null or other.traits.any(func(t: TraitData) -> bool: return t.id == hint.id))
 			if candidates.size() == 1:
@@ -351,20 +357,21 @@ func _first_message_identifies(entity: EntityData, known: Array[EntityData], nig
 ## Probabilidad de que entre los señuelos de la consulta haya uno de un lugar que solo tiene una criatura conocida.
 func _decoy_leak(catalog: ContentCatalog, night: NightData, entity: EntityData, known: Array[EntityData]) -> float:
 	var total := 0.0
-	for place_key: String in entity.place_keys:
+	var places := entity.places_for(night)
+	for place_key: String in places:
 		var pool := catalog.decoys_for_place(place_key)
 		var leaky := pool.filter(func(decoy: DecoyData) -> bool:
 			if decoy.place_keys.is_empty():
 				return false
 			var owners := known.filter(func(other: EntityData) -> bool:
-				return decoy.place_keys.any(func(p: String) -> bool: return other.place_keys.has(p)))
+				return decoy.place_keys.any(func(p: String) -> bool: return other.places_for(night).has(p)))
 			return owners.size() == 1).size()
 		var taken := mini(night.decoys_per_request, pool.size())
 		# 1 - C(n - k, d) / C(n, d): al menos un señuelo que delata entre los `taken` elegidos.
 		var none := 1.0
 		for i in taken:
 			none *= float(pool.size() - leaky - i) / float(pool.size() - i)
-		total += (1.0 - maxf(none, 0.0)) / entity.place_keys.size()
+		total += (1.0 - maxf(none, 0.0)) / places.size()
 	return total
 
 

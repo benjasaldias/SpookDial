@@ -59,6 +59,10 @@ var audio_caption := ""
 var urgent := false
 ## Es lo primero de una emergencia: el chat pone antes una línea "▲ LEÓN PIDE AYUDA".
 var opens_help := false
+## Aparece de golpe, entero y sin voz: las líneas de la historia que se dijeron durante una interferencia (noche 4).
+var instant := false
+## Abre el chat de quien lo escribe, si el chat está abierto (el último mensaje de la noche 5).
+var opens_chat := false
 
 
 func _init(message_sender: Sender, message_request: FriendRequest) -> void:

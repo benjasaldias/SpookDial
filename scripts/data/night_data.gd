@@ -8,6 +8,9 @@ extends Resource
 @export var place_key: String
 ## Entidades que aparecen por primera vez esta noche. Las de noches anteriores siguen apareciendo.
 @export var new_entities: Array[EntityData] = []
+## La noche pasa en la cueva de los brujos (la 5; decisión de Benja en F3): las consultas dicen los lugares de la cueva de
+## cada criatura (EntityData.cave_place_keys), y ninguna otra noche los dice.
+@export var in_cave := false
 
 @export_group("Solicitudes")
 @export var requests_total := 6

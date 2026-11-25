@@ -1170,3 +1170,65 @@ func test_el_separador_de_no_leidos() -> bool:
 	check_eq(panel.message_views(1).size(), 2, "los mensajes no la cuentan")
 	_free(panel)
 	return true
+
+
+# --- La historia de las noches 3 a 5 (S21r, docs/37).
+
+## Un panel cuya noche 1 tiene una historia de un solo momento, al empezar: `make_steps` recibe el catálogo y devuelve sus
+## pasos.
+func _make_story_panel(make_steps: Callable, together := true) -> Control:
+	var root := (Engine.get_main_loop() as SceneTree).root
+	_manager = RequestManager.new()
+	_manager.catalog = Fixtures.make_catalog()
+	_manager.night_number = 1
+	_manager.random_seed = 4
+	_manager.requests_arrive = false
+	var story := StoryData.new()
+	story.starts_together = together
+	story.beats.append(Fixtures.make_beat(StoryBeatData.Moment.NIGHT_START, make_steps.call(_manager.catalog)))
+	_manager.night().story = story
+	root.add_child(_manager)
+	_memory = NotebookMemory.new(_manager.catalog.friends.size())
+	var panel := PANEL.instantiate()
+	root.add_child(panel)
+	panel.setup(_manager, _manager.catalog.friends, _memory)
+	return panel
+
+
+## La interferencia breve de la noche 4 (decisión de Benja en F3): mientras dura, la estática tapa la conversación.
+func test_la_interferencia_tapa_la_conversacion() -> bool:
+	var panel := _make_story_panel(func(_catalog: ContentCatalog) -> Array:
+		var jam := Fixtures.make_step(StoryStepData.Kind.INTERFERENCE)
+		jam.seconds = 3.0
+		return [jam], false)
+	var overlay := panel.get_node("Panel/Layout/Conversations/StaticOverlay") as Control
+	panel.open_for(0)
+	panel._process(0.0)
+	check(not overlay.visible, "sin interferencia, no se ve")
+	_manager.advance(0.1)
+	panel._process(0.0)
+	check(overlay.visible, "con la interferencia, la estática")
+	check_eq(overlay.get_index(), overlay.get_parent().get_child_count() - 1, "encima de las conversaciones")
+	_manager.advance(3.5)
+	panel._process(0.0)
+	check(not overlay.visible, "al terminar, se va")
+	_free(panel)
+	return true
+
+
+## El último mensaje de la noche 5 (en el chat de León, después de cortar la llamada) abre el chat de León.
+func test_una_linea_abre_el_chat_de_su_amigo() -> bool:
+	var panel := _make_story_panel(func(catalog: ContentCatalog) -> Array:
+		var last := Fixtures.make_line(catalog.friends[0], "K_B")
+		last.opens_chat = true
+		return [Fixtures.make_line(catalog.friends[1], "K_A"), Fixtures.make_step(StoryStepData.Kind.SEPARATE), last])
+	panel.open_for(1)
+	panel._process(0.0)
+	check(panel.is_call_mode(), "empiezan en la llamada")
+	_manager.advance(0.1)
+	_manager.advance(5.0)
+	panel._process(0.0)
+	check(not panel.is_call_mode(), "se cortó la llamada")
+	check_eq(panel.selected_friend, 0, "se abre el chat de León")
+	_free(panel)
+	return true

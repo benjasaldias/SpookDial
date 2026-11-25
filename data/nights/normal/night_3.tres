@@ -3,6 +3,7 @@
 [ext_resource type="Script" path="res://scripts/data/night_data.gd" id="1_night"]
 [ext_resource type="Script" path="res://scripts/data/entity_data.gd" id="2_entity"]
 [ext_resource type="Resource" path="res://data/entities/trauco.tres" id="3_trauco"]
+[ext_resource type="Resource" path="res://data/story/night_3.tres" id="story_3"]
 
 [resource]
 script = ExtResource("1_night")
@@ -18,7 +19,7 @@ decoys_per_request = 2
 wave_size = 2
 finale_size = 2
 wave_calm = Vector2(45, 65)
-incident_count = 1
+incident_count = 0
 signal_decays = true
 signal_decay_interval = Vector2(3, 6)
 interference_count = 2
@@ -29,3 +30,4 @@ content_quota = 3
 scare_count = 4
 creature_visits = 1
 hand_visits = 1
+story = ExtResource("story_3")

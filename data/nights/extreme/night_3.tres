@@ -3,6 +3,7 @@
 [ext_resource type="Script" path="res://scripts/data/night_data.gd" id="1_night"]
 [ext_resource type="Script" path="res://scripts/data/entity_data.gd" id="2_entity"]
 [ext_resource type="Resource" path="res://data/entities/trauco.tres" id="3_trauco"]
+[ext_resource type="Resource" path="res://data/story/night_3.tres" id="story_3"]
 
 [resource]
 script = ExtResource("1_night")
@@ -11,13 +12,13 @@ place_key = "NIGHT_3_PLACE"
 new_entities = Array[ExtResource("2_entity")]([ExtResource("3_trauco")])
 requests_total = 13
 max_simultaneous = 3
-base_decision_time = 40.0
+base_decision_time = 41.0
 first_hint_chance = 0.0
 place_chance = 0.3
 decoys_per_request = 4
 wave_size = 2
 finale_size = 3
-incident_count = 3
+incident_count = 0
 signal_decays = true
 signal_decay_interval = Vector2(3, 6)
 interference_count = 6
@@ -29,3 +30,4 @@ scare_count = 5
 creature_visits = 2
 hand_visits = 2
 wave_calm = Vector2(30, 40)
+story = ExtResource("story_3")

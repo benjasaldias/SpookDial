@@ -9,6 +9,9 @@ extends Resource
 @export var correct_action_id: StringName
 ## id de la acción de mayor riesgo: da un video extra si el amigo sobrevive.
 @export var risky_action_id: StringName
+## id de la acción letal: mata al amigo (solo el Imbunche: "Entrar a grabar hasta el fondo"; decisión de Benja en F3).
+## Vacío: ninguna. Nunca es la correcta ni la de mayor riesgo, y las demás siguen siendo incorrectas.
+@export var lethal_action_id: StringName
 ## Clave del texto de la regla en notebook.csv.
 @export var text_key: String
 

@@ -111,14 +111,17 @@ func _init(chat_message: ChatMessage, speaker_name := "", color := Color.WHITE, 
 	_label.meta_clicked.connect(_on_meta_clicked)
 	bubble.add_child(_label)
 	refresh()
-	# Los avisos del juego aparecen de una vez; los mensajes se escriben de a poco.
-	_label.visible_ratio = 1.0 if message.sender == ChatMessage.Sender.SYSTEM else 0.0
+	# Los avisos del juego y las líneas de golpe aparecen de una vez; los mensajes se escriben de a poco.
+	_label.visible_ratio = 1.0 if message.sender == ChatMessage.Sender.SYSTEM or message.instant else 0.0
 
 
 func _ready() -> void:
 	if message.sender == ChatMessage.Sender.SYSTEM:
 		_done = true
 		return
+	# Una línea de golpe (S21r): entera, sin escribirse ni sonar, y lo que viene después no la espera.
+	if message.instant:
+		_done = true
 	if message.sender == ChatMessage.Sender.FRIEND and not speaker.is_empty():
 		# La barra de la izquierda, del color del amigo. Si la burbuja llega a ser una textura (el arte del
 		# chat), se queda como está.
@@ -127,6 +130,8 @@ func _ready() -> void:
 		if style != null:
 			style.border_color = Color.html(DANGER_COLOR) if message.urgent else speaker_color
 			bubble.add_theme_stylebox_override(&"panel", style)
+	if _done:
+		return
 	# El nombre se ve de una vez; el mensaje se escribe de a poco.
 	var start := _speaker_prefix_length()
 	var total := _label.get_total_character_count()

@@ -986,3 +986,37 @@ Igual que en la guía anterior: **Add… > Windows Desktop**, **Binary Format > 
 3. **La reacción del amigo.** Al responder la última consulta de una ola, alcanzas a leer cómo le fue al amigo antes de que lleguen las líneas de la calma, también con los amigos separados.
 
 **Si quieres ajustar algo**, en Godot: los 3 s son los mismos de la sección AB (**Call Delay**, en `data/balance.tres`, sección **Director**). **Verifica:** responde la última consulta de una ola y mira cuánto tardan en llegar las líneas de la calma.
+
+## AD. Probar la historia de las noches 3 a 5, la cueva y la acción letal (S21r)
+
+**Estado: pendiente.** Unos 25 minutos, una noche de cada una, en Normal. Para jugar una noche sin pasar por las anteriores: en el panel **FileSystem**, abre `scenes/desk/desk.tscn`; en el panel **Scene**, selecciona **RequestManager** y, en el **Inspector**, cambia **Night Number** a 3, 4 o 5. Presiona **F6** (corre solo la escena, sin el menú: no se guarda nada). Al terminar, vuelve a dejar **Night Number** en 3 y no guardes la escena.
+
+1. **Noche 3 (el hoyo).** Abre la llamada al empezar. Antes de la ola 1, Gonzalo y Agustín caen al hoyo y se separan. **Verifica:** después de la ola 1, Gonzalo pregunta si le habla a alguien que camina arriba (con alarma y 15 s); al final de la última ola común, León pregunta cómo sacarlos con la cuerda, y después vuelven a la llamada ("Ya. Estamos los tres afuera").
+2. **Noche 4 (la mentira).** Juega hasta la calma antes de la ola final. **Verifica:** en la puerta del sótano, León te pregunta en su chat "El Gonza dice que bajemos al sótano. Bajamos?" con 3 respuestas "No bajen". Al responder (o sin responder), durante 3 s el chat se llena de estática, las 3 entradas del PC titilan y suena la estática; después la llamada vuelve con 4 líneas que aparecen de golpe, sin escribirse: "El Mati dice que bajemos". Ni la señal ni Trust cambian.
+3. **Noche 4 (el Imbunche).** Cuando llegue una consulta del Imbunche, abre su página. **Verifica:** la columna 4 ("Entrar a grabar hasta el fondo") tiene una lápida roja en las 4 filas, y bajo la tabla dice "letal: mata a tu amigo". Si quieres verla matar, respóndela: tu amigo muere, se pierde la noche y la pantalla final dice "Esa acción siempre mata: es la lápida del cuaderno.". Ninguna consulta de esta noche dice la cueva.
+4. **Noche 5 (la cueva).** **Verifica:** las consultas que dicen el lugar dicen partes de la cueva ("Estoy en un túnel angosto de la cueva.", "Estoy en la laguna de adentro de la cueva.", etc.), y al preguntar salen señuelos de cueva ("*El eco* repite lo que digo."). Al terminar la ola final, la llamada se despide, se corta, y se abre el chat de León con "Ellos te quieren a ti, Matías" antes de la pantalla final.
+
+**Si quieres ajustar algo:**
+
+- **Los textos** están en `data/text/messages.csv` (`STORY_N3_*`, `STORY_N4_*` y `STORY_N5_*`, en el orden del guion). Si los corriges en el documento compartido, dile a Claude que los copie.
+- **Los castigos de una decisión:** en **FileSystem**, abre `data/story/night_3.tres` (o `night_5.tres`); en el **Inspector**, despliega **Beats** → el momento → **Steps** → el paso de la decisión → **Decision** → **Options** → la opción, y cambia **Trust Change**, **Penalty Seconds** o **Damage**. Guarda con **Ctrl+S**. **Verifica:** corre las pruebas (Claude) para ver que toda noche se sigue pudiendo ganar.
+- **Los 3 s de la interferencia:** en `data/story/night_4.tres`, **Beats** → el quinto momento (**Moment** = *After Last Wave*) → **Steps** → el paso con **Kind** = *Interference* → **Seconds**.
+- **La lápida:** es `art/ui/mark_lethal.png` (9×9). Puedes redibujarla en Aseprite con el mismo tamaño y nombre.
+
+## AE. Probar el primer borrador oficial del guion: las noches 1, 3, 4 y 5 (S21s)
+
+**Estado: pendiente.** **Antes de empezar:** en la carpeta `C:\Users\benja\OneDrive\Desktop\Godot_v4.7.2-stable_win64.exe\` solo quedó `Godot_v4.7.2-stable_win64_console.exe`; falta el ejecutable principal, `Godot_v4.7.2-stable_win64.exe` (la carpeta cambió el 24-nov a las 12:33; puede ser OneDrive o el antivirus). Sin él no se abre el editor. Descarga **Godot 4.7.2 estable para Windows** desde godotengine.org (el mismo de antes) y pon los 2 archivos en esa carpeta. **Verifica:** al hacer doble clic en `Godot_v4.7.2-stable_win64.exe` se abre el Project Manager y aparece Spook Dial.
+
+Unos 30 minutos, una noche de cada una, en Normal. Para jugar una noche sin pasar por las anteriores, igual que en AD: en **FileSystem** abre `scenes/desk/desk.tscn`, en **Scene** selecciona **RequestManager**, en el **Inspector** cambia **Night Number** (1, 3, 4 o 5) y presiona **F6**. Al terminar, vuelve a dejar **Night Number** en 3 y no guardes la escena.
+
+1. **El botón corto que se amplía (noche 1).** Al terminar la ola 2, León pregunta a qué luz va. **Verifica:** los botones dicen poco ("La que parpadea", "La blanca", "La amarilla quieta") y, al elegir uno, en el chat Matías escribe la frase completa ("Anda a la que parpadea, es la cabaña"). La pista del pórtico la dijo Gonzalo en su chat al terminar la ola 1.
+2. **Sin accidentes.** En ninguna noche un amigo se tropieza, se corta ni se cae al agua: lo único con alarma y 15 s sin cuaderno son las decisiones de la historia.
+3. **El mensaje único (noche 3).** Después de la decisión de Gonzalo ("Sí" o "No"), en el chat de León aparece un solo botón: "León, los cabros están asustados. Eres tú el que está cerca del hoyo?". **Verifica:** su entrada del PC no pita; el botón muestra 5 s y, si no lo presionas, Matías lo envía solo. León contesta "No era yo. Todavía estoy lejos. Tengan cuidado". Al final de la última ola común, León se pierde (los árboles gigantes, alguien grita su nombre) y los saca solo, sin preguntarte nada.
+4. **La noche 4.** **Verifica:** León te pregunta en su chat con **un solo** "No bajen"; después la interferencia y la llamada de golpe, como antes. En el sótano, Gonzalo y Agustín describen el ritual (la lámpara, el pelo, la lagartija, la lista de nombres) y Gonzalo lee la hoja: "Quienes sigan el llamado, en él se perderán. Una llama a la mano trae breve claridad".
+5. **La noche 5.** **Verifica:** antes de la ola 1 entran a la cueva, ven al Imbunche, oyen el canto, el chat se llena de estática 3 s y despiertan separados. Gonzalo te pide avisarles a los otros: en el chat de Agustín y en el de León aparece, uno después del otro, el mensaje único "El Gonza dice que los 3 túneles llegan a una sala grande. De ahí hay salida". Después de la ola 1, Gonzalo pregunta si dijiste que bajaran, y tu respuesta es otro mensaje único. En la sala grande, la decisión tiene 4 botones ("Usen sal", "Usen fuego", "Usen un crucifijo", "Usen agua"); con el fuego, León dice "...Cabros? Por qué me duele la mano?".
+
+**Si quieres ajustar algo:**
+
+- **Los textos** están en `data/text/messages.csv` (`STORY_N1_*`, `STORY_N3_*`, `STORY_N4_*` y `STORY_N5_*`, en el orden del guion). Lo que escribe Matías al elegir un botón son las claves que terminan en `_SAID`. Si los corriges en el documento compartido, dile a Claude que los copie.
+- **Los 5 s del mensaje único:** en `data/story/night_3.tres` (o `night_5.tres`), **Inspector** → **Beats** → el momento → **Steps** → el paso con **Kind** = *Decision* → **Decision** → **Seconds**. Guarda con **Ctrl+S**.
+- **Lo que escribe Matías en una opción:** en la misma ruta, **Options** → la opción → **Said Key** (vacío: escribe lo del botón, **Label Key**).

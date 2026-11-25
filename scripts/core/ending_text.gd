@@ -48,6 +48,8 @@ const CORRECT_KEY := "END_CORRECT"
 const CHOSEN_BY_PLAYER_KEY := "END_CHOSEN_BY_PLAYER"
 const CHOSEN_ALONE_KEY := "END_CHOSEN_ALONE"
 const CHOSEN_OFFLINE_KEY := "END_CHOSEN_OFFLINE"
+## Murió por la acción letal (solo el Imbunche; decisión de Benja en F3): esa acción siempre mata (ui.csv).
+const LETHAL_KEY := "END_LETHAL"
 ## Colores provisionales sobre fondo oscuro. Cada línea también dice qué acción es: el color no es
 ## la única pista (diseño §19).
 const CORRECT_COLOR := "7ee08a"
@@ -133,6 +135,8 @@ static func _request_lines(request: FriendRequest, friend: String, translate: Ca
 		lines.append(_line(translate, CHOSEN_OFFLINE_KEY, {"friend": friend, "action": chosen}))
 	else:
 		lines.append(_line(translate, CHOSEN_ALONE_KEY, {"friend": friend, "action": chosen}))
+	if request.outcome == RuleEvaluator.Outcome.LETHAL:
+		lines.append(_line(translate, LETHAL_KEY, {}))
 	return lines
 
 

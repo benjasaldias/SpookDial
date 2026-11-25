@@ -201,3 +201,20 @@ func test_la_nota() -> bool:
 	state.friends[0].hurt(2, 0.0)
 	check_eq(EndingText.grade_detail(state, _translate), "Esperaron 19 de 20.\nVidas: 2.", "18,5 s se redondea a 19")
 	return true
+
+
+## Si el amigo murió por la acción letal, la pantalla final lo dice: esa acción siempre mata (decisión de Benja en F3).
+func test_si_murio_por_la_accion_letal() -> bool:
+	var request := FriendRequest.new()
+	request.friend_index = 1
+	request.entity = Fixtures.make_entity()
+	request.entity.rules[1].lethal_action_id = &"a1"
+	request.situation = {&"o1": &"no", &"o2": &"yes"}
+	request.finish(request.entity.find_action(&"a1"), true)
+	var body := _plain(EndingText.body(NightState.Ending.FRIEND_DIED, _make_state(), request, FRIENDS, _translate))
+	check(body.ends_with("Respondiste: K_beast_A1.\nEND_LETHAL"), "agrega que esa acción siempre mata: " + body)
+	var previous := TranslationServer.get_locale()
+	TranslationServer.set_locale("es")
+	check(String(TranslationServer.translate(EndingText.LETHAL_KEY)) != EndingText.LETHAL_KEY, "existe END_LETHAL")
+	TranslationServer.set_locale(previous)
+	return true

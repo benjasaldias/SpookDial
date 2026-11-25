@@ -291,3 +291,23 @@ func test_puede_elegir_entre_algunas_entidades() -> bool:
 		any.append(RequestGenerator.generate(catalog, night, 0, _rng(seed_value)).entity.id)
 	check(any.has(&"beast") and any.has(&"ghost"), "sin pedir, cualquiera de las conocidas")
 	return true
+
+
+## La noche 5 pasa en la cueva de los brujos (decisión de Benja en F3): con `in_cave`, el lugar sale de los lugares de la
+## cueva de la criatura; sin `in_cave`, de los de siempre. Una criatura sin lugares de cueva usa los suyos.
+func test_en_la_cueva_el_lugar_es_de_la_cueva() -> bool:
+	var catalog := Fixtures.make_catalog()
+	var night := catalog.nights()[4]
+	var beast: EntityData = catalog.nights()[0].new_entities[0]
+	var ghost: EntityData = catalog.nights()[1].new_entities[0]
+	beast.cave_place_keys.assign(["K_CAVE_A", "K_CAVE_B"])
+	night.in_cave = true
+	for seed_value in 20:
+		var request := RequestGenerator.build(catalog, night, 0, beast, _rng(seed_value))
+		check(request.place_key in ["K_CAVE_A", "K_CAVE_B"], "en la cueva: %s" % request.place_key)
+	check_eq(RequestGenerator.build(catalog, night, 0, ghost, _rng(1)).place_key, "K_PLACE", "sin lugares de cueva, los suyos")
+	check_eq(beast.places_for(night), ["K_CAVE_A", "K_CAVE_B"], "places_for, en la cueva")
+	night.in_cave = false
+	check_eq(RequestGenerator.build(catalog, night, 0, beast, _rng(1)).place_key, "K_PLACE", "fuera de la cueva, los suyos")
+	check_eq(beast.places_for(night), ["K_PLACE"], "places_for, fuera de la cueva")
+	return true

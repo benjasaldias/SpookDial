@@ -5,6 +5,7 @@ const ChatMessage := preload("res://scripts/core/chat_message.gd")
 const Consequence := preload("res://scripts/core/consequence.gd")
 const FriendRequest := preload("res://scripts/core/friend_request.gd")
 const MessageBuilder := preload("res://scripts/core/message_builder.gd")
+const RuleEvaluator := preload("res://scripts/core/rule_evaluator.gd")
 
 
 ## Traducción falsa: cada característica y señuelo tiene su clave como frase clickeable.
@@ -298,4 +299,16 @@ func test_lo_que_pide_ayuda_va_marcado() -> bool:
 	check(incident.urgent and incident.opens_help, "un accidente abre la emergencia")
 	var line := MessageBuilder.line(ChatMessage.Sender.FRIEND, "K_LINE", _translate)
 	check(not line.urgent and not line.opens_help, "una línea del vlog, no")
+	return true
+
+
+## La acción letal mata al amigo: su último mensaje es el de la acción letal, con o sin reacción propia de la criatura.
+func test_la_reaccion_a_la_accion_letal() -> bool:
+	var request := _make_request()
+	request.entity.rules[0].lethal_action_id = &"a4"
+	request.entity.reaction_wrong_key = "K_OWN_WRONG"
+	request.finish(request.entity.find_action(&"a4"), true)
+	request.consequence = Consequence.new(request.outcome, true, BalanceData.new(), RandomNumberGenerator.new())
+	check_eq(request.outcome, RuleEvaluator.Outcome.LETHAL, "es letal")
+	check_eq(MessageBuilder.reaction(request, _translate).plain_text(), "REACTION_LETHAL.", "el último mensaje")
 	return true

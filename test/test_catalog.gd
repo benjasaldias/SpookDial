@@ -264,7 +264,8 @@ func test_ninguna_criatura_se_acierta_a_ciegas() -> bool:
 
 
 ## Los señuelos no ayudan a identificar (decisión de Benja, 26-oct): uno que solo sale en ciertos lugares no puede
-## delatar a la criatura, así que en cada noche sus lugares son de 2 criaturas conocidas o más (o de ninguna).
+## delatar a la criatura, así que en cada noche sus lugares son de 2 criaturas conocidas o más (o de ninguna). En la noche 5,
+## con los lugares de la cueva.
 func test_ningun_senuelo_delata_a_la_criatura() -> bool:
 	var catalog: ContentCatalog = load(CATALOG_PATH)
 	for difficulty: DifficultyData in catalog.difficulties:
@@ -274,7 +275,7 @@ func test_ningun_senuelo_delata_a_la_criatura() -> bool:
 				if decoy.place_keys.is_empty():
 					continue
 				var owners := known.filter(func(entity: EntityData) -> bool:
-					return decoy.place_keys.any(func(place: String) -> bool: return entity.place_keys.has(place)))
+					return decoy.place_keys.any(func(place: String) -> bool: return entity.places_for(night).has(place)))
 				check(owners.size() != 1, "%s, noche %d: el señuelo '%s' solo sale donde está '%s'"
 						% [difficulty.id, night.number, decoy.id, owners[0].id if owners.size() == 1 else ""])
 	return true
@@ -306,11 +307,13 @@ func _steps(beat: StoryBeatData) -> Array:
 				return "separarse"
 			StoryStepData.Kind.JOIN:
 				return "reunirse"
-		return "decisión de " + String(step.decision.friend.id))
+			StoryStepData.Kind.INTERFERENCE:
+				return "interferencia"
+		return ("mensaje a " if step.decision.single else "decisión de ") + String(step.decision.friend.id))
 
 
-## La misma historia en Normal, Difícil y Extremo (decisión 4 de S21b), solo en la noche 1: la 2 no entra hasta que Benja
-## la apruebe.
+## La misma historia en Normal, Difícil y Extremo (decisión 4 de S21b). La noche 2 no entra hasta que Benja la apruebe;
+## las 3 a 5 tienen la suya desde S21r (test_las_noches_3_a_5_tienen_su_historia_en_los_3_modos).
 func test_la_noche_1_tiene_su_historia_en_los_3_modos() -> bool:
 	var catalog := _load_catalog()
 	var story := _story_1()
@@ -319,8 +322,7 @@ func test_la_noche_1_tiene_su_historia_en_los_3_modos() -> bool:
 		return true
 	for difficulty: DifficultyData in catalog.difficulties:
 		check_eq(difficulty.nights[0].story, story, "%s, noche 1" % difficulty.id)
-		for night: NightData in difficulty.nights.slice(1):
-			check(night.story == null, "%s, noche %d: sin historia todavía" % [difficulty.id, night.number])
+		check(difficulty.nights[1].story == null, "%s, noche 2: sin historia todavía" % difficulty.id)
 	check(catalog.tutorial.story == null, "la noche 0 no tiene")
 	var moment := StoryBeatData.Moment
 	check_eq(story.beats.map(func(beat: StoryBeatData) -> int: return beat.moment), [moment.NIGHT_START,
@@ -340,34 +342,39 @@ func test_la_historia_de_la_noche_1_empieza_juntos_y_se_separa_antes_de_la_ola_1
 	check_eq(_steps(story.beats[0]), ["leon", "leon", "gonzalo", "agustin", "leon"], "la intro del vlog")
 	check_eq(_steps(story.beats[1]), ["agustin", "leon", "agustin", "gonzalo", "leon", "agustin", "gonzalo", "separarse",
 			"gonzalo", "leon", "agustin"], "el susto y cada uno donde se escondió")
-	check_eq(_steps(story.beats[2]), ["leon", "leon", "gonzalo", "agustin", "leon"], "al terminar la ola 1")
+	check_eq(_steps(story.beats[2]), ["leon", "leon", "gonzalo", "gonzalo", "agustin", "leon"],
+			"al terminar la ola 1, con la pista del pórtico")
 	check_eq(_steps(story.beats[3]), ["gonzalo", "leon", "agustin"], "antes de la ola 2")
-	check_eq(_steps(story.beats[4]), ["gonzalo", "gonzalo", "decisión de leon", "decisión de agustin",
-			"decisión de agustin", "reunirse", "gonzalo", "agustin", "leon"], "la reunión")
+	check_eq(_steps(story.beats[4]), ["gonzalo", "decisión de leon", "decisión de agustin", "decisión de agustin",
+			"reunirse", "gonzalo", "agustin", "leon"], "la reunión")
 	check_eq(_steps(story.beats[5]), ["leon", "gonzalo", "agustin"], "antes de la final")
 	check_eq(_steps(story.beats[6]), ["leon", "gonzalo", "agustin", "leon"], "el cierre del vlog")
 	var previous := TranslationServer.get_locale()
 	TranslationServer.set_locale("es")
 	check_eq(TranslationServer.translate(story.beats[0].steps[0].text_key), "Holaaa a todos y bienvenidos a Acá Penan!!",
 			"el texto aprobado")
+	check_eq(TranslationServer.translate(story.beats[2].steps[3].text_key),
+			"Prendí la luz del pórtico pa que me encuentren. La ampolleta está parpadeando, pero funciona",
+			"la pista de la decisión de León, en el chat de Gonzalo")
 	check_eq(TranslationServer.translate(story.beats[6].steps[3].text_key), "Gracias Mati!! Nos vamos a la base",
 			"hasta el final")
 	TranslationServer.set_locale(previous)
 	return true
 
 
-## La decisión de León (diseño de Benja) y la de Agustín, que depende de si León fue con él (docs/21 §4).
+## La decisión de León (diseño de Benja) y la de Agustín, que depende de si León fue con él (docs/21 §4). Desde el 25-nov
+## no se responden con sentido común: la pista está en otro chat o antes, y el botón dice poco y Matías lo amplía.
 func test_las_decisiones_de_la_noche_1() -> bool:
 	var catalog := _load_catalog()
 	var story := _story_1()
-	if catalog == null or story == null or story.beats.size() != 7 or story.beats[4].steps.size() != 9:
+	if catalog == null or story == null or story.beats.size() != 7 or story.beats[4].steps.size() != 8:
 		check(false, "falta la reunión de la noche 1")
 		return true
 	var leon := _friend(catalog, &"leon")
 	var gonzalo := _friend(catalog, &"gonzalo")
 	var agustin := _friend(catalog, &"agustin")
 	var steps := story.beats[4].steps
-	var decision: StoryDecisionData = steps[2].decision
+	var decision: StoryDecisionData = steps[1].decision
 	var effect := func(option: StoryOptionData) -> Array:
 		return [option.good, option.trust_change, option.penalty_seconds, option.penalized, option.damage,
 				option.damage_candidates, option.sets_flag]
@@ -377,19 +384,27 @@ func test_las_decisiones_de_la_noche_1() -> bool:
 		[true, 0.0, 10.0, [agustin], 0, none, &""],
 		[true, -10.0, 10.0, [leon], 0, none, &"leon_with_agustin"],
 		[false, -20.0, 10.0, all, 0, none, &""],
-		[false, -20.0, 10.0, all, 0, none, &""],
-	], "la amarilla, las blancas, el establo y gritar")
-	check_eq(effect.call(decision.no_answer), [false, -20.0, 10.0, all, 0, none, &""], "sin respuesta, como las malas")
-	var alone: StoryDecisionData = steps[3].decision
-	var duo: StoryDecisionData = steps[4].decision
-	check_eq([steps[3].unless_flag, steps[4].requires_flag], [&"leon_with_agustin", &"leon_with_agustin"],
+	], "la que parpadea, la blanca y la amarilla quieta")
+	check_eq(effect.call(decision.no_answer), [false, -20.0, 10.0, all, 0, none, &""], "sin respuesta, como la mala")
+	check(decision.options.all(func(option: StoryOptionData) -> bool: return not option.said_key.is_empty()),
+			"cada botón se amplía al enviarse")
+	var alone: StoryDecisionData = steps[2].decision
+	var duo: StoryDecisionData = steps[3].decision
+	check_eq([steps[2].unless_flag, steps[3].requires_flag], [&"leon_with_agustin", &"leon_with_agustin"],
 			"Agustín decide solo o con León")
-	check_eq(alone.options.map(effect), [[true, 0.0, 0.0, none, 0, none, &""],
-			[false, -10.0, 0.0, none, 1, [agustin], &""]], "esconderse y correr")
-	check_eq(effect.call(alone.no_answer), [false, -10.0, 0.0, none, 1, [agustin], &""], "sin respuesta, como correr")
-	check_eq(duo.options.map(effect), [[true, 0.0, 0.0, none, 0, none, &""],
-			[false, -10.0, 0.0, none, 1, [agustin, leon], &""]], "con León, el daño es para el que tenga más vida")
-	check_eq(alone.no_answer.reply_keys.size(), 2, "sin respuesta, 'No contestaste y corrí' y el texto del error")
+	var caught := [false, -10.0, 0.0, none, 1, [agustin], &""]
+	check_eq(alone.options.map(effect), [[true, 0.0, 0.0, none, 0, none, &""], caught, caught],
+			"quedarse quieto, esconderse y correr")
+	check_eq(effect.call(alone.no_answer), caught, "sin respuesta, como correr")
+	var caught_duo := [false, -10.0, 0.0, none, 1, [agustin, leon], &""]
+	check_eq(duo.options.map(effect), [[true, 0.0, 0.0, none, 0, none, &""], caught_duo, caught_duo],
+			"con León, el daño es para el que tenga más vida")
+	var previous := TranslationServer.get_locale()
+	TranslationServer.set_locale("es")
+	check_eq(TranslationServer.translate(alone.options[0].label_key), "Quieto", "el botón dice poco")
+	check_eq(TranslationServer.translate(alone.options[0].said()), "Quédate quieto. Si te mueves, se mueve",
+			"y Matías lo amplía")
+	TranslationServer.set_locale(previous)
 	return true
 
 
@@ -398,4 +413,237 @@ func test_lo_que_le_pasa_a_uno_solo() -> bool:
 	var catalog := _load_catalog()
 	if catalog != null:
 		check_eq(catalog.alone_predicament_keys, ["PREDICAMENT_1", "PREDICAMENT_4"], "las 2 de uno solo")
+	return true
+
+
+## La acción letal del Imbunche (decisión de Benja en F3; docs/21 §7): "Entrar a grabar hasta el fondo" en sus 4 filas, con
+## las calaveras del borrador de Claude y las correctas de F2. Ninguna otra criatura tiene acción letal.
+func test_el_imbunche_tiene_su_accion_letal() -> bool:
+	var catalog: ContentCatalog = load(CATALOG_PATH)
+	var imbunche: EntityData = null
+	for entity: EntityData in catalog.all_entities():
+		if entity.id == &"imbunche":
+			imbunche = entity
+		else:
+			for rule: RuleData in entity.rules:
+				check(rule.lethal_action_id.is_empty(), "'%s' no tiene acción letal" % entity.id)
+	if imbunche == null:
+		check(false, "falta el Imbunche")
+		return true
+	check_eq(imbunche.rules.map(func(rule: RuleData) -> StringName: return rule.correct_action_id),
+			[&"back_out", &"stay_outside", &"offer_bread", &"back_out"], "las correctas de F2")
+	check_eq(imbunche.rules.map(func(rule: RuleData) -> StringName: return rule.risky_action_id),
+			[&"offer_bread", &"back_out", &"stay_outside", &"stay_outside"], "las calaveras")
+	check_eq(imbunche.rules.map(func(rule: RuleData) -> StringName: return rule.lethal_action_id),
+			[&"go_deeper", &"go_deeper", &"go_deeper", &"go_deeper"], "entrar hasta el fondo mata en todas las filas")
+	var previous := TranslationServer.get_locale()
+	TranslationServer.set_locale("es")
+	check_eq(TranslationServer.translate("ACTION_IMBUNCHE_GO_DEEPER"), "Entrar a grabar hasta el fondo", "sin la cueva")
+	check_eq(TranslationServer.translate("OBS_IMBUNCHE_TORCHES_Q"), "¿Hay luces adentro?", "sin la cueva")
+	TranslationServer.set_locale(previous)
+	return true
+
+
+## Los lugares (decisiones de Benja en F2 y F3, docs/21 §7): cada lugar es de 2 criaturas, también los 4 de la cueva.
+## Antes de la noche 5 ninguna consulta dice la cueva, y en la noche 5 de los 3 modos todas dicen una parte de la cueva.
+func test_los_lugares_de_cada_noche() -> bool:
+	var catalog: ContentCatalog = load(CATALOG_PATH)
+	var owners := {}
+	var cave_owners := {}
+	for entity: EntityData in catalog.all_entities():
+		for place_key: String in entity.place_keys:
+			owners[place_key] = owners.get(place_key, []) + [String(entity.id)]
+		for place_key: String in entity.cave_place_keys:
+			cave_owners[place_key] = cave_owners.get(place_key, []) + [String(entity.id)]
+	for place_key: String in owners:
+		check_eq(owners[place_key].size(), 2, "'%s' es de 2 criaturas: %s" % [place_key, owners[place_key]])
+	var expected := {
+		"PLACE_CAVE": ["imbunche", "trauco"],
+		"PLACE_CAVE_TUNNEL": ["basilisco", "imbunche"],
+		"PLACE_CAVE_LAGOON": ["cuero", "viuda"],
+		"PLACE_CAVE_HALL": ["calchona", "tue_tue"],
+	}
+	check_eq(cave_owners.size(), expected.size(), "los 4 lugares de la cueva")
+	for place_key: String in expected:
+		var found: Array = cave_owners.get(place_key, [])
+		found.sort()
+		check_eq(found, expected[place_key], place_key)
+	for difficulty: DifficultyData in catalog.difficulties:
+		for night: NightData in difficulty.nights:
+			var places := {}
+			for entity: EntityData in catalog.known_entities(night.number, difficulty):
+				for place_key: String in entity.places_for(night):
+					places[place_key] = true
+			var where := "%s, noche %d" % [difficulty.id, night.number]
+			check_eq(night.in_cave, night.number == 5, where + ": en la cueva solo la noche 5")
+			for place_key: String in places:
+				var in_cave := expected.has(place_key)
+				check_eq(in_cave, night.number == 5, "%s: %s" % [where, place_key])
+				check(place_key != "PLACE_CLIFF", where + ": el acantilado ya no sale")
+	# Los 4 señuelos de la cueva salen en sus 4 lugares, y "El pasto está mojado" no sale en la cueva.
+	for decoy: DecoyData in catalog.decoys:
+		for place_key: String in expected:
+			if decoy.id in [&"dripping_water", &"echo", &"bats", &"wet_walls"]:
+				check(decoy.fits_place(place_key), "'%s' sale en %s" % [decoy.id, place_key])
+			elif decoy.id == &"wet_grass":
+				check(not decoy.fits_place(place_key), "'wet_grass' no sale en %s" % place_key)
+	return true
+
+
+# --- La historia de las noches 3 a 5 (decisiones de Benja en F3, docs/21 §6 y §7; S21r, docs/37). Los textos son los del
+# documento compartido, versión 1019.
+
+func _story_n(number: int) -> StoryData:
+	return load("res://data/story/night_%d.tres" % number) as StoryData
+
+
+## Lo que pasa en cada momento de la noche `number`, con los 7 momentos en orden.
+func _story_steps(number: int) -> Array:
+	var story := _story_n(number)
+	if story == null:
+		return []
+	return story.beats.map(func(beat: StoryBeatData) -> Array: return _steps(beat))
+
+
+func _effect(option: StoryOptionData) -> Array:
+	return [option.good, option.trust_change, option.penalty_seconds, option.penalized, option.damage,
+			option.damage_candidates]
+
+
+## La decisión del paso `step` del momento `beat` de la noche `number`.
+func _decision_of(number: int, beat: int, step: int) -> StoryDecisionData:
+	return _story_n(number).beats[beat].steps[step].decision
+
+
+func test_las_noches_3_a_5_tienen_su_historia_en_los_3_modos() -> bool:
+	var catalog := _load_catalog()
+	if catalog == null:
+		return true
+	var moment := StoryBeatData.Moment
+	for number in [3, 4, 5]:
+		var story := _story_n(number)
+		check(story != null, "existe la historia de la noche %d" % number)
+		if story == null:
+			continue
+		for difficulty: DifficultyData in catalog.difficulties:
+			check_eq(difficulty.nights[number - 1].story, story, "%s, noche %d" % [difficulty.id, number])
+		check(story.starts_together, "noche %d: empiezan juntos, en la llamada" % number)
+		check_eq(story.beats.map(func(beat: StoryBeatData) -> int: return beat.moment), [moment.NIGHT_START,
+				moment.BEFORE_FIRST_WAVE, moment.AFTER_FIRST_WAVE, moment.BEFORE_LAST_WAVE, moment.AFTER_LAST_WAVE,
+				moment.BEFORE_FINALE, moment.AFTER_FINALE], "noche %d: los 7 momentos, en orden" % number)
+	return true
+
+
+## Noche 3: caen al hoyo Gonzalo y Agustín; alguien camina arriba ("Sí" o "No", con la pista en el chat de León) y Matías
+## le escribe a León con su mensaje único; León se pierde (lo enlesan) y los saca solo, sin decisión (Benja, 24-nov).
+func test_la_historia_de_la_noche_3() -> bool:
+	check_eq(_story_steps(3), [
+		["leon", "leon", "gonzalo", "agustin", "leon"],
+		["gonzalo", "leon", "agustin", "gonzalo", "leon", "separarse", "gonzalo", "agustin", "leon", "leon"],
+		["agustin", "decisión de gonzalo", "mensaje a leon"],
+		["gonzalo", "leon", "agustin"],
+		["leon", "leon", "leon", "leon", "leon", "reunirse", "gonzalo", "agustin", "leon"],
+		["gonzalo", "agustin", "leon"],
+		["leon", "gonzalo", "agustin", "leon", "gonzalo", "leon"],
+	], "los momentos de la noche 3")
+	var catalog := _load_catalog()
+	if catalog == null or _story_steps(3).size() != 7:
+		return true
+	var gonzalo := _friend(catalog, &"gonzalo")
+	var agustin := _friend(catalog, &"agustin")
+	var none: Array[FriendData] = []
+	var above := _decision_of(3, 2, 1)
+	var above_bad := [false, -10.0, 10.0, [gonzalo, agustin], 0, none]
+	check_eq(above.options.map(_effect), [above_bad, [true, 0.0, 0.0, none, 0, none]], "sí y no")
+	check_eq(_effect(above.no_answer), above_bad, "sin respuesta, como la mala")
+	var message := _decision_of(3, 2, 2)
+	check(message.single and message.options.size() == 1 and message.message_key.is_empty(),
+			"el mensaje único de Matías: una opción y sin pregunta")
+	check_eq(message.seconds, 5.0, "5 s para enviarlo")
+	var previous := TranslationServer.get_locale()
+	TranslationServer.set_locale("es")
+	check_eq(TranslationServer.translate("STORY_N3_INTRO_1"), "Holaaa y bienvenidos a un nuevo capítulo de Acá Penan!!",
+			"el texto del guion")
+	check_eq(TranslationServer.translate(above.options[1].said()), "No es él, no hagan ruido", "el botón se amplía")
+	TranslationServer.set_locale(previous)
+	return true
+
+
+## Noche 4: León miente y es canon. Le pregunta a Matías con una única respuesta "No bajen" sin efecto (Benja, 25-nov),
+## una interferencia breve congela el chat y la llamada vuelve, de golpe, con "El Mati dice que bajemos". En el sótano,
+## el kalkutún y la hoja que dice cómo traer de vuelta a León.
+func test_la_historia_de_la_noche_4() -> bool:
+	check_eq(_story_steps(4), [
+		["leon", "leon", "gonzalo", "agustin", "leon"],
+		["gonzalo", "agustin", "leon", "separarse", "leon", "gonzalo", "agustin"],
+		["leon", "gonzalo", "agustin", "agustin", "agustin"],
+		["leon", "gonzalo", "agustin"],
+		["reunirse", "gonzalo", "agustin", "leon", "decisión de leon", "interferencia", "leon", "gonzalo", "agustin",
+				"leon"],
+		["gonzalo", "agustin", "gonzalo", "agustin", "leon", "gonzalo", "gonzalo", "agustin"],
+		["leon", "gonzalo", "gonzalo", "agustin", "leon", "gonzalo"],
+	], "los momentos de la noche 4")
+	if _story_steps(4).size() != 7:
+		return true
+	var none: Array[FriendData] = []
+	var lie := _decision_of(4, 4, 4)
+	check_eq(lie.options.map(_effect), [[true, 0.0, 0.0, none, 0, none]], "una opción buena, sin efecto")
+	check_eq(lie.options[0].label_key, "STORY_N4_LIE_NO", "dice No bajen")
+	check(lie.options[0].reply_keys.is_empty(), "León no contesta")
+	check_eq(_effect(lie.no_answer), [false, 0.0, 0.0, none, 0, none], "sin respuesta, tampoco pasa nada")
+	var steps := _story_n(4).beats[4].steps
+	check_eq(steps[5].seconds, 3.0, "la interferencia dura 3 s")
+	check_eq(steps.slice(6).map(func(step: StoryStepData) -> bool: return step.instant), [true, true, true, true],
+			"las 4 líneas de la llamada aparecen de golpe")
+	var previous := TranslationServer.get_locale()
+	TranslationServer.set_locale("es")
+	check_eq(TranslationServer.translate("STORY_N4_LIE_NO"), "No bajen", "lo que responde Matías")
+	check_eq(TranslationServer.translate("STORY_N4_LIE_1"), "El Mati dice que bajemos", "la mentira de León")
+	check(TranslationServer.translate("STORY_N4_BASEMENT_SHEET").contains("Una llama a la mano trae breve claridad"),
+			"la hoja del sótano, pista de la noche 5")
+	TranslationServer.set_locale(previous)
+	return true
+
+
+## Noche 5: en la cueva. Ven al Imbunche, un canto de los brujos los duerme y despiertan separados; Matías pasa el
+## mensaje de Gonzalo con su mensaje único, y también le contesta a Gonzalo que no dijo que bajaran. En la sala grande,
+## el fuego trae de vuelta a León (la hoja de la noche 4), y la noche termina separados, con el último mensaje de León en
+## su chat, que se abre.
+func test_la_historia_de_la_noche_5() -> bool:
+	check_eq(_story_steps(5), [
+		["leon", "leon", "gonzalo", "agustin", "leon", "agustin", "gonzalo", "gonzalo", "agustin", "leon", "gonzalo",
+				"agustin", "gonzalo", "agustin", "leon", "gonzalo", "gonzalo", "agustin"],
+		["gonzalo", "agustin", "leon", "gonzalo", "agustin", "interferencia", "separarse", "gonzalo", "gonzalo",
+				"agustin", "leon", "gonzalo", "mensaje a agustin", "mensaje a leon", "gonzalo", "agustin", "leon"],
+		["agustin", "gonzalo", "mensaje a gonzalo"],
+		["leon", "gonzalo", "agustin"],
+		["reunirse", "gonzalo", "gonzalo", "leon", "agustin", "decisión de gonzalo", "leon", "leon"],
+		["gonzalo", "agustin", "leon"],
+		["gonzalo", "leon", "gonzalo", "agustin", "gonzalo", "separarse", "leon"],
+	], "los momentos de la noche 5")
+	var catalog := _load_catalog()
+	if catalog == null or _story_steps(5).size() != 7:
+		return true
+	var gonzalo := _friend(catalog, &"gonzalo")
+	var agustin := _friend(catalog, &"agustin")
+	var none: Array[FriendData] = []
+	var truth := _decision_of(5, 2, 2)
+	check(truth.single, "la respuesta a Gonzalo es el mensaje único de Matías")
+	var stay := _decision_of(5, 4, 5)
+	var forced := [false, -10.0, 0.0, none, 0, none]
+	check_eq(stay.options.map(_effect), [forced, [true, 0.0, 0.0, none, 0, none], forced,
+			[false, -20.0, 0.0, none, 1, [gonzalo, agustin]]], "sal, fuego, crucifijo y agua")
+	check_eq(_effect(stay.no_answer), forced, "sin respuesta, lo sacan a la fuerza")
+	check_eq(stay.options[1].sets_flag, &"leon_burned", "el fuego deja su marca")
+	var steps := _story_n(5).beats[4].steps
+	check_eq([steps[6].requires_flag, steps[7].unless_flag], [&"leon_burned", &"leon_burned"],
+			"León vuelve en sí distinto con el fuego")
+	var last: StoryStepData = _story_n(5).beats[6].steps[6]
+	check(last.opens_chat, "el último mensaje abre el chat de León")
+	var previous := TranslationServer.get_locale()
+	TranslationServer.set_locale("es")
+	check_eq(TranslationServer.translate(last.text_key), "Ellos te quieren a ti, Matías", "el último mensaje")
+	check_eq(TranslationServer.translate("STORY_N5_SPLIT_1"),
+			"Mati, yo creo que esa wea nos toca y cagamos. Mantennos lejos de eso", "la línea de Benja, tal cual")
+	TranslationServer.set_locale(previous)
 	return true

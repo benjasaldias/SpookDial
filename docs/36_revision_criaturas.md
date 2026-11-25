@@ -254,6 +254,7 @@ Antes del 25 de noviembre:
 5. **Los lugares que se adelantan** (sección 4): dejarlos o reordenarlos.
 6. **Si quieres, la voz** (sección 6): pasar las características y observaciones a la voz de la noche 1 al corregirlas.
 7. **Volver a medir** si cambias una regla: `~/tools/godot-wsl.sh --headless --path "$PWD" -s res://test/analyze_entities.gd`, y las pruebas.
+8. **Los textos de S21r** (la cueva y la acción letal, `docs/37`): `ACTION_IMBUNCHE_GO_DEEPER` ("Entrar a grabar hasta el fondo") y `OBS_IMBUNCHE_TORCHES_Q` ("¿Hay luces adentro?") en `notebook.csv`, con la leyenda de la lápida (`NOTEBOOK_LETHAL_LEGEND`, "letal: mata a tu amigo"); en `messages.csv`, los 3 lugares nuevos de la cueva (`PLACE_CAVE_TUNNEL`, `_LAGOON` y `_HALL`), los 3 señuelos nuevos (`DECOY_ECHO`, `DECOY_BATS` y `DECOY_WET_WALLS`) y el último mensaje del amigo que hizo la acción letal (`REACTION_LETHAL`); en `ui.csv`, `END_LETHAL` y los nombres de las noches 4 y 5. Con la acción letal, el Imbunche cambió sus calaveras (fila 1, dejarle pan; fila 2, salir retrocediendo; filas 3 y 4, quedarse afuera): se sigue acertando a ciegas el 50 %, y la calavera, el 50 %.
 
 ## Fuentes del folclore
 

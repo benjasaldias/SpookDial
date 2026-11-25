@@ -362,3 +362,20 @@ func test_lo_urgente_se_marca() -> bool:
 	check(style != null and style.border_color == Color(0.9, 0.5, 0.7), "con la barra de su color")
 	calm.free()
 	return true
+
+
+## Una línea que aparece de golpe (la llamada después de la interferencia de la noche 4): se ve entera al entrar, ya
+## terminada, sin escribir letras (sin voz).
+func test_un_mensaje_de_golpe_se_ve_entero() -> bool:
+	var message := ChatMessage.new(ChatMessage.Sender.FRIEND, null)
+	message.add_fragment("El Mati dice que bajemos")
+	message.instant = true
+	var view := ChatMessageView.new(message, "LEÓN", Color.PINK)
+	var letters := []
+	view.letter_typed.connect(func(letter: String) -> void: letters.append(letter))
+	(Engine.get_main_loop() as SceneTree).root.add_child(view)
+	check(view.is_done(), "ya terminó")
+	check_eq(_label(view).visible_ratio, 1.0, "se ve entero")
+	check(letters.is_empty(), "no escribe letras")
+	view.free()
+	return true

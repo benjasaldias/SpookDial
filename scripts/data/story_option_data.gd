@@ -4,8 +4,11 @@ extends Resource
 ## y su efecto. La historia nunca mata ni hace perder: el daño no le quita vida a quien tiene 1, y Trust no baja de 1
 ## (decisiones de Benja, S21b y S21l).
 
-## Lo que responde Matías (messages.csv). Vacío en la de sin respuesta.
+## Lo que dice el botón (messages.csv). Vacío en la de sin respuesta.
 @export var label_key: String
+## Lo que Matías escribe en el chat al elegirla (messages.csv): el botón dice poco ("Sí", "En el muelle") y el mensaje
+## lo amplía ("No es él, no hagan ruido"), para no dar pistas al contestar (decisión de Benja, 24-nov). Vacío: el botón.
+@export var said_key: String
 ## Es una buena decisión. Quien juega bien elige una de estas (test/balance_model.gd).
 @export var good := false
 ## Lo que escribe el amigo después, en orden (messages.csv).
@@ -20,3 +23,8 @@ extends Resource
 @export var damage_candidates: Array[FriendData] = []
 ## La marca que deja: la leen los pasos que siguen (StoryStepData).
 @export var sets_flag: StringName
+
+
+## Lo que Matías escribe al elegirla: `said_key`, o lo del botón si no tiene.
+func said() -> String:
+	return said_key if not said_key.is_empty() else label_key

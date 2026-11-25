@@ -115,6 +115,7 @@ id = &"basilisco"
 name_key = "ENTITY_BASILISCO_NAME"
 lore_key = "ENTITY_BASILISCO_LORE"
 place_keys = Array[String](["PLACE_ABANDONED_HOUSE", "PLACE_HENHOUSE"])
+cave_place_keys = Array[String](["PLACE_CAVE_TUNNEL"])
 traits = Array[ExtResource("2_trait")]([SubResource("Trait_crow_underfloor"), SubResource("Trait_shed_skin"), SubResource("Trait_stale_air")])
 actions = Array[ExtResource("3_action")]([SubResource("Action_burn_egg"), SubResource("Action_leave_house"), SubResource("Action_cover_mouth"), SubResource("Action_lift_board")])
 observations = Array[ExtResource("4_observation")]([SubResource("Observation_egg"), SubResource("Observation_floor"), SubResource("Observation_crows")])
