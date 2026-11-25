@@ -1,35 +1,35 @@
-[gd_resource type="Resource" script_class="ContentCatalog" format=3]
+[gd_resource type="Resource" script_class="ContentCatalog" format=3 uid="uid://4x7ogalx5cgc"]
 
-[ext_resource type="Script" path="res://scripts/data/content_catalog.gd" id="1_catalog"]
-[ext_resource type="Script" path="res://scripts/data/friend_data.gd" id="2_friend"]
-[ext_resource type="Script" path="res://scripts/data/difficulty_data.gd" id="3_difficulty"]
-[ext_resource type="Resource" path="res://data/difficulty/normal.tres" id="7_normal"]
-[ext_resource type="Resource" path="res://data/difficulty/hard.tres" id="8_hard"]
-[ext_resource type="Resource" path="res://data/difficulty/extreme.tres" id="9_extreme"]
+[ext_resource type="Script" uid="uid://ccdb8cpbcmc6m" path="res://scripts/data/content_catalog.gd" id="1_catalog"]
+[ext_resource type="Script" uid="uid://dgnmiked6hdtj" path="res://scripts/data/friend_data.gd" id="2_friend"]
+[ext_resource type="Script" uid="uid://d10mh850xydc3" path="res://scripts/data/difficulty_data.gd" id="3_difficulty"]
 [ext_resource type="Resource" path="res://data/friends/leon.tres" id="4_leon"]
 [ext_resource type="Resource" path="res://data/friends/gonzalo.tres" id="5_gonzalo"]
 [ext_resource type="Resource" path="res://data/friends/agustin.tres" id="6_agustin"]
-[ext_resource type="Script" path="res://scripts/data/decoy_data.gd" id="12_decoy"]
+[ext_resource type="Resource" path="res://data/difficulty/normal.tres" id="7_normal"]
+[ext_resource type="Resource" path="res://data/difficulty/hard.tres" id="8_hard"]
+[ext_resource type="Resource" path="res://data/difficulty/extreme.tres" id="9_extreme"]
+[ext_resource type="Script" uid="uid://oh3phhu3vxxr" path="res://scripts/data/decoy_data.gd" id="12_decoy"]
 [ext_resource type="Resource" path="res://data/balance.tres" id="13_balance"]
-[ext_resource type="Script" path="res://scripts/data/phone_post_data.gd" id="14_post"]
-[ext_resource type="Resource" path="res://data/nights/night_0.tres" id="15_night_0"]
-[ext_resource type="Script" path="res://scripts/data/incident_data.gd" id="16_incident"]
-[ext_resource type="Texture2D" path="res://art/phone/post_01.png" id="post_01"]
-[ext_resource type="Texture2D" path="res://art/phone/post_02.png" id="post_02"]
-[ext_resource type="Texture2D" path="res://art/phone/post_03.png" id="post_03"]
-[ext_resource type="Texture2D" path="res://art/phone/post_04.png" id="post_04"]
-[ext_resource type="Texture2D" path="res://art/phone/post_05.png" id="post_05"]
-[ext_resource type="Texture2D" path="res://art/phone/post_06.png" id="post_06"]
-[ext_resource type="Texture2D" path="res://art/phone/post_07.png" id="post_07"]
-[ext_resource type="Texture2D" path="res://art/phone/post_08.png" id="post_08"]
-[ext_resource type="Texture2D" path="res://art/phone/post_09.png" id="post_09"]
-[ext_resource type="Texture2D" path="res://art/phone/post_10.png" id="post_10"]
-[ext_resource type="Texture2D" path="res://art/phone/post_11.png" id="post_11"]
-[ext_resource type="Texture2D" path="res://art/phone/post_12.png" id="post_12"]
-[ext_resource type="Texture2D" path="res://art/phone/disturbing_1.png" id="disturbing_1"]
-[ext_resource type="Texture2D" path="res://art/phone/disturbing_2.png" id="disturbing_2"]
-[ext_resource type="Texture2D" path="res://art/phone/disturbing_3.png" id="disturbing_3"]
-[ext_resource type="Texture2D" path="res://art/phone/disturbing_4.png" id="disturbing_4"]
+[ext_resource type="Script" uid="uid://6dsaqc5x0uip" path="res://scripts/data/phone_post_data.gd" id="14_post"]
+[ext_resource type="Resource" uid="uid://25mrtwd5gkut" path="res://data/nights/night_0.tres" id="15_night_0"]
+[ext_resource type="Script" uid="uid://dq0qdpsicljlq" path="res://scripts/data/incident_data.gd" id="16_incident"]
+[ext_resource type="Texture2D" uid="uid://bbe60fj8vt1fq" path="res://art/phone/disturbing_1.png" id="disturbing_1"]
+[ext_resource type="Texture2D" uid="uid://b1yoi8jcpi86l" path="res://art/phone/disturbing_2.png" id="disturbing_2"]
+[ext_resource type="Texture2D" uid="uid://d1vmwbg3fi7xj" path="res://art/phone/disturbing_3.png" id="disturbing_3"]
+[ext_resource type="Texture2D" uid="uid://dqq7t2lg33jpv" path="res://art/phone/disturbing_4.png" id="disturbing_4"]
+[ext_resource type="Texture2D" uid="uid://tb4cqgotfumb" path="res://art/phone/post_01.png" id="post_01"]
+[ext_resource type="Texture2D" uid="uid://brjoxfnxem04b" path="res://art/phone/post_02.png" id="post_02"]
+[ext_resource type="Texture2D" uid="uid://xyh7ogrpxn68" path="res://art/phone/post_03.png" id="post_03"]
+[ext_resource type="Texture2D" uid="uid://doeur7eowt20r" path="res://art/phone/post_04.png" id="post_04"]
+[ext_resource type="Texture2D" uid="uid://cbterj7sf1qic" path="res://art/phone/post_05.png" id="post_05"]
+[ext_resource type="Texture2D" uid="uid://cm11u7qhhaehf" path="res://art/phone/post_06.png" id="post_06"]
+[ext_resource type="Texture2D" uid="uid://dscd2uvjyljqr" path="res://art/phone/post_07.png" id="post_07"]
+[ext_resource type="Texture2D" uid="uid://crujj6ovrswor" path="res://art/phone/post_08.png" id="post_08"]
+[ext_resource type="Texture2D" uid="uid://c1vgb1m8dbpqv" path="res://art/phone/post_09.png" id="post_09"]
+[ext_resource type="Texture2D" uid="uid://ds5jgm6dhdaof" path="res://art/phone/post_10.png" id="post_10"]
+[ext_resource type="Texture2D" uid="uid://dqofdqxiwjxxj" path="res://art/phone/post_11.png" id="post_11"]
+[ext_resource type="Texture2D" uid="uid://di5vtcyere04r" path="res://art/phone/post_12.png" id="post_12"]
 
 [sub_resource type="Resource" id="Decoy_cold_breath"]
 script = ExtResource("12_decoy")
@@ -46,62 +46,60 @@ text_key = "DECOY_DISTANT_DOG"
 [sub_resource type="Resource" id="Decoy_flickering_light"]
 script = ExtResource("12_decoy")
 id = &"flickering_light"
-category = 0
 text_key = "DECOY_FLICKERING_LIGHT"
 
 [sub_resource type="Resource" id="Decoy_wet_grass"]
 script = ExtResource("12_decoy")
+place_keys = Array[String](["PLACE_FOREST", "PLACE_YARD", "PLACE_WOODSHED", "PLACE_DIRT_ROAD", "PLACE_PASTURE", "PLACE_LAKE_SHORE", "PLACE_DOCK", "PLACE_BRIDGE", "PLACE_CLEARING", "PLACE_ABANDONED_HOUSE", "PLACE_HENHOUSE"])
 id = &"wet_grass"
 category = 3
 text_key = "DECOY_WET_GRASS"
-place_keys = Array[String](["PLACE_FOREST", "PLACE_YARD", "PLACE_WOODSHED", "PLACE_DIRT_ROAD", "PLACE_PASTURE", "PLACE_LAKE_SHORE", "PLACE_DOCK", "PLACE_BRIDGE", "PLACE_CLEARING", "PLACE_ABANDONED_HOUSE", "PLACE_HENHOUSE"])
 
 [sub_resource type="Resource" id="Decoy_trunk_moss"]
 script = ExtResource("12_decoy")
-id = &"trunk_moss"
-category = 0
-text_key = "DECOY_TRUNK_MOSS"
 place_keys = Array[String](["PLACE_FOREST", "PLACE_CLEARING", "PLACE_WOODSHED", "PLACE_PASTURE"])
+id = &"trunk_moss"
+text_key = "DECOY_TRUNK_MOSS"
 
 [sub_resource type="Resource" id="Decoy_creaking_branches"]
 script = ExtResource("12_decoy")
+place_keys = Array[String](["PLACE_FOREST", "PLACE_CLEARING", "PLACE_YARD", "PLACE_DIRT_ROAD"])
 id = &"creaking_branches"
 category = 1
 text_key = "DECOY_CREAKING_BRANCHES"
-place_keys = Array[String](["PLACE_FOREST", "PLACE_CLEARING", "PLACE_YARD", "PLACE_DIRT_ROAD"])
 
 [sub_resource type="Resource" id="Decoy_hanging_laundry"]
 script = ExtResource("12_decoy")
+place_keys = Array[String](["PLACE_YARD", "PLACE_PASTURE", "PLACE_ABANDONED_HOUSE"])
 id = &"hanging_laundry"
 text_key = "DECOY_HANGING_LAUNDRY"
-place_keys = Array[String](["PLACE_YARD", "PLACE_PASTURE", "PLACE_ABANDONED_HOUSE"])
 
 [sub_resource type="Resource" id="Decoy_barbed_fence"]
 script = ExtResource("12_decoy")
+place_keys = Array[String](["PLACE_DIRT_ROAD", "PLACE_PASTURE", "PLACE_YARD"])
 id = &"barbed_fence"
 text_key = "DECOY_BARBED_FENCE"
-place_keys = Array[String](["PLACE_DIRT_ROAD", "PLACE_PASTURE", "PLACE_YARD"])
 
 [sub_resource type="Resource" id="Decoy_lapping_water"]
 script = ExtResource("12_decoy")
+place_keys = Array[String](["PLACE_LAKE_SHORE", "PLACE_DOCK", "PLACE_BRIDGE"])
 id = &"lapping_water"
 category = 1
 text_key = "DECOY_LAPPING_WATER"
-place_keys = Array[String](["PLACE_LAKE_SHORE", "PLACE_DOCK", "PLACE_BRIDGE"])
 
 [sub_resource type="Resource" id="Decoy_creaking_door"]
 script = ExtResource("12_decoy")
+place_keys = Array[String](["PLACE_ABANDONED_HOUSE", "PLACE_HENHOUSE", "PLACE_WOODSHED", "PLACE_PASTURE"])
 id = &"creaking_door"
 category = 1
 text_key = "DECOY_CREAKING_DOOR"
-place_keys = Array[String](["PLACE_ABANDONED_HOUSE", "PLACE_HENHOUSE", "PLACE_WOODSHED", "PLACE_PASTURE"])
 
 [sub_resource type="Resource" id="Decoy_dripping_water"]
 script = ExtResource("12_decoy")
+place_keys = Array[String](["PLACE_DOCK", "PLACE_BRIDGE", "PLACE_ABANDONED_HOUSE", "PLACE_CAVE", "PLACE_CAVE_TUNNEL", "PLACE_CAVE_LAGOON", "PLACE_CAVE_HALL"])
 id = &"dripping_water"
 category = 1
 text_key = "DECOY_DRIPPING_WATER"
-place_keys = Array[String](["PLACE_DOCK", "PLACE_BRIDGE", "PLACE_ABANDONED_HOUSE", "PLACE_CAVE", "PLACE_CAVE_TUNNEL", "PLACE_CAVE_LAGOON", "PLACE_CAVE_HALL"])
 
 [sub_resource type="Resource" id="Decoy_dog_prints"]
 script = ExtResource("12_decoy")
@@ -117,23 +115,23 @@ text_key = "DECOY_SMOKE_SMELL"
 
 [sub_resource type="Resource" id="Decoy_echo"]
 script = ExtResource("12_decoy")
+place_keys = Array[String](["PLACE_CAVE", "PLACE_CAVE_TUNNEL", "PLACE_CAVE_LAGOON", "PLACE_CAVE_HALL"])
 id = &"echo"
 category = 1
 text_key = "DECOY_ECHO"
-place_keys = Array[String](["PLACE_CAVE", "PLACE_CAVE_TUNNEL", "PLACE_CAVE_LAGOON", "PLACE_CAVE_HALL"])
 
 [sub_resource type="Resource" id="Decoy_bats"]
 script = ExtResource("12_decoy")
+place_keys = Array[String](["PLACE_CAVE", "PLACE_CAVE_TUNNEL", "PLACE_CAVE_LAGOON", "PLACE_CAVE_HALL"])
 id = &"bats"
 text_key = "DECOY_BATS"
-place_keys = Array[String](["PLACE_CAVE", "PLACE_CAVE_TUNNEL", "PLACE_CAVE_LAGOON", "PLACE_CAVE_HALL"])
 
 [sub_resource type="Resource" id="Decoy_wet_walls"]
 script = ExtResource("12_decoy")
+place_keys = Array[String](["PLACE_CAVE", "PLACE_CAVE_TUNNEL", "PLACE_CAVE_LAGOON", "PLACE_CAVE_HALL"])
 id = &"wet_walls"
 category = 2
 text_key = "DECOY_WET_WALLS"
-place_keys = Array[String](["PLACE_CAVE", "PLACE_CAVE_TUNNEL", "PLACE_CAVE_LAGOON", "PLACE_CAVE_HALL"])
 
 [sub_resource type="Resource" id="Incident_cut"]
 script = ExtResource("16_incident")
@@ -169,6 +167,22 @@ id = &"thorn"
 message_key = "INCIDENT_THORN"
 correct_key = "INCIDENT_THORN_OK"
 wrong_keys = Array[String](["INCIDENT_THORN_BAD_1", "INCIDENT_THORN_BAD_2"])
+
+[sub_resource type="Resource" id="PhoneDisturbing_1"]
+script = ExtResource("14_post")
+picture = ExtResource("disturbing_1")
+
+[sub_resource type="Resource" id="PhoneDisturbing_2"]
+script = ExtResource("14_post")
+picture = ExtResource("disturbing_2")
+
+[sub_resource type="Resource" id="PhoneDisturbing_3"]
+script = ExtResource("14_post")
+picture = ExtResource("disturbing_3")
+
+[sub_resource type="Resource" id="PhoneDisturbing_4"]
+script = ExtResource("14_post")
+picture = ExtResource("disturbing_4")
 
 [sub_resource type="Resource" id="PhonePost_01"]
 script = ExtResource("14_post")
@@ -218,32 +232,16 @@ picture = ExtResource("post_11")
 script = ExtResource("14_post")
 picture = ExtResource("post_12")
 
-[sub_resource type="Resource" id="PhoneDisturbing_1"]
-script = ExtResource("14_post")
-picture = ExtResource("disturbing_1")
-
-[sub_resource type="Resource" id="PhoneDisturbing_2"]
-script = ExtResource("14_post")
-picture = ExtResource("disturbing_2")
-
-[sub_resource type="Resource" id="PhoneDisturbing_3"]
-script = ExtResource("14_post")
-picture = ExtResource("disturbing_3")
-
-[sub_resource type="Resource" id="PhoneDisturbing_4"]
-script = ExtResource("14_post")
-picture = ExtResource("disturbing_4")
-
 [resource]
 script = ExtResource("1_catalog")
 friends = Array[ExtResource("2_friend")]([ExtResource("4_leon"), ExtResource("5_gonzalo"), ExtResource("6_agustin")])
 difficulties = Array[ExtResource("3_difficulty")]([ExtResource("7_normal"), ExtResource("8_hard"), ExtResource("9_extreme")])
-decoys = Array[ExtResource("12_decoy")]([SubResource("Decoy_cold_breath"), SubResource("Decoy_distant_dog"), SubResource("Decoy_flickering_light"), SubResource("Decoy_wet_grass"), SubResource("Decoy_trunk_moss"), SubResource("Decoy_creaking_branches"), SubResource("Decoy_hanging_laundry"), SubResource("Decoy_barbed_fence"), SubResource("Decoy_lapping_water"), SubResource("Decoy_creaking_door"), SubResource("Decoy_dripping_water"), SubResource("Decoy_dog_prints"), SubResource("Decoy_smoke_smell"), SubResource("Decoy_echo"), SubResource("Decoy_bats"), SubResource("Decoy_wet_walls")])
 tutorial = ExtResource("15_night_0")
-incidents = Array[ExtResource("16_incident")]([SubResource("Incident_cut"), SubResource("Incident_ankle"), SubResource("Incident_soaked"), SubResource("Incident_bump"), SubResource("Incident_thorn")])
+decoys = Array[ExtResource("12_decoy")]([SubResource("Decoy_cold_breath"), SubResource("Decoy_distant_dog"), SubResource("Decoy_flickering_light"), SubResource("Decoy_wet_grass"), SubResource("Decoy_trunk_moss"), SubResource("Decoy_creaking_branches"), SubResource("Decoy_hanging_laundry"), SubResource("Decoy_barbed_fence"), SubResource("Decoy_lapping_water"), SubResource("Decoy_creaking_door"), SubResource("Decoy_dripping_water"), SubResource("Decoy_dog_prints"), SubResource("Decoy_smoke_smell"), SubResource("Decoy_echo"), SubResource("Decoy_bats"), SubResource("Decoy_wet_walls")])
 greeting_keys = Array[String](["FIRST_CALL_1", "FIRST_CALL_2", "FIRST_CALL_3", "FIRST_CALL_4", "FIRST_CALL_5", "FIRST_CALL_6"])
 predicament_keys = Array[String](["PREDICAMENT_1", "PREDICAMENT_2", "PREDICAMENT_3", "PREDICAMENT_4", "PREDICAMENT_5", "PREDICAMENT_6", "PREDICAMENT_7", "PREDICAMENT_8"])
 alone_predicament_keys = Array[String](["PREDICAMENT_1", "PREDICAMENT_4"])
+incidents = Array[ExtResource("16_incident")]([SubResource("Incident_cut"), SubResource("Incident_ankle"), SubResource("Incident_soaked"), SubResource("Incident_bump"), SubResource("Incident_thorn")])
 balance = ExtResource("13_balance")
 phone_posts = Array[ExtResource("14_post")]([SubResource("PhonePost_01"), SubResource("PhonePost_02"), SubResource("PhonePost_03"), SubResource("PhonePost_04"), SubResource("PhonePost_05"), SubResource("PhonePost_06"), SubResource("PhonePost_07"), SubResource("PhonePost_08"), SubResource("PhonePost_09"), SubResource("PhonePost_10"), SubResource("PhonePost_11"), SubResource("PhonePost_12")])
 phone_disturbing_posts = Array[ExtResource("14_post")]([SubResource("PhoneDisturbing_1"), SubResource("PhoneDisturbing_2"), SubResource("PhoneDisturbing_3"), SubResource("PhoneDisturbing_4")])

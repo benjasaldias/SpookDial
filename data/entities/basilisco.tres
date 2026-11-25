@@ -1,36 +1,12 @@
-[gd_resource type="Resource" script_class="EntityData" format=3]
+[gd_resource type="Resource" script_class="EntityData" format=3 uid="uid://bt3ppw182ijk1"]
 
-[ext_resource type="Script" path="res://scripts/data/entity_data.gd" id="1_entity"]
-[ext_resource type="Script" path="res://scripts/data/trait_data.gd" id="2_trait"]
-[ext_resource type="Script" path="res://scripts/data/action_data.gd" id="3_action"]
-[ext_resource type="Script" path="res://scripts/data/observation_data.gd" id="4_observation"]
-[ext_resource type="Script" path="res://scripts/data/rule_data.gd" id="5_rule"]
-[ext_resource type="AudioStream" path="res://audio/clues/basilisco_crows_once.wav" id="audio_once"]
-[ext_resource type="AudioStream" path="res://audio/clues/basilisco_crows_twice.wav" id="audio_twice"]
-
-[sub_resource type="Resource" id="Trait_crow_underfloor"]
-script = ExtResource("2_trait")
-id = &"crow_underfloor"
-category = 1
-text_key = "TRAIT_CROW_UNDERFLOOR"
-label_key = "TRAIT_CROW_UNDERFLOOR_LABEL"
-variant_keys = Array[String](["TRAIT_CROW_UNDERFLOOR_2", "TRAIT_CROW_UNDERFLOOR_3", "TRAIT_CROW_UNDERFLOOR_4"])
-
-[sub_resource type="Resource" id="Trait_shed_skin"]
-script = ExtResource("2_trait")
-id = &"shed_skin"
-category = 3
-text_key = "TRAIT_SHED_SKIN"
-label_key = "TRAIT_SHED_SKIN_LABEL"
-variant_keys = Array[String](["TRAIT_SHED_SKIN_2", "TRAIT_SHED_SKIN_3"])
-
-[sub_resource type="Resource" id="Trait_stale_air"]
-script = ExtResource("2_trait")
-id = &"stale_air"
-category = 2
-text_key = "TRAIT_STALE_AIR"
-label_key = "TRAIT_STALE_AIR_LABEL"
-variant_keys = Array[String](["TRAIT_STALE_AIR_2", "TRAIT_STALE_AIR_3", "TRAIT_STALE_AIR_4"])
+[ext_resource type="Script" uid="uid://b0l1rjjxhpmna" path="res://scripts/data/entity_data.gd" id="1_entity"]
+[ext_resource type="Script" uid="uid://dx1d4tqn3nutu" path="res://scripts/data/trait_data.gd" id="2_trait"]
+[ext_resource type="Script" uid="uid://bhhaqjed1313e" path="res://scripts/data/action_data.gd" id="3_action"]
+[ext_resource type="Script" uid="uid://drlydbkrvyv1u" path="res://scripts/data/observation_data.gd" id="4_observation"]
+[ext_resource type="Script" uid="uid://dvvougcgb7kk1" path="res://scripts/data/rule_data.gd" id="5_rule"]
+[ext_resource type="AudioStream" uid="uid://hvhmmfd755by" path="res://audio/clues/basilisco_crows_once.wav" id="audio_once"]
+[ext_resource type="AudioStream" uid="uid://dyq3irvuiyaq8" path="res://audio/clues/basilisco_crows_twice.wav" id="audio_twice"]
 
 [sub_resource type="Resource" id="Action_burn_egg"]
 script = ExtResource("3_action")
@@ -57,8 +33,8 @@ script = ExtResource("4_observation")
 id = &"egg"
 question_key = "OBS_BASILISCO_EGG_Q"
 values = Dictionary[StringName, String]({
-&"small": "OBS_BASILISCO_EGG_SMALL",
-&"none": "OBS_BASILISCO_EGG_NONE"
+&"none": "OBS_BASILISCO_EGG_NONE",
+&"small": "OBS_BASILISCO_EGG_SMALL"
 })
 
 [sub_resource type="Resource" id="Observation_floor"]
@@ -66,8 +42,8 @@ script = ExtResource("4_observation")
 id = &"floor"
 question_key = "OBS_BASILISCO_FLOOR_Q"
 values = Dictionary[StringName, String]({
-&"raised": "OBS_BASILISCO_FLOOR_RAISED",
-&"intact": "OBS_BASILISCO_FLOOR_INTACT"
+&"intact": "OBS_BASILISCO_FLOOR_INTACT",
+&"raised": "OBS_BASILISCO_FLOOR_RAISED"
 })
 
 [sub_resource type="Resource" id="Observation_crows"]
@@ -87,8 +63,8 @@ audio_values = Dictionary[StringName, AudioStream]({
 [sub_resource type="Resource" id="Rule_1"]
 script = ExtResource("5_rule")
 conditions = Dictionary[StringName, StringName]({
-&"egg": &"small",
-&"crows": &"once"
+&"crows": &"once",
+&"egg": &"small"
 })
 correct_action_id = &"burn_egg"
 risky_action_id = &"lift_board"
@@ -108,6 +84,30 @@ script = ExtResource("5_rule")
 correct_action_id = &"cover_mouth"
 risky_action_id = &"burn_egg"
 text_key = "RULE_OTHERWISE"
+
+[sub_resource type="Resource" id="Trait_crow_underfloor"]
+script = ExtResource("2_trait")
+id = &"crow_underfloor"
+category = 1
+text_key = "TRAIT_CROW_UNDERFLOOR"
+label_key = "TRAIT_CROW_UNDERFLOOR_LABEL"
+variant_keys = Array[String](["TRAIT_CROW_UNDERFLOOR_2", "TRAIT_CROW_UNDERFLOOR_3", "TRAIT_CROW_UNDERFLOOR_4"])
+
+[sub_resource type="Resource" id="Trait_shed_skin"]
+script = ExtResource("2_trait")
+id = &"shed_skin"
+category = 3
+text_key = "TRAIT_SHED_SKIN"
+label_key = "TRAIT_SHED_SKIN_LABEL"
+variant_keys = Array[String](["TRAIT_SHED_SKIN_2", "TRAIT_SHED_SKIN_3"])
+
+[sub_resource type="Resource" id="Trait_stale_air"]
+script = ExtResource("2_trait")
+id = &"stale_air"
+category = 2
+text_key = "TRAIT_STALE_AIR"
+label_key = "TRAIT_STALE_AIR_LABEL"
+variant_keys = Array[String](["TRAIT_STALE_AIR_2", "TRAIT_STALE_AIR_3", "TRAIT_STALE_AIR_4"])
 
 [resource]
 script = ExtResource("1_entity")

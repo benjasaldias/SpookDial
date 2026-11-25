@@ -1,41 +1,18 @@
-[gd_resource type="Resource" script_class="NightData" format=3]
+[gd_resource type="Resource" script_class="NightData" format=3 uid="uid://25mrtwd5gkut"]
 
-[ext_resource type="Script" path="res://scripts/data/night_data.gd" id="1_night"]
-[ext_resource type="Script" path="res://scripts/data/entity_data.gd" id="2_entity"]
-[ext_resource type="Script" path="res://scripts/data/tutorial_request_data.gd" id="3_tutorial"]
-[ext_resource type="Script" path="res://scripts/data/decoy_data.gd" id="4_decoy"]
+[ext_resource type="Script" uid="uid://5qskw171sll1" path="res://scripts/data/night_data.gd" id="1_night"]
+[ext_resource type="Script" uid="uid://b0l1rjjxhpmna" path="res://scripts/data/entity_data.gd" id="2_entity"]
+[ext_resource type="Script" uid="uid://c3j7qge5cdksi" path="res://scripts/data/tutorial_request_data.gd" id="3_tutorial"]
+[ext_resource type="Script" uid="uid://oh3phhu3vxxr" path="res://scripts/data/decoy_data.gd" id="4_decoy"]
 [ext_resource type="Resource" path="res://data/friends/leon.tres" id="5_leon"]
-[ext_resource type="Resource" path="res://data/tutorial/gonzalo.tres" id="6_gonzalo"]
-[ext_resource type="Script" path="res://scripts/data/tutorial_card_data.gd" id="7_card"]
-[ext_resource type="VideoStream" path="res://video/tutorial/meters.ogv" id="8_meters"]
-[ext_resource type="VideoStream" path="res://video/tutorial/phone.ogv" id="9_phone"]
-[ext_resource type="VideoStream" path="res://video/tutorial/window.ogv" id="10_window"]
-[ext_resource type="VideoStream" path="res://video/tutorial/hand.ogv" id="11_hand"]
+[ext_resource type="Resource" uid="uid://dsw6yu765trqx" path="res://data/tutorial/gonzalo.tres" id="6_gonzalo"]
+[ext_resource type="Script" uid="uid://dmecu5gpw4hxe" path="res://scripts/data/tutorial_card_data.gd" id="7_card"]
+[ext_resource type="VideoStream" uid="uid://dto46jb0ws3ov" path="res://video/tutorial/meters.ogv" id="8_meters"]
+[ext_resource type="VideoStream" uid="uid://c8q1g5ehq5tre" path="res://video/tutorial/phone.ogv" id="9_phone"]
+[ext_resource type="VideoStream" uid="uid://clycx3ngja2p4" path="res://video/tutorial/window.ogv" id="10_window"]
+[ext_resource type="VideoStream" uid="uid://cwyjbpk422l7o" path="res://video/tutorial/hand.ogv" id="11_hand"]
 [ext_resource type="Resource" path="res://data/friends/gonzalo.tres" id="12_gonzalo_friend"]
-
-[sub_resource type="Resource" id="Decoy_red_hoodie"]
-script = ExtResource("4_decoy")
-id = &"red_hoodie"
-text_key = "TUTORIAL_DECOY_HOODIE"
-place_keys = Array[String](["TUTORIAL_PLACE"])
-
-[sub_resource type="Resource" id="Tutorial_leon"]
-script = ExtResource("3_tutorial")
-friend = ExtResource("5_leon")
-entity = ExtResource("6_gonzalo")
-situation = Dictionary[StringName, StringName]({
-&"angry": &"yes",
-&"hungry": &"yes"
-})
-with_hint = false
-decoys = Array[ExtResource("4_decoy")]([SubResource("Decoy_red_hoodie")])
-
-[sub_resource type="Resource" id="Tutorial_gonzalo"]
-script = ExtResource("3_tutorial")
-friend = ExtResource("12_gonzalo_friend")
-entity = ExtResource("6_gonzalo")
-with_hint = false
-demo_seconds = 10.0
+[ext_resource type="Script" uid="uid://b6cxxw6m2aa23" path="res://scripts/data/wave_data.gd" id="13_r8vrr"]
 
 [sub_resource type="Resource" id="Card_meters"]
 script = ExtResource("7_card")
@@ -61,24 +38,41 @@ title_key = "TUTORIAL_CARD_HAND_TITLE"
 text_key = "TUTORIAL_CARD_HAND_TEXT"
 video = ExtResource("11_hand")
 
+[sub_resource type="Resource" id="Decoy_red_hoodie"]
+script = ExtResource("4_decoy")
+place_keys = Array[String](["TUTORIAL_PLACE"])
+id = &"red_hoodie"
+text_key = "TUTORIAL_DECOY_HOODIE"
+
+[sub_resource type="Resource" id="Tutorial_leon"]
+script = ExtResource("3_tutorial")
+friend = ExtResource("5_leon")
+entity = ExtResource("6_gonzalo")
+situation = Dictionary[StringName, StringName]({
+&"angry": &"yes",
+&"hungry": &"yes"
+})
+with_hint = false
+decoys = Array[ExtResource("4_decoy")]([SubResource("Decoy_red_hoodie")])
+
+[sub_resource type="Resource" id="Tutorial_gonzalo"]
+script = ExtResource("3_tutorial")
+friend = ExtResource("12_gonzalo_friend")
+entity = ExtResource("6_gonzalo")
+with_hint = false
+demo_seconds = 10.0
+
 [resource]
 script = ExtResource("1_night")
 number = 0
 place_key = "NIGHT_0_PLACE"
 new_entities = Array[ExtResource("2_entity")]([ExtResource("6_gonzalo")])
 requests_total = 0
-max_simultaneous = 1
 base_decision_time = 90.0
-first_hint_chance = 1.0
-decoys_per_request = 1
 wave_size = 1
-signal_decays = false
-interference_count = 0
 audio_sync_beats = 4
 audio_sync_bpm = 90.0
 sanity_drain_interval = 20.0
 content_quota = 1
-scare_count = 0
-creature_visits = 0
 tutorial_requests = Array[ExtResource("3_tutorial")]([SubResource("Tutorial_leon"), SubResource("Tutorial_gonzalo")])
 tutorial_cards = Array[ExtResource("7_card")]([SubResource("Card_meters"), SubResource("Card_phone"), SubResource("Card_window"), SubResource("Card_hand")])

@@ -1,15 +1,16 @@
-[gd_resource type="Resource" script_class="NightData" format=3]
+[gd_resource type="Resource" script_class="NightData" format=3 uid="uid://d841ehm8qelw"]
 
-[ext_resource type="Script" path="res://scripts/data/night_data.gd" id="1_night"]
-[ext_resource type="Script" path="res://scripts/data/entity_data.gd" id="2_entity"]
-[ext_resource type="Resource" path="res://data/entities/tue_tue.tres" id="3_tue_tue"]
-[ext_resource type="Resource" path="res://data/entities/calchona.tres" id="4_calchona"]
-[ext_resource type="Script" path="res://scripts/data/wave_data.gd" id="5_wave"]
-[ext_resource type="Resource" path="res://data/story/night_1.tres" id="story_1"]
+[ext_resource type="Script" uid="uid://5qskw171sll1" path="res://scripts/data/night_data.gd" id="1_night"]
+[ext_resource type="Script" uid="uid://b0l1rjjxhpmna" path="res://scripts/data/entity_data.gd" id="2_entity"]
+[ext_resource type="Resource" uid="uid://bs3kp0ttk7acp" path="res://data/entities/tue_tue.tres" id="3_tue_tue"]
+[ext_resource type="Resource" uid="uid://dt77fvx15whn3" path="res://data/entities/calchona.tres" id="4_calchona"]
+[ext_resource type="Script" uid="uid://b6cxxw6m2aa23" path="res://scripts/data/wave_data.gd" id="5_wave"]
+[ext_resource type="Script" uid="uid://dmecu5gpw4hxe" path="res://scripts/data/tutorial_card_data.gd" id="6_un5pb"]
+[ext_resource type="Script" uid="uid://c3j7qge5cdksi" path="res://scripts/data/tutorial_request_data.gd" id="7_ujeyf"]
+[ext_resource type="Resource" uid="uid://dfiwj8ssgkjg2" path="res://data/story/night_1.tres" id="story_1"]
 
 [sub_resource type="Resource" id="Wave_first"]
 script = ExtResource("5_wave")
-requests = 1
 videos = 1
 spacing = Vector2(30, 45)
 calm_before = Vector2(45, 45)
@@ -32,18 +33,14 @@ spacing = Vector2(30, 45)
 
 [resource]
 script = ExtResource("1_night")
-number = 1
 place_key = "NIGHT_1_PLACE"
 new_entities = Array[ExtResource("2_entity")]([ExtResource("3_tue_tue"), ExtResource("4_calchona")])
 requests_total = 5
 max_simultaneous = 3
 base_decision_time = 90.0
-first_hint_chance = 1.0
 place_chance = 0.8
-decoys_per_request = 1
 wave_size = 2
 finale_size = 2
-incident_count = 0
 wave_plan = Array[ExtResource("5_wave")]([SubResource("Wave_first"), SubResource("Wave_second"), SubResource("Wave_finale")])
 signal_decays = true
 signal_decay_interval = Vector2(2.9, 5.8)
@@ -51,8 +48,6 @@ interference_count = 1
 audio_sync_beats = 4
 audio_sync_bpm = 90.0
 sanity_drain_interval = 10.8
-content_quota = 2
 scare_count = 2
-creature_visits = 0
 hand_visits = 1
 story = ExtResource("story_1")

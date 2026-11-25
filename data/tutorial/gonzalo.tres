@@ -1,27 +1,12 @@
-[gd_resource type="Resource" script_class="EntityData" format=3]
+[gd_resource type="Resource" script_class="EntityData" format=3 uid="uid://dsw6yu765trqx"]
 
-[ext_resource type="Script" path="res://scripts/data/entity_data.gd" id="1_entity"]
-[ext_resource type="Script" path="res://scripts/data/trait_data.gd" id="2_trait"]
-[ext_resource type="Script" path="res://scripts/data/action_data.gd" id="3_action"]
-[ext_resource type="Script" path="res://scripts/data/observation_data.gd" id="4_observation"]
-[ext_resource type="Script" path="res://scripts/data/rule_data.gd" id="5_rule"]
-[ext_resource type="AudioStream" path="res://audio/clues/tutorial_stomach_yes.wav" id="6_stomach_yes"]
-[ext_resource type="AudioStream" path="res://audio/clues/tutorial_stomach_no.wav" id="7_stomach_no"]
-
-[sub_resource type="Resource" id="Trait_glasses"]
-script = ExtResource("2_trait")
-id = &"glasses"
-text_key = "TUTORIAL_TRAIT_GLASSES"
-label_key = "TUTORIAL_TRAIT_GLASSES_LABEL"
-variant_keys = Array[String](["TUTORIAL_TRAIT_GLASSES_2", "TUTORIAL_TRAIT_GLASSES_3"])
-
-[sub_resource type="Resource" id="Trait_bad_smell"]
-script = ExtResource("2_trait")
-id = &"bad_smell"
-category = 2
-text_key = "TUTORIAL_TRAIT_SMELL"
-label_key = "TUTORIAL_TRAIT_SMELL_LABEL"
-variant_keys = Array[String](["TUTORIAL_TRAIT_SMELL_2", "TUTORIAL_TRAIT_SMELL_3"])
+[ext_resource type="Script" uid="uid://b0l1rjjxhpmna" path="res://scripts/data/entity_data.gd" id="1_entity"]
+[ext_resource type="Script" uid="uid://dx1d4tqn3nutu" path="res://scripts/data/trait_data.gd" id="2_trait"]
+[ext_resource type="Script" uid="uid://bhhaqjed1313e" path="res://scripts/data/action_data.gd" id="3_action"]
+[ext_resource type="Script" uid="uid://drlydbkrvyv1u" path="res://scripts/data/observation_data.gd" id="4_observation"]
+[ext_resource type="Script" uid="uid://dvvougcgb7kk1" path="res://scripts/data/rule_data.gd" id="5_rule"]
+[ext_resource type="AudioStream" uid="uid://377vlsf35lf8" path="res://audio/clues/tutorial_stomach_yes.wav" id="6_stomach_yes"]
+[ext_resource type="AudioStream" uid="uid://bckox30yc7jlf" path="res://audio/clues/tutorial_stomach_no.wav" id="7_stomach_no"]
 
 [sub_resource type="Resource" id="Action_deodorant"]
 script = ExtResource("3_action")
@@ -48,8 +33,8 @@ script = ExtResource("4_observation")
 id = &"angry"
 question_key = "TUTORIAL_OBS_ANGRY_Q"
 values = Dictionary[StringName, String]({
-&"yes": "TUTORIAL_OBS_ANGRY_YES",
-&"no": "TUTORIAL_OBS_ANGRY_NO"
+&"no": "TUTORIAL_OBS_ANGRY_NO",
+&"yes": "TUTORIAL_OBS_ANGRY_YES"
 })
 
 [sub_resource type="Resource" id="Observation_hungry"]
@@ -58,12 +43,12 @@ id = &"hungry"
 category = 1
 question_key = "TUTORIAL_OBS_HUNGRY_Q"
 values = Dictionary[StringName, String]({
-&"yes": "TUTORIAL_OBS_HUNGRY_YES",
-&"no": "TUTORIAL_OBS_HUNGRY_NO"
+&"no": "TUTORIAL_OBS_HUNGRY_NO",
+&"yes": "TUTORIAL_OBS_HUNGRY_YES"
 })
 audio_values = Dictionary[StringName, AudioStream]({
-&"yes": ExtResource("6_stomach_yes"),
-&"no": ExtResource("7_stomach_no")
+&"no": ExtResource("7_stomach_no"),
+&"yes": ExtResource("6_stomach_yes")
 })
 
 [sub_resource type="Resource" id="Rule_angry"]
@@ -89,6 +74,21 @@ script = ExtResource("5_rule")
 correct_action_id = &"deodorant"
 risky_action_id = &"hide_glasses"
 text_key = "RULE_OTHERWISE"
+
+[sub_resource type="Resource" id="Trait_glasses"]
+script = ExtResource("2_trait")
+id = &"glasses"
+text_key = "TUTORIAL_TRAIT_GLASSES"
+label_key = "TUTORIAL_TRAIT_GLASSES_LABEL"
+variant_keys = Array[String](["TUTORIAL_TRAIT_GLASSES_2", "TUTORIAL_TRAIT_GLASSES_3"])
+
+[sub_resource type="Resource" id="Trait_bad_smell"]
+script = ExtResource("2_trait")
+id = &"bad_smell"
+category = 2
+text_key = "TUTORIAL_TRAIT_SMELL"
+label_key = "TUTORIAL_TRAIT_SMELL_LABEL"
+variant_keys = Array[String](["TUTORIAL_TRAIT_SMELL_2", "TUTORIAL_TRAIT_SMELL_3"])
 
 [resource]
 script = ExtResource("1_entity")

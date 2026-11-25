@@ -1,14 +1,14 @@
-[gd_resource type="Resource" script_class="StoryData" format=3]
+[gd_resource type="Resource" script_class="StoryData" format=3 uid="uid://dcc3oarle745v"]
 
-[ext_resource type="Script" path="res://scripts/data/story_data.gd" id="story_script"]
-[ext_resource type="Script" path="res://scripts/data/story_beat_data.gd" id="beat_script"]
-[ext_resource type="Script" path="res://scripts/data/story_step_data.gd" id="step_script"]
-[ext_resource type="Script" path="res://scripts/data/story_decision_data.gd" id="decision_script"]
-[ext_resource type="Script" path="res://scripts/data/story_option_data.gd" id="option_script"]
-[ext_resource type="Script" path="res://scripts/data/friend_data.gd" id="friend_script"]
-[ext_resource type="Resource" path="res://data/friends/leon.tres" id="leon"]
-[ext_resource type="Resource" path="res://data/friends/gonzalo.tres" id="gonzalo"]
 [ext_resource type="Resource" path="res://data/friends/agustin.tres" id="agustin"]
+[ext_resource type="Script" uid="uid://cmsc1kprvdgi6" path="res://scripts/data/story_beat_data.gd" id="beat_script"]
+[ext_resource type="Script" uid="uid://b1n7vqluh2y5v" path="res://scripts/data/story_decision_data.gd" id="decision_script"]
+[ext_resource type="Script" uid="uid://dgnmiked6hdtj" path="res://scripts/data/friend_data.gd" id="friend_script"]
+[ext_resource type="Resource" path="res://data/friends/gonzalo.tres" id="gonzalo"]
+[ext_resource type="Resource" path="res://data/friends/leon.tres" id="leon"]
+[ext_resource type="Script" uid="uid://dlewoh8gm2ep3" path="res://scripts/data/story_option_data.gd" id="option_script"]
+[ext_resource type="Script" uid="uid://fgvuyu7x1b3e" path="res://scripts/data/story_step_data.gd" id="step_script"]
+[ext_resource type="Script" uid="uid://cdwfaaolkcdpo" path="res://scripts/data/story_data.gd" id="story_script"]
 
 [sub_resource type="Resource" id="Resource_1"]
 script = ExtResource("step_script")
@@ -132,7 +132,6 @@ text_key = "STORY_N5_CHANT_5"
 [sub_resource type="Resource" id="Resource_25"]
 script = ExtResource("step_script")
 kind = 4
-seconds = 3.0
 
 [sub_resource type="Resource" id="Resource_26"]
 script = ExtResource("step_script")
@@ -299,6 +298,11 @@ script = ExtResource("step_script")
 speaker = ExtResource("agustin")
 text_key = "STORY_N5_HALL_4"
 
+[sub_resource type="Resource" id="Resource_61"]
+script = ExtResource("option_script")
+reply_keys = Array[String](["STORY_N5_STAY_NO_ANSWER"])
+trust_change = -10.0
+
 [sub_resource type="Resource" id="Resource_57"]
 script = ExtResource("option_script")
 label_key = "STORY_N5_STAY_SALT"
@@ -329,11 +333,6 @@ reply_keys = Array[String](["STORY_N5_STAY_WATER_REPLY"])
 trust_change = -20.0
 damage = 1
 damage_candidates = Array[ExtResource("friend_script")]([ExtResource("gonzalo"), ExtResource("agustin")])
-
-[sub_resource type="Resource" id="Resource_61"]
-script = ExtResource("option_script")
-reply_keys = Array[String](["STORY_N5_STAY_NO_ANSWER"])
-trust_change = -10.0
 
 [sub_resource type="Resource" id="Resource_62"]
 script = ExtResource("decision_script")

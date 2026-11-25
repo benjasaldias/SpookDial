@@ -1,12 +1,80 @@
-[gd_resource type="Resource" script_class="EntityData" format=3]
+[gd_resource type="Resource" script_class="EntityData" format=3 uid="uid://dt77fvx15whn3"]
 
-[ext_resource type="Script" path="res://scripts/data/entity_data.gd" id="1_entity"]
-[ext_resource type="Script" path="res://scripts/data/trait_data.gd" id="2_trait"]
-[ext_resource type="Script" path="res://scripts/data/action_data.gd" id="3_action"]
-[ext_resource type="Script" path="res://scripts/data/observation_data.gd" id="4_observation"]
-[ext_resource type="Script" path="res://scripts/data/rule_data.gd" id="5_rule"]
-[ext_resource type="AudioStream" path="res://audio/clues/calchona_bleat_tone_weeping.wav" id="audio_weeping"]
-[ext_resource type="AudioStream" path="res://audio/clues/calchona_bleat_tone_snorting.wav" id="audio_snorting"]
+[ext_resource type="Script" uid="uid://b0l1rjjxhpmna" path="res://scripts/data/entity_data.gd" id="1_entity"]
+[ext_resource type="Script" uid="uid://dx1d4tqn3nutu" path="res://scripts/data/trait_data.gd" id="2_trait"]
+[ext_resource type="Script" uid="uid://bhhaqjed1313e" path="res://scripts/data/action_data.gd" id="3_action"]
+[ext_resource type="Script" uid="uid://drlydbkrvyv1u" path="res://scripts/data/observation_data.gd" id="4_observation"]
+[ext_resource type="Script" uid="uid://dvvougcgb7kk1" path="res://scripts/data/rule_data.gd" id="5_rule"]
+[ext_resource type="AudioStream" uid="uid://banpnjebj2w6u" path="res://audio/clues/calchona_bleat_tone_snorting.wav" id="audio_snorting"]
+[ext_resource type="AudioStream" uid="uid://du0j3ts2u5qek" path="res://audio/clues/calchona_bleat_tone_weeping.wav" id="audio_weeping"]
+
+[sub_resource type="Resource" id="Action_leave_food"]
+script = ExtResource("3_action")
+id = &"leave_food"
+label_key = "ACTION_CALCHONA_LEAVE_FOOD"
+
+[sub_resource type="Resource" id="Action_back_away"]
+script = ExtResource("3_action")
+id = &"back_away"
+label_key = "ACTION_CALCHONA_BACK_AWAY"
+
+[sub_resource type="Resource" id="Action_walk_past"]
+script = ExtResource("3_action")
+id = &"walk_past"
+label_key = "ACTION_CALCHONA_WALK_PAST"
+
+[sub_resource type="Resource" id="Action_see_her_face"]
+script = ExtResource("3_action")
+id = &"see_her_face"
+label_key = "ACTION_CALCHONA_SEE_HER_FACE"
+
+[sub_resource type="Resource" id="Observation_bleat_tone"]
+script = ExtResource("4_observation")
+id = &"bleat_tone"
+category = 1
+question_key = "OBS_CALCHONA_BLEAT_TONE_Q"
+values = Dictionary[StringName, String]({
+&"snorting": "OBS_CALCHONA_BLEAT_TONE_SNORTING",
+&"weeping": "OBS_CALCHONA_BLEAT_TONE_WEEPING"
+})
+audio_values = Dictionary[StringName, AudioStream]({
+&"snorting": ExtResource("audio_snorting"),
+&"weeping": ExtResource("audio_weeping")
+})
+
+[sub_resource type="Resource" id="Observation_approaching"]
+script = ExtResource("4_observation")
+id = &"approaching"
+question_key = "OBS_CALCHONA_APPROACHING_Q"
+values = Dictionary[StringName, String]({
+&"no": "OBS_CALCHONA_APPROACHING_NO",
+&"yes": "OBS_CALCHONA_APPROACHING_YES"
+})
+
+[sub_resource type="Resource" id="Rule_1"]
+script = ExtResource("5_rule")
+conditions = Dictionary[StringName, StringName]({
+&"approaching": &"yes",
+&"bleat_tone": &"snorting"
+})
+correct_action_id = &"back_away"
+risky_action_id = &"see_her_face"
+text_key = "RULE_CALCHONA_1"
+
+[sub_resource type="Resource" id="Rule_2"]
+script = ExtResource("5_rule")
+conditions = Dictionary[StringName, StringName]({
+&"bleat_tone": &"weeping"
+})
+correct_action_id = &"leave_food"
+risky_action_id = &"see_her_face"
+text_key = "RULE_CALCHONA_2"
+
+[sub_resource type="Resource" id="Rule_otherwise"]
+script = ExtResource("5_rule")
+correct_action_id = &"walk_past"
+risky_action_id = &"leave_food"
+text_key = "RULE_OTHERWISE"
 
 [sub_resource type="Resource" id="Trait_lone_bleat"]
 script = ExtResource("2_trait")
@@ -38,74 +106,6 @@ category = 3
 text_key = "TRAIT_SNAGGED_THREADS"
 label_key = "TRAIT_SNAGGED_THREADS_LABEL"
 variant_keys = Array[String](["TRAIT_SNAGGED_THREADS_2", "TRAIT_SNAGGED_THREADS_3"])
-
-[sub_resource type="Resource" id="Action_leave_food"]
-script = ExtResource("3_action")
-id = &"leave_food"
-label_key = "ACTION_CALCHONA_LEAVE_FOOD"
-
-[sub_resource type="Resource" id="Action_back_away"]
-script = ExtResource("3_action")
-id = &"back_away"
-label_key = "ACTION_CALCHONA_BACK_AWAY"
-
-[sub_resource type="Resource" id="Action_walk_past"]
-script = ExtResource("3_action")
-id = &"walk_past"
-label_key = "ACTION_CALCHONA_WALK_PAST"
-
-[sub_resource type="Resource" id="Action_see_her_face"]
-script = ExtResource("3_action")
-id = &"see_her_face"
-label_key = "ACTION_CALCHONA_SEE_HER_FACE"
-
-[sub_resource type="Resource" id="Observation_bleat_tone"]
-script = ExtResource("4_observation")
-id = &"bleat_tone"
-category = 1
-question_key = "OBS_CALCHONA_BLEAT_TONE_Q"
-values = Dictionary[StringName, String]({
-&"weeping": "OBS_CALCHONA_BLEAT_TONE_WEEPING",
-&"snorting": "OBS_CALCHONA_BLEAT_TONE_SNORTING"
-})
-audio_values = Dictionary[StringName, AudioStream]({
-&"weeping": ExtResource("audio_weeping"),
-&"snorting": ExtResource("audio_snorting")
-})
-
-[sub_resource type="Resource" id="Observation_approaching"]
-script = ExtResource("4_observation")
-id = &"approaching"
-question_key = "OBS_CALCHONA_APPROACHING_Q"
-values = Dictionary[StringName, String]({
-&"yes": "OBS_CALCHONA_APPROACHING_YES",
-&"no": "OBS_CALCHONA_APPROACHING_NO"
-})
-
-[sub_resource type="Resource" id="Rule_1"]
-script = ExtResource("5_rule")
-conditions = Dictionary[StringName, StringName]({
-&"bleat_tone": &"snorting",
-&"approaching": &"yes"
-})
-correct_action_id = &"back_away"
-risky_action_id = &"see_her_face"
-text_key = "RULE_CALCHONA_1"
-
-[sub_resource type="Resource" id="Rule_2"]
-script = ExtResource("5_rule")
-conditions = Dictionary[StringName, StringName]({
-&"bleat_tone": &"weeping"
-})
-correct_action_id = &"leave_food"
-risky_action_id = &"see_her_face"
-text_key = "RULE_CALCHONA_2"
-
-[sub_resource type="Resource" id="Rule_otherwise"]
-script = ExtResource("5_rule")
-correct_action_id = &"walk_past"
-risky_action_id = &"leave_food"
-text_key = "RULE_OTHERWISE"
 
 [resource]
 script = ExtResource("1_entity")

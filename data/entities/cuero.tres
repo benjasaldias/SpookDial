@@ -1,35 +1,12 @@
-[gd_resource type="Resource" script_class="EntityData" format=3]
+[gd_resource type="Resource" script_class="EntityData" format=3 uid="uid://bbbf8hwodvrs7"]
 
-[ext_resource type="Script" path="res://scripts/data/entity_data.gd" id="1_entity"]
-[ext_resource type="Script" path="res://scripts/data/trait_data.gd" id="2_trait"]
-[ext_resource type="Script" path="res://scripts/data/action_data.gd" id="3_action"]
-[ext_resource type="Script" path="res://scripts/data/observation_data.gd" id="4_observation"]
-[ext_resource type="Script" path="res://scripts/data/rule_data.gd" id="5_rule"]
-[ext_resource type="AudioStream" path="res://audio/clues/cuero_whistle_yes.wav" id="audio_yes"]
-[ext_resource type="AudioStream" path="res://audio/clues/cuero_whistle_no.wav" id="audio_no"]
-
-[sub_resource type="Resource" id="Trait_floating_hide"]
-script = ExtResource("2_trait")
-id = &"floating_hide"
-text_key = "TRAIT_FLOATING_HIDE"
-label_key = "TRAIT_FLOATING_HIDE_LABEL"
-variant_keys = Array[String](["TRAIT_FLOATING_HIDE_2", "TRAIT_FLOATING_HIDE_3", "TRAIT_FLOATING_HIDE_4"])
-
-[sub_resource type="Resource" id="Trait_icy_mist"]
-script = ExtResource("2_trait")
-id = &"icy_mist"
-category = 2
-text_key = "TRAIT_ICY_MIST"
-label_key = "TRAIT_ICY_MIST_LABEL"
-variant_keys = Array[String](["TRAIT_ICY_MIST_2", "TRAIT_ICY_MIST_3", "TRAIT_ICY_MIST_4"])
-
-[sub_resource type="Resource" id="Trait_drag_marks"]
-script = ExtResource("2_trait")
-id = &"drag_marks"
-category = 3
-text_key = "TRAIT_DRAG_MARKS"
-label_key = "TRAIT_DRAG_MARKS_LABEL"
-variant_keys = Array[String](["TRAIT_DRAG_MARKS_2", "TRAIT_DRAG_MARKS_3"])
+[ext_resource type="Script" uid="uid://b0l1rjjxhpmna" path="res://scripts/data/entity_data.gd" id="1_entity"]
+[ext_resource type="Script" uid="uid://dx1d4tqn3nutu" path="res://scripts/data/trait_data.gd" id="2_trait"]
+[ext_resource type="Script" uid="uid://bhhaqjed1313e" path="res://scripts/data/action_data.gd" id="3_action"]
+[ext_resource type="Script" uid="uid://drlydbkrvyv1u" path="res://scripts/data/observation_data.gd" id="4_observation"]
+[ext_resource type="Script" uid="uid://dvvougcgb7kk1" path="res://scripts/data/rule_data.gd" id="5_rule"]
+[ext_resource type="AudioStream" uid="uid://cgov6q85cmts2" path="res://audio/clues/cuero_whistle_no.wav" id="audio_no"]
+[ext_resource type="AudioStream" uid="uid://bcja3vt24q7qw" path="res://audio/clues/cuero_whistle_yes.wav" id="audio_yes"]
 
 [sub_resource type="Resource" id="Action_throw_thorns"]
 script = ExtResource("3_action")
@@ -56,8 +33,8 @@ script = ExtResource("4_observation")
 id = &"position"
 question_key = "OBS_CUERO_POSITION_Q"
 values = Dictionary[StringName, String]({
-&"on_shore": "OBS_CUERO_POSITION_ON_SHORE",
-&"in_water": "OBS_CUERO_POSITION_IN_WATER"
+&"in_water": "OBS_CUERO_POSITION_IN_WATER",
+&"on_shore": "OBS_CUERO_POSITION_ON_SHORE"
 })
 
 [sub_resource type="Resource" id="Observation_whistle"]
@@ -66,12 +43,12 @@ id = &"whistle"
 category = 1
 question_key = "OBS_CUERO_WHISTLE_Q"
 values = Dictionary[StringName, String]({
-&"yes": "OBS_CUERO_WHISTLE_YES",
-&"no": "OBS_CUERO_WHISTLE_NO"
+&"no": "OBS_CUERO_WHISTLE_NO",
+&"yes": "OBS_CUERO_WHISTLE_YES"
 })
 audio_values = Dictionary[StringName, AudioStream]({
-&"yes": ExtResource("audio_yes"),
-&"no": ExtResource("audio_no")
+&"no": ExtResource("audio_no"),
+&"yes": ExtResource("audio_yes")
 })
 
 [sub_resource type="Resource" id="Rule_1"]
@@ -97,6 +74,29 @@ script = ExtResource("5_rule")
 correct_action_id = &"leave_shore"
 risky_action_id = &"throw_thorns"
 text_key = "RULE_OTHERWISE"
+
+[sub_resource type="Resource" id="Trait_floating_hide"]
+script = ExtResource("2_trait")
+id = &"floating_hide"
+text_key = "TRAIT_FLOATING_HIDE"
+label_key = "TRAIT_FLOATING_HIDE_LABEL"
+variant_keys = Array[String](["TRAIT_FLOATING_HIDE_2", "TRAIT_FLOATING_HIDE_3", "TRAIT_FLOATING_HIDE_4"])
+
+[sub_resource type="Resource" id="Trait_icy_mist"]
+script = ExtResource("2_trait")
+id = &"icy_mist"
+category = 2
+text_key = "TRAIT_ICY_MIST"
+label_key = "TRAIT_ICY_MIST_LABEL"
+variant_keys = Array[String](["TRAIT_ICY_MIST_2", "TRAIT_ICY_MIST_3", "TRAIT_ICY_MIST_4"])
+
+[sub_resource type="Resource" id="Trait_drag_marks"]
+script = ExtResource("2_trait")
+id = &"drag_marks"
+category = 3
+text_key = "TRAIT_DRAG_MARKS"
+label_key = "TRAIT_DRAG_MARKS_LABEL"
+variant_keys = Array[String](["TRAIT_DRAG_MARKS_2", "TRAIT_DRAG_MARKS_3"])
 
 [resource]
 script = ExtResource("1_entity")

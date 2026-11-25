@@ -1,14 +1,14 @@
-[gd_resource type="Resource" script_class="StoryData" format=3]
+[gd_resource type="Resource" script_class="StoryData" format=3 uid="uid://dfiwj8ssgkjg2"]
 
-[ext_resource type="Script" path="res://scripts/data/story_data.gd" id="story_script"]
-[ext_resource type="Script" path="res://scripts/data/story_beat_data.gd" id="beat_script"]
-[ext_resource type="Script" path="res://scripts/data/story_step_data.gd" id="step_script"]
-[ext_resource type="Script" path="res://scripts/data/story_decision_data.gd" id="decision_script"]
-[ext_resource type="Script" path="res://scripts/data/story_option_data.gd" id="option_script"]
-[ext_resource type="Script" path="res://scripts/data/friend_data.gd" id="friend_script"]
-[ext_resource type="Resource" path="res://data/friends/leon.tres" id="leon"]
-[ext_resource type="Resource" path="res://data/friends/gonzalo.tres" id="gonzalo"]
 [ext_resource type="Resource" path="res://data/friends/agustin.tres" id="agustin"]
+[ext_resource type="Script" uid="uid://cmsc1kprvdgi6" path="res://scripts/data/story_beat_data.gd" id="beat_script"]
+[ext_resource type="Script" uid="uid://b1n7vqluh2y5v" path="res://scripts/data/story_decision_data.gd" id="decision_script"]
+[ext_resource type="Script" uid="uid://dgnmiked6hdtj" path="res://scripts/data/friend_data.gd" id="friend_script"]
+[ext_resource type="Resource" path="res://data/friends/gonzalo.tres" id="gonzalo"]
+[ext_resource type="Resource" path="res://data/friends/leon.tres" id="leon"]
+[ext_resource type="Script" uid="uid://dlewoh8gm2ep3" path="res://scripts/data/story_option_data.gd" id="option_script"]
+[ext_resource type="Script" uid="uid://fgvuyu7x1b3e" path="res://scripts/data/story_step_data.gd" id="step_script"]
+[ext_resource type="Script" uid="uid://cdwfaaolkcdpo" path="res://scripts/data/story_data.gd" id="story_script"]
 
 [sub_resource type="Resource" id="Resource_1"]
 script = ExtResource("step_script")
@@ -159,6 +159,13 @@ script = ExtResource("step_script")
 speaker = ExtResource("gonzalo")
 text_key = "STORY_N1_REUNION_1"
 
+[sub_resource type="Resource" id="Resource_34"]
+script = ExtResource("option_script")
+reply_keys = Array[String](["STORY_N1_LEON_NO_ANSWER"])
+trust_change = -20.0
+penalty_seconds = 10.0
+penalized = Array[ExtResource("friend_script")]([ExtResource("leon"), ExtResource("gonzalo"), ExtResource("agustin")])
+
 [sub_resource type="Resource" id="Resource_31"]
 script = ExtResource("option_script")
 label_key = "STORY_N1_LEON_BLINK"
@@ -188,13 +195,6 @@ trust_change = -20.0
 penalty_seconds = 10.0
 penalized = Array[ExtResource("friend_script")]([ExtResource("leon"), ExtResource("gonzalo"), ExtResource("agustin")])
 
-[sub_resource type="Resource" id="Resource_34"]
-script = ExtResource("option_script")
-reply_keys = Array[String](["STORY_N1_LEON_NO_ANSWER"])
-trust_change = -20.0
-penalty_seconds = 10.0
-penalized = Array[ExtResource("friend_script")]([ExtResource("leon"), ExtResource("gonzalo"), ExtResource("agustin")])
-
 [sub_resource type="Resource" id="Resource_35"]
 script = ExtResource("decision_script")
 friend = ExtResource("leon")
@@ -206,6 +206,13 @@ no_answer = SubResource("Resource_34")
 script = ExtResource("step_script")
 kind = 3
 decision = SubResource("Resource_35")
+
+[sub_resource type="Resource" id="Resource_40"]
+script = ExtResource("option_script")
+reply_keys = Array[String](["STORY_N1_AGUSTIN_NO_ANSWER"])
+trust_change = -10.0
+damage = 1
+damage_candidates = Array[ExtResource("friend_script")]([ExtResource("agustin")])
 
 [sub_resource type="Resource" id="Resource_37"]
 script = ExtResource("option_script")
@@ -232,13 +239,6 @@ trust_change = -10.0
 damage = 1
 damage_candidates = Array[ExtResource("friend_script")]([ExtResource("agustin")])
 
-[sub_resource type="Resource" id="Resource_40"]
-script = ExtResource("option_script")
-reply_keys = Array[String](["STORY_N1_AGUSTIN_NO_ANSWER"])
-trust_change = -10.0
-damage = 1
-damage_candidates = Array[ExtResource("friend_script")]([ExtResource("agustin")])
-
 [sub_resource type="Resource" id="Resource_41"]
 script = ExtResource("decision_script")
 friend = ExtResource("agustin")
@@ -251,6 +251,13 @@ script = ExtResource("step_script")
 kind = 3
 decision = SubResource("Resource_41")
 unless_flag = &"leon_with_agustin"
+
+[sub_resource type="Resource" id="Resource_46"]
+script = ExtResource("option_script")
+reply_keys = Array[String](["STORY_N1_DUO_NO_ANSWER"])
+trust_change = -10.0
+damage = 1
+damage_candidates = Array[ExtResource("friend_script")]([ExtResource("agustin"), ExtResource("leon")])
 
 [sub_resource type="Resource" id="Resource_43"]
 script = ExtResource("option_script")
@@ -273,13 +280,6 @@ script = ExtResource("option_script")
 label_key = "STORY_N1_DUO_RUN"
 said_key = "STORY_N1_DUO_RUN_SAID"
 reply_keys = Array[String](["STORY_N1_DUO_RUN_CAUGHT"])
-trust_change = -10.0
-damage = 1
-damage_candidates = Array[ExtResource("friend_script")]([ExtResource("agustin"), ExtResource("leon")])
-
-[sub_resource type="Resource" id="Resource_46"]
-script = ExtResource("option_script")
-reply_keys = Array[String](["STORY_N1_DUO_NO_ANSWER"])
 trust_change = -10.0
 damage = 1
 damage_candidates = Array[ExtResource("friend_script")]([ExtResource("agustin"), ExtResource("leon")])

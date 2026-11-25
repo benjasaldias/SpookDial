@@ -1,59 +1,59 @@
-[gd_scene format=3]
+[gd_scene format=3 uid="uid://bniq2uirptin4"]
 
-[ext_resource type="Script" path="res://scripts/desk/desk.gd" id="desk_script"]
-[ext_resource type="Script" path="res://scripts/desk/look_camera.gd" id="camera_script"]
-[ext_resource type="Script" path="res://scripts/desk/clickable_sprite.gd" id="clickable_script"]
-[ext_resource type="SpriteFrames" path="res://art/sprites/background_sprite.aseprite" id="background"]
-[ext_resource type="SpriteFrames" path="res://art/sprites/window_sprite.aseprite" id="window"]
-[ext_resource type="SpriteFrames" path="res://art/sprites/exterior_sprite.aseprite" id="exterior"]
-[ext_resource type="SpriteFrames" path="res://art/sprites/enemy_sprite.aseprite" id="enemy"]
-[ext_resource type="SpriteFrames" path="res://art/sprites/glasspane_sprite.aseprite" id="glasspane"]
-[ext_resource type="SpriteFrames" path="res://art/sprites/curtains_sprite.aseprite" id="curtains"]
-[ext_resource type="PackedScene" path="res://scenes/desk/dial_gauge.tscn" id="dial"]
-[ext_resource type="SpriteFrames" path="res://art/sprites/desk_sprite.aseprite" id="desk_surface"]
-[ext_resource type="SpriteFrames" path="res://art/sprites/notebook_sprite.aseprite" id="notebook"]
-[ext_resource type="SpriteFrames" path="res://art/sprites/microphone_sprite.aseprite" id="microphone"]
-[ext_resource type="SpriteFrames" path="res://art/sprites/phone_sprite.aseprite" id="phone"]
-[ext_resource type="SpriteFrames" path="res://art/sprites/mixer_sprite.aseprite" id="mixer"]
-[ext_resource type="SpriteFrames" path="res://art/sprites/cables_sprite.aseprite" id="cables"]
-[ext_resource type="SpriteFrames" path="res://art/sprites/pc_sprite.aseprite" id="pc"]
-[ext_resource type="PackedScene" path="res://scenes/ui/chat_entry.tscn" id="entry"]
-[ext_resource type="PackedScene" path="res://scenes/ui/chat_panel.tscn" id="chat_panel"]
-[ext_resource type="Script" path="res://scripts/desk/request_manager.gd" id="requests_script"]
+[ext_resource type="AudioStream" uid="uid://ctno13g5p3bi6" path="res://audio/sfx/ambient_room.wav" id="ambient_sound"]
+[ext_resource type="SpriteFrames" uid="uid://d26cbt6jfsuqk" path="res://art/sprites/background_sprite.aseprite" id="background"]
+[ext_resource type="AudioStream" uid="uid://bnx5a3x3as7v0" path="res://audio/sfx/scare_creature_breathing.wav" id="breathing_sound"]
+[ext_resource type="SpriteFrames" uid="uid://dymqijgkckdby" path="res://art/sprites/cables_sprite.aseprite" id="cables"]
+[ext_resource type="Script" uid="uid://bfrdidb4aojyl" path="res://scripts/desk/look_camera.gd" id="camera_script"]
 [ext_resource type="Resource" path="res://data/catalog.tres" id="catalog"]
-[ext_resource type="PackedScene" path="res://scenes/ui/notebook_panel.tscn" id="notebook_panel"]
-[ext_resource type="Script" path="res://scripts/desk/night_manager.gd" id="night_script"]
-[ext_resource type="Shader" path="res://shaders/vignette.gdshader" id="vignette_shader"]
+[ext_resource type="PackedScene" path="res://scenes/ui/chat_panel.tscn" id="chat_panel"]
+[ext_resource type="Script" uid="uid://bq2g8h6romjkr" path="res://scripts/desk/clickable_sprite.gd" id="clickable_script"]
+[ext_resource type="AudioStream" uid="uid://sq2v2jb6hyjr" path="res://audio/sfx/request_correct.wav" id="correct_sound"]
+[ext_resource type="AudioStream" uid="uid://chx7p767dhsms" path="res://audio/sfx/hand_creak.wav" id="creak_sound"]
+[ext_resource type="SpriteFrames" uid="uid://d0m2a5vryb0ul" path="res://art/sprites/curtains_sprite.aseprite" id="curtains"]
+[ext_resource type="AudioStream" uid="uid://ysmo1cg844ly" path="res://audio/sfx/scare_curtains.wav" id="curtains_sound"]
+[ext_resource type="Script" uid="uid://btcswpg030v40" path="res://scripts/desk/desk.gd" id="desk_script"]
+[ext_resource type="SpriteFrames" uid="uid://ybv5kl0slxk6" path="res://art/sprites/desk_sprite.aseprite" id="desk_surface"]
+[ext_resource type="PackedScene" path="res://scenes/desk/dial_gauge.tscn" id="dial"]
 [ext_resource type="PackedScene" path="res://scenes/ui/end_screen.tscn" id="end_screen"]
-[ext_resource type="FontFile" path="res://fonts/departure_mono/DepartureMono-Regular.otf" id="pixel_font"]
+[ext_resource type="SpriteFrames" uid="uid://qc08ktat82kc" path="res://art/sprites/enemy_sprite.aseprite" id="enemy"]
+[ext_resource type="PackedScene" path="res://scenes/ui/chat_entry.tscn" id="entry"]
+[ext_resource type="SpriteFrames" uid="uid://cj8p2576brjji" path="res://art/sprites/exterior_sprite.aseprite" id="exterior"]
+[ext_resource type="AudioStream" uid="uid://chk2pn52oir4l" path="res://audio/sfx/phone_flash.wav" id="flash_sound"]
+[ext_resource type="SpriteFrames" uid="uid://cy8us0b6j028n" path="res://art/sprites/glasspane_sprite.aseprite" id="glasspane"]
+[ext_resource type="SpriteFrames" uid="uid://cti1701lae4wf" path="res://art/sprites/hand_sprite.aseprite" id="hand"]
+[ext_resource type="Script" uid="uid://bbxpgskhxo7io" path="res://scripts/desk/hand_manager.gd" id="hands_script"]
+[ext_resource type="AudioStream" uid="uid://cu1dbcuwi0shx" path="res://audio/sfx/scare_ink.wav" id="ink_sound"]
+[ext_resource type="AudioStream" uid="uid://b3saeenhl3yrs" path="res://audio/sfx/scare_creature_knocks.wav" id="knocks_sound"]
+[ext_resource type="AudioStream" uid="uid://bjwu0xrjhhm2m" path="res://audio/sfx/hallucination_knock.wav" id="knock_sound"]
+[ext_resource type="AudioStream" uid="uid://d0x7ye6mpc1di" path="res://audio/sfx/scare_lights.wav" id="lights_sound"]
+[ext_resource type="SpriteFrames" uid="uid://b03c1yd2fellv" path="res://art/sprites/microphone_sprite.aseprite" id="microphone"]
+[ext_resource type="SpriteFrames" uid="uid://bd41frsu5o21m" path="res://art/sprites/mixer_sprite.aseprite" id="mixer"]
 [ext_resource type="PackedScene" path="res://scenes/ui/mixer_view.tscn" id="mixer_view"]
-[ext_resource type="PackedScene" path="res://scenes/ui/phone_view.tscn" id="phone_view"]
-[ext_resource type="Script" path="res://scripts/ui/stat_bars.gd" id="stat_bars_script"]
+[ext_resource type="Script" uid="uid://0prhch4hyjsp" path="res://scripts/desk/music_player.gd" id="music_script"]
+[ext_resource type="Script" uid="uid://cmi7xgvf21t7v" path="res://scripts/desk/night_manager.gd" id="night_script"]
+[ext_resource type="SpriteFrames" uid="uid://gjyn8iprpmck" path="res://art/sprites/notebook_sprite.aseprite" id="notebook"]
+[ext_resource type="PackedScene" path="res://scenes/ui/notebook_panel.tscn" id="notebook_panel"]
 [ext_resource type="PackedScene" path="res://scenes/ui/pause_menu.tscn" id="pause_menu"]
-[ext_resource type="AudioStream" path="res://audio/sfx/interference_static.wav" id="static_sound"]
-[ext_resource type="Script" path="res://scripts/desk/screamer_manager.gd" id="screamers_script"]
-[ext_resource type="AudioStream" path="res://audio/sfx/ambient_room.wav" id="ambient_sound"]
-[ext_resource type="AudioStream" path="res://audio/sfx/scare_curtains.wav" id="curtains_sound"]
-[ext_resource type="AudioStream" path="res://audio/sfx/scare_window.wav" id="window_sound"]
-[ext_resource type="AudioStream" path="res://audio/sfx/scare_phone.wav" id="phone_sound"]
-[ext_resource type="AudioStream" path="res://audio/sfx/scare_lights.wav" id="lights_sound"]
-[ext_resource type="AudioStream" path="res://audio/sfx/scare_slam.wav" id="slam_sound"]
-[ext_resource type="AudioStream" path="res://audio/sfx/scare_ink.wav" id="ink_sound"]
-[ext_resource type="AudioStream" path="res://audio/sfx/scare_creature_breathing.wav" id="breathing_sound"]
-[ext_resource type="AudioStream" path="res://audio/sfx/scare_creature_knocks.wav" id="knocks_sound"]
-[ext_resource type="AudioStream" path="res://audio/sfx/hallucination_knock.wav" id="knock_sound"]
-[ext_resource type="AudioStream" path="res://audio/sfx/hallucination_steps.wav" id="steps_sound"]
-[ext_resource type="AudioStream" path="res://audio/sfx/hallucination_whisper.wav" id="whisper_sound"]
-[ext_resource type="AudioStream" path="res://audio/sfx/hallucination_scratch.wav" id="scratch_sound"]
-[ext_resource type="SpriteFrames" path="res://art/sprites/hand_sprite.aseprite" id="hand"]
-[ext_resource type="Script" path="res://scripts/desk/hand_manager.gd" id="hands_script"]
-[ext_resource type="AudioStream" path="res://audio/sfx/hand_creak.wav" id="creak_sound"]
-[ext_resource type="AudioStream" path="res://audio/sfx/phone_flash.wav" id="flash_sound"]
-[ext_resource type="AudioStream" path="res://audio/sfx/wave_stinger.wav" id="stinger_sound"]
-[ext_resource type="AudioStream" path="res://audio/sfx/request_correct.wav" id="correct_sound"]
-[ext_resource type="AudioStream" path="res://audio/sfx/photo_shutter.wav" id="shutter_sound"]
-[ext_resource type="Script" path="res://scripts/desk/music_player.gd" id="music_script"]
+[ext_resource type="SpriteFrames" uid="uid://bf7bycnupaa4k" path="res://art/sprites/pc_sprite.aseprite" id="pc"]
+[ext_resource type="SpriteFrames" uid="uid://cu56mmo3vxna1" path="res://art/sprites/phone_sprite.aseprite" id="phone"]
+[ext_resource type="AudioStream" uid="uid://d15np3oe36l6e" path="res://audio/sfx/scare_phone.wav" id="phone_sound"]
+[ext_resource type="PackedScene" path="res://scenes/ui/phone_view.tscn" id="phone_view"]
+[ext_resource type="FontFile" uid="uid://b63ns5mvcbpwv" path="res://fonts/departure_mono/DepartureMono-Regular.otf" id="pixel_font"]
+[ext_resource type="Script" uid="uid://xc3ewrwvhyd7" path="res://scripts/desk/request_manager.gd" id="requests_script"]
+[ext_resource type="AudioStream" uid="uid://w4nwo5hh3m6j" path="res://audio/sfx/hallucination_scratch.wav" id="scratch_sound"]
+[ext_resource type="Script" uid="uid://wsfapsqsikna" path="res://scripts/desk/screamer_manager.gd" id="screamers_script"]
+[ext_resource type="AudioStream" uid="uid://55h8qq616loj" path="res://audio/sfx/photo_shutter.wav" id="shutter_sound"]
+[ext_resource type="AudioStream" uid="uid://bcmtqxi4rc1js" path="res://audio/sfx/scare_slam.wav" id="slam_sound"]
+[ext_resource type="AudioStream" uid="uid://dj23hmemo6aoj" path="res://audio/sfx/interference_static.wav" id="static_sound"]
+[ext_resource type="Script" uid="uid://1ve51rd8asm6" path="res://scripts/ui/stat_bars.gd" id="stat_bars_script"]
+[ext_resource type="AudioStream" uid="uid://bybh5nlgqngn2" path="res://audio/sfx/hallucination_steps.wav" id="steps_sound"]
+[ext_resource type="AudioStream" uid="uid://duy3j4jthjegp" path="res://audio/sfx/wave_stinger.wav" id="stinger_sound"]
 [ext_resource type="PackedScene" path="res://scenes/ui/tutorial_cards.tscn" id="tutorial_cards"]
+[ext_resource type="Shader" uid="uid://dk04y20m0lynd" path="res://shaders/vignette.gdshader" id="vignette_shader"]
+[ext_resource type="AudioStream" uid="uid://q3ke3biqeo0v" path="res://audio/sfx/hallucination_whisper.wav" id="whisper_sound"]
+[ext_resource type="SpriteFrames" uid="uid://bpk5logv7v6o0" path="res://art/sprites/window_sprite.aseprite" id="window"]
+[ext_resource type="AudioStream" uid="uid://md4tjm8pmlgq" path="res://audio/sfx/scare_window.wav" id="window_sound"]
 
 [sub_resource type="ShaderMaterial" id="vignette_material"]
 shader = ExtResource("vignette_shader")
@@ -61,45 +61,46 @@ shader_parameter/strength = 0.0
 shader_parameter/bands = 5.0
 shader_parameter/max_darkness = 0.92
 
-[node name="Desk" type="Node2D"]
+[node name="Desk" type="Node2D" unique_id=1253165379]
 script = ExtResource("desk_script")
 
-[node name="WallPlane" type="Node2D" parent="."]
+[node name="WallPlane" type="Node2D" parent="." unique_id=833815177]
 
-[node name="Background" type="AnimatedSprite2D" parent="WallPlane"]
+[node name="Background" type="AnimatedSprite2D" parent="WallPlane" unique_id=1344153472]
 sprite_frames = ExtResource("background")
 centered = false
 
-[node name="Window" type="AnimatedSprite2D" parent="WallPlane"]
+[node name="Window" type="AnimatedSprite2D" parent="WallPlane" unique_id=100986110]
 position = Vector2(266, 114)
 sprite_frames = ExtResource("window")
 centered = false
 
-[node name="ExteriorClip" type="Control" parent="WallPlane"]
+[node name="ExteriorClip" type="Control" parent="WallPlane" unique_id=720305140]
 clip_contents = true
 layout_mode = 3
+anchors_preset = 0
 offset_left = 273.0
 offset_top = 121.0
 offset_right = 524.0
 offset_bottom = 418.0
 mouse_filter = 2
 
-[node name="Exterior" type="AnimatedSprite2D" parent="WallPlane/ExteriorClip"]
+[node name="Exterior" type="AnimatedSprite2D" parent="WallPlane/ExteriorClip" unique_id=340087218]
 sprite_frames = ExtResource("exterior")
 centered = false
 
-[node name="Enemy" type="AnimatedSprite2D" parent="WallPlane"]
+[node name="Enemy" type="AnimatedSprite2D" parent="WallPlane" unique_id=2125178125]
 visible = false
 position = Vector2(300, 172)
 sprite_frames = ExtResource("enemy")
 centered = false
 
-[node name="GlassPane" type="AnimatedSprite2D" parent="WallPlane"]
+[node name="GlassPane" type="AnimatedSprite2D" parent="WallPlane" unique_id=1805036646]
 position = Vector2(273, 121)
 sprite_frames = ExtResource("glasspane")
 centered = false
 
-[node name="Curtains" type="AnimatedSprite2D" parent="WallPlane"]
+[node name="Curtains" type="AnimatedSprite2D" parent="WallPlane" unique_id=176407856]
 position = Vector2(219, 92)
 sprite_frames = ExtResource("curtains")
 animation = &"Open"
@@ -107,54 +108,53 @@ centered = false
 script = ExtResource("clickable_script")
 hit_animation = &"Closed"
 
-[node name="DialConnection" parent="WallPlane" instance=ExtResource("dial")]
+[node name="DialConnection" parent="WallPlane" unique_id=1128830823 instance=ExtResource("dial")]
 position = Vector2(840, 89)
-needle_color = &"green"
 
-[node name="DialSanity" parent="WallPlane" instance=ExtResource("dial")]
+[node name="DialSanity" parent="WallPlane" unique_id=1859493577 instance=ExtResource("dial")]
 position = Vector2(840, 219)
 needle_color = &"red"
 
-[node name="DialTrust" parent="WallPlane" instance=ExtResource("dial")]
+[node name="DialTrust" parent="WallPlane" unique_id=548572856 instance=ExtResource("dial")]
 position = Vector2(840, 348)
 needle_color = &"yellow"
 
-[node name="Hand" type="AnimatedSprite2D" parent="WallPlane"]
+[node name="Hand" type="AnimatedSprite2D" parent="WallPlane" unique_id=863449733]
 visible = false
 position = Vector2(1280, 95)
 sprite_frames = ExtResource("hand")
 centered = false
 
-[node name="DeskPlane" type="Node2D" parent="."]
+[node name="DeskPlane" type="Node2D" parent="." unique_id=821901404]
 
-[node name="DeskSurface" type="AnimatedSprite2D" parent="DeskPlane"]
+[node name="DeskSurface" type="AnimatedSprite2D" parent="DeskPlane" unique_id=995766264]
 position = Vector2(0, 505)
 sprite_frames = ExtResource("desk_surface")
 animation = &"NoEnemy"
 centered = false
 
-[node name="Notebook" type="AnimatedSprite2D" parent="DeskPlane"]
+[node name="Notebook" type="AnimatedSprite2D" parent="DeskPlane" unique_id=49888265]
 position = Vector2(1017, 562)
 sprite_frames = ExtResource("notebook")
 centered = false
 script = ExtResource("clickable_script")
 
-[node name="Microphone" type="AnimatedSprite2D" parent="DeskPlane"]
+[node name="Microphone" type="AnimatedSprite2D" parent="DeskPlane" unique_id=233805401]
 position = Vector2(830, 571)
 sprite_frames = ExtResource("microphone")
 centered = false
 
-[node name="Phone" type="AnimatedSprite2D" parent="DeskPlane"]
+[node name="Phone" type="AnimatedSprite2D" parent="DeskPlane" unique_id=417233270]
 position = Vector2(357, 618)
 sprite_frames = ExtResource("phone")
 centered = false
 script = ExtResource("clickable_script")
 
-[node name="ClockCover" type="Polygon2D" parent="DeskPlane/Phone"]
+[node name="ClockCover" type="Polygon2D" parent="DeskPlane/Phone" unique_id=947782267]
 color = Color(0.298, 0.42, 0.655, 1)
 polygon = PackedVector2Array(30, 6, 80, 6, 76, 18, 25, 18)
 
-[node name="Clock" type="Label" parent="DeskPlane/Phone"]
+[node name="Clock" type="Label" parent="DeskPlane/Phone" unique_id=1167988011]
 offset_left = 26.0
 offset_top = 4.0
 offset_right = 80.0
@@ -166,7 +166,7 @@ text = "00:00"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="BatteryBar" type="ColorRect" parent="DeskPlane/Phone"]
+[node name="BatteryBar" type="ColorRect" parent="DeskPlane/Phone" unique_id=2096179027]
 offset_left = 29.0
 offset_top = 20.0
 offset_right = 73.0
@@ -174,23 +174,23 @@ offset_bottom = 22.0
 mouse_filter = 2
 color = Color(0.49, 0.88, 0.54, 1)
 
-[node name="Mixer" type="AnimatedSprite2D" parent="DeskPlane"]
+[node name="Mixer" type="AnimatedSprite2D" parent="DeskPlane" unique_id=2043614516]
 position = Vector2(130, 565)
 sprite_frames = ExtResource("mixer")
 centered = false
 script = ExtResource("clickable_script")
 
-[node name="Cables" type="AnimatedSprite2D" parent="DeskPlane"]
+[node name="Cables" type="AnimatedSprite2D" parent="DeskPlane" unique_id=917889963]
 position = Vector2(241, 504)
 sprite_frames = ExtResource("cables")
 centered = false
 
-[node name="PC" type="AnimatedSprite2D" parent="DeskPlane"]
+[node name="PC" type="AnimatedSprite2D" parent="DeskPlane" unique_id=137739482]
 position = Vector2(479, 433)
 sprite_frames = ExtResource("pc")
 centered = false
 
-[node name="Videos" type="Label" parent="DeskPlane/PC"]
+[node name="Videos" type="Label" parent="DeskPlane/PC" unique_id=865804921]
 offset_left = 39.0
 offset_top = 4.0
 offset_right = 282.0
@@ -201,79 +201,83 @@ theme_override_font_sizes/font_size = 11
 horizontal_alignment = 2
 vertical_alignment = 1
 
-[node name="Entries" type="Node2D" parent="DeskPlane"]
+[node name="Entries" type="Node2D" parent="DeskPlane" unique_id=1839104650]
 
-[node name="EntryLeon" parent="DeskPlane/Entries" instance=ExtResource("entry")]
+[node name="EntryLeon" parent="DeskPlane/Entries" unique_id=1623074467 instance=ExtResource("entry")]
 position = Vector2(518, 454)
 display_name = "León"
 
-[node name="EntryGonzalo" parent="DeskPlane/Entries" instance=ExtResource("entry")]
+[node name="EntryGonzalo" parent="DeskPlane/Entries" unique_id=972189205 instance=ExtResource("entry")]
 position = Vector2(518, 494)
 display_name = "Gonzalo"
 
-[node name="EntryAgustin" parent="DeskPlane/Entries" instance=ExtResource("entry")]
+[node name="EntryAgustin" parent="DeskPlane/Entries" unique_id=419736240 instance=ExtResource("entry")]
 position = Vector2(518, 534)
 display_name = "Agustín"
 
-[node name="CurtainShade" type="Polygon2D" parent="."]
+[node name="CurtainShade" type="Polygon2D" parent="." unique_id=2039586118]
 modulate = Color(1, 1, 1, 0)
 color = Color(0, 0, 0, 1)
 polygon = PackedVector2Array(-64, -64, 1344, -64, 1344, 784, -64, 784)
 
-[node name="Darkness" type="Polygon2D" parent="."]
+[node name="Darkness" type="Polygon2D" parent="." unique_id=121056650]
 modulate = Color(1, 1, 1, 0)
 color = Color(0, 0, 0, 1)
 polygon = PackedVector2Array(-64, -64, 1344, -64, 1344, 784, -64, 784)
 
-[node name="LookCamera" type="Camera2D" parent="."]
+[node name="LookCamera" type="Camera2D" parent="." unique_id=1674692189]
 position = Vector2(640, 360)
 zoom = Vector2(1.05, 1.05)
 script = ExtResource("camera_script")
 
-[node name="RequestManager" type="Node" parent="."]
+[node name="RequestManager" type="Node" parent="." unique_id=1434831873]
 script = ExtResource("requests_script")
 catalog = ExtResource("catalog")
 
-[node name="NightManager" type="Node" parent="."]
+[node name="NightManager" type="Node" parent="." unique_id=628015303]
 script = ExtResource("night_script")
 
-[node name="UI" type="CanvasLayer" parent="."]
+[node name="UI" type="CanvasLayer" parent="." unique_id=135708513]
 
-[node name="ChatPanel" parent="UI" instance=ExtResource("chat_panel")]
+[node name="ChatPanel" parent="UI" unique_id=394232509 instance=ExtResource("chat_panel")]
+grow_horizontal = 2
+grow_vertical = 2
 
-[node name="NotebookPanel" parent="UI" instance=ExtResource("notebook_panel")]
+[node name="NotebookPanel" parent="UI" unique_id=743070899 instance=ExtResource("notebook_panel")]
+grow_horizontal = 2
+grow_vertical = 2
 
-[node name="MixerView" parent="UI" instance=ExtResource("mixer_view")]
+[node name="MixerView" parent="UI" unique_id=128884623 instance=ExtResource("mixer_view")]
 
-[node name="PhoneView" parent="UI" instance=ExtResource("phone_view")]
+[node name="PhoneView" parent="UI" unique_id=515918694 instance=ExtResource("phone_view")]
 
-[node name="InterferenceSound" type="AudioStreamPlayer" parent="."]
+[node name="InterferenceSound" type="AudioStreamPlayer" parent="." unique_id=1943641384]
 stream = ExtResource("static_sound")
 volume_db = -6.0
 bus = &"Effects"
 
-[node name="Music" type="Node" parent="."]
+[node name="Music" type="Node" parent="." unique_id=2108022014]
 script = ExtResource("music_script")
 
-[node name="WaveStinger" type="AudioStreamPlayer" parent="."]
+[node name="WaveStinger" type="AudioStreamPlayer" parent="." unique_id=887887856]
 stream = ExtResource("stinger_sound")
 bus = &"Effects"
 
-[node name="CorrectSound" type="AudioStreamPlayer" parent="."]
+[node name="CorrectSound" type="AudioStreamPlayer" parent="." unique_id=1644656447]
 stream = ExtResource("correct_sound")
 bus = &"Effects"
 
-[node name="ShutterSound" type="AudioStreamPlayer" parent="."]
+[node name="ShutterSound" type="AudioStreamPlayer" parent="." unique_id=1552070013]
 stream = ExtResource("shutter_sound")
 bus = &"Effects"
 
-[node name="Ambient" type="AudioStreamPlayer" parent="."]
+[node name="Ambient" type="AudioStreamPlayer" parent="." unique_id=1775910224]
 stream = ExtResource("ambient_sound")
 volume_db = -12.0
 autoplay = true
 bus = &"Ambience"
 
-[node name="Screamers" type="Node" parent="." node_paths=PackedStringArray("curtains", "figure", "desk_surface", "phone", "darkness", "curtain_shade", "notebook", "ambient")]
+[node name="Screamers" type="Node" parent="." unique_id=359904557 node_paths=PackedStringArray("curtains", "figure", "desk_surface", "phone", "darkness", "curtain_shade", "notebook", "ambient")]
 script = ExtResource("screamers_script")
 curtains = NodePath("../WallPlane/Curtains")
 figure = NodePath("../WallPlane/Enemy")
@@ -285,67 +289,67 @@ notebook = NodePath("../UI/NotebookPanel")
 ambient = NodePath("../Ambient")
 hallucination_sounds = Array[AudioStream]([ExtResource("knock_sound"), ExtResource("steps_sound"), ExtResource("whisper_sound"), ExtResource("scratch_sound"), ExtResource("static_sound"), ExtResource("phone_sound")])
 
-[node name="CurtainsSound" type="AudioStreamPlayer" parent="Screamers"]
+[node name="CurtainsSound" type="AudioStreamPlayer" parent="Screamers" unique_id=732715926]
 stream = ExtResource("curtains_sound")
 bus = &"Effects"
 
-[node name="WindowSound" type="AudioStreamPlayer" parent="Screamers"]
+[node name="WindowSound" type="AudioStreamPlayer" parent="Screamers" unique_id=911149684]
 stream = ExtResource("window_sound")
 bus = &"Effects"
 
-[node name="PhoneSound" type="AudioStreamPlayer" parent="Screamers"]
+[node name="PhoneSound" type="AudioStreamPlayer" parent="Screamers" unique_id=2125571684]
 stream = ExtResource("phone_sound")
 bus = &"Effects"
 
-[node name="LightsSound" type="AudioStreamPlayer" parent="Screamers"]
+[node name="LightsSound" type="AudioStreamPlayer" parent="Screamers" unique_id=1667480985]
 stream = ExtResource("lights_sound")
 bus = &"Effects"
 
-[node name="SlamSound" type="AudioStreamPlayer" parent="Screamers"]
+[node name="SlamSound" type="AudioStreamPlayer" parent="Screamers" unique_id=684693795]
 stream = ExtResource("slam_sound")
 bus = &"Effects"
 
-[node name="InkSound" type="AudioStreamPlayer" parent="Screamers"]
+[node name="InkSound" type="AudioStreamPlayer" parent="Screamers" unique_id=1606041840]
 stream = ExtResource("ink_sound")
 bus = &"Effects"
 
-[node name="CreatureBreathing" type="AudioStreamPlayer" parent="Screamers"]
+[node name="CreatureBreathing" type="AudioStreamPlayer" parent="Screamers" unique_id=1920973394]
 stream = ExtResource("breathing_sound")
 bus = &"Effects"
 
-[node name="CreatureKnocks" type="AudioStreamPlayer" parent="Screamers"]
+[node name="CreatureKnocks" type="AudioStreamPlayer" parent="Screamers" unique_id=1021637852]
 stream = ExtResource("knocks_sound")
 bus = &"Effects"
 
-[node name="Hallucination" type="AudioStreamPlayer2D" parent="Screamers"]
+[node name="Hallucination" type="AudioStreamPlayer2D" parent="Screamers" unique_id=1105459839]
 bus = &"Effects"
 
-[node name="Hands" type="Node" parent="." node_paths=PackedStringArray("sprite", "flash_overlay", "dials")]
+[node name="Hands" type="Node" parent="." unique_id=1833702324 node_paths=PackedStringArray("sprite", "flash_overlay", "dials")]
 script = ExtResource("hands_script")
 sprite = NodePath("../WallPlane/Hand")
 flash_overlay = NodePath("../Overlay/Flash")
 dials = [NodePath("../WallPlane/DialConnection"), NodePath("../WallPlane/DialSanity"), NodePath("../WallPlane/DialTrust")]
 
-[node name="CreakSound" type="AudioStreamPlayer2D" parent="Hands"]
+[node name="CreakSound" type="AudioStreamPlayer2D" parent="Hands" unique_id=961813108]
 position = Vector2(1200, 300)
 stream = ExtResource("creak_sound")
 bus = &"Effects"
 
-[node name="FlashSound" type="AudioStreamPlayer" parent="Hands"]
+[node name="FlashSound" type="AudioStreamPlayer" parent="Hands" unique_id=251641898]
 stream = ExtResource("flash_sound")
 bus = &"Effects"
 
-[node name="Overlay" type="CanvasLayer" parent="."]
+[node name="Overlay" type="CanvasLayer" parent="." unique_id=1221045164]
 layer = 2
 
-[node name="Vignette" type="ColorRect" parent="Overlay"]
+[node name="Vignette" type="ColorRect" parent="Overlay" unique_id=1029522532]
 material = SubResource("vignette_material")
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 mouse_filter = 2
 
-[node name="StatBars" type="Control" parent="Overlay"]
+[node name="StatBars" type="Control" parent="Overlay" unique_id=1029619655]
 layout_mode = 3
 anchors_preset = 0
 offset_left = 480.0
@@ -355,7 +359,7 @@ offset_bottom = 62.0
 mouse_filter = 2
 script = ExtResource("stat_bars_script")
 
-[node name="Flash" type="ColorRect" parent="Overlay"]
+[node name="Flash" type="ColorRect" parent="Overlay" unique_id=311974669]
 modulate = Color(1, 1, 1, 0)
 anchors_preset = 15
 anchor_right = 1.0
@@ -363,8 +367,14 @@ anchor_bottom = 1.0
 mouse_filter = 2
 color = Color(1, 0.98, 0.92, 1)
 
-[node name="TutorialCards" parent="Overlay" instance=ExtResource("tutorial_cards")]
+[node name="TutorialCards" parent="Overlay" unique_id=361772731 instance=ExtResource("tutorial_cards")]
+grow_horizontal = 2
+grow_vertical = 2
 
-[node name="EndScreen" parent="Overlay" instance=ExtResource("end_screen")]
+[node name="EndScreen" parent="Overlay" unique_id=858548213 instance=ExtResource("end_screen")]
+grow_horizontal = 2
+grow_vertical = 2
 
-[node name="PauseMenu" parent="Overlay" instance=ExtResource("pause_menu")]
+[node name="PauseMenu" parent="Overlay" unique_id=1170329470 instance=ExtResource("pause_menu")]
+grow_horizontal = 2
+grow_vertical = 2
