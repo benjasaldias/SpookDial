@@ -521,6 +521,13 @@ func _cover(state: NightState) -> void:
 		_count("cuadros con historia")
 		if _requests.story.is_done():
 			_count("cuadros con la historia terminada")
+		# La noche 2 (S21m): un amigo inconsciente y la historia que espera a que Matías sincronice a uno.
+		if not _requests.story.unconscious.is_empty():
+			_count("cuadros con un amigo inconsciente")
+		if _requests.story._awaiting:
+			_count("cuadros esperando que sincronicen a un amigo")
+		if _requests.story.flags.has(&"gonzalo_found"):
+			_count("cuadros con Gonzalo encontrado (noche 2)")
 	if _requests.director.phase == PacingDirector.Phase.FINALE:
 		_count("cuadros en la ola final")
 

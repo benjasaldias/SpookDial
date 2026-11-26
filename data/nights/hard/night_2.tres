@@ -4,6 +4,7 @@
 [ext_resource type="Script" path="res://scripts/data/entity_data.gd" id="2_entity"]
 [ext_resource type="Resource" path="res://data/entities/cuero.tres" id="3_cuero"]
 [ext_resource type="Resource" path="res://data/entities/viuda.tres" id="4_viuda"]
+[ext_resource type="Resource" path="res://data/story/night_2.tres" id="story_2"]
 
 [resource]
 script = ExtResource("1_night")
@@ -30,3 +31,4 @@ content_quota = 3
 scare_count = 4
 creature_visits = 1
 hand_visits = 1
+story = ExtResource("story_2")

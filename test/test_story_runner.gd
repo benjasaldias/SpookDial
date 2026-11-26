@@ -31,6 +31,9 @@ class Sim:
 	## La llamada se puede ver (sin nada que jugar) y cada amigo está libre.
 	var call_free := true
 	var free: Array[bool] = [true, true, true]
+	## Cada amigo tiene señal y cada uno tiene una consulta o una decisión abiertas (S21m).
+	var online: Array[bool] = [true, true, true]
+	var playing: Array[bool] = [false, false, false]
 	## Hay algo abierto, además de las consultas.
 	var busy_override := false
 
@@ -48,8 +51,14 @@ class Sim:
 				open.append(time + answer_after)
 			var busy := not open.is_empty() or busy_override
 			var is_free := func(friend: int) -> bool: return free[friend]
-			for item: StoryRunner.Item in runner.advance(STEP, time, director, busy, call_free and not busy, is_free):
+			var is_online := func(friend: int) -> bool: return online[friend]
+			var is_playing := func(friend: int) -> bool: return playing[friend]
+			for item: StoryRunner.Item in runner.advance(STEP, time, director, busy, call_free and not busy, is_free,
+					is_online, is_playing):
 				items.append([time, item])
+				# Como el juego: el corte de la historia deja al amigo sin señal (S21m).
+				if item.command == StoryRunner.Command.SIGNAL_CUT:
+					online[item.friend] = false
 			time += STEP
 
 	## Las horas y las claves de las líneas, en orden.
@@ -438,4 +447,163 @@ func test_una_linea_que_abre_su_chat() -> bool:
 	var sim := _sim(_story(StoryBeatData.Moment.NIGHT_START, [_line(1, "K_A"), line], false))
 	sim.run_until(10.0)
 	check_eq([sim.item_of("K_A").opens_chat, sim.item_of("K_LAST").opens_chat], [false, true], "solo la que lo pide")
+	return true
+
+
+# --- La noche 2 (S21m, docs/38): inconsciente, sin señal, esperar la sincronización y lo de durante la última ola común.
+
+## Un paso de la noche 2 que le pasa a `friend`: quedar inconsciente, despertar, quedarse sin señal o esperarla.
+func _friend_step(kind: StoryStepData.Kind, friend: int, flag := &"") -> StoryStepData:
+	var step := Fixtures.make_step(kind)
+	step.friend = _catalog.friends[friend]
+	step.sets_flag = flag
+	return step
+
+
+func test_inconsciente_hasta_que_despierta() -> bool:
+	var sim := _sim(_story(StoryBeatData.Moment.NIGHT_START, [_friend_step(StoryStepData.Kind.KNOCK_OUT, 2),
+			_line(0, "K_A"), _friend_step(StoryStepData.Kind.WAKE, 2), _line(1, "K_B")], false))
+	sim.run_until(1.0)
+	check(sim.runner.is_unconscious(2), "Agustín queda inconsciente")
+	check(not sim.runner.is_unconscious(0) and not sim.runner.is_unconscious(1), "los otros no")
+	sim.run_until(LINE_SECONDS + 1.0)
+	check(not sim.runner.is_unconscious(2), "despierta después de la línea de León")
+	check(sim.time_of("K_B") >= 0.0, "y sigue la historia")
+	return true
+
+
+## Si el momento que lo despierta se corta (empezó la ola siguiente), despierta igual, como separarse y reunirse. Al
+## terminar la historia, nadie queda inconsciente.
+func test_un_inconsciente_despierta_aunque_se_corte_su_momento() -> bool:
+	var story := StoryData.new()
+	story.starts_together = false
+	story.beats.append(Fixtures.make_beat(StoryBeatData.Moment.NIGHT_START,
+			[_friend_step(StoryStepData.Kind.KNOCK_OUT, 2)]))
+	var steps := []
+	for index in 40:
+		steps.append(_line(0, "K_%d" % index))
+	steps.append(_friend_step(StoryStepData.Kind.WAKE, 2))
+	story.beats.append(Fixtures.make_beat(StoryBeatData.Moment.AFTER_FIRST_WAVE, steps))
+	story.beats.append(Fixtures.make_beat(StoryBeatData.Moment.AFTER_FINALE, [_line(1, "K_BYE")]))
+	var sim := _sim(story)
+	sim.run_until(70.0)
+	check(sim.runner.is_unconscious(2), "inconsciente en la primera ola")
+	while sim.wave_times.size() < 2 and sim.time < 600.0:
+		sim.run_until(sim.time + STEP)
+	sim.run_until(sim.time + 1.0)
+	check_eq(sim.runner.cut_beats, [1], "las 40 líneas no alcanzan: el momento se cortó")
+	check(not sim.runner.is_unconscious(2), "pero despertó")
+	var orphan := _sim(_story(StoryBeatData.Moment.NIGHT_START, [_friend_step(StoryStepData.Kind.KNOCK_OUT, 1)], false))
+	orphan.run_until(1.0)
+	check(orphan.runner.is_done(), "una historia que termina con alguien inconsciente")
+	check(not orphan.runner.is_unconscious(1), "al terminar, despierta")
+	return true
+
+
+func test_el_corte_de_senal() -> bool:
+	var sim := _sim(_story(StoryBeatData.Moment.NIGHT_START, [_friend_step(StoryStepData.Kind.SIGNAL_CUT, 1),
+			_line(0, "K_A")], false))
+	sim.run_until(1.0)
+	check_eq(sim.items.size(), 2, "el corte y la línea")
+	if sim.items.size() == 2:
+		var cut: StoryRunner.Item = sim.items[0][1]
+		check_eq([sim.items[0][0], cut.command, cut.friend], [0.0, StoryRunner.Command.SIGNAL_CUT, 1],
+				"Gonzalo se queda sin señal al empezar")
+	return true
+
+
+## Esperar la señal: lo que sigue espera a que Matías sincronice al amigo, sin retener la ola, y deja su marca.
+func test_esperar_la_senal() -> bool:
+	var sim := _sim(_story(StoryBeatData.Moment.NIGHT_START, [_friend_step(StoryStepData.Kind.AWAIT_SIGNAL, 1, &"found"),
+			_line(1, "K_FOUND")], false))
+	sim.online[1] = false
+	sim.run_until(20.0)
+	check_eq(sim.time_of("K_FOUND"), -1.0, "sin señal, Gonzalo no escribe")
+	check(not sim.runner.holds(), "mientras espera, no retiene la ola")
+	check(not sim.runner.is_done(), "pero sigue esperando")
+	sim.online[1] = true
+	sim.run_until(21.0)
+	check_eq(sim.time_of("K_FOUND"), 20.0, "sincronizado, escribe")
+	check_eq(sim.runner.flags, [&"found"], "y deja su marca")
+	var online := _sim(_story(StoryBeatData.Moment.NIGHT_START, [_friend_step(StoryStepData.Kind.AWAIT_SIGNAL, 1),
+			_line(1, "K_FOUND")], false))
+	online.run_until(1.0)
+	check_eq(online.time_of("K_FOUND"), 0.0, "con señal, no espera")
+	return true
+
+
+## La noche 2: Gonzalo se queda sin señal al empezar la última ola común. Si Matías no lo sincroniza antes de la calma
+## antes de la final, ese momento termina ahí y León dice que su celular no conecta (la línea sin la marca); si lo
+## sincroniza, Gonzalo escribe y León no lo dice.
+func test_si_llega_la_calma_sin_senal_su_momento_termina() -> bool:
+	for synced: bool in [false, true]:
+		var story := StoryData.new()
+		story.starts_together = false
+		story.beats.append(Fixtures.make_beat(StoryBeatData.Moment.DURING_LAST_WAVE, [
+				_friend_step(StoryStepData.Kind.SIGNAL_CUT, 1), _friend_step(StoryStepData.Kind.AWAIT_SIGNAL, 1, &"found"),
+				_line(1, "K_FOUND")]))
+		var no_signal := _line(0, "K_NO_SIGNAL")
+		no_signal.unless_flag = &"found"
+		story.beats.append(Fixtures.make_beat(StoryBeatData.Moment.AFTER_LAST_WAVE, [no_signal,
+				Fixtures.make_step(StoryStepData.Kind.JOIN), _line(1, "K_TOGETHER")]))
+		var sim := _sim(story)
+		var who := "sincronizado" if synced else "sin sincronizar"
+		while sim.wave_times.size() < 2 and sim.time < 600.0:
+			sim.run_until(sim.time + STEP)
+		check(not sim.online[1], who + ": al empezar la última ola común, Gonzalo se queda sin señal")
+		sim.run_until(sim.time + 5.0)
+		check_eq(sim.time_of("K_FOUND"), -1.0, who + ": espera la señal durante la ola")
+		sim.online[1] = synced
+		while sim.calm_times.size() < 2 and sim.time < 900.0:
+			sim.run_until(sim.time + STEP)
+		sim.run_until(sim.time + 20.0)
+		check_eq(sim.time_of("K_FOUND") >= 0.0, synced, who + ": Gonzalo escribe solo si lo sincronizan")
+		check_eq(sim.time_of("K_NO_SIGNAL") >= 0.0, not synced, who + ": León lo dice solo si no")
+		check_eq(sim.runner.cut_beats, [] if synced else [0], who + ": el momento de la ola se corta solo sin señal")
+		if not synced and sim.calm_times.size() == 2:
+			check_eq(sim.time_of("K_NO_SIGNAL"), sim.calm_times[1], "en la calma antes de la final")
+		check(sim.runner.together and sim.item_of("K_TOGETHER") != null, who + ": se reúnen igual")
+	return true
+
+
+## Lo de durante la última ola común empieza con ella (en Extremo, la cuarta de 4 olas comunes) y se corta si empieza la
+## final.
+func test_durante_la_ultima_ola_comun() -> bool:
+	for requests: int in [7, 11]:
+		var sim := _sim(_story(StoryBeatData.Moment.DURING_LAST_WAVE, [_line(0, "K_A")], false), _night(requests))
+		sim.run_until(600.0)
+		var last := sim.wave_times.size() - 2
+		check_eq(sim.wave_times.size(), 3 if requests == 7 else 5, "%d consultas: las olas" % requests)
+		if last >= 0:
+			check_eq(sim.time_of("K_A"), sim.wave_times[last], "%d consultas: al empezar la última ola común" % requests)
+	var stuck := _sim(_story(StoryBeatData.Moment.DURING_LAST_WAVE, [_decision()], false))
+	stuck.free[0] = false
+	stuck.run_until(900.0)
+	check(stuck.director.finale_started(), "la final llega igual")
+	check_eq(stuck.runner.cut_beats, [0], "y corta lo que esperaba")
+	return true
+
+
+## Separados, una línea no se mezcla con una consulta ni una decisión de su amigo: espera a que termine. En la llamada no
+## cambia nada (ya espera a que no haya nada que jugar).
+func test_la_linea_espera_que_su_amigo_no_juegue() -> bool:
+	var sim := _sim(_story(StoryBeatData.Moment.NIGHT_START, [_line(1, "K_A"), _line(0, "K_B")], false))
+	sim.playing[1] = true
+	sim.run_until(10.0)
+	check(sim.items.is_empty(), "Gonzalo tiene una consulta: su línea espera, y la de León también")
+	sim.playing[1] = false
+	sim.run_until(11.0)
+	check_eq(sim.time_of("K_A"), 10.0, "terminó: llega")
+	return true
+
+
+func test_el_orden_de_los_momentos() -> bool:
+	var moment := StoryBeatData.Moment
+	var order := [moment.NIGHT_START, moment.BEFORE_FIRST_WAVE, moment.AFTER_FIRST_WAVE, moment.BEFORE_LAST_WAVE,
+			moment.DURING_LAST_WAVE, moment.AFTER_LAST_WAVE, moment.BEFORE_FINALE, moment.AFTER_FINALE]
+	var ranks := order.map(func(value: int) -> int:
+		var beat := StoryBeatData.new()
+		beat.moment = value
+		return beat.rank())
+	check_eq(ranks, [0, 1, 2, 3, 4, 5, 6, 7], "durante la última ola común va entre lo de antes y lo de después")
 	return true

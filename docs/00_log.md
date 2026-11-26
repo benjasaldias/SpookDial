@@ -6,34 +6,33 @@ Estados: ✅ completada · ▶ siguiente · ⏳ pendiente · ✏️ modificada �
 
 ---
 
-## ▶ Siguiente sesión: S21m — La historia de la noche 2, en Opus 5.5
+## ▶ Siguiente sesión: S22 — Correcciones tras las pruebas con personas, en Opus 5.5
 
 | | |
 | --- | --- |
-| **Qué se hace** | Escribir y ejecutar el plan de la noche 2 de la historia, con su guion del documento compartido (parte del primer borrador oficial del 25-nov): Agustín inconsciente y sin consultas hasta que despierta, Gonzalo sin señal desde la ola 2 y sus líneas tapadas hasta sincronizarlo, y la decisión de dónde está Gonzalo (el muelle). Es la única noche que falta: las noches 1, 3, 4 y 5 ya tienen su historia (S21l, S21r y S21s), con el botón que se amplía y el mensaje único de Matías (S21s). |
-| **Cuándo** | Cuando quieras, después de probar el borrador oficial (`docs/04`, AE, que quedó sin hacer en S21t) y la letra nueva con el tutorial aparte (`docs/04`, AF). Ya pasó el congelamiento del contenido (25-nov): si no alcanza, la noche 2 queda sin historia y sigue **S22** (las correcciones tras las pruebas con personas). |
-| **Tipo** | Plan y ejecución, con código. |
+| **Qué se hace** | Corregir lo que salga de tus pruebas (`docs/04`, AE, AF y AG) y de las pruebas con 3 a 5 personas. El contenido ya está congelado (25-nov) y **las 5 noches tienen su historia** (la 2 entró en S21m): no se agregan cosas nuevas, solo se corrige lo que falle o se sienta mal. |
+| **Cuándo** | Cuando tengas las notas de las pruebas. |
+| **Tipo** | Corrección, con código. Si las notas son muchas, primero un plan corto en el chat. |
 | **Modelo** | **Opus 5.5** |
-| **Esfuerzo** | **xhigh** |
-| **Qué escribirle a Claude** | `Lee docs/21_lore_por_noche.md (§5 y §7) y el guion de la noche 2 del documento compartido, y escribe y ejecuta el plan de la historia de la noche 2.` |
-| **Tu parte antes** | Probar el borrador oficial (`docs/04`, AE; Godot ya está repuesto) y la letra con el tutorial aparte (`docs/04`, AF). Si quieres que Claude te guíe en esas pruebas, basta una sesión corta en **Sonnet 5.5 · medium**, con el mismo pedido de S21t. Decidir si la noche 3 lleva una segunda pregunta; corregir los textos de F2, S21r y S21t (`docs/36`, "Tu lista", y `OPTIONS_TEXT_SIZE` en `ui.csv`). |
-| **Está terminada cuando** | La noche 2 se juega con su historia en los 3 modos, `test_balance` pasa y la prueba al azar no falla. |
+| **Esfuerzo** | **high** |
+| **Qué escribirle a Claude** | `Lee CLAUDE.md, docs/00_log.md y resumen.md. Esta es la sesión S22: las correcciones tras las pruebas con personas. Estas son las notas: …` |
+| **Tu parte antes** | Probar AE (las noches 1, 3, 4 y 5), AF (la letra y el tutorial aparte) y AG (la noche 2) en `docs/04`; hacer las pruebas con personas; corregir los textos nuevos (`docs/36`, "Tu lista"; `OPTIONS_TEXT_SIZE`, `ENTRY_UNCONSCIOUS` y `CHAT_UNCONSCIOUS` en `ui.csv`). Decidir si la noche 3 lleva una segunda pregunta y si las calmas de la noche 2 vuelven a lo de antes del 25-nov (`docs/38`, "Resultado"). |
+| **Está terminada cuando** | Las correcciones están en el juego, `run_tests.gd` y `test_balance.gd` pasan y la prueba al azar no falla. |
 
 **En paralelo:** F5a (la versión para los testers, solo si juegan en itch.io) y las demás sesiones de Fable (F0 y F4 a F8), con su calendario en `docs/34` §4.
 
-**Cada vez que cambie el contenido o las reglas** (S21m, S22), correr la prueba al azar de F1: `tools/play_random.sh 400 12 1` (unos 2 minutos, con el editor cerrado) y `~/tools/godot-wsl.sh --headless --path "$PWD" -s res://test/run_tests.gd`. Detalle en `CLAUDE.md`, "Entorno técnico".
-
-**Todo esto, antes del 25 de noviembre** (congelamiento del contenido). Después: S22, las pruebas con personas.
+**Cada vez que cambie el contenido o las reglas** (S22), correr la prueba al azar de F1: `tools/play_random.sh 400 12 1` (unos 2 minutos, con el editor cerrado; con el Godot de Linux, `GODOT=~/tools/godot-4.7.2-linux/Godot_v4.7.2-stable_linux.x86_64`) y `run_tests.gd`. Detalle en `CLAUDE.md`, "Entorno técnico".
 
 ---
 
 ## Qué documentos son planes de sesión
 
-Solo se ejecutan los documentos `docs/NN_plan_*.md` que **no** son hojas de ruta. Los planes del feedback del primer testeo (9.3, 9.4 y 9.5) los escribieron y ejecutaron S21h, S21i y S21j, a partir de `docs/26`. Ya ejecutados: el **Plan 9.6: Extremo** (`docs/30`), en S21k, pedido de Benja fuera de la secuencia; el **Plan 9.1: ajustes de mecánicas y la Mano** (`docs/24`) y el **Plan 9.2: la letra, el cuaderno y el tutorial con León** (`docs/25`), en S21f; el **Plan 9.3: errores y el chat** (`docs/27`), en S21h, el **Plan 9.4: Normal y Difícil** (`docs/28`), en S21i, y el **Plan 9.5: el tutorial** (`docs/29`), en S21j. Ya ejecutado también `docs/19` (S21b), que produjo `docs/21`, y el **Plan 9.7: la historia y la noche 1** (`docs/31`), en S21l. Ya ejecutado también el **Plan 9.9: la noche que termina cuando se acaba, y la nota** (`docs/33`), escrito en S21n y ejecutado en S21o. Ya ejecutado también el **Plan 9.11: la historia de las noches 3 a 5** (`docs/37`), escrito y ejecutado en S21r. El siguiente es el plan de la noche 2 de la historia (S21m), cuando Benja apruebe su guion. El siguiente plan numerado es el **Plan 10** (sonido, pulido y versión, el Plan 9 original), que se escribe en S23.
+Solo se ejecutan los documentos `docs/NN_plan_*.md` que **no** son hojas de ruta. Los planes del feedback del primer testeo (9.3, 9.4 y 9.5) los escribieron y ejecutaron S21h, S21i y S21j, a partir de `docs/26`. Ya ejecutados: el **Plan 9.6: Extremo** (`docs/30`), en S21k, pedido de Benja fuera de la secuencia; el **Plan 9.1: ajustes de mecánicas y la Mano** (`docs/24`) y el **Plan 9.2: la letra, el cuaderno y el tutorial con León** (`docs/25`), en S21f; el **Plan 9.3: errores y el chat** (`docs/27`), en S21h, el **Plan 9.4: Normal y Difícil** (`docs/28`), en S21i, y el **Plan 9.5: el tutorial** (`docs/29`), en S21j. Ya ejecutado también `docs/19` (S21b), que produjo `docs/21`, y el **Plan 9.7: la historia y la noche 1** (`docs/31`), en S21l. Ya ejecutado también el **Plan 9.9: la noche que termina cuando se acaba, y la nota** (`docs/33`), escrito en S21n y ejecutado en S21o. Ya ejecutado también el **Plan 9.11: la historia de las noches 3 a 5** (`docs/37`), escrito y ejecutado en S21r, y el **Plan 9.12: la historia de la noche 2** (`docs/38`), escrito y ejecutado en S21m. El siguiente plan numerado es el **Plan 10** (sonido, pulido y versión, el Plan 9 original), que se escribe en S23.
 
 | Documento | Qué es | ¿Se ejecuta? |
 | --- | --- | --- |
 | `docs/00_log.md` | Este registro: qué sesión toca | — |
+| `docs/38_plan_historia_noche_2.md` | **Plan 9.12**: las noches 1, 3, 4 y 5 contra el guion oficial, y la historia de la noche 2 (el amigo inconsciente, el corte de señal, esperar la sincronización y el momento durante la ola 2), con lo medido en "Resultado" | Ya ejecutado (S21m) ✅ |
 | `docs/36_revision_criaturas.md` | Revisión de las 7 criaturas como puzzles (F2): lo medido, lo cambiado, el folclore y la lista de textos de Benja | No (referencia; Benja corrige los textos) |
 | `docs/35_prompts_fable.md` | Prompts de las sesiones de Fable 5.2 (F0 a F8) | Sí, uno por sesión ⏳ |
 | `docs/34_audit_fable.md` | Audit de Claude: qué le falta al juego y qué sesión de Fable lo resuelve, con el calendario | No (referencia; de aquí salen F0 a F8) |
@@ -51,7 +50,7 @@ Solo se ejecutan los documentos `docs/NN_plan_*.md` que **no** son hojas de ruta
 | `docs/22_diagnostico_mecanicas.md` | Diagnóstico de Claude: por qué el juego se siente plano, con propuestas y lo que eligió Benja | No (referencia) |
 | `docs/20_prompt_red_social.md` | Prompt de la sesión S21c: la red social imita a una real | Ya ejecutado (S21c) ✅ |
 | `docs/37_plan_historia_3_5.md` | **Plan 9.11**: la historia de las noches 3 a 5, la interferencia breve, los lugares de la cueva y la acción letal, con lo medido en "Resultado" | Ya ejecutado (S21r) ✅ |
-| `docs/21_lore_por_noche.md` | La historia por noche: decisiones, llamada grupal, personajes, canal y guiones (las noches 1, 3, 4 y 5 implementadas; la 2, pospuesta) | No; de aquí salen el Plan 9.7 (S21l), el de la noche 2 (S21m) y el Plan 9.11 (S21r) |
+| `docs/21_lore_por_noche.md` | La historia por noche: decisiones, llamada grupal, personajes, canal y guiones (las 5 noches implementadas; la 2, en S21m) | No; de aquí salen el Plan 9.7 (S21l), el Plan 9.12 de la noche 2 (S21m) y el Plan 9.11 (S21r) |
 | `docs/19_prompt_lore.md` | Prompt de la sesión S21b: planificar el lore por noche | Ya ejecutado (S21b) ✅ |
 | `docs/18_plan_dinamismo.md` | **Plan 9**: dinamismo, paso a paso, con código | Ya ejecutado (S21) ✅ |
 | `docs/17_ideas_dinamismo.md` | Notas de la prueba del 7-nov, ordenadas, con las decisiones del Plan 9 | No (referencia; de aquí sale el Plan 9) |
@@ -69,7 +68,7 @@ Solo se ejecutan los documentos `docs/NN_plan_*.md` que **no** son hojas de ruta
 | `docs/05_plan_produccion.md` | Alcance por prioridad y calendario por semana | No |
 | `docs/02_bucle_central.md` | Detalle de la mecánica central y plantilla de entidades | No (referencia) |
 | `docs/03_plan_arte.md` | Reglas del pipeline de arte y arte faltante | No (referencia) |
-| `docs/04_instrucciones_godot.md` | Lo que tú haces en Godot | Tú, cuando haya pasos pendientes (hoy: L, M, O, P, Q, R, S, T, U, V, W, X, Y, AA, AB, AC, AD, AE y AF; la Z, de itch.io, es de Benja) |
+| `docs/04_instrucciones_godot.md` | Lo que tú haces en Godot | Tú, cuando haya pasos pendientes (hoy: L, M, O, P, Q, R, S, T, U, V, W, X, Y, AA, AB, AC, AD, AE, AF y AG; la Z, de itch.io, es de Benja) |
 | `docs/01_analisis_diseno.md` | Análisis de la sesión 1 | No (histórico) |
 | `spook_dial_design.md` | Qué es el juego (diseño v2) | No (referencia principal) |
 | `resumen.md` | Detalle de cada sesión: hecho, errores y pendientes | No |
@@ -118,7 +117,7 @@ Hay dos tipos de sesión, que se alternan:
 | S21n | 14–15 nov | Planificar la noche que termina cuando se acaba y la nota (`docs/33`, Plan 9.9), tras la segunda prueba de la noche 1 | Diseño y plan | Opus 5.5 | 7 decisiones del tiempo y la nota | ✅ |
 | S21o | 15 nov | Ejecutar el Plan 9.9 (`docs/33`): la noche que termina cuando se acaba, y la nota | Ejecución | Sonnet 5.5 · high | Probar (`docs/04`, AA); corregir `END_GRADE`, `END_WAIT` y `END_LIVES` | ✅ |
 | S21p | 15 nov | Ajustes tras probar la noche 1: la espera de la intro, la llamada que se robaba el chat y los sonidos de respuesta | Ejecución, sin plan | Sonnet 5.5 · high | Probar (`docs/04`, AB) | ✅ |
-| **S21m** | Después del 25 nov | **La historia de la noche 2** (su guion ya es parte del primer borrador oficial) | Plan y ejecución | **Opus 5.5 · xhigh** | Probar AE; autorizar commits | ▶ |
+| **S21m** | 25 nov | **La historia de la noche 2**: Plan 9.12 (`docs/38`), escrito y ejecutado, con las noches 1, 3, 4 y 5 revisadas contra el guion oficial (un texto cambió), Agustín inconsciente, Gonzalo sin señal con el respiro de 10 s y la espera de su sincronización | Plan y ejecución | Opus 5.5 · xhigh | Probar AG; autorizar commits | ✅ |
 | S21q | 16 nov | Audit para Fable 5.2 (`docs/34`) y los prompts de sus sesiones (`docs/35`) | Diseño | Opus 5.5 | Elegir qué sesiones de Fable hacer | ✅ |
 | **F1** | 16 nov | **Caza de errores: la noche que no termina y los estados cruzados** (`docs/35`): la prueba al azar (`test/random_player.gd`, `tools/play_random.sh`) y 2 errores corregidos | Diagnóstico y correcciones | Sonnet 5.5 (pedida como Fable 5.2 · xhigh) | Autorizó los commits | ✅ |
 | **F2** | 16 nov | **Las 7 criaturas como puzzles** (`docs/35` → `docs/36`): el script que las mide, reglas nuevas del Basilisco y del Imbunche, los señuelos que delataban, los lugares compartidos y las reacciones propias | Análisis y borradores | Opus 5.5 (con Fable 5.2 de asesor) | Corregir los textos antes del 25 (`docs/36`, "Tu lista") | ✅ |
@@ -130,7 +129,7 @@ Hay dos tipos de sesión, que se alternan:
 | **S21r** | 17 nov | **La historia de las noches 3 a 5**: Plan 9.11 (`docs/37`), escrito y ejecutado, con la interferencia breve de la noche 4, los lugares de la cueva y la acción letal del Imbunche (`docs/21` §7) | Plan y ejecución | Opus 5.5 | Probar (`docs/04`, AD); corregir los textos | ✅ |
 | S21c | 9 nov | Red social que imita a una real (`docs/20`) | Diseño y ejecución | Opus 5.5 · high (se adelantó a S21b) | Probar (`docs/04`, P); confirmar de dónde son las fotos | ✅ |
 | S21d | 10 nov | Pulir el arte y los sonidos de Claude (pedido de Benja, sin plan aparte) | Diseño y ejecución | Opus 5.5 | Escuchar los sonidos y revisar el arte (`docs/04`, Q); corregir los textos del Imbunche | ✅ |
-| S22 | 23–29 nov | Correcciones tras las pruebas con personas (contenido congelado el 25) | Corrección | Opus 5.5 · high | Pruebas con 3 a 5 personas | ⏳ |
+| **S22** | Después del 25 nov | Correcciones tras las pruebas con personas (contenido congelado el 25) | Corrección | Opus 5.5 · high | Probar AE, AF y AG; pruebas con 3 a 5 personas | ▶ |
 | S23 | 30 nov | Escribir el Plan 10: sonido, pulido y versión (propuesta: lo hace F4 en Fable 5.2 · high, `docs/35`) | Plan | Opus 5.5 · high | Los sonidos que faltan (`sonidos_pendiente.md`); los de S21d ya no son de relleno | ⏳ |
 | S24 | 1–5 dic | Ejecutar el Plan 10 → versión candidata (propuesta: F4, y F5b para la versión) | Ejecución | Sonnet 5.5 · high | — | ⏳ |
 | F6 | 1–8 dic | El juego en inglés, si alcanza (`docs/35`) | Traducción | Fable 5.2 · high | El glosario | ⏳ |
@@ -146,6 +145,7 @@ Hay dos tipos de sesión, que se alternan:
 
 | Fecha | Cambio |
 | --- | --- |
+| 25-nov | ✅ **S21m, hecha** (25 de noviembre, Opus 5.5): con el guion exportado del documento compartido, Claude comparó las noches 1, 3, 4 y 5 (solo cambió un texto de la noche 1) y escribió y ejecutó el Plan 9.12 (`docs/38`) para la noche 2. Benja contestó 3 preguntas: la línea de León va antes de la ola 1, Gonzalo sin señal es como cualquier amigo sin señal y, al cortarse su señal, la ola se atrasa 10 s (sin eso, Extremo 2 no se ganaba). 932 pruebas OK y 500 noches al azar sin fallas (400 de todas y 100 de la noche 2; ver `resumen.md`, Sesión 21m). **La siguiente es S22.** |
 | 25-nov | ✏️ **S21t, nueva** (25 de noviembre, empezó en Sonnet 5.5 y siguió en Opus 5.5): era la guía de `docs/04`, AE. Godot de Windows quedó repuesto, pero en la noche 1 Benja vio que la letra se leía mal en su laptop. Claude investigó, comparó 3 fuentes en capturas y Benja eligió **JetBrains Mono para los párrafos, con una opción de tamaño (B + D)**. Pidió además borrar textos de ayuda (la línea "pide ayuda", las ayudas del mixer y la explicación de la demostración de Gonzalo) y **que el tutorial sea un modo aparte**, el primero de la lista de dificultades; Normal empieza en la noche 1. 914 pruebas OK, 400 noches al azar y 8 partidas completas sin fallas. **Las pruebas de AE quedaron sin hacer**, y se suma AF. **S21m sigue siendo la siguiente.** Detalle en `resumen.md`, Sesión 21t. |
 | 25-nov | ✏️ **S21s, nueva** (24 y 25 de noviembre, Opus 5.5): Benja pidió que las preguntas de ayuda de la historia no se respondieran con sentido común. Claude propuso el set en el chat, Benja lo corrigió en 4 rondas, lo terminó en el documento compartido y pidió pasar al juego el primer borrador oficial. Benja eligió dejar la noche 2 para S21m, que el mensaje único se envíe solo a los 5 s y quitar los accidentes comunes. El Godot de Windows perdió su ejecutable principal y las pruebas corrieron con el Godot 4.7.2 de Linux. 910 pruebas OK y 800 noches al azar sin fallas. **S21m sigue siendo la siguiente**, ahora después del congelamiento del contenido. Detalle en `resumen.md`, Sesión 21s. |
 | 17-nov | ✏️ **S21r se hizo el mismo 17 de noviembre** (fecha objetivo: 19 a 24), en Opus 5.5, sin la noche 2 y con los borradores de F3 tal cual (el documento compartido, versión 1019, sin nada marcado en "Por confirmar"; lo que faltaba confirmar, con la propuesta de Claude). El Plan 9.11 (`docs/37`) se escribió y se ejecutó: las noches 3 a 5 con su historia en los 3 modos, la interferencia breve de la noche 4, la cueva de la noche 5 y la acción letal del Imbunche. Extremo 3 pasó a 41 s para responder. 907 pruebas OK y 700 noches al azar sin fallas. **S21m es la siguiente** si Benja aprueba el guion de la noche 2 antes del 25; si no, S22. Detalle en `resumen.md`, Sesión 21r. |

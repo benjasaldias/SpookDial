@@ -1810,3 +1810,166 @@ func test_una_linea_que_abre_su_chat() -> bool:
 		check((messages[0][2] as ChatMessage).opens_chat, "lo abre")
 	manager.free()
 	return true
+
+
+# --- La noche 2 (S21m, docs/38): inconsciente, sin señal y esperar la sincronización.
+
+## Manager con una historia de estos momentos ([momento, pasos]) y una noche de 2 olas comunes de 2 y la final de 3, sin
+## que las solicitudes lleguen solas.
+func _beats_manager(beats: Array, catalog: ContentCatalog, together := false) -> RequestManager:
+	var manager := RequestManager.new()
+	manager.catalog = catalog
+	manager.night_number = 1
+	manager.random_seed = 7
+	manager.requests_arrive = false
+	var night := manager.night()
+	night.requests_total = 7
+	night.wave_size = 2
+	night.finale_size = 3
+	night.max_simultaneous = 3
+	var story := StoryData.new()
+	story.starts_together = together
+	for beat: Array in beats:
+		story.beats.append(Fixtures.make_beat(beat[0], beat[1]))
+	night.story = story
+	(Engine.get_main_loop() as SceneTree).root.add_child(manager)
+	return manager
+
+
+## Un paso de la noche 2 que le pasa al amigo `friend`.
+func _friend_step(catalog: ContentCatalog, kind: StoryStepData.Kind, friend: int, flag := &"") -> StoryStepData:
+	var step := Fixtures.make_step(kind)
+	step.friend = catalog.friends[friend]
+	step.sets_flag = flag
+	return step
+
+
+## Los textos de los mensajes que llegaron al chat del amigo `friend`.
+func _chat_texts(events: Array, friend: int) -> Array:
+	return events.filter(func(entry: Array) -> bool: return entry[0] == "message_added" and entry[1] == friend) \
+			.map(func(entry: Array) -> String: return (entry[2] as ChatMessage).plain_text())
+
+
+## Un amigo inconsciente no está disponible: no recibe consultas y sus videos se atrasan hasta que despierta.
+func test_un_amigo_inconsciente_no_recibe_consultas() -> bool:
+	var catalog := Fixtures.make_catalog()
+	var manager := _story_manager([_friend_step(catalog, StoryStepData.Kind.KNOCK_OUT, 2),
+			Fixtures.make_line(catalog.friends[0], "K_A"), _friend_step(catalog, StoryStepData.Kind.WAKE, 2),
+			Fixtures.make_line(catalog.friends[1], "K_B")], false, catalog)
+	manager.advance(0.1)
+	var agustin := manager.state.friends[2]
+	check(agustin.unconscious and not agustin.is_available(), "Agustín queda inconsciente")
+	check(manager.start_request(2) == null, "no recibe consultas")
+	manager.state.videos.release(2, 0.0)
+	manager.report(manager.state.advance(0.5))
+	check(manager.state.videos.offer_for(2) == null, "su video espera")
+	_run_night(manager, 5.0)
+	check(not agustin.unconscious and agustin.is_available(), "despierta después de la línea de León")
+	check(manager.state.videos.offer_for(2) != null, "y manda su video")
+	check(manager.start_request(2) != null, "y vuelve a recibir consultas")
+	manager.free()
+	return true
+
+
+## La historia deja a Gonzalo sin señal: su chat lo avisa, como siempre, y lo que falta de la ola se atrasa, como con un
+## amigo herido (decisión de Benja en S21m).
+func test_la_historia_corta_la_senal_y_atrasa_la_ola() -> bool:
+	var catalog := Fixtures.make_catalog()
+	var manager := _story_manager([_friend_step(catalog, StoryStepData.Kind.SIGNAL_CUT, 1)], false, catalog)
+	var events := []
+	_record(manager, events)
+	var next_at := manager.director.next_at
+	manager.advance(0.1)
+	check_eq(manager.state.friends[1].signal_level, 0.0, "Gonzalo sin señal")
+	check_eq(_chat_texts(events, 1), [_ui("CHAT_SIGNAL_LOST", {"friend": tr(catalog.friends[1].name_key)})],
+			"su chat lo avisa")
+	check_eq(manager.director.next_at, next_at + catalog.balance.hurt_respite, "lo que falta se atrasa")
+	manager.state.advance(4.0)
+	check_eq(manager.state.trust, 99.0, "y Trust baja, como con cualquier amigo sin señal")
+	manager.free()
+	return true
+
+
+## Lo que sigue espera a que Matías sincronice a Gonzalo: entonces Gonzalo escribe, después del aviso de que volvió.
+func test_las_lineas_esperan_la_sincronizacion() -> bool:
+	var catalog := Fixtures.make_catalog()
+	var manager := _story_manager([_friend_step(catalog, StoryStepData.Kind.SIGNAL_CUT, 1),
+			_friend_step(catalog, StoryStepData.Kind.AWAIT_SIGNAL, 1, &"found"),
+			Fixtures.make_line(catalog.friends[1], "K_FOUND")], false, catalog)
+	var events := []
+	_record(manager, events)
+	_run(manager, 10.0)
+	check_eq(_chat_texts(events, 1).size(), 1, "sin señal, solo el aviso")
+	check(not manager.story.holds(), "y la ola no espera")
+	manager.restore_signal(1)
+	_run(manager, 1.0)
+	var texts := _chat_texts(events, 1)
+	check_eq(texts.size(), 3, "el aviso de que volvió y la línea")
+	if texts.size() == 3:
+		check_eq(texts[2], tr("K_FOUND"), "Gonzalo escribe, sin estática")
+	check_eq(manager.story.flags, [&"found"], "la marca")
+	manager.free()
+	return true
+
+
+## La noche 2: si llega la calma antes de la final y Gonzalo sigue sin señal, León dice que su celular no conecta y se
+## reúnen igual, con las líneas de Gonzalo tapadas; si lo sincronizan durante la ola, Gonzalo escribe y León no lo dice.
+func test_si_llega_la_calma_sin_sincronizar() -> bool:
+	for synced: bool in [false, true]:
+		var who := "sincronizado" if synced else "sin sincronizar"
+		var catalog := Fixtures.make_catalog()
+		var no_signal := Fixtures.make_line(catalog.friends[0], "K_NO_SIGNAL")
+		no_signal.unless_flag = &"found"
+		var manager := _beats_manager([
+				[StoryBeatData.Moment.DURING_LAST_WAVE, [_friend_step(catalog, StoryStepData.Kind.SIGNAL_CUT, 1),
+						_friend_step(catalog, StoryStepData.Kind.AWAIT_SIGNAL, 1, &"found"),
+						Fixtures.make_line(catalog.friends[1], "K_FOUND")]],
+				[StoryBeatData.Moment.AFTER_LAST_WAVE, [no_signal, Fixtures.make_step(StoryStepData.Kind.JOIN),
+						Fixtures.make_line(catalog.friends[1], "K_TOGETHER")]]], catalog)
+		var events := []
+		_record(manager, events)
+		var calls := []
+		_record_call(manager, calls)
+		# La última ola común (la segunda) empieza.
+		var director := manager.director
+		director.waves_started = 2
+		director.wave_index = 1
+		director.phase = PacingDirector.Phase.WAVE
+		_run(manager, 5.0)
+		check_eq(manager.state.friends[1].signal_level, 0.0, who + ": al empezar la ola, Gonzalo sin señal")
+		if synced:
+			manager.restore_signal(1)
+		_run(manager, 5.0)
+		# Termina la ola: la calma antes de la final.
+		director.wave_index = 2
+		director.calms_started = 2
+		director.phase = PacingDirector.Phase.CALM
+		_run(manager, 20.0)
+		check_eq(_chat_texts(events, 1).has(tr("K_FOUND")), synced, who + ": Gonzalo escribe solo si lo sincronizan")
+		check_eq(_chat_texts(events, 0).has(tr("K_NO_SIGNAL")), not synced, who + ": León lo dice solo si no")
+		check(manager.story.together, who + ": se reúnen")
+		check_eq(calls.size(), 1, who + ": la línea de Gonzalo en la llamada")
+		if calls.size() == 1:
+			check_eq((calls[0][1] as ChatMessage).plain_text() == tr("K_TOGETHER"), synced,
+					who + ": tapada solo si sigue sin señal")
+		manager.free()
+	return true
+
+
+## Al empezar una ola, la historia va antes que las consultas: la decisión de León llega antes que la primera consulta,
+## aunque León sea el único libre.
+func test_al_empezar_la_ola_la_historia_va_primero() -> bool:
+	var catalog := Fixtures.make_catalog()
+	var manager := _beats_manager([[StoryBeatData.Moment.DURING_LAST_WAVE, [_decision_step(catalog)]]], catalog)
+	manager.night().requests_total = 5
+	manager.director = PacingDirector.new(manager.night(), manager.balance, manager.rng)
+	manager.requests_arrive = true
+	manager.state.friends[1].stun_left = 999.0
+	manager.state.friends[2].stun_left = 999.0
+	while manager.director.waves_started == 0 and manager._elapsed < 200.0:
+		manager.advance(0.5)
+	check_eq(manager.director.waves_started, 1, "empezó la única ola común")
+	check(manager.incidents[0] != null and manager.incidents[0].decision != null, "León tiene la decisión")
+	check(manager.requests[0] == null, "y no una consulta")
+	manager.free()
+	return true

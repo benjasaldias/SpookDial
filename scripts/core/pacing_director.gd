@@ -188,8 +188,8 @@ func request_started(now: float) -> void:
 		next_at = now + _rng.randf_range(spacing.x, spacing.y)
 
 
-## Un amigo quedó herido: lo que falta (la próxima solicitud o la próxima ola) se atrasa hurt_respite segundos
-## (decisión de Benja).
+## Un amigo quedó herido, o la historia lo dejó sin señal (S21m): lo que falta (la próxima solicitud o la próxima ola) se
+## atrasa hurt_respite segundos (decisión de Benja).
 func friend_hurt() -> void:
 	next_at += _balance.hurt_respite
 

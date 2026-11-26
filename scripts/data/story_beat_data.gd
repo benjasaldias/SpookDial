@@ -20,6 +20,21 @@ enum Moment {
 	BEFORE_FINALE,
 	## Cuando terminó la ola final y no queda nada abierto: el cierre.
 	AFTER_FINALE,
+	## Al empezar la última ola común, durante ella (S21m, la noche 2: Gonzalo se queda sin señal y León pregunta dónde
+	## está). Va al final para no cambiar los .tres; en la noche llega entre BEFORE_LAST_WAVE y AFTER_LAST_WAVE (rank()).
+	DURING_LAST_WAVE,
+}
+
+## El orden de cada momento en la noche (Moment → posición): los momentos de una historia van en este orden.
+const RANKS := {
+	Moment.NIGHT_START: 0,
+	Moment.BEFORE_FIRST_WAVE: 1,
+	Moment.AFTER_FIRST_WAVE: 2,
+	Moment.BEFORE_LAST_WAVE: 3,
+	Moment.DURING_LAST_WAVE: 4,
+	Moment.AFTER_LAST_WAVE: 5,
+	Moment.BEFORE_FINALE: 6,
+	Moment.AFTER_FINALE: 7,
 }
 
 @export var moment: Moment = Moment.NIGHT_START
@@ -27,6 +42,11 @@ enum Moment {
 @export var lead_seconds := 15.0
 ## Lo que pasa, en orden.
 @export var steps: Array[StoryStepData] = []
+
+
+## La posición del momento en la noche: los momentos de una historia van de menor a mayor.
+func rank() -> int:
+	return RANKS[moment]
 
 
 ## Es un momento "antes de" una ola: usa lead_seconds.

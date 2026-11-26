@@ -17,13 +17,19 @@ extends RefCounted
 ## - **Las decisiones** esperan a que su amigo esté libre y con señal; después, la respuesta de Matías (o que se acabe su
 ##   tiempo). La opción deja su marca, que eligen los pasos que siguen, y el amigo contesta.
 ## - **Mientras cuenta algo, la próxima ola espera** (holds), a lo más BalanceData.story_hold_limit segundos.
+## - **La noche 2** (S21m, docs/38): un amigo queda inconsciente hasta que la historia lo despierta (unconscious; si el
+##   momento que lo despierta se corta o se salta, despierta igual), otro se queda sin señal y un paso espera a que Matías
+##   lo sincronice, sin retener la ola (si antes llega un momento posterior, su momento termina ahí). Un momento puede ir
+##   durante la última ola común, y separados, una línea espera a que su amigo no tenga una consulta ni una decisión
+##   abiertas, para no mezclarse con ellas.
 ## Lógica pura: RequestManager la avanza con el director y cumple sus órdenes; el modelo de la prueba de equilibrio
 ## (test/balance_model.gd), también.
 
 const PacingDirector := preload("res://scripts/core/pacing_director.gd")
 
-## Lo que hay que hacer: una línea en el chat de un amigo, una línea en la llamada, una decisión o una interferencia breve.
-enum Command { LINE, CALL_LINE, DECISION, INTERFERENCE }
+## Lo que hay que hacer: una línea en el chat de un amigo, una línea en la llamada, una decisión, una interferencia breve o
+## dejar sin señal a un amigo (S21m).
+enum Command { LINE, CALL_LINE, DECISION, INTERFERENCE, SIGNAL_CUT }
 
 ## Una línea queda lo que tarda en escribirse, lo que se tarda en leerla y una pausa: se escribe a TYPING_CHARS_PER_SECOND
 ## letras por segundo (lo mismo que el chat, ChatMessageView.CHARS_PER_SECOND), se lee a READING_WORDS_PER_SECOND palabras
@@ -71,6 +77,8 @@ var step_index := 0
 ## Una decisión espera la respuesta de Matías, y quién la pregunta.
 var deciding := false
 var decider := -1
+## Los amigos inconscientes (sus índices; S21m): no reciben consultas, accidentes ni decisiones.
+var unconscious: Array[int] = []
 ## Los momentos que terminaron enteros, los que se saltaron y los que se cortaron (para las pruebas y el modelo).
 var finished_beats: Array[int] = []
 var skipped_beats: Array[int] = []
@@ -82,6 +90,8 @@ var _translate: Callable
 var _wait := 0.0
 ## Cuántos segundos antes de su ola empieza cada momento "antes de" (StoryBeatData → segundos).
 var _leads := {}
+## Un paso espera a que un amigo vuelva a tener señal: mientras tanto, la historia no retiene la ola (S21m).
+var _awaiting := false
 
 
 ## `friends`: los amigos del catálogo, en orden. `translate` recibe una clave y devuelve su texto. `decision_seconds`: lo
@@ -173,20 +183,29 @@ func is_done() -> bool:
 	return beat_index >= data.beats.size()
 
 
-## La historia está contando algo (un momento empezado): la próxima ola espera.
+## La historia está contando algo (un momento empezado): la próxima ola espera, salvo mientras espera que Matías
+## sincronice a un amigo.
 func holds() -> bool:
-	return started and not is_done()
+	return started and not is_done() and not _awaiting
+
+
+## El amigo `friend` (su índice) está inconsciente.
+func is_unconscious(friend: int) -> bool:
+	return unconscious.has(friend)
 
 
 ## Avanza `delta` segundos a la hora `now`. `busy`: hay consultas, accidentes o decisiones abiertas; `ready`: Matías puede
 ## leer (no hay nada que jugar, tampoco videos por descargar, la ola terminó y pasaron call_delay segundos desde lo último
 ## que jugó): la llamada se puede ver, y lo que cuenta un momento que empieza al terminar una ola puede empezar, también
 ## con los amigos separados (pedido de Benja en F3); `is_free(amigo)`: el amigo puede decidir (libre, despierto y con
-## señal). Devuelve lo que hay que hacer ahora, en orden.
+## señal); `is_online(amigo)`: tiene señal; `is_playing(amigo)`: tiene una consulta, un accidente o una decisión abiertos
+## (S21m; sin ellos, todos tienen señal y nadie juega). Devuelve lo que hay que hacer ahora, en orden.
 func advance(delta: float, now: float, director: PacingDirector, busy: bool, ready: bool,
-		is_free: Callable) -> Array[Item]:
+		is_free: Callable, is_online := Callable(), is_playing := Callable()) -> Array[Item]:
 	_wait = maxf(_wait - delta, 0.0)
 	var items: Array[Item] = []
+	## Los amigos que se quedaron sin señal en este paso: quien cumple las órdenes todavía no les corta la señal.
+	var cut_now: Array[int] = []
 	while not is_done():
 		var beat := data.beats[beat_index]
 		if not started:
@@ -228,6 +247,9 @@ func advance(delta: float, now: float, director: PacingDirector, busy: bool, rea
 		elif step.kind == StoryStepData.Kind.LINE:
 			if together and not ready:
 				break
+			# Separados, la línea no se mezcla con una consulta ni una decisión de su amigo: espera a que termine.
+			if not together and is_playing.is_valid() and is_playing.call(_friends.find(step.speaker)):
+				break
 			if step.instant:
 				items.append_array(_instant_lines(beat))
 			else:
@@ -247,6 +269,27 @@ func advance(delta: float, now: float, director: PacingDirector, busy: bool, rea
 			decider = friend
 			items.append(Item.new(Command.DECISION, friend, step.decision.message_key, step.decision))
 			step_index += 1
+		elif step.kind == StoryStepData.Kind.KNOCK_OUT or step.kind == StoryStepData.Kind.WAKE:
+			_apply_state(step)
+			step_index += 1
+		elif step.kind == StoryStepData.Kind.SIGNAL_CUT:
+			items.append(Item.new(Command.SIGNAL_CUT, _friends.find(step.friend), ""))
+			cut_now.append(_friends.find(step.friend))
+			step_index += 1
+		elif step.kind == StoryStepData.Kind.AWAIT_SIGNAL:
+			var friend := _friends.find(step.friend)
+			if not cut_now.has(friend) and (not is_online.is_valid() or is_online.call(friend)):
+				_awaiting = false
+				if not step.sets_flag.is_empty() and not flags.has(step.sets_flag):
+					flags.append(step.sets_flag)
+				step_index += 1
+				continue
+			# Espera sin retener la ola. Si llega un momento posterior (la calma antes de la final), este termina aquí.
+			_awaiting = true
+			if _passed(now, director, busy):
+				_end_beat(cut_beats)
+				continue
+			break
 	return items
 
 
@@ -303,8 +346,8 @@ func _seconds(key: String) -> float:
 	return line_seconds(String(_translate.call(key)))
 
 
-## El momento termina antes de tiempo: se aplican sus pasos de separarse y reunirse que faltan, sin líneas ni decisiones,
-## y queda anotado en `record`.
+## El momento termina antes de tiempo: se aplican sus pasos de separarse, reunirse, quedar inconsciente y despertar que
+## faltan, sin líneas, decisiones ni cortes de señal, y queda anotado en `record`.
 func _end_beat(record: Array[int]) -> void:
 	var beat := data.beats[beat_index]
 	for index in range(step_index if started else 0, beat.steps.size()):
@@ -315,15 +358,32 @@ func _end_beat(record: Array[int]) -> void:
 			together = false
 		elif step.kind == StoryStepData.Kind.JOIN:
 			together = true
+		elif step.kind == StoryStepData.Kind.KNOCK_OUT or step.kind == StoryStepData.Kind.WAKE:
+			_apply_state(step)
 	record.append(beat_index)
 	_next_beat()
 
 
+## Un amigo queda inconsciente o despierta.
+func _apply_state(step: StoryStepData) -> void:
+	var friend := _friends.find(step.friend)
+	if friend < 0:
+		return
+	if step.kind == StoryStepData.Kind.KNOCK_OUT and not unconscious.has(friend):
+		unconscious.append(friend)
+	elif step.kind == StoryStepData.Kind.WAKE:
+		unconscious.erase(friend)
+
+
+## Pasa al momento siguiente. Al terminar la historia, nadie queda inconsciente.
 func _next_beat() -> void:
 	beat_index += 1
 	started = false
 	step_index = 0
 	_wait = 0.0
+	_awaiting = false
+	if is_done():
+		unconscious.clear()
 
 
 ## Llegó la hora del momento.
@@ -338,6 +398,8 @@ func _reached(beat: StoryBeatData, now: float, director: PacingDirector, busy: b
 			return director.calms_started >= 1
 		StoryBeatData.Moment.BEFORE_LAST_WAVE:
 			return _in_calm_before(director, director.last_regular_index()) and lead_reached
+		StoryBeatData.Moment.DURING_LAST_WAVE:
+			return director.last_regular_index() >= 0 and director.waves_started > director.last_regular_index()
 		StoryBeatData.Moment.AFTER_LAST_WAVE:
 			return _in_calm_before(director, director.finale_index())
 		StoryBeatData.Moment.BEFORE_FINALE:
@@ -356,7 +418,7 @@ func _closed(beat: StoryBeatData, director: PacingDirector) -> bool:
 			return director.waves_started >= 2
 		StoryBeatData.Moment.BEFORE_LAST_WAVE:
 			return director.finale_started() or director.waves_started > director.last_regular_index()
-		StoryBeatData.Moment.AFTER_LAST_WAVE, StoryBeatData.Moment.BEFORE_FINALE:
+		StoryBeatData.Moment.DURING_LAST_WAVE, StoryBeatData.Moment.AFTER_LAST_WAVE, StoryBeatData.Moment.BEFORE_FINALE:
 			return director.finale_started()
 	return false
 

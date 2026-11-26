@@ -309,11 +309,19 @@ func _steps(beat: StoryBeatData) -> Array:
 				return "reunirse"
 			StoryStepData.Kind.INTERFERENCE:
 				return "interferencia"
+			StoryStepData.Kind.KNOCK_OUT:
+				return "inconsciente " + String(step.friend.id)
+			StoryStepData.Kind.WAKE:
+				return "despierta " + String(step.friend.id)
+			StoryStepData.Kind.SIGNAL_CUT:
+				return "sin señal " + String(step.friend.id)
+			StoryStepData.Kind.AWAIT_SIGNAL:
+				return "espera la señal de " + String(step.friend.id)
 		return ("mensaje a " if step.decision.single else "decisión de ") + String(step.decision.friend.id))
 
 
-## La misma historia en Normal, Difícil y Extremo (decisión 4 de S21b). La noche 2 no entra hasta que Benja la apruebe;
-## las 3 a 5 tienen la suya desde S21r (test_las_noches_3_a_5_tienen_su_historia_en_los_3_modos).
+## La misma historia en Normal, Difícil y Extremo (decisión 4 de S21b). Las noches 3 a 5 tienen la suya desde S21r
+## (test_las_noches_3_a_5_tienen_su_historia_en_los_3_modos), y la 2 desde S21m (test_la_historia_de_la_noche_2).
 func test_la_noche_1_tiene_su_historia_en_los_3_modos() -> bool:
 	var catalog := _load_catalog()
 	var story := _story_1()
@@ -322,7 +330,6 @@ func test_la_noche_1_tiene_su_historia_en_los_3_modos() -> bool:
 		return true
 	for difficulty: DifficultyData in catalog.difficulties:
 		check_eq(difficulty.nights[0].story, story, "%s, noche 1" % difficulty.id)
-		check(difficulty.nights[1].story == null, "%s, noche 2: sin historia todavía" % difficulty.id)
 	check(catalog.tutorial.story == null, "la noche 0 no tiene")
 	var moment := StoryBeatData.Moment
 	check_eq(story.beats.map(func(beat: StoryBeatData) -> int: return beat.moment), [moment.NIGHT_START,
@@ -358,6 +365,9 @@ func test_la_historia_de_la_noche_1_empieza_juntos_y_se_separa_antes_de_la_ola_1
 			"la pista de la decisión de León, en el chat de Gonzalo")
 	check_eq(TranslationServer.translate(story.beats[6].steps[3].text_key), "Gracias Mati!! Nos vamos a la base",
 			"hasta el final")
+	check_eq(TranslationServer.translate("STORY_N1_AGUSTIN_NO_ANSWER"),
+			"No contestaste y corrí. Era más rápido que yo, me atacó antes de llegar",
+			"Agustín solo, sin respuesta: como en el guion oficial (S21m)")
 	TranslationServer.set_locale(previous)
 	return true
 
@@ -531,6 +541,58 @@ func test_las_noches_3_a_5_tienen_su_historia_en_los_3_modos() -> bool:
 		check_eq(story.beats.map(func(beat: StoryBeatData) -> int: return beat.moment), [moment.NIGHT_START,
 				moment.BEFORE_FIRST_WAVE, moment.AFTER_FIRST_WAVE, moment.BEFORE_LAST_WAVE, moment.AFTER_LAST_WAVE,
 				moment.BEFORE_FINALE, moment.AFTER_FINALE], "noche %d: los 7 momentos, en orden" % number)
+	return true
+
+
+## Noche 2 (S21m, el guion oficial de Benja): Agustín arranca al bosque y queda inconsciente hasta que termina la ola 1;
+## al empezar la ola 2, Gonzalo se queda sin señal y León pregunta dónde está (la pista, en el chat de Gonzalo: el muelle).
+## Si Matías lo sincroniza, Gonzalo escribe; si llega la calma antes, León dice que su celular no conecta. La misma en los 3
+## modos, y nada en ella hiere a nadie.
+func test_la_historia_de_la_noche_2() -> bool:
+	var catalog := _load_catalog()
+	var story := _story_n(2)
+	check(story != null, "existe la historia de la noche 2")
+	if catalog == null or story == null:
+		return true
+	for difficulty: DifficultyData in catalog.difficulties:
+		check_eq(difficulty.nights[1].story, story, "%s, noche 2" % difficulty.id)
+	check(story.starts_together, "empiezan juntos, en la llamada")
+	var moment := StoryBeatData.Moment
+	check_eq(story.beats.map(func(beat: StoryBeatData) -> int: return beat.moment), [moment.NIGHT_START,
+			moment.BEFORE_FIRST_WAVE, moment.AFTER_FIRST_WAVE, moment.BEFORE_LAST_WAVE, moment.DURING_LAST_WAVE,
+			moment.AFTER_LAST_WAVE, moment.BEFORE_FINALE, moment.AFTER_FINALE], "los 8 momentos, en orden")
+	check_eq(_story_steps(2), [
+		["leon", "leon", "gonzalo", "agustin", "gonzalo", "leon"],
+		["agustin", "agustin", "leon", "gonzalo", "leon", "separarse", "inconsciente agustin", "gonzalo", "leon", "leon"],
+		["despierta agustin", "agustin", "agustin", "agustin", "leon", "agustin", "leon"],
+		["gonzalo", "gonzalo"],
+		["sin señal gonzalo", "decisión de leon", "agustin", "espera la señal de gonzalo", "gonzalo", "gonzalo", "leon"],
+		["leon", "reunirse", "gonzalo", "agustin", "leon"],
+		["gonzalo", "agustin", "leon"],
+		["gonzalo", "agustin", "leon", "gonzalo", "agustin", "gonzalo", "leon", "gonzalo"],
+	], "los momentos de la noche 2")
+	if _story_steps(2).size() != 8:
+		return true
+	var leon := _friend(catalog, &"leon")
+	var agustin := _friend(catalog, &"agustin")
+	var none: Array[FriendData] = []
+	var where := _decision_of(2, 4, 1)
+	var where_bad := [false, -10.0, 10.0, [leon, agustin], 0, none]
+	check_eq(where.options.map(_effect), [[true, 0.0, 0.0, none, 0, none], where_bad, where_bad],
+			"el muelle es la buena; el bosque y más adelante, Trust −10 y 10 s menos a León y Agustín")
+	check_eq(_effect(where.no_answer), where_bad, "sin respuesta, como las malas")
+	check_eq(where.options[0].sets_flag, &"dock", "el muelle deja su marca")
+	check_eq(story.beats[4].steps[2].requires_flag, &"dock", "y con ella contesta Agustín")
+	check_eq(story.beats[4].steps[3].sets_flag, &"gonzalo_found", "sincronizado, Gonzalo deja su marca")
+	check_eq(story.beats[5].steps[0].unless_flag, &"gonzalo_found", "sin ella, León dice que no conecta")
+	var previous := TranslationServer.get_locale()
+	TranslationServer.set_locale("es")
+	check_eq(TranslationServer.translate("STORY_N2_INTRO_1"), "Bienvenidos a otro capítulo de Acá Penan!!", "el texto del guion")
+	check_eq(TranslationServer.translate("STORY_N2_DOCK_1"), "Escucho algo en el muelle. Voy a ver",
+			"la pista, en el chat de Gonzalo")
+	check_eq(TranslationServer.translate(where.options[0].said()), "En el muelle. Escuchó algo por allá", "el botón se amplía")
+	check_eq(TranslationServer.translate("STORY_N2_OUTRO_8"), "Gracias por tu ayuda Mati, nos vamos a la base", "hasta el final")
+	TranslationServer.set_locale(previous)
 	return true
 
 

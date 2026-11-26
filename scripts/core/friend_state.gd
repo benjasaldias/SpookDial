@@ -16,6 +16,9 @@ var signal_decay_interval := 0.0
 ## La vida que perdió en la noche, para la nota (Plan 9.9). La herida con que empieza en Extremo no cuenta, porque no pasa
 ## por hurt().
 var health_lost := 0
+## Está inconsciente por la historia (S21m, la noche 2): como aturdido, no pide ayuda ni envía videos, pero hasta que la
+## historia lo despierta. RequestManager lo copia de StoryRunner.
+var unconscious := false
 
 
 func _init(start_health: int) -> void:
@@ -36,10 +39,10 @@ func is_online() -> bool:
 	return signal_level > 0.0
 
 
-## Puede recibir solicitudes: está vivo y no está aturdido. Desconectado también le llegan, pero no lee
-## las respuestas de Matías (decisión de Benja).
+## Puede recibir solicitudes: está vivo, no está aturdido y no está inconsciente. Desconectado también le llegan, pero no
+## lee las respuestas de Matías (decisión de Benja).
 func is_available() -> bool:
-	return is_alive() and not is_stunned()
+	return is_alive() and not is_stunned() and not unconscious
 
 
 ## Puede enviar un video: está disponible y tiene señal.
@@ -57,6 +60,11 @@ func hurt(damage: int, stun_seconds: float) -> void:
 ## Una interferencia le quita `amount` de señal.
 func interfere(amount: float) -> void:
 	signal_level = maxf(signal_level - amount, 0.0)
+
+
+## La historia lo deja sin señal (S21m, la noche 2).
+func cut_signal() -> void:
+	signal_level = 0.0
 
 
 ## Audio Sync salió bien: la señal vuelve a 100.

@@ -34,6 +34,7 @@ Pasos que conviene que hagas tú en la interfaz de Godot (o en Windows). Hacerlo
 | **AB.** Probar la llamada que no se roba el chat, la lectura más rápida y los sonidos de respuesta (S21p) | ⬜ Pendiente (unos 10 minutos) |
 | **AE.** Probar el primer borrador oficial del guion (S21s) | ⬜ Pendiente: Godot ya está repuesto (25-nov); las 5 pruebas, sin hacer |
 | **AF.** Probar la letra nueva, el tamaño del texto y el tutorial como modo aparte (25-nov) | ⬜ Pendiente (unos 15 minutos) |
+| **AG.** Probar la historia de la noche 2 (S21m) | ⬜ Pendiente (unos 20 minutos: la noche 2 dos veces, en Normal) |
 | Importar `hand_sprite` con Aseprite Wizard | ✅ Hecho por Claude (11-11-2026): animación `default`, 3 cuadros de 319×81 |
 | **H.** Probar el cuaderno (Plan 4) | ⬜ Pendiente (unos 10 minutos) |
 | **I.** Probar la noche (Plan 5) | ⬜ Pendiente (unos 15 minutos) |
@@ -1038,3 +1039,19 @@ Unos 30 minutos, una noche de cada una, en Normal. Para jugar una noche sin pasa
 **Si algo se desborda:** dile a Claude qué texto y en qué pantalla. Si se puede borrar, Claude te pregunta; si no, se achica un poco la letra.
 
 Los videos de las tarjetas del tutorial no cambian: no muestran el chat, el cuaderno ni el mixer, y se graban a 1280×720, donde Departure Mono se ve igual que antes.
+
+## AG. Probar la historia de la noche 2 (S21m)
+
+**Estado: pendiente.** Unos 20 minutos: la noche 2 en Normal, 2 veces (una sincronizando a Gonzalo a tiempo y otra sin sincronizarlo). Para jugarla sin pasar por la noche 1, igual que en AE: en **FileSystem** abre `scenes/desk/desk.tscn`, en **Scene** selecciona **RequestManager**, en el **Inspector** cambia **Night Number** a **2** y presiona **F6**. **Ojo:** F6 guarda la escena; al terminar, vuelve a dejar **Night Number** en 3 y guarda con **Ctrl+S** (Claude revisa con git que la escena quede igual).
+
+1. **La intro y el susto.** **Verifica:** la llamada dice "Bienvenidos a otro capítulo de Acá Penan!!" y, antes de la ola 1, Agustín ve algo en el agua y arranca. Se separan: Gonzalo escribe en su chat y León, en el suyo, "encontré al Agu" y, enseguida, "Tiene un corte en la frente…", todo antes de la primera consulta.
+2. **Agustín inconsciente.** **Verifica:** su entrada del PC se oscurece y dice **Inconsciente**; al abrir su chat, abajo dice "AGUSTÍN ESTÁ INCONSCIENTE" (sin "• REC"), y en la ola 1 no le llega ninguna consulta. Al terminar la ola 1, unos segundos después, escribe "…Mati?" y su entrada vuelve a la normalidad.
+3. **La pista.** Antes de la ola 2, en el chat de Gonzalo: "Escucho algo en el muelle. Voy a ver" y "Mati, hay alguien parado en el agua".
+4. **Gonzalo sin señal.** Al empezar la ola 2. **Verifica:** el chat de Gonzalo avisa en rojo que se quedó sin señal, su entrada se pone gris con "Sin señal" y sus barritas parpadean; en el chat de León llega, con alarma, "Volvimos al sendero y el Gonza no está. Dónde está??" con 3 botones, y la primera consulta de la ola llega unos 10 s después.
+5. **Primera vez: sincronízalo.** Elige **En el muelle**. **Verifica:** Matías escribe "En el muelle. Escuchó algo por allá" y Agustín contesta en su chat ("su linterna está tirada en el muelle…"). Sincroniza a Gonzalo en el mixer: **verifica** que en su chat escribe "Mati!! Me caí al agua y el celu no prendía" y "Estoy bien. Estoy debajo del muelle…", y León, en el suyo, "Lo vimos!! Ya vamos". Al terminar la ola 2 se reúnen en la llamada.
+6. **Segunda vez: no lo sincronices.** Repite la noche, elige **En el bosque** y no sincronices a Gonzalo durante la ola 2. **Verifica:** León contesta "Lo buscamos en el bosque y nada…"; al terminar la ola, León dice "Encontramos al Gonza, pero su celu no conecta. Sincronízalo, Mati" y en la llamada las líneas de Gonzalo llegan tapadas hasta que lo sincronizas. Mientras siga sin señal, Trust baja.
+
+**Si quieres ajustar algo:**
+
+- **Los textos** están en `data/text/messages.csv` (`STORY_N2_*`, en el orden del guion); lo que escribe Matías al elegir un botón son las claves que terminan en `_SAID`. Los 2 textos nuevos de la pantalla ("Inconsciente" y "{friend} está inconsciente") son `ENTRY_UNCONSCIOUS` y `CHAT_UNCONSCIOUS`, en `data/text/ui.csv`.
+- **Los 10 s de respiro** al cortarse la señal son los mismos de un amigo herido: `data/balance.tres` → **Inspector** → **Hurt Respite**. Si lo cambias, cambian los dos.

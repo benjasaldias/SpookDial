@@ -17,6 +17,10 @@ extends RefCounted
 ## Desde el Plan 9.9 (docs/33), la noche no termina a una hora: el modelo la corre hasta que se completa (la ola final
 ## llegó entera, no queda nada abierto salvo la Mano, los videos llegaron y la historia terminó) y end_pause s más, como
 ## el juego. Sanity, la batería y la holgura se miden con lo que dura.
+## Desde S21m (la noche 2, docs/38), un amigo inconsciente por la historia no recibe consultas, y cuando la historia deja a
+## un amigo sin señal, lo que falta de la ola se atrasa hurt_respite segundos y quien juega bien lo sincroniza enseguida
+## (una tarea de sync_seconds) mientras Trust baja por él. Al empezar una ola, la historia va antes que las consultas, como
+## en el juego.
 
 const PacingDirector := preload("res://scripts/core/pacing_director.gd")
 const RequestGenerator := preload("res://scripts/core/request_generator.gd")
@@ -177,6 +181,9 @@ static func simulate(night: NightData, balance: BalanceData, seed_value: int,
 		story = StoryRunner.new(night.story, friends, Callable(TranslationServer, "translate"), balance.incident_seconds)
 	## Los segundos que la historia le quitó a la próxima consulta de cada amigo.
 	var penalty: Array[float] = [0.0, 0.0, 0.0]
+	## Los amigos que la historia dejó sin señal y todavía no se sincronizan.
+	var offline: Array[bool] = [false, false, false]
+	var sync := sync_seconds(night, balance)
 	var open: Array[Dictionary] = []
 	var busy: Array[bool] = []
 	busy.resize(FRIENDS)
@@ -202,6 +209,9 @@ static func simulate(night: NightData, balance: BalanceData, seed_value: int,
 		var beat := director.advance(time, active, other)
 		if beat.wave_started >= 0:
 			result["waves"].append([time, beat.finale_started])
+			# Al empezar una ola, la historia va antes que las consultas (S21m).
+			if story != null:
+				_advance_story(story, open, busy, offline, time, director, idle >= balance.call_delay, balance, sync, 0.0)
 		if beat.calm_started:
 			result["calms"].append(time)
 		result["interferences"].append_array(beat.interferences)
@@ -211,10 +221,12 @@ static func simulate(night: NightData, balance: BalanceData, seed_value: int,
 				pending_videos.erase(video_time)
 				result["videos"].append(video_time)
 				open.append(_task("video", time, time + balance.video_accept_seconds + VIDEO_ATTENTION, VIDEO_ATTENTION, -1))
+		# Un amigo sin señal baja Trust, como en el juego (NightState).
+		result["trust"] = maxf(result["trust"] - STEP * offline.count(true) / balance.offline_trust_interval, 0.0)
 		var trust: float = result["trust"]
-		while director.request_due(time) and busy.has(false) and active < night.max_simultaneous:
+		while director.request_due(time) and _free_friend(busy, story) >= 0 and active < night.max_simultaneous:
 			director.request_started(time)
-			var friend := busy.find(false)
+			var friend := _free_friend(busy, story)
 			busy[friend] = true
 			active += 1
 			result["requests"] += 1
@@ -222,9 +234,9 @@ static func simulate(night: NightData, balance: BalanceData, seed_value: int,
 			deadline -= penalty[friend]
 			penalty[friend] = 0.0
 			open.append(_task("request", time, deadline, attention, friend))
-		if director.incident_due(time) and busy.has(false):
+		if director.incident_due(time) and _free_friend(busy, story) >= 0:
 			director.incident_started()
-			var friend := busy.find(false)
+			var friend := _free_friend(busy, story)
 			busy[friend] = true
 			open.append(_task("incident", time, time + balance.incident_seconds, INCIDENT_ATTENTION, friend))
 		if director.hand_due(time):
@@ -234,11 +246,14 @@ static func simulate(night: NightData, balance: BalanceData, seed_value: int,
 			result["scares"].append([time, director.next_is_jumpscare()])
 			director.scare_started(time)
 		if story != null:
-			_advance_story(story, open, busy, time, director, idle >= balance.call_delay)
+			_advance_story(story, open, busy, offline, time, director, idle >= balance.call_delay, balance, sync)
 		var closed_before: int = result["tasks"].size()
 		_work(open, busy, result, balance, time)
 		if story != null:
 			_resolve_decisions(story, result, closed_before, friends, penalty)
+			for task: Dictionary in result["tasks"].slice(closed_before):
+				if task["kind"] == "sync":
+					offline[task["sync_friend"]] = false
 		var playing := open.any(func(task: Dictionary) -> bool: return task["kind"] != "hand")
 		idle = 0.0 if playing else idle + STEP
 		if time >= next_sample:
@@ -270,15 +285,35 @@ static func _complete(director: PacingDirector, open: Array[Dictionary], pending
 	return story == null or story.is_done()
 
 
-## La historia avanza: con consultas, accidentes o decisiones abiertas está ocupada; se puede leer sin eso, sin videos
-## por descargar y `rested` (pasaron call_delay segundos desde lo último que se jugó). Una decisión llega como un
-## accidente (15 s, 4 s de atención) y ocupa a su amigo.
-static func _advance_story(story: StoryRunner, open: Array[Dictionary], busy: Array[bool], time: float,
-		director: PacingDirector, rested: bool) -> void:
+## El primer amigo libre y despierto, o -1.
+static func _free_friend(busy: Array[bool], story: StoryRunner) -> int:
+	for friend in busy.size():
+		if not busy[friend] and (story == null or not story.is_unconscious(friend)):
+			return friend
+	return -1
+
+
+## La historia avanza `delta` segundos: con consultas, accidentes o decisiones abiertas está ocupada; se puede leer sin eso,
+## sin videos por descargar y `rested` (pasaron call_delay segundos desde lo último que se jugó). Una decisión llega como
+## un accidente (15 s, 4 s de atención) y ocupa a su amigo, que tiene que estar libre, despierto y con señal. Cuando la
+## historia deja a un amigo sin señal, quien juega bien lo sincroniza enseguida: una tarea de `sync` segundos (S21m).
+static func _advance_story(story: StoryRunner, open: Array[Dictionary], busy: Array[bool], offline: Array[bool],
+		time: float, director: PacingDirector, rested: bool, balance: BalanceData, sync: float, delta := STEP) -> void:
 	var playing := open.filter(func(task: Dictionary) -> bool: return task["kind"] != "hand")
 	var engaged := playing.any(func(task: Dictionary) -> bool: return task["kind"] != "video")
-	var is_free := func(friend: int) -> bool: return not busy[friend]
-	for item: StoryRunner.Item in story.advance(STEP, time, director, engaged, playing.is_empty() and rested, is_free):
+	var is_free := func(friend: int) -> bool:
+		return not busy[friend] and not offline[friend] and not story.is_unconscious(friend)
+	var is_online := func(friend: int) -> bool: return not offline[friend]
+	var is_playing := func(friend: int) -> bool: return busy[friend]
+	for item: StoryRunner.Item in story.advance(delta, time, director, engaged, playing.is_empty() and rested, is_free,
+			is_online, is_playing):
+		if item.command == StoryRunner.Command.SIGNAL_CUT and not offline[item.friend]:
+			offline[item.friend] = true
+			var task := _task("sync", time, time + balance.incident_seconds + sync, sync, -1)
+			task["sync_friend"] = item.friend
+			open.append(task)
+			# Lo que falta de la ola se atrasa, como con un amigo herido (decisión de Benja en S21m).
+			director.friend_hurt()
 		if item.command != StoryRunner.Command.DECISION:
 			continue
 		busy[item.friend] = true

@@ -19,6 +19,9 @@ extends Node
 ## Una decisión de la historia llega como un accidente, y su opción baja Trust (nunca bajo 1), quita segundos a la próxima
 ## consulta de un amigo y hiere (nunca mata). Mientras la historia cuenta algo, la próxima ola espera. Además, cada
 ## criatura nueva de la noche sale al menos una vez, y con los 3 juntos nadie dice que está solo (docs/21 §1 y §2).
+## Desde S21m (la noche 2, docs/38), la historia puede dejar a un amigo inconsciente (sin consultas, accidentes ni
+## decisiones, y con sus videos atrasados) y a otro sin señal (lo que falta de la ola se atrasa, como con un amigo
+## herido), y esperar a que Matías lo sincronice. Al empezar una ola, la historia va antes que las consultas.
 ## Desde el Plan 9.9 (docs/33), dice cuándo se completa la noche (night_complete: la ola final resuelta, nada abierto,
 ## los videos recibidos y la historia contada) y, end_pause s después, la termina (NightState.finished). También cuenta
 ## los pedidos de ayuda para la nota.
@@ -579,6 +582,9 @@ func _follow_director() -> void:
 	var beat := director.advance(_elapsed, active_count(), _open_count())
 	if beat.wave_started >= 0:
 		wave_started.emit(beat.finale_started)
+		# Al empezar una ola, la historia va antes que las consultas (S21m): en la noche 2, Gonzalo se queda sin señal y
+		# León pregunta dónde está antes de que llegue la primera consulta.
+		_advance_story(0.0)
 	var friend_count := catalog.friends.size()
 	for time: float in beat.interferences:
 		state.interferences.add(rng.randi_range(0, friend_count - 1), time)
@@ -679,14 +685,21 @@ func story_jammed() -> bool:
 	return _jam_left > 0.0
 
 
-## Avanza la historia y cumple lo que pide. Un amigo puede decidir si está libre, despierto y con señal.
+## Avanza la historia y cumple lo que pide. Un amigo puede decidir si está libre, despierto y con señal; una línea en su
+## chat espera a que no tenga una consulta ni una decisión abiertas. Quién está inconsciente lo dice la historia (S21m).
 func _advance_story(delta: float) -> void:
 	if story == null:
 		return
 	var can_decide := func(friend_index: int) -> bool:
 		return _is_free(friend_index) and state.friends[friend_index].is_online()
-	for item: StoryRunner.Item in story.advance(delta, _elapsed, director, _story_busy(), _call_ready(), can_decide):
+	var is_online := func(friend_index: int) -> bool: return state.friends[friend_index].is_online()
+	var is_playing := func(friend_index: int) -> bool:
+		return requests[friend_index] != null or incidents[friend_index] != null
+	for item: StoryRunner.Item in story.advance(delta, _elapsed, director, _story_busy(), _call_ready(), can_decide,
+			is_online, is_playing):
 		_do_story(item)
+	for index in state.friends.size():
+		state.friends[index].unconscious = story.is_unconscious(index)
 
 
 ## Una línea en el chat de un amigo o en la llamada (con la estática de quien habla), una decisión, que llega como un
@@ -706,6 +719,14 @@ func _do_story(item: StoryRunner.Item) -> void:
 			call_message_added.emit(item.friend, message)
 		StoryRunner.Command.INTERFERENCE:
 			_jam_left = item.seconds
+		StoryRunner.Command.SIGNAL_CUT:
+			# El amigo se queda sin señal (S21m, la noche 2): desde ahí, como cualquier amigo sin señal. Lo que falta de
+			# la ola se atrasa, como con un amigo herido (decisión de Benja en S21m: sin eso, Extremo 2 no se ganaba).
+			var friend := state.friends[item.friend]
+			if friend.is_online():
+				friend.cut_signal()
+				director.friend_hurt()
+				_add_notice(item.friend, MessageBuilder.SIGNAL_LOST_KEY, ChatMessage.Tone.DANGER)
 		StoryRunner.Command.DECISION:
 			incidents[item.friend] = FriendIncident.for_decision(item.decision, item.friend,
 					item.decision.time(catalog.balance.incident_seconds * timer_scale)) as FriendIncident

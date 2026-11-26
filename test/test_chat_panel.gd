@@ -1088,6 +1088,25 @@ func test_sin_nada_que_jugar_el_amigo_graba() -> bool:
 	return true
 
 
+## Un amigo inconsciente por la historia (S21m) no está grabando: la barra lo dice, sin "• REC".
+func test_un_amigo_inconsciente_no_graba() -> bool:
+	var panel := _make_panel()
+	_manager.state.friends[1].unconscious = true
+	panel.open_for(1)
+	panel._process(0.0)
+	var text := (panel.get_node("%VlogBar/Text") as Label).text
+	var name := tr(_manager.catalog.friends[1].name_key)
+	check_eq(text, tr("CHAT_UNCONSCIOUS").format({"friend": name}).to_upper(), "dice que está inconsciente")
+	check(not (panel.get_node("%VlogBar/Dot") as Control).visible, "sin • REC")
+	_manager.state.friends[1].unconscious = false
+	panel._process(0.0)
+	check_eq((panel.get_node("%VlogBar/Text") as Label).text, tr("CHAT_VLOG_REC").format({"friend": name}).to_upper(),
+			"despierto, graba")
+	check((panel.get_node("%VlogBar/Dot") as Control).visible, "con • REC")
+	_free(panel)
+	return true
+
+
 ## Desde el 25-nov, una emergencia ya no lleva la línea "▲ GONZALO PIDE AYUDA" antes (decisión de Benja): el mensaje
 ## inicial es lo primero de la lista, y lo marca el "▲" del nombre.
 func test_la_emergencia_sin_linea_aparte() -> bool:

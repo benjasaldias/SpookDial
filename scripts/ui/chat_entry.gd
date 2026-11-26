@@ -22,6 +22,8 @@ const STATE_MODULATE := {
 }
 ## Lo que dice el temporizador mientras el amigo está aturdido (ui.csv). Lleva {seconds}.
 const STUNNED_KEY := "ENTRY_STUNNED"
+## Lo que dice mientras el amigo está inconsciente por la historia (ui.csv; S21m, la noche 2).
+const UNCONSCIOUS_KEY := "ENTRY_UNCONSCIOUS"
 ## Las marcas de vida son provisionales, hasta el arte de las entradas.
 const HEALTH_PIP_SIZE := Vector2(6, 10)
 const HEALTH_COLOR := Color(0.85, 0.9, 0.95)
@@ -193,6 +195,12 @@ func set_seconds_left(seconds: int) -> void:
 func show_stun(seconds: int) -> void:
 	_timer_label.visible = true
 	_timer_label.text = tr(STUNNED_KEY).format({"seconds": seconds})
+
+
+## El amigo está inconsciente por la historia (S21m): lo dice en lugar del temporizador.
+func show_unconscious() -> void:
+	_timer_label.visible = true
+	_timer_label.text = tr(UNCONSCIOUS_KEY)
 
 
 ## El amigo mandó un video: cuánto le queda para empezar o terminar la descarga, en lugar del temporizador.

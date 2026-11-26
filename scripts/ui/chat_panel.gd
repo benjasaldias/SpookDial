@@ -143,6 +143,8 @@ const CALL_ICON_PIXELS := 11
 ## El modo vlog (ui.csv): lo que dice la barra REC (lleva {friend}). Desde el 25-nov, una emergencia ya no lleva la línea
 ## "── ▲ LEÓN PIDE AYUDA ──" antes (decisión de Benja): la marcan el "▲" del nombre y la barra roja.
 const VLOG_KEY := "CHAT_VLOG_REC"
+## Lo que dice la barra, sin "• REC", si el amigo está inconsciente por la historia (S21m, la noche 2). Lleva {friend}.
+const UNCONSCIOUS_KEY := "CHAT_UNCONSCIOUS"
 ## El "pop" del aviso suave suena a lo más una vez cada tantos segundos.
 const NOTIFY_GAP := 2.0
 ## La línea antes del primer mensaje sin leer (ui.csv), en el color de la terminal.
@@ -225,6 +227,7 @@ var _focus_friend := -1
 @onready var _call_sync: HBoxContainer = %CallSync
 @onready var _vlog_bar: HBoxContainer = %VlogBar
 @onready var _vlog_text: Label = %VlogBar/Text
+@onready var _vlog_dot: Label = %VlogBar/Dot
 @onready var _conversation_area: Control = %Conversations
 @onready var _download: Control = %Download
 @onready var _download_bar: ProgressBar = %Download/Bar
@@ -486,14 +489,18 @@ func _update_static() -> void:
 
 
 ## Sin nada que jugar, el amigo está grabando el vlog (Plan 9.8): no hay preguntas ni respuestas, y la barra REC lo dice.
-## En la noche 0, León dice qué apretar: no se usa.
+## Si está inconsciente por la historia (S21m), la barra lo dice, sin "• REC". En la noche 0, León dice qué apretar: no se
+## usa.
 func _update_vlog() -> void:
 	var vlog := not _manager.is_tutorial() and not _has_something_to_play(selected_friend)
 	for control: Control in [_ask_title, _questions, _answer_title, _answer_area]:
 		control.visible = not vlog
 	_vlog_bar.visible = vlog
 	if vlog:
-		_vlog_text.text = tr(VLOG_KEY).format({"friend": _friend_names[selected_friend]}).to_upper()
+		var unconscious := _manager.state.friends[selected_friend].unconscious
+		_vlog_dot.visible = not unconscious
+		_vlog_text.text = tr(UNCONSCIOUS_KEY if unconscious else VLOG_KEY).format(
+				{"friend": _friend_names[selected_friend]}).to_upper()
 
 
 ## El amigo tiene algo que jugar: una consulta, un accidente, una decisión, un video por descargar o un chat guionado que

@@ -74,6 +74,17 @@ func test_aturdido() -> bool:
 	return true
 
 
+## Inconsciente por la historia (S21m): lo dice en lugar del temporizador.
+func test_inconsciente() -> bool:
+	var entry := _make_entry()
+	entry.show_unconscious()
+	var timer := entry.get_node("TimerLabel") as Label
+	check(timer.visible, "visible")
+	check_eq(timer.text, String(TranslationServer.translate("ENTRY_UNCONSCIOUS")), "dice que está inconsciente")
+	entry.free()
+	return true
+
+
 ## Cuántas barras llenas muestra el cuadro de art/ui/signal_bars.png que se ve.
 func _filled_bars(entry: Node2D) -> int:
 	var picture := entry.get_node("Signal").get_child(0) as TextureRect

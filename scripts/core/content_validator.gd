@@ -143,23 +143,34 @@ static func _check_wave_plan(errors: Array[String], who: String, night: NightDat
 				% [who, night.total_videos(), night.content_quota])
 
 
-## La historia de una noche, si tiene (Plan 9.7): sin espacios vacíos, con los momentos en orden, y cada paso bien armado.
+## La historia de una noche, si tiene (Plan 9.7): sin espacios vacíos, con los momentos en orden (StoryBeatData.rank),
+## cada paso bien armado y, desde S21m, cada amigo que queda inconsciente despierta más adelante.
 static func _check_story(errors: Array[String], catalog: ContentCatalog, who: String, story: StoryData) -> void:
 	if story == null:
 		return
 	if story.beats.has(null):
 		errors.append("%s: hay un espacio vacío en 'beats'" % who)
 		return
+	## Los amigos inconscientes que todavía no despiertan, y dónde quedaron así.
+	var knocked_out := {}
 	for index in story.beats.size():
 		var beat := story.beats[index]
 		var where := "%s, momento %d" % [who, index + 1]
-		if index > 0 and beat.moment < story.beats[index - 1].moment:
+		if index > 0 and beat.rank() < story.beats[index - 1].rank():
 			errors.append("%s: el momento %d llega antes que el %d; deben ir en orden" % [who, index + 1, index])
 		if beat.steps.has(null):
 			errors.append("%s: hay un espacio vacío en 'steps'" % where)
 			continue
 		for step_index in beat.steps.size():
-			_check_story_step(errors, catalog, "%s, paso %d" % [where, step_index + 1], beat.steps[step_index])
+			var step := beat.steps[step_index]
+			var step_where := "%s, paso %d" % [where, step_index + 1]
+			_check_story_step(errors, catalog, step_where, step)
+			if step.kind == StoryStepData.Kind.KNOCK_OUT and step.friend != null:
+				knocked_out[step.friend] = step_where
+			elif step.kind == StoryStepData.Kind.WAKE:
+				knocked_out.erase(step.friend)
+	for friend: FriendData in knocked_out:
+		errors.append("%s: queda inconsciente y nunca despierta (falta un paso WAKE después)" % knocked_out[friend])
 
 
 ## Un paso de la historia: una línea la dice un amigo del catálogo, y una decisión tiene quien la pregunte, al menos una
@@ -172,6 +183,10 @@ static func _check_story_step(errors: Array[String], catalog: ContentCatalog, wh
 		StoryStepData.Kind.INTERFERENCE:
 			if step.seconds <= 0.0:
 				errors.append(who + ": la interferencia tiene que durar más de 0 s")
+		StoryStepData.Kind.KNOCK_OUT, StoryStepData.Kind.WAKE, StoryStepData.Kind.SIGNAL_CUT, \
+				StoryStepData.Kind.AWAIT_SIGNAL:
+			if not catalog.friends.has(step.friend):
+				errors.append(who + ": el amigo del paso no es un amigo del catálogo")
 		StoryStepData.Kind.DECISION:
 			var decision := step.decision
 			if decision == null:

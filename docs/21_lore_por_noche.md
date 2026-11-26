@@ -4,10 +4,10 @@ Sesión S21b, 12 de noviembre de 2026, con Benja. Es un documento de contenido, 
 
 - **La noche 1 está aprobada** por Benja, con sus textos corregidos, e **implementada en S21l** (Plan 9.7, `docs/31`), en los 3 modos.
 - **Después de probarla** (Plan 9.8, `docs/32`): un amigo sin nada que jugar está grabando ("• REC"), lo que pide ayuda va marcado en rojo, la noche espera a que se abra la llamada, el vlog va al doble de lento y la noche con historia termina a las 06:30.
-- **La noche 2 queda pospuesta:** el borrador está escrito, pero Benja no alcanzó a revisarlo, y no se implementa hasta que lo apruebe.
+- **La noche 2 está implementada** (S21m, 25-nov, Plan 9.12, `docs/38`), con el guion oficial de Benja y en los 3 modos (§5). Antes estaba pospuesta, a la espera de ese guion.
 - **Las noches 3 a 5 tienen borrador completo y versión mínima** (F3, 17-nov): Benja cerró los "Por decidir" (§1 y §6) y Claude escribió los guiones en el documento compartido.
 - **Las noches 3 a 5 están implementadas** (S21r, 17-nov, Plan 9.11, `docs/37`), completas y en los 3 modos, con la versión 1019 del documento compartido: sus textos son los borradores de F3 y Benja los corrige en `messages.csv` (`STORY_N3_*`, `STORY_N4_*` y `STORY_N5_*`). Lo que quedaba "Por confirmar" se implementó con la propuesta de Claude (`docs/37` §1).
-- **El primer borrador oficial de Benja de las noches 1, 3, 4 y 5 está en el juego** (S21s, 25-nov): las decisiones ya no se responden con sentido común (la pista está en otro chat, antes o en una noche anterior), el botón dice poco y Matías lo amplía, el mensaje único de Matías (noches 3 y 5, 5 s y se envía solo) y ninguna noche tiene accidentes comunes. Detalle en `CLAUDE.md` (decisión del 25-11-2026) y en `resumen.md`, Sesión 21s. El guion de cada noche manda tal como está en el documento compartido; la noche 2 todavía no está en el juego.
+- **El primer borrador oficial de Benja de las noches 1, 3, 4 y 5 está en el juego** (S21s, 25-nov): las decisiones ya no se responden con sentido común (la pista está en otro chat, antes o en una noche anterior), el botón dice poco y Matías lo amplía, el mensaje único de Matías (noches 3 y 5, 5 s y se envía solo) y ninguna noche tiene accidentes comunes. Detalle en `CLAUDE.md` (decisión del 25-11-2026) y en `resumen.md`, Sesión 21s. El guion de cada noche manda tal como está en el documento compartido; la noche 2 entró en S21m.
 
 Los guiones se trabajan en el documento compartido **"Spook Dial — Guiones de las 5 noches"** (https://claude.ai/artifact/6FbUx39GCLyCPsjrJA7Aqo). Ahí Benja edita los textos. Este archivo copia lo aprobado y fija las reglas; si los dos no coinciden, manda la última versión que aprobó Benja.
 
@@ -58,7 +58,7 @@ Los guiones se trabajan en el documento compartido **"Spook Dial — Guiones de 
   - después de la ola final (el cierre);
   - cuando pasa algo, por ejemplo cuando se responde una decisión.
 
-  **Nunca en medio de una ola**, salvo las decisiones. En Extremo, que tiene más olas, los momentos se anclan a la primera ola, a la última ola común y a la final; las del medio no tienen historia.
+  **Nunca en medio de una ola**, salvo las decisiones y, en la noche 2, lo que pasa durante la ola 2 (el corte de señal de Gonzalo, la decisión de León y lo que dicen al sincronizarlo; S21m). Separados, una línea espera a que su amigo no tenga una consulta ni una decisión abiertas, para no mezclarse con ellas. En Extremo, que tiene más olas, los momentos se anclan a la primera ola, a la última ola común y a la final; las del medio no tienen historia.
 - **Los mensajes de historia** marcan el chat como no leído, **sin alarma** (la alarma sigue siendo solo para lo que se juega). Son cortos y leerlos es opcional.
 - **Al terminar una ola** (pedido de Benja, F3): la ola termina cuando no queda nada abierto (consultas, accidentes, decisiones y videos por descargar), y lo que cuenta la historia en ese momento (después de una ola, antes de la final y al cerrar) espera a que pasen `call_delay` segundos (3) sin nada que jugar, también con los amigos separados. Por eso lo de cada calma va corto, escalonado y, si es largo, en la llamada.
 - **Las decisiones** llegan como un accidente: con alarma, 15 s y sus opciones. No contestar cuenta como la peor.
@@ -148,16 +148,18 @@ Benja escribió "baja bastante Trust" y "le quita tiempo"; los −20, −10 y 10
 - **El daño del error de Agustín** sigue la regla de que la historia nunca mata: no le quita vida a quien tiene 1. Si están juntos, el daño es para el que tenga más vida; si los dos tienen 1, a ninguno.
 - **Si un amigo está aturdido o sin señal cuando le toca decidir,** la decisión espera, como un accidente.
 
-## 5. Noche 2 · El sendero del lago (pospuesta)
+## 5. Noche 2 · El sendero del lago (implementada en S21m)
 
-Borrador de Claude, **sin revisar por Benja**: no se implementa hasta que lo apruebe. Los textos están en el documento compartido. El resumen:
+**El guion es el primer borrador oficial de Benja** (25-nov), en el documento compartido, e **implementado en S21m** (Plan 9.12, `docs/38`), igual en los 3 modos: `data/story/night_2.tres` y los textos `STORY_N2_*` de `messages.csv`. El borrador de Claude que estaba aquí (con la decisión de primeros auxilios) quedó reemplazado. El resumen:
 
-- **Intro, juntos:** el sendero que bordea el lago, donde "en el agua vive el Cuero" y "por los caminos anda la Viuda".
-- **Antes de la ola 1:** algo se mueve en el agua y Agustín arranca al bosque. León lo sigue y Gonzalo se queda en el sendero. Claude propuso cambiar la neblina helada de la idea de Benja, porque es la característica `TRAIT_ICY_MIST` del Cuero y de La Viuda (por confirmar).
-- **Ola 1:** Agustín queda inconsciente, sin consultas ni accidentes. León lo encuentra y Matías lo guía para curarlo: una decisión en el chat de León, que es el accidente de la noche. Si falla, Agustín pierde 1 de vida.
-- **Al terminar la ola 1:** Agustín despierta y no recuerda cómo se cayó (*[semilla]*: "León, tú venías detrás mío cuando me caí?").
-- **Ola 2:** Gonzalo va a ver algo en el muelle y **se queda sin señal**. Encontrarlo es sincronizarlo. Si llega la calma antes de la final y sigue sin señal, León dice que lo encontraron pero que su celular no conecta.
-- **Ola final, juntos,** y el cierre del vlog.
+- **Intro, juntos:** el sendero que bordea el lago, "donde han habido muchos encuentros paranormales".
+- **Antes de la ola 1:** algo se mueve en el agua ("ES ENORME") y Agustín arranca al bosque. León va a buscarlo y Gonzalo se queda en el sendero. **Agustín queda inconsciente** desde que se separan hasta que termina la ola 1: no recibe consultas ni decisiones y sus videos se atrasan. León lo encuentra ("Tiene un corte en la frente, pero respira"); esa línea va antes de la ola 1 (decisión de Benja en S21m: la historia no va en medio de una ola, salvo las decisiones y lo que pasa al sincronizar).
+- **Al terminar la ola 1:** Agustín despierta y no se acuerda de nada. Las semillas ("León, tú estabas conmigo cuando me caí?" y "Te caíste solo, broder…") van cada una en su chat: León y Agustín están juntos, pero la llamada es solo con los 3.
+- **Antes de la ola 2:** Gonzalo, en su chat: "Escucho algo en el muelle. Voy a ver" (la pista) y "hay alguien parado en el agua".
+- **Al empezar la ola 2** (en Extremo, la última ola común): **Gonzalo se queda sin señal**, y lo que falta de la ola se atrasa 10 s, como con un amigo herido (decisión de Benja en S21m: sin eso, Extremo 2 no se ganaba). Desde ahí es un amigo sin señal como cualquiera: Trust baja 1 cada 4 s hasta sincronizarlo, y una consulta suya que vence sin señal elige mal (decisión de Benja en S21m). León pregunta "Dónde está??": ✓ "En el muelle" (sin efecto; contesta Agustín, en su chat), ✗ "En el bosque" y ✗ "Más adelante" (Trust −10 y la próxima consulta de León y de Agustín, 10 s menos), y sin respuesta, igual que las malas.
+- **Cuando Matías sincroniza a Gonzalo:** "Me caí al agua y el celu no prendía… Estoy debajo del muelle", y León: "Lo vimos!! Ya vamos". Si Matías lo sincroniza antes de contestar a León, esas líneas esperan a la decisión.
+- **Si llega la calma antes de la final sin sincronizarlo:** León dice "Encontramos al Gonza, pero su celu no conecta. Sincronízalo, Mati", y se reúnen igual, con las líneas de Gonzalo tapadas hasta que lo sincronizan.
+- **Reunidos, la llamada,** la ola final y el cierre del vlog.
 
 ## 6. Noches 3 a 5 (borradores de F3)
 
@@ -190,7 +192,7 @@ Implementado en S21l (Plan 9.7, `docs/31`), salvo lo de la noche 2, al final de 
 | Criaturas nuevas al menos una vez | Forzar solo cuando faltan | `RequestGenerator.generate()` |
 | Equilibrio | La prueba de los 3 modos cuenta las decisiones y sus castigos | `test/balance_model.gd` y `test_balance.gd` |
 
-Para la noche 2 (cuando se apruebe): un amigo inconsciente (sin consultas ni accidentes), una decisión que daña a otro amigo, y cortar la señal de un amigo a propósito.
+Para la noche 2 (S21m, Plan 9.12, `docs/38`): un amigo inconsciente (`StoryStepData.Kind.KNOCK_OUT` y `WAKE`), cortar la señal de un amigo (`SIGNAL_CUT`, con el respiro de un amigo herido), esperar a que Matías lo sincronice (`AWAIT_SIGNAL`, con su marca) y un momento durante la última ola común (`StoryBeatData.Moment.DURING_LAST_WAVE`). La decisión que dañaba a otro amigo no hizo falta: la de primeros auxilios se quitó del guion.
 
 ### Para las noches 3 a 5 (F3)
 
@@ -233,4 +235,4 @@ Señuelos de la cueva, que salen en los 4 lugares: `DECOY_DRIPPING_WATER` (ya ex
 
 ## 8. Alcance
 
-El lore pasa a la v1 como el punto **10ter** de `docs/05`, en este orden: el sistema y la noche 1 primero; la noche 2 cuando Benja la apruebe, y las noches 3 a 5 cuando Benja corrija sus borradores (F3, 17-nov). **Si falta tiempo,** el mínimo es la intro y el cierre del vlog en la llamada grupal de cada noche, sin decisiones. Las cinemáticas quedan en prioridad 2, solo la intro y el final.
+El lore pasa a la v1 como el punto **10ter** de `docs/05`, en este orden: el sistema y la noche 1 primero; la noche 2 cuando Benja la apruebe (entró en S21m), y las noches 3 a 5 cuando Benja corrija sus borradores (F3, 17-nov). **Si falta tiempo,** el mínimo es la intro y el cierre del vlog en la llamada grupal de cada noche, sin decisiones. Las cinemáticas quedan en prioridad 2, solo la intro y el final.

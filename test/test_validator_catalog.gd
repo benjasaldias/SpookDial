@@ -300,6 +300,33 @@ func test_los_momentos_de_la_historia_van_en_orden() -> bool:
 	return true
 
 
+## La noche 2 (S21m): los pasos que le pasan a un amigo lo nombran, el que queda inconsciente despierta más adelante y lo
+## de durante la última ola común va entre lo de antes y lo de después de ella.
+func test_los_pasos_de_la_noche_2() -> bool:
+	var catalog := Fixtures.make_catalog()
+	var story := Fixtures.make_story(catalog)
+	catalog.nights()[0].story = story
+	var knock_out := Fixtures.make_step(StoryStepData.Kind.KNOCK_OUT)
+	knock_out.friend = catalog.friends[2]
+	story.beats[1].steps.append(knock_out)
+	var cut := Fixtures.make_step(StoryStepData.Kind.SIGNAL_CUT)
+	story.beats.insert(2, Fixtures.make_beat(StoryBeatData.Moment.DURING_LAST_WAVE, [cut]))
+	var errors := ContentValidator.validate_catalog(catalog)
+	var who := "Dificultad 'normal', noche 1, historia"
+	check_contains(errors, who + ", momento 2, paso 4: queda inconsciente y nunca despierta (falta un paso WAKE después)")
+	check_contains(errors, who + ", momento 3, paso 1: el amigo del paso no es un amigo del catálogo")
+	check(not errors.any(func(error: String) -> bool: return error.contains("deben ir en orden")),
+			"durante la última ola común, antes de la reunión: en orden")
+	var wake := Fixtures.make_step(StoryStepData.Kind.WAKE)
+	wake.friend = catalog.friends[2]
+	story.beats[3].steps.append(wake)
+	cut.friend = catalog.friends[1]
+	check_eq(ContentValidator.validate_catalog(catalog), [], "con el amigo y despierto, sin errores")
+	story.beats.append(Fixtures.make_beat(StoryBeatData.Moment.DURING_LAST_WAVE, []))
+	check_contains(ContentValidator.validate_catalog(catalog), who + ": el momento 6 llega antes que el 5; deben ir en orden")
+	return true
+
+
 ## Lo que dice un amigo que está solo (docs/21 §2) tiene que ser una de las frases de lo que le pasa.
 func test_lo_que_le_pasa_a_uno_solo_esta_en_las_frases() -> bool:
 	var catalog := Fixtures.make_catalog()

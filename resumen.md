@@ -4,6 +4,64 @@ La entrada más reciente va arriba, y sus listas de pendientes son la lista vige
 
 ---
 
+## Sesión 21m — 25 de noviembre de 2026 — La historia de la noche 2 (Plan 9.12), y las otras noches contra el guion oficial
+
+Benja pasó el guion exportado del documento compartido (su primer borrador oficial, que manda tal como está) y pidió revisar las noches 1, 3, 4 y 5 contra él e implementar la noche 2. Claude comparó las 4 noches con un script, mostró el plan en el chat (guardado como `docs/38`) y Benja lo aprobó con 2 respuestas; una tercera pregunta salió al medir Extremo 2. **932 pruebas OK** (17 nuevas), y 500 noches al azar sin fallas: 400 de todas (`tools/play_random.sh 400 12 1`, 56 ganadas) y 100 de la noche 2 sola (21 ganadas; cruzaron al amigo inconsciente, la espera de la sincronización, a Gonzalo encontrado y 66 decisiones de León). Sin commits todavía: se le pregunta a Benja (regla 11).
+
+### Realizado
+
+- **Las noches 1, 3, 4 y 5 contra el guion:** la estructura es igual en las 4 (momentos, orden, quién habla, decisiones, opciones, efectos y marcas). Cambió un texto, que se copió tal cual: `STORY_N1_AGUSTIN_NO_ANSWER` (Agustín solo, sin respuesta) ya no termina con "Mati, si me muero te voy a penar".
+- **La noche 2 en el juego**, igual en los 3 modos: `data/story/night_2.tres`, enlazada desde las 3 `night_2.tres`, y 51 textos `STORY_N2_*` en `messages.csv`, tal como están en el guion. Los generó un script de una vez (en el scratchpad).
+- **Lo nuevo en el código** (`docs/38` §3):
+  - **inconsciente** (`StoryStepData.Kind.KNOCK_OUT` y `WAKE`): `StoryRunner.unconscious`, copiado a `FriendState.unconscious`; sin consultas, accidentes ni decisiones, y los videos se atrasan. Si su momento se corta, despierta igual, y al terminar la historia despiertan todos;
+  - **el corte de señal** (`SIGNAL_CUT`): la señal a 0, el aviso de siempre y, a pedido de Benja, el respiro de un amigo herido (10 s);
+  - **esperar la sincronización** (`AWAIT_SIGNAL`, con su marca): no retiene la ola, y si llega la calma antes, su momento se corta y León dice que el celular de Gonzalo no conecta;
+  - **un momento durante la última ola común** (`StoryBeatData.Moment.DURING_LAST_WAVE`, al final del enum, con `rank()` para el orden);
+  - **separados, una línea espera a que su amigo no tenga una consulta ni una decisión abiertas;**
+  - **al empezar una ola, la historia va antes que las consultas** (`RequestManager._follow_director()`).
+- **La pantalla:** la entrada del PC dice "Inconsciente" y el chat, "AGUSTÍN ESTÁ INCONSCIENTE" sin "• REC" (textos nuevos `ENTRY_UNCONSCIOUS` y `CHAT_UNCONSCIOUS` en `ui.csv`, borradores para Benja).
+- **El validador:** los pasos nuevos nombran a un amigo del catálogo, quien queda inconsciente despierta más adelante y los momentos van en el orden de `rank()`.
+- **El modelo de equilibrio:** el inconsciente no recibe consultas; el corte suma una tarea de sincronizar, el respiro y la baja de Trust; la historia va primero al empezar una ola.
+- **Lo medido** (`docs/38` §8): la noche 2 termina a las 05:06 en Normal y Difícil (antes 04:32) y a las 06:13 en Extremo (antes 05:36), con más holgura. Las demás noches quedaron idénticas y **las calmas no cambiaron**.
+- Pruebas nuevas: 8 en `test_story_runner.gd`, 5 en `test_request_manager.gd`, la noche 2 y el texto de la noche 1 en `test_catalog.gd`, los pasos nuevos en `test_validator_catalog.gd`, el chat inconsciente en `test_chat_panel.gd` y la entrada en `test_chat_entry.gd`. `random_player.gd` cuenta los cuadros con un amigo inconsciente, esperando una sincronización y con Gonzalo encontrado.
+- Documentos: `docs/38` (el plan, las respuestas y el resultado), `docs/21` (§2, §5 y §7: la noche 2 ya no está pospuesta), el diseño v2 (§15), `docs/05` (10ter), `CLAUDE.md` (la decisión del 25-11-2026, `docs/38` en la tabla y "La noche 2 en el código"), `docs/04` (sección **AG**) y `docs/00_log.md`.
+
+### Errores encontrados
+
+- **Extremo 2 no se ganaba jugando bien:** al empezar la ola 2 llegaban juntas la decisión, la sincronización (12,8 s) y 2 consultas, y la segunda vencía por 2 a 6 s. Benja eligió el respiro de 10 s (la otra opción era subir Extremo 2 de 42 a 50 s).
+- **El corte y la espera en el mismo paso:** la espera veía todavía con señal al amigo recién cortado y pasaba de largo. No afectaba a la noche 2 (la decisión va entre los dos), pero se corrigió en `StoryRunner.advance()`. Lo encontró una prueba nueva.
+- La primera corrida de las pruebas falló en los textos de la noche 2 hasta reimportar los CSV (`--import` con el Godot de Linux, con el editor de Windows cerrado).
+
+### Pendientes Código
+
+- [x] **S21m** (esta sesión).
+- [ ] **Commit de S21m** (preguntarle a Benja).
+- [ ] **S22** (Opus 5.5 · high): las correcciones tras las pruebas con personas.
+- [ ] Si Benja lo pide: devolver las calmas de Normal 2 (80 a 100 s → 75 a 95 s) y Difícil 2 ahora que la noche 2 tiene historia (`docs/38` §8).
+- [ ] Menor, de antes: "Videos: 0 de 2" queda pegado al borde de arriba de la pantalla del PC.
+- [ ] Si Benja lo pide: las tarjetas del tutorial, la pantalla final y los menús siguen en Departure Mono.
+- [ ] **La noche 3 no tiene segunda pregunta:** Benja decide después de probar.
+- [ ] Si Benja corrige el guion en el documento compartido, copiar sus cambios a `messages.csv`.
+- [ ] La batería de Extremo 4 y 5 en el modelo (99 y 100 %).
+- [ ] Para F7: `RequestManager._call_ready()` y `_idle_seconds` (de F3); `StoryRunner.advance()` ya recibe 6 argumentos (conviene un objeto con lo que mira de los amigos).
+- [ ] Menor: un accidente programado que llega en la calma (hoy ninguna noche tiene accidentes).
+- Siguen abiertos los pendientes de código de F2, F1, 21q, 21p y 21o.
+
+### Pendientes Externos
+
+- [ ] **Probar la noche 2** (`docs/04`, AG).
+- [ ] **Probar el primer borrador oficial** (`docs/04`, AE): las 5 pruebas, sin hacer.
+- [ ] **Probar la letra nueva, el tamaño del texto y el tutorial aparte** (`docs/04`, AF).
+- [ ] Corregir los textos nuevos de `ui.csv`: `OPTIONS_TEXT_SIZE`, `ENTRY_UNCONSCIOUS` ("Inconsciente") y `CHAT_UNCONSCIOUS` ("{friend} está inconsciente").
+- [ ] Decidir si la noche 3 lleva una segunda pregunta.
+- [ ] Corregir los textos nuevos de S21r (`docs/36`, "Tu lista", punto 8).
+- [ ] Probar la corrección de la ola en la noche 1 (`docs/04`, AC), de F3.
+- [ ] Escribir el guion de la cinemática final (prioridad 2).
+- [ ] De F2: si la casa abandonada sale desde la noche 1 y lo demás de "Tu lista" (`docs/36`).
+- Siguen abiertos los pendientes externos de F2, F1, 21q, 21p y 21o.
+
+---
+
 ## Sesión 21t — 25 de noviembre de 2026 — Godot repuesto, la letra que se lee en cualquier pantalla y el tutorial como modo aparte
 
 Benja pidió que lo guiara por la sección AE de `docs/04`: reponer Godot de Windows y probar el primer borrador oficial del guion. Godot quedó repuesto y la prueba empezó, pero en la noche 1 Benja mostró que la letra del chat y del cuaderno se leía mal en su laptop y pidió investigar cómo lo resuelven otros juegos. Vio en vivo las capturas comparativas y eligió **B + D**: los párrafos en una fuente vectorial, con una opción de tamaño. Después pidió borrar textos de ayuda innecesarios y que **el tutorial sea un modo aparte**, el primero de la lista de dificultades. **Las 5 pruebas de AE siguen sin hacer.** 915 pruebas OK, 400 noches al azar y 8 partidas completas con el menú, sin fallas. 3 commits autorizados, sin push; quedan sin commit el modo tutorial y los documentos (se le pregunta a Benja).

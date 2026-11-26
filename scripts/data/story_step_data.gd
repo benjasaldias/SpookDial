@@ -2,9 +2,14 @@ class_name StoryStepData
 extends Resource
 ## Un paso de un momento de la historia: una línea de un amigo, separarse, reunirse, una decisión o una interferencia
 ## breve (la de la noche 4; decisión de Benja en F3). Con los 3 juntos, las líneas van a la llamada grupal; separados, al
-## chat de quien habla.
+## chat de quien habla. Desde S21m (la noche 2, docs/38), también un amigo que queda inconsciente y el que despierta, un
+## amigo que se queda sin señal y esperar a que Matías lo sincronice.
 
-enum Kind { LINE, SEPARATE, JOIN, DECISION, INTERFERENCE }
+## KNOCK_OUT: el amigo queda inconsciente (no recibe consultas, accidentes ni decisiones, y sus videos se atrasan) hasta un
+## WAKE. SIGNAL_CUT: el amigo se queda sin señal. AWAIT_SIGNAL: espera a que el amigo vuelva a tener señal (Matías lo
+## sincroniza) y deja su marca; si antes llega un momento posterior, su momento termina ahí. Los 4 van al final para no
+## cambiar los .tres que ya existen.
+enum Kind { LINE, SEPARATE, JOIN, DECISION, INTERFERENCE, KNOCK_OUT, WAKE, SIGNAL_CUT, AWAIT_SIGNAL }
 
 @export var kind: Kind = Kind.LINE
 ## LINE: quién habla (un amigo del catálogo) y qué dice (messages.csv).
@@ -20,6 +25,10 @@ enum Kind { LINE, SEPARATE, JOIN, DECISION, INTERFERENCE }
 @export var seconds := 3.0
 ## DECISION: la decisión que llega como un accidente.
 @export var decision: StoryDecisionData
+## KNOCK_OUT, WAKE, SIGNAL_CUT y AWAIT_SIGNAL: a qué amigo le pasa (un amigo del catálogo).
+@export var friend: FriendData
+## AWAIT_SIGNAL: la marca que deja cuando el amigo vuelve a tener señal (la leen los pasos que siguen).
+@export var sets_flag: StringName
 
 @export_group("Condición")
 ## El paso va solo si una decisión anterior dejó esta marca…

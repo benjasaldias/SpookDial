@@ -321,7 +321,8 @@ func _on_retry_pressed() -> void:
 
 ## Seleccionada si su chat está abierto; si no, gris sin señal, en alerta mientras espera respuesta (también en un
 ## accidente o un chat guionado) o la descarga de su video, o más oscura si el amigo está aturdido. Muestra el tiempo
-## que le queda para responder, para descargar su video o para recuperarse, o que está sin señal; y su vida, su señal y
+## que le queda para responder, para descargar su video o para recuperarse, que está inconsciente (S21m) o sin señal; y su
+## vida, su señal y
 ## si viene una interferencia. En alerta pita, salvo durante Audio Sync o un audio de un amigo, que hay que oír. Durante la
 ## llamada grupal, el ícono de la llamada, salvo en un amigo sin señal o aturdido, que muestra lo de siempre.
 func _refresh_entries() -> void:
@@ -341,7 +342,7 @@ func _refresh_entries() -> void:
 		elif request != null or (incident != null and not incident.is_single()) or offer != null \
 				or _requests.chat_script_reply(index) != null:
 			entry_state = ChatEntry.State.WARNING
-		elif friend.is_stunned():
+		elif friend.is_stunned() or friend.unconscious:
 			entry_state = ChatEntry.State.STUNNED
 		if entry.state != entry_state:
 			entry.set_state(entry_state)
@@ -365,6 +366,8 @@ func _refresh_entries() -> void:
 			entry.show_video(ceili(offer.time_left))
 		elif friend.is_stunned():
 			entry.show_stun(ceili(friend.stun_left))
+		elif friend.unconscious:
+			entry.show_unconscious()
 		elif not friend.is_online():
 			entry.show_offline()
 		else:
