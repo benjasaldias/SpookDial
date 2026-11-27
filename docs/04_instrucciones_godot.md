@@ -1055,3 +1055,20 @@ Los videos de las tarjetas del tutorial no cambian: no muestran el chat, el cuad
 
 - **Los textos** están en `data/text/messages.csv` (`STORY_N2_*`, en el orden del guion); lo que escribe Matías al elegir un botón son las claves que terminan en `_SAID`. Los 2 textos nuevos de la pantalla ("Inconsciente" y "{friend} está inconsciente") son `ENTRY_UNCONSCIOUS` y `CHAT_UNCONSCIOUS`, en `data/text/ui.csv`.
 - **Los 10 s de respiro** al cortarse la señal son los mismos de un amigo herido: `data/balance.tres` → **Inspector** → **Hurt Respite**. Si lo cambias, cambian los dos.
+
+## AH. Probar el arte animado, la hora del celular y el viento (S21w)
+
+**Estado: pendiente.** Unos 5 minutos, en cualquier noche (por ejemplo, **Continuar**). No hay nada que hacer en la interfaz de Godot: Claude ya importó tus archivos.
+
+1. **La hora del celular.** Mira el celular del escritorio. **Verifica:** la hora usa tus dígitos, inclinados como la pantalla, y avanza un minuto cada poco más de 1 s; los dos puntos quedan con el mismo espacio a cada lado; la burbuja sube, toca la hora y revienta, y el perrito guiña. Ya no está la barrita verde de la batería (se ve al abrir el celular).
+2. **El micrófono y el mixer.** **Verifica:** el LED del micrófono y las luces del mixer se animan solos, con tus tiempos.
+3. **El viento.** Espera con las cortinas abiertas (la primera ráfaga llega entre 10 y 20 s después de empezar). **Verifica:** las cortinas se mueven 2 a 4 vueltas de su animación, la luz de la luna se mueve sobre el escritorio al mismo ritmo, y suena el viento, que sube al empezar y se apaga al terminar. Entre una ráfaga y otra pasan entre 10 y 20 s.
+4. **Con las cortinas cerradas.** Ciérralas en medio de una ráfaga. **Verifica:** se cierran quietas, el viento se apaga en menos de medio segundo y no vuelve a soplar hasta que las abras.
+5. **Audio Sync.** Sincroniza a un amigo durante una ráfaga. **Verifica:** el viento no se oye mientras juegas la ronda (las cortinas siguen moviéndose detrás del mixer).
+
+**Si quieres ajustar algo:**
+
+- **Cada cuánto sopla y cuánto dura:** en **FileSystem** abre `data/balance.tres`; en el **Inspector**, grupo **Viento**: **Wind Gap** son los segundos de calma entre ráfagas (mínimo y máximo, al azar) y **Wind Loops**, cuántas vueltas de la animación de las cortinas dura cada ráfaga. Guarda con **Ctrl+S**.
+- **El volumen del viento:** abre `scenes/desk/desk.tscn`, en **Scene** selecciona **Wind** > **WindSound** y cambia **Volume dB** en el **Inspector** (hoy −13; más cerca de 0 es más fuerte). Guarda con **Ctrl+S**.
+- **La velocidad de las animaciones** sale de la duración de cada frame en Aseprite: Godot la respeta tal cual (sin redondear; `round_fps` está apagado en la importación de las cortinas, el escritorio, el celular, el micrófono y el mixer).
+- **Capas de referencia:** hoy Godot importa también las capas ocultas, así que una capa `ref_` se vería en el juego. Si quieres usar una, avísale a Claude para excluirla.

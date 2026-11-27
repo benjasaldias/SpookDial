@@ -18,7 +18,8 @@ Coordenadas en píxeles del lienzo de 1280×720, medidas desde la esquina superi
 | `desk_sprite` | 0, 505 | 1280×215 | Escritorio | |
 | `notebook_sprite` | 1017, 562 | 146×78 | Escritorio | Clickeable |
 | `microphone_sprite` | 830, 571 | 85×98 | Escritorio | |
-| `phone_sprite` | 357, 618 | 86×55 | Escritorio | Clickeable |
+| `phone_sprite` | 357, 618 | 86×55 | Escritorio | Clickeable. Animado en loop (la burbuja y el perrito, 7,6 s). Los dos puntos de la hora están dibujados en x 51–54, y 7–15 |
+| `digits_sprite` (×4) | Dentro del celular: 29, 5 · 40, 5 · 55, 5 · 66, 5 (en la escena, 386, 623 · 397, 623 · 412, 623 · 423, 623) | 11×12, un cuadro por dígito | Escritorio | La hora (S21w). Quedan 2 px entre los dos puntos y cualquier dígito, a cada lado |
 | `mixer_sprite` | 130, 565 | 210×82 | Escritorio | Clickeable |
 | `cables_sprite` | 241, 504 | 659×184 | Escritorio | |
 | `pc_sprite` | 479, 433 | 322×229 | Escritorio | Pantalla: x 510–770, y 438–568 |

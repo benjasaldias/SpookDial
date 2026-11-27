@@ -180,6 +180,14 @@ extends Resource
 ## …y con Sanity en 0. En el medio, el espacio se acorta parejo.
 @export var hallucination_fastest := 10.0
 
+@export_group("Viento")
+## Las ráfagas de viento (pedido de Benja, 26 de noviembre): cada tanto, el viento mueve las cortinas abiertas y la luz
+## de la luna sobre el escritorio, con su sonido. Son solo ambiente: no cambian nada de la noche.
+## Segundos de calma entre el final de una ráfaga y la siguiente (mínimo y máximo, al azar).
+@export var wind_gap := Vector2(10, 20)
+## Cuántas vueltas de la animación del viento de las cortinas dura cada ráfaga (mínimo y máximo, al azar).
+@export var wind_loops := Vector2i(2, 4)
+
 @export_group("Nota")
 ## La nota de cada noche ganada (decisiones de Benja, 14 de noviembre; Plan 9.9): la espera da 3 puntos hasta la meta de
 ## la dificultad (DifficultyData.wait_goal), 2 hasta x veces la meta y 1 hasta y veces; más, 0.

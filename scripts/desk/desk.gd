@@ -57,9 +57,6 @@ const VIDEOS_KEY := "PC_VIDEOS"
 const VIDEOS_SHORT_KEY := "PC_VIDEOS_SHORT"
 const VIDEOS_SHORT_COLOR := Color(1.0, 0.3, 0.37)
 
-## El largo de la barra de batería del celular del escritorio, llena.
-const BATTERY_BAR_WIDTH := 44.0
-
 ## Qué página del cuaderno tiene abierta cada amigo. La usan el cuaderno y los botones de respuesta del chat.
 var notebook_memory: NotebookMemory
 ## Las dificultades que se desbloquean al ganar esta noche (Difícil, en la noche 5 de Normal, si todavía estaba
@@ -74,8 +71,8 @@ var unlocks_on_win: Array[DifficultyData] = []
 @onready var _dial_connection: DialGauge = $WallPlane/DialConnection
 @onready var _dial_sanity: DialGauge = $WallPlane/DialSanity
 @onready var _dial_trust: DialGauge = $WallPlane/DialTrust
-@onready var _clock: Label = $DeskPlane/Phone/Clock
-@onready var _battery_bar: ColorRect = $DeskPlane/Phone/BatteryBar
+## La hora del celular del escritorio, con los dígitos de Benja (PhoneClock).
+@onready var _clock: Node2D = $DeskPlane/Phone/Clock
 @onready var _videos: Label = $DeskPlane/PC/Videos
 @onready var _vignette: ColorRect = $Overlay/Vignette
 @onready var _stat_bars: Control = $Overlay/StatBars
@@ -87,6 +84,7 @@ var unlocks_on_win: Array[DifficultyData] = []
 @onready var _shutter_sound: AudioStreamPlayer = $ShutterSound
 @onready var _screamers: ScreamerManager = $Screamers
 @onready var _hands: HandManager = $Hands
+@onready var _wind: Node = $Wind
 @onready var _phone_sprite: AnimatedSprite2D = $DeskPlane/Phone
 @onready var _pause_menu: Control = $Overlay/PauseMenu
 @onready var _tutorial_cards: Control = $Overlay/TutorialCards
@@ -114,6 +112,7 @@ func _ready() -> void:
 	_mixer.setup(_requests, friends)
 	_phone.setup(_requests.state, _requests.catalog.phone_posts, _requests.catalog.phone_disturbing_posts)
 	_screamers.setup(_requests, _night)
+	_wind.setup(_requests.catalog.balance, _requests.random_seed)
 	_hands.setup(_requests, _night, _screamers)
 	_screamers.hands = _hands
 	_phone.flash_pressed.connect(_hands.flash)
@@ -160,8 +159,10 @@ func _process(delta: float) -> void:
 	_refresh_locks()
 	_refresh_entries()
 	_refresh_meters()
-	_screamers.advance(delta, _scare_view(), _mixer.is_playing() or _chat_panel.is_audio_playing())
+	var busy: bool = _mixer.is_playing() or _chat_panel.is_audio_playing()
+	_screamers.advance(delta, _scare_view(), busy)
 	_hands.advance(delta)
+	_wind.advance(delta, busy)
 
 
 ## Lo que se ve del escritorio, para elegir un screamer: el chat, el mixer y el celular ampliado tapan la
@@ -402,8 +403,7 @@ func _refresh_meters() -> void:
 	_dial_sanity.value = state.sanity / NightState.METER_MAX
 	_dial_trust.value = state.trust / NightState.METER_MAX
 	_stat_bars.set_values(state.connection(), state.sanity, state.trust)
-	_clock.text = state.clock_text()
-	_battery_bar.size.x = roundf(BATTERY_BAR_WIDTH * state.battery / NightState.METER_MAX)
+	_clock.show_time(state.clock_text())
 	var short := state.videos.is_short()
 	_videos.text = tr(VIDEOS_SHORT_KEY if short else VIDEOS_KEY).format({"received": state.videos.received,
 			"quota": state.videos.quota})

@@ -64,7 +64,7 @@ centered = false
 [node name="DeskSurface" type="AnimatedSprite2D" parent="Room"]
 position = Vector2(0, 505)
 sprite_frames = ExtResource("desk_surface")
-animation = &"NoEnemy"
+animation = &"Idle"
 centered = false
 
 [node name="Dim" type="ColorRect" parent="."]

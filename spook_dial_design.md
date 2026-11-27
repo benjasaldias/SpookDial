@@ -7,8 +7,9 @@
 - El detalle de la mecánica central (reglas, valores numéricos, modelo de datos) está en `docs/02_bucle_central.md`.
 - El orden de trabajo y el calendario están en `docs/05_plan_produccion.md`.
 
-Última actualización: 25 de noviembre de 2026.
+Última actualización: 26 de noviembre de 2026.
 
+- 26 de noviembre (S21w, el arte animado de Benja): **la hora del celular del escritorio usa los dígitos de Benja**, inclinados como la pantalla; el celular, el micrófono y el mixer tienen su animación; **el celular del escritorio ya no muestra la batería** (se ve al abrirlo), y **cada tanto, una ráfaga de viento mueve las cortinas y la luz de la luna**, con su sonido.
 - 25 de noviembre (decisiones de Benja, tras ver la letra en una laptop): **los párrafos del chat y del cuaderno van en JetBrains Mono** y lo corto sigue en Departure Mono; la letra cambia de tamaño sin saltos y hay una opción "Tamaño del texto"; se borran la línea "▲ LEÓN PIDE AYUDA" y las ayudas de abajo del mixer. **El tutorial es un modo aparte**, el primero de la lista de dificultades, y Normal empieza en la noche 1.
 - 26 de octubre: identificación por características, acción de mayor riesgo y cuota cubierta por los envíos. En la sesión 8, señuelos, barra de identificación, estática por frase y preguntas con 5 s o menos.
 - 30 y 31 de octubre (sesión 10): el cuaderno a la derecha e independiente del chat, el celular y el mixer como modos exclusivos, y el cuaderno que vuelve al índice con cada solicitud nueva.
@@ -129,11 +130,11 @@ Cada objeto cumple una función:
 | --- | --- |
 | **PC** | Muestra siempre las 3 entradas de los amigos: estado, señal, temporizador y avisos. Al hacer clic en una se abre su conversación. También muestra el contador de contenido de la noche. **Una entrada en alerta pita cada medio segundo** con la alarma de su amigo (un doble bip, un zumbido y un trino), desde que entra en alerta y con su propio ritmo, y su luz se enciende con el pitido; se calla durante Audio Sync y mientras suena un audio (Plan 9.8). Un "•" junto al nombre dice que su chat tiene algo sin leer. |
 | **Cuaderno** | El manual: un índice con el nombre de cada entidad y una página por entidad con sus reglas (§12). |
-| **Mixer** | Audio Sync. Al hacer clic se abre visto desde arriba: sus 3 faders son los canales de los 3 amigos, y sus dos VU-metros azules muestran el ritmo de Matías (el de la izquierda) y el del amigo (el de la derecha) (§10.6). |
-| **Celular** | Muestra la hora y su batería. Al abrirlo se scrollea con la rueda del mouse para recuperar Sanity (§10). |
+| **Mixer** | Audio Sync. Al hacer clic se abre visto desde arriba: sus 3 faders son los canales de los 3 amigos, y sus dos VU-metros azules muestran el ritmo de Matías (el de la izquierda) y el del amigo (el de la derecha) (§10.6). En el escritorio, sus luces se animan solas. |
+| **Celular** | Muestra la hora, con dígitos que dibujó Benja inclinados como la pantalla para no romper la perspectiva (26 de noviembre), y su pantalla tiene una animación: una burbuja que sube, toca la hora y revienta, y un perrito que guiña. Al abrirlo se scrollea con la rueda del mouse para recuperar Sanity (§10). Desde el 26 de noviembre, la batería se ve solo al abrirlo (decisión de Benja: la barrita del escritorio cruzaba la burbuja). |
 | **Diales** (en la pared) | Connection, Sanity y Trust. Tienen cara de manómetro, un ícono propio y un LED de alerta, para que no dependan del color. Cada uno conserva el color de su aguja: Connection verde, Sanity roja y Trust amarilla. |
-| **Micrófono** | Su LED se enciende al responder (ambientación). |
-| **Ventana y cortinas** | Las cortinas se abren y se cierran con un clic (§10.2). Por la ventana se asoma la criatura (§11). |
+| **Micrófono** | Su LED parpadea (ambientación, animación de Benja). |
+| **Ventana y cortinas** | Las cortinas se abren y se cierran con un clic (§10.2). Por la ventana se asoma la criatura (§11). **Cada tanto, una ráfaga de viento** mueve en loop las cortinas abiertas y la luz de la luna sobre el escritorio, al mismo ritmo, con el sonido del viento a volumen bajo-medio; entre una ráfaga y otra pasan unos segundos (pedido de Benja, 26 de noviembre). Es solo ambiente: no cambia nada de la noche. |
 
 ## 7. Interfaz
 
@@ -478,7 +479,7 @@ El guion de las cinemáticas lo escribe Benja. Los guiones del chat se trabajan 
 
 - Es clave para la tensión: estática, ruidos del entorno de los amigos y silencios.
 - Los amigos suenan mientras escriben, como en Undertale: un sonido muy corto cada tantas letras, con una voz distinta para cada uno (sonido, altura y ritmo). Solo suena el chat que se está viendo, y no suena encima de un audio. Matías y los avisos del juego no tienen voz (decisión de Benja, 8 de noviembre). Desde el 10 de noviembre, cada sonido es **una sílaba murmurada que llega por un micrófono barato**, no un pitido de consola (decisión de Benja).
-- **Sonidos realistas y de terror** (decisión de Benja, 10 de noviembre): casi todos se sintetizan (`tools/make_sounds.py`), y lo que la síntesis no logra (animales, llanto, gruñidos) sale de grabaciones de dominio público o CC0, con sus créditos en `audio/source/creditos.md`.
+- **Sonidos realistas y de terror** (decisión de Benja, 10 de noviembre): casi todos se sintetizan (`tools/make_sounds.py`), y lo que la síntesis no logra (animales, llanto, gruñidos) sale de grabaciones de dominio público o CC0, con sus créditos en `audio/source/creditos.md`. El viento de las ráfagas (26 de noviembre) es una grabación que dejó Benja.
 - **Ningún sonido dice palabras** (decisión de Benja, 10 de noviembre): las voces de las criaturas son gritos, quejidos o gruñidos.
 - Un sonido propio para cada entidad.
 - Screamers auditivos cuando Sanity baja.

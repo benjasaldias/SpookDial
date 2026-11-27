@@ -224,7 +224,7 @@ Repite esto para cada fila de §5 que no sea un plano:
 
 1. Con el maestro abierto: *File > Save Copy As…* → el nombre de la tabla, en su carpeta. Así el maestro queda intacto.
 2. Abre la copia y borra todas las capas menos las del objeto.
-   - Si quieres contexto mientras animas, deja una capa con la escena aplanada, ocúltala y llámala `ref_scene`. Godot la ignorará si está oculta (`docs/04`, F).
+   - Si quieres contexto mientras animas, deja una capa con la escena aplanada, ocúltala y llámala `ref_scene`. **Ojo (revisado en S21w):** hoy Godot importa todas las capas, también las ocultas (`layer/only_visible_layers=false`), así que una capa de referencia se vería en el juego. Antes de usar una, pídele a Claude que excluya las capas `ref_` en la importación de ese archivo (`layer/exclude_layers_pattern`, como se hace con las `Entry` del PC).
 3. Haz una selección rectangular alrededor del objeto, con un margen de 4 a 8 px (más si la animación se sale del contorno).
    - Mientras la dibujas, la barra de estado muestra su posición y su tamaño.
    - **Anota la X y la Y** de la esquina superior izquierda en `art/positions.md`.

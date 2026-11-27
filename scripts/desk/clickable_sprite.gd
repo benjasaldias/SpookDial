@@ -2,7 +2,8 @@ extends AnimatedSprite2D
 ## Objeto del escritorio que se resalta al pasar el mouse y emite `clicked`. Desde el Plan 7, su contorno
 ## también puede parpadear para pedir atención (así se enseña el celular, decisión de Benja). Desde el Plan 9.5 se
 ## puede bloquear: en la noche 0 solo responde lo que León va enseñando.
-## Para sprites de un solo frame con centered = false.
+## Para sprites con centered = false. El clic se mide con el dibujo del primer cuadro de su animación (o de
+## hit_animation), así que sirve para los que se animan sin cambiar de silueta, como el celular y el mixer.
 
 signal clicked
 

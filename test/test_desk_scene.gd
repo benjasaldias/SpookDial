@@ -29,6 +29,12 @@ const POSITIONS := {
 	"DeskPlane/Entries/EntryLeon": Vector2(518, 454),
 	"DeskPlane/Entries/EntryGonzalo": Vector2(518, 494),
 	"DeskPlane/Entries/EntryAgustin": Vector2(518, 534),
+	# Los dígitos de la hora, dentro del celular (26 de noviembre): con 2 px entre los dos puntos (dibujados en el
+	# celular, en x 51 a 54) y cualquier dígito, a cada lado, y sin tocar el borde de la pantalla.
+	"DeskPlane/Phone/Clock/Hours10": Vector2(29, 5),
+	"DeskPlane/Phone/Clock/Hours1": Vector2(40, 5),
+	"DeskPlane/Phone/Clock/Minutes10": Vector2(55, 5),
+	"DeskPlane/Phone/Clock/Minutes1": Vector2(66, 5),
 }
 
 
@@ -49,14 +55,21 @@ func test_cada_objeto_en_su_posicion() -> bool:
 	return true
 
 
-## La batería también se ve en el celular del escritorio: su barra se acorta (decisión de Benja, 7 de noviembre).
-func test_la_barra_de_bateria_del_celular() -> bool:
+## El celular del escritorio ya no tiene la barra de batería: cruzaba la burbuja del arte de Benja, y la batería se ve
+## al abrirlo (decisión de Benja, 26 de noviembre).
+func test_el_celular_del_escritorio_sin_barra_de_bateria() -> bool:
 	var desk := _make_desk()
-	var bar := desk.get_node("DeskPlane/Phone/BatteryBar") as ColorRect
-	var full := bar.size.x
-	desk.get_node("RequestManager").state.battery = 50.0
-	desk._process(0.0)
-	check_eq(bar.size.x, roundf(full / 2.0), "a la mitad")
+	check(desk.get_node_or_null("DeskPlane/Phone/BatteryBar") == null, "sin la barra")
+	desk.free()
+	return true
+
+
+## El celular, el micrófono y el mixer del escritorio se animan solos (el arte de Benja, 26 de noviembre).
+func test_el_celular_el_microfono_y_el_mixer_se_animan() -> bool:
+	var desk := _make_desk()
+	for path: String in ["DeskPlane/Phone", "DeskPlane/Microphone", "DeskPlane/Mixer"]:
+		var sprite := desk.get_node(path) as AnimatedSprite2D
+		check(sprite.is_playing(), path + " se anima")
 	desk.free()
 	return true
 
@@ -400,7 +413,11 @@ func test_el_celular_muestra_la_hora() -> bool:
 	var desk := _make_desk()
 	_state(desk).elapsed = 210.0
 	desk._process(0.0)
-	check_eq((desk.get_node("DeskPlane/Phone/Clock") as Label).text, "03:00", "a la mitad de la noche")
+	var clock := desk.get_node("DeskPlane/Phone/Clock")
+	check_eq(clock.shown_time(), "03:00", "a la mitad de la noche")
+	_state(desk).elapsed = 70.0 * 4.0 + 70.0 * 47.5 / 60.0
+	desk._process(0.0)
+	check_eq(clock.shown_time(), "04:47", "con los dígitos de Benja")
 	desk.free()
 	return true
 

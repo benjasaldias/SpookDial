@@ -68,7 +68,8 @@ func test_el_volumen_de_cada_canal() -> bool:
 	return true
 
 
-## Cada sonido va a su canal: el ambiente del cuarto a Ambience, y todo lo demás a Effects.
+## Cada sonido va a su canal: el ambiente del cuarto y el viento (26 de noviembre) a Ambience, y todo lo demás a
+## Effects.
 func test_cada_sonido_en_su_canal() -> bool:
 	for path: String in ["res://scenes/desk/desk.tscn", "res://scenes/ui/mixer_view.tscn",
 			"res://scenes/ui/chat_panel.tscn"]:
@@ -77,7 +78,7 @@ func test_cada_sonido_en_su_canal() -> bool:
 		players.append_array(scene.find_children("*", "AudioStreamPlayer2D", true, false))
 		check(not players.is_empty(), "%s tiene sonidos" % path)
 		for player: Node in players:
-			var expected := &"Ambience" if player.name == &"Ambient" else &"Effects"
+			var expected := &"Ambience" if player.name in [&"Ambient", &"WindSound"] else &"Effects"
 			check_eq(player.get("bus"), expected, "%s: %s" % [path.get_file(), player.name])
 		scene.free()
 	return true

@@ -23,12 +23,6 @@ const NightManager := preload("res://scripts/desk/night_manager.gd")
 const RequestManager := preload("res://scripts/desk/request_manager.gd")
 const Screamer := preload("res://scripts/core/screamer.gd")
 
-## Las animaciones de las cortinas (tags del arte de Benja).
-const CURTAINS_OPEN := &"Open"
-const CURTAINS_CLOSED := &"Closed"
-## Las animaciones del escritorio (tags del arte de Benja): con la sombra de lo que se asoma por la ventana, o sin ella.
-const DESK_SHADOW := &"Enemy"
-const DESK_CLEAN := &"NoEnemy"
 ## Cuánto se oscurece el cuarto con las cortinas cerradas.
 const CLOSED_SHADE := 0.35
 ## Segundos que duran la figura, el celular y las luces.
@@ -57,13 +51,13 @@ const LEAVE_SECONDS := 0.4
 ## Dónde está la criatura de la ventana: lejos, detrás de un panel que tapa la ventana, o a la vista.
 enum Creature { AWAY, HIDDEN, SEEN }
 
-@export var curtains: AnimatedSprite2D
+## El viento (Wind): muestra las cortinas y el escritorio. Aquí se le dice si las cortinas están cerradas y si hay
+## sombra sobre el escritorio; con la cortina cerrada no hay sombra, porque delataría a la criatura (decisión de Benja,
+## 8 de noviembre).
+@export var wind: Node
 ## La figura de la ventana: escondida. Aparece en el screamer de la ventana y es la criatura que se asoma
 ## (decisión de Benja).
 @export var figure: CanvasItem
-## El escritorio, donde cae la sombra de la figura. Con la cortina cerrada no hay sombra: delataría a la criatura
-## (decisión de Benja, 8 de noviembre).
-@export var desk_surface: AnimatedSprite2D
 ## El celular del escritorio.
 @export var phone: Node2D
 ## Oscurece el cuarto cuando las luces parpadean.
@@ -208,7 +202,7 @@ func _announce(kind: ScareKind.Kind, scripted: bool) -> void:
 ## Las cortinas quedan cerradas o abiertas. Cerradas, tapan la ventana y el cuarto se oscurece.
 func _set_curtains(closed: bool) -> void:
 	_requests.state.curtains_closed = closed
-	curtains.animation = CURTAINS_CLOSED if closed else CURTAINS_OPEN
+	wind.closed = closed
 	curtain_shade.modulate.a = CLOSED_SHADE if closed else 0.0
 	_refresh_desk_shadow()
 
@@ -318,8 +312,7 @@ func _set_shadow(casts: bool) -> void:
 
 ## La sombra cae sobre el escritorio si hay algo en la ventana y la cortina está abierta.
 func _refresh_desk_shadow() -> void:
-	var shadow := _casts_shadow and not _requests.state.curtains_closed
-	desk_surface.animation = DESK_SHADOW if shadow else DESK_CLEAN
+	wind.shadow = _casts_shadow and not _requests.state.curtains_closed
 
 
 ## Un tween nuevo para la figura de la ventana, que corta el anterior.

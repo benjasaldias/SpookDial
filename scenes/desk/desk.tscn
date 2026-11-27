@@ -13,6 +13,7 @@
 [ext_resource type="SpriteFrames" uid="uid://d0m2a5vryb0ul" path="res://art/sprites/curtains_sprite.aseprite" id="curtains"]
 [ext_resource type="AudioStream" uid="uid://ysmo1cg844ly" path="res://audio/sfx/scare_curtains.wav" id="curtains_sound"]
 [ext_resource type="Script" uid="uid://btcswpg030v40" path="res://scripts/desk/desk.gd" id="desk_script"]
+[ext_resource type="SpriteFrames" uid="uid://bd2acefqfmvh5" path="res://art/sprites/digits_sprite.aseprite" id="digits"]
 [ext_resource type="SpriteFrames" uid="uid://ybv5kl0slxk6" path="res://art/sprites/desk_sprite.aseprite" id="desk_surface"]
 [ext_resource type="PackedScene" path="res://scenes/desk/dial_gauge.tscn" id="dial"]
 [ext_resource type="PackedScene" path="res://scenes/ui/end_screen.tscn" id="end_screen"]
@@ -37,6 +38,7 @@
 [ext_resource type="PackedScene" path="res://scenes/ui/pause_menu.tscn" id="pause_menu"]
 [ext_resource type="SpriteFrames" uid="uid://bf7bycnupaa4k" path="res://art/sprites/pc_sprite.aseprite" id="pc"]
 [ext_resource type="SpriteFrames" uid="uid://cu56mmo3vxna1" path="res://art/sprites/phone_sprite.aseprite" id="phone"]
+[ext_resource type="Script" path="res://scripts/desk/phone_clock.gd" id="phone_clock_script"]
 [ext_resource type="AudioStream" uid="uid://d15np3oe36l6e" path="res://audio/sfx/scare_phone.wav" id="phone_sound"]
 [ext_resource type="PackedScene" path="res://scenes/ui/phone_view.tscn" id="phone_view"]
 [ext_resource type="FontFile" uid="uid://b63ns5mvcbpwv" path="res://fonts/departure_mono/DepartureMono-Regular.otf" id="pixel_font"]
@@ -52,6 +54,8 @@
 [ext_resource type="PackedScene" path="res://scenes/ui/tutorial_cards.tscn" id="tutorial_cards"]
 [ext_resource type="Shader" uid="uid://dk04y20m0lynd" path="res://shaders/vignette.gdshader" id="vignette_shader"]
 [ext_resource type="AudioStream" uid="uid://q3ke3biqeo0v" path="res://audio/sfx/hallucination_whisper.wav" id="whisper_sound"]
+[ext_resource type="Script" path="res://scripts/desk/wind.gd" id="wind_script"]
+[ext_resource type="AudioStream" uid="uid://lgjknnyuywdv" path="res://audio/sfx/dragon-studio-cemetery-wind-467488.mp3" id="wind_sound"]
 [ext_resource type="SpriteFrames" uid="uid://bpk5logv7v6o0" path="res://art/sprites/window_sprite.aseprite" id="window"]
 [ext_resource type="AudioStream" uid="uid://md4tjm8pmlgq" path="res://audio/sfx/scare_window.wav" id="window_sound"]
 
@@ -130,7 +134,7 @@ centered = false
 [node name="DeskSurface" type="AnimatedSprite2D" parent="DeskPlane" unique_id=995766264]
 position = Vector2(0, 505)
 sprite_frames = ExtResource("desk_surface")
-animation = &"NoEnemy"
+animation = &"Idle"
 centered = false
 
 [node name="Notebook" type="AnimatedSprite2D" parent="DeskPlane" unique_id=49888265]
@@ -142,42 +146,47 @@ script = ExtResource("clickable_script")
 [node name="Microphone" type="AnimatedSprite2D" parent="DeskPlane" unique_id=233805401]
 position = Vector2(830, 571)
 sprite_frames = ExtResource("microphone")
+autoplay = "default"
 centered = false
 
 [node name="Phone" type="AnimatedSprite2D" parent="DeskPlane" unique_id=417233270]
 position = Vector2(357, 618)
 sprite_frames = ExtResource("phone")
+autoplay = "default"
 centered = false
 script = ExtResource("clickable_script")
 
-[node name="ClockCover" type="Polygon2D" parent="DeskPlane/Phone" unique_id=947782267]
-color = Color(0.298, 0.42, 0.655, 1)
-polygon = PackedVector2Array(30, 6, 80, 6, 76, 18, 25, 18)
+[node name="Clock" type="Node2D" parent="DeskPlane/Phone"]
+script = ExtResource("phone_clock_script")
 
-[node name="Clock" type="Label" parent="DeskPlane/Phone" unique_id=1167988011]
-offset_left = 26.0
-offset_top = 4.0
-offset_right = 80.0
-offset_bottom = 20.0
-theme_override_colors/font_color = Color(0.76, 0.835, 0.929, 1)
-theme_override_fonts/font = ExtResource("pixel_font")
-theme_override_font_sizes/font_size = 11
-metadata/fixed_text_size = true
-text = "00:00"
-horizontal_alignment = 1
-vertical_alignment = 1
+[node name="Hours10" type="AnimatedSprite2D" parent="DeskPlane/Phone/Clock"]
+position = Vector2(29, 5)
+sprite_frames = ExtResource("digits")
+animation = &"0"
+centered = false
 
-[node name="BatteryBar" type="ColorRect" parent="DeskPlane/Phone" unique_id=2096179027]
-offset_left = 29.0
-offset_top = 20.0
-offset_right = 73.0
-offset_bottom = 22.0
-mouse_filter = 2
-color = Color(0.49, 0.88, 0.54, 1)
+[node name="Hours1" type="AnimatedSprite2D" parent="DeskPlane/Phone/Clock"]
+position = Vector2(40, 5)
+sprite_frames = ExtResource("digits")
+animation = &"0"
+centered = false
+
+[node name="Minutes10" type="AnimatedSprite2D" parent="DeskPlane/Phone/Clock"]
+position = Vector2(55, 5)
+sprite_frames = ExtResource("digits")
+animation = &"0"
+centered = false
+
+[node name="Minutes1" type="AnimatedSprite2D" parent="DeskPlane/Phone/Clock"]
+position = Vector2(66, 5)
+sprite_frames = ExtResource("digits")
+animation = &"0"
+centered = false
 
 [node name="Mixer" type="AnimatedSprite2D" parent="DeskPlane" unique_id=2043614516]
 position = Vector2(130, 565)
 sprite_frames = ExtResource("mixer")
+autoplay = "default"
 centered = false
 script = ExtResource("clickable_script")
 
@@ -279,11 +288,10 @@ volume_db = -12.0
 autoplay = true
 bus = &"Ambience"
 
-[node name="Screamers" type="Node" parent="." unique_id=359904557 node_paths=PackedStringArray("curtains", "figure", "desk_surface", "phone", "darkness", "curtain_shade", "notebook", "ambient")]
+[node name="Screamers" type="Node" parent="." unique_id=359904557 node_paths=PackedStringArray("wind", "figure", "phone", "darkness", "curtain_shade", "notebook", "ambient")]
 script = ExtResource("screamers_script")
-curtains = NodePath("../WallPlane/Curtains")
+wind = NodePath("../Wind")
 figure = NodePath("../WallPlane/Enemy")
-desk_surface = NodePath("../DeskPlane/DeskSurface")
 phone = NodePath("../DeskPlane/Phone")
 darkness = NodePath("../Darkness")
 curtain_shade = NodePath("../CurtainShade")
@@ -325,6 +333,16 @@ bus = &"Effects"
 
 [node name="Hallucination" type="AudioStreamPlayer2D" parent="Screamers" unique_id=1105459839]
 bus = &"Effects"
+
+[node name="Wind" type="Node" parent="." node_paths=PackedStringArray("curtains", "desk_surface")]
+script = ExtResource("wind_script")
+curtains = NodePath("../WallPlane/Curtains")
+desk_surface = NodePath("../DeskPlane/DeskSurface")
+
+[node name="WindSound" type="AudioStreamPlayer" parent="Wind"]
+stream = ExtResource("wind_sound")
+volume_db = -13.0
+bus = &"Ambience"
 
 [node name="Hands" type="Node" parent="." unique_id=1833702324 node_paths=PackedStringArray("sprite", "flash_overlay", "dials")]
 script = ExtResource("hands_script")

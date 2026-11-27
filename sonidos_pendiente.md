@@ -145,6 +145,8 @@ El volumen del crujido se ajusta en `Volume Db` del nodo `Hands/CreakSound` de `
 
 Las alucinaciones también reusan `interference_static.wav` y `scare_phone.wav`.
 
+**El viento de las ráfagas** (S21w, pedido de Benja): `dragon-studio-cemetery-wind-467488.mp3`, que dejó Benja (12,6 s, estéreo, −16 LUFS). No lo genera `tools/make_sounds.py`. Suena solo mientras una ráfaga mueve las cortinas abiertas: empieza en un punto al azar del archivo, sube en 1 s y se apaga en los últimos 1,5 s, y se repite si la ráfaga dura más que el archivo (está importado en bucle). Va al canal Ambiente, a −13 dB (el nodo `Wind/WindSound` del escritorio; queda en unos −29 LUFS, más fuerte que el ambiente del cuarto y más bajo que los screamers). No suena durante una ronda de Audio Sync ni un audio de un amigo, y con las cortinas cerradas no hay viento. **Para cambiar el volumen:** en Godot, abre `scenes/desk/desk.tscn`, selecciona `Wind` > `WindSound` y cambia **Volume dB** en el Inspector (más cerca de 0 es más fuerte). **Cada cuánto sopla y cuánto dura:** `wind_gap` y `wind_loops` en `data/balance.tres` (grupo Viento).
+
 ## Audio Sync e interferencias
 
 | Archivo | Dura | Cómo suena |

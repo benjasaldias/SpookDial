@@ -4,6 +4,46 @@ La entrada más reciente va arriba, y sus listas de pendientes son la lista vige
 
 ---
 
+## Sesión 21w — 26 de noviembre de 2026 — El arte animado de Benja: la hora del celular con sus dígitos y el viento
+
+Benja está animando sus sprites. Preguntó cómo hacer los dígitos de la hora del celular para que respeten la perspectiva, y después los entregó (`digits_sprite`) junto con el celular, las cortinas, el escritorio, el micrófono y el mixer animados. Pidió revisar los tags de todos sus `.aseprite`, ráfagas de viento espaciadas en las cortinas y el escritorio, con un sonido que dejó en `audio/sfx/`, y revisar que todo se viera bien. Eligió quitar la barrita de batería del celular del escritorio. La sesión empezó en Sonnet 5.5 y siguió en Opus 5.5. Sin commits: se le pregunta a Benja (regla 11). Los cambios de S21u, todavía sin commit, siguen en el árbol de trabajo junto a estos.
+
+### Realizado
+
+- **Revisión de los 19 `.aseprite`** (contra la versión en git): cambiaron 6. Las cortinas suman `Wind` (17 cuadros, 1,73 s) a `Open` y `Closed`; el escritorio pasa a `Idle` (antes `NoEnemy`), `Enemy`, `IdleWind` y `EnemyWind` (4 cuadros cada uno); el celular (17 cuadros, 7,6 s: la burbuja y el perrito, con los dos puntos dibujados), el micrófono (4) y el mixer (8) tienen una animación sin tags. `digits_sprite` es nuevo: 10 cuadros de 11×12, con el dígito como nombre del tag.
+- **La hora del celular** (`PhoneClock`, `scripts/desk/phone_clock.gd`): 4 sprites de los dígitos de Benja dentro del celular, en x 29, 40, 55 y 66, y 5. La primera posición dejaba el punto de arriba pegado a las horas (los dos puntos estaban 1 px más a la izquierda de lo que se midió a mano); con estas quedan 2 px entre los dos puntos y cualquier dígito, a cada lado, y el último dígito no toca el borde. **Las capturas del juego calzan al píxel** con el arte compuesto a mano, en 6 horas y 6 cuadros de la animación (la burbuja sube, toca la hora y revienta detrás de los dígitos). Se quitaron el parche azul, el texto con fuente y la barrita de batería (decisión de Benja).
+- **El celular, el micrófono y el mixer se animan solos** (`autoplay`), y el escritorio y el menú usan `Idle`.
+- **Las ráfagas de viento** (`WindGusts`, lógica pura, y el nodo `Wind`): cada 10 a 20 s de calma (`wind_gap`), una ráfaga de 2 a 4 vueltas (`wind_loops`, en `balance.tres`, grupo Viento) mueve las cortinas abiertas con `Wind`, y el escritorio con `IdleWind` o `EnemyWind`, con sus 4 cuadros repartidos parejo en cada vuelta de las cortinas. La ráfaga termina en una vuelta entera, con las cortinas en su lugar. El sonido de Benja suena en loop en el canal Ambiente, a −13 dB (unos −29 LUFS): empieza en un punto al azar del archivo, sube en 1 s y se apaga en los últimos 1,5 s. `Wind` es el único que elige la animación de las cortinas y del escritorio; `ScreamerManager` le dice si las cortinas están cerradas y si hay sombra.
+- **Propuesta de Claude, por confirmar:** con las cortinas cerradas no sopla (si se cierran en medio de una ráfaga, se corta y el sonido se apaga en 0,4 s), y el viento no se oye durante Audio Sync ni mientras suena un audio (las cortinas se siguen moviendo).
+- **Los tiempos de Aseprite, exactos:** el importador redondeaba los cuadros por segundo y las animaciones iban de 2 a 5 % más rápido (el viento de las cortinas duraba 1,66 s en vez de 1,73). Se apagó `animation/round_fps` en los 5 sprites animados.
+- **Los 4 videos de las tarjetas del tutorial, regrabados** con el arte nuevo (`tools/make_tutorial_videos.sh`).
+- **Pruebas:** `test_wind_gusts.gd` (7) y `test_wind.gd` (7), nuevas; en `test_art_imports.gd`, los tags nuevos, los dígitos y los tiempos de las animaciones; en `test_desk_scene.gd`, las posiciones de los dígitos, la hora con ellos, sin barrita y las animaciones; en `test_screamer_manager.gd`, la sombra sin depender del viento (`_desk_look()`), y en `test_game_settings.gd`, el viento en el canal Ambiente. **951 pruebas OK y 400 noches al azar sin fallas** (56 ganadas), con el Godot de Linux.
+- **Captura:** `test/capture_s21w.gd` (el celular a 6 horas y una ráfaga), en `C:\dev\capturas\s21w\`.
+- Documentos: `arte_pendiente.md`, `art/positions.md`, `sonidos_pendiente.md`, `audio/source/creditos.md`, `docs/03` (las capas ocultas sí se importan), `docs/04` (sección **AH**), el diseño v2 (§6 y §17), `CLAUDE.md` y `docs/00_log.md`.
+
+### Errores encontrados
+
+- **`docs/03` decía que Godot ignora las capas ocultas**, pero los sprites se importan con todas las capas (`only_visible_layers=false`). Hoy ningún archivo tiene capas de referencia; se corrigió el documento.
+- Los dígitos en su primera posición dejaban el punto de arriba pegado a las horas, por medir a mano los dos puntos. Se vio en las capturas y se corrigió.
+- Al cambiar los tags del escritorio, el juego buscaba `NoEnemy` (Godot avisaba al abrir la escena).
+
+### Pendientes Código
+
+- [ ] **Commit de S21w** (preguntarle a Benja), junto con el de S21u.
+- [ ] Si Benja lo confirma: lo que propuso Claude del viento (cortinas cerradas, Audio Sync y audios).
+- [ ] Si Benja lo pide: el viento también en el menú (hoy sus cortinas y su escritorio están quietos).
+- [ ] **S21v** (Opus 5.5 · high), de S21u.
+- Siguen abiertos los demás pendientes de código de S21u y S21m.
+
+### Pendientes Externos
+
+- [ ] **Probar el arte animado, la hora y el viento** (`docs/04`, AH), y ajustar `wind_gap`, `wind_loops` y el volumen si hace falta.
+- [ ] **Confirmar de dónde es el sonido del viento** y su licencia (`audio/source/creditos.md`; por el nombre parece de Pixabay).
+- [ ] Opcional, en el arte: los cuadros 1 y 17 de `Wind` no son iguales a `Open` en la cortina derecha (1 o 2 px), así que ese borde salta un poco al empezar y al terminar una ráfaga (`arte_pendiente.md`).
+- Siguen abiertos los pendientes externos de S21u y S21m.
+
+---
+
 ## Sesión 21u — 25 de noviembre de 2026 — La historia de después de la ola ya no se escribe mientras se descarga un video
 
 Benja vio que lo que cuentan los amigos al terminar una ola se seguía escribiendo mientras descargaba un video, como si la ola no hubiera terminado. También contó que a su tester la historia se le pasaba rápido mientras sincronizaba. Pidió corregir solo lo primero y, para lo segundo, su opinión y un prompt (más abajo, en Pendientes Código). Se hizo sobre el commit de S21m.
