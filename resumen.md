@@ -4,6 +4,36 @@ La entrada más reciente va arriba, y sus listas de pendientes son la lista vige
 
 ---
 
+## Sesión 21u — 25 de noviembre de 2026 — La historia de después de la ola ya no se escribe mientras se descarga un video
+
+Benja vio que lo que cuentan los amigos al terminar una ola se seguía escribiendo mientras descargaba un video, como si la ola no hubiera terminado. También contó que a su tester la historia se le pasaba rápido mientras sincronizaba. Pidió corregir solo lo primero y, para lo segundo, su opinión y un prompt (más abajo, en Pendientes Código). Se hizo sobre el commit de S21m.
+
+### Realizado
+
+- **La causa:** la historia de después de la ola revisaba solo antes de su primera línea que no hubiera nada abierto. El video de la calma llega de 5 a 15 s después de terminar la ola (`calm_event_delay`), cuando la historia ya empezó, y separados sus líneas seguían escribiéndose durante la descarga. Además, un video que la ola ya soltó pero cuyo amigo no puede enviar (aturdido o sin señal) no contaba como abierto.
+- **`StoryRunner.advance()`:** en los momentos de después de una ola (`is_after_wave()`), cada paso espera a que Matías pueda leer, no solo el primero. Si llega un video, lo que sigue se escribe cuando termina la descarga y pasan los 3 s de `call_delay`, también con los amigos separados.
+- **`VideoSchedule.due_count()`:** los envíos que ya tocaban y no llegan porque su amigo está aturdido o sin señal cuentan como abiertos, tanto para terminar la ola (`RequestManager._open_count()`) como para la llamada (`_nothing_to_play()`). No cuentan los de un amigo inconsciente, porque lo despierta la historia (en la noche 2, Agustín despierta al terminar la ola 1).
+- **2 pruebas nuevas** en `test_request_manager.gd`. La de la descarga falla sin la corrección.
+- **`test_balance`:** "jugando bien, la final casi no espera" pasó de 10 a 15 s. Con la historia detenida durante la descarga, Difícil 3 llega a 10,7 s en 1 de 20 semillas y Extremo 1 a 9 s; el límite del juego sigue en 45 s.
+- 934 pruebas OK y 400 noches al azar sin fallas (con el Godot de Linux).
+
+### Errores encontrados
+
+- Mientras esta sesión trabajaba, S21m hizo su commit en otra sesión y un `git stash pop` falló. Los cambios se recuperaron completos del stash.
+
+### Pendientes Código
+
+- [ ] **Commit de S21u** (preguntarle a Benja).
+- [ ] **S21v** (Opus 5.5 · high): planificar e integrar que la historia se pueda seguir mientras se hace otra cosa (la historia que espera durante Audio Sync, el cuadro de la llamada y la entrada "Todos"). El prompt quedó en el chat de esta sesión.
+- Los demás pendientes de la Sesión 21m siguen abiertos.
+
+### Pendientes Externos
+
+- Probar en la noche 1 de Normal que, si llega un video al terminar una ola, la historia espera a que termine la descarga.
+- Los de la Sesión 21m siguen abiertos.
+
+---
+
 ## Sesión 21m — 25 de noviembre de 2026 — La historia de la noche 2 (Plan 9.12), y las otras noches contra el guion oficial
 
 Benja pasó el guion exportado del documento compartido (su primer borrador oficial, que manda tal como está) y pidió revisar las noches 1, 3, 4 y 5 contra él e implementar la noche 2. Claude comparó las 4 noches con un script, mostró el plan en el chat (guardado como `docs/38`) y Benja lo aprobó con 2 respuestas; una tercera pregunta salió al medir Extremo 2. **932 pruebas OK** (17 nuevas), y 500 noches al azar sin fallas: 400 de todas (`tools/play_random.sh 400 12 1`, 56 ganadas) y 100 de la noche 2 sola (21 ganadas; cruzaron al amigo inconsciente, la espera de la sincronización, a Gonzalo encontrado y 66 decisiones de León). Sin commits todavía: se le pregunta a Benja (regla 11).

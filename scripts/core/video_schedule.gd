@@ -128,6 +128,14 @@ func advance(now: float, delta: float, friends: Array[FriendState], holding: int
 	return changes
 
 
+## Los envíos que ya tocaban a la hora `now` y todavía no llegan porque su amigo no puede enviar (aturdido o sin señal):
+## el video ya se soltó, así que cuenta como algo abierto (S21u: la historia de después de la ola no debe escribirse
+## antes de que llegue). No cuentan los de un amigo inconsciente: lo despierta la historia, que no puede esperarlo.
+func due_count(now: float, friends: Array[FriendState]) -> int:
+	return pending.filter(func(delivery: Delivery) -> bool:
+		return delivery.time <= now and not friends[delivery.friend_index].unconscious).size()
+
+
 func is_quota_met() -> bool:
 	return received >= quota
 

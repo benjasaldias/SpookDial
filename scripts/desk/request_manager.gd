@@ -592,10 +592,12 @@ func _follow_director() -> void:
 		state.videos.release(rng.randi_range(0, friend_count - 1), time)
 
 
-## Lo que Matías todavía no termina, además de las consultas: accidentes, decisiones y videos por descargar. La ola no
-## termina mientras quede algo (pedido de Benja en F3).
+## Lo que Matías todavía no termina, además de las consultas: accidentes, decisiones y videos por descargar, también el
+## que ya se soltó y no llega porque su amigo no puede enviar (S21u). La ola no termina mientras quede algo (pedido de
+## Benja en F3).
 func _open_count() -> int:
-	return incidents.size() - incidents.count(null) + state.videos.offers.size()
+	return incidents.size() - incidents.count(null) + state.videos.offers.size() \
+			+ state.videos.due_count(_elapsed, state.friends)
 
 
 ## Se abrió la llamada: la noche empieza (Plan 9.8).
@@ -656,15 +658,15 @@ func _story_busy() -> bool:
 	return active_count() > 0 or incidents.any(func(incident: FriendIncident) -> bool: return incident != null)
 
 
-## No hay consultas, accidentes, decisiones, videos por descargar ni un chat guionado que espera la respuesta de Matías: la
-## llamada se puede ver.
+## No hay consultas, accidentes, decisiones, videos por descargar (ni uno soltado que su amigo todavía no puede enviar) ni
+## un chat guionado que espera la respuesta de Matías: la llamada se puede ver.
 func _nothing_to_play() -> bool:
 	if _story_busy() or (chat_script != null and chat_script.pending_reply() != null):
 		return false
 	for index in catalog.friends.size():
 		if state.videos.offer_for(index) != null:
 			return false
-	return true
+	return state.videos.due_count(_elapsed, state.friends) == 0
 
 
 ## Las criaturas nuevas de la noche que todavía no salieron, si quedan tantas consultas como ellas; si no, ninguna (y la

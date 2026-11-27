@@ -228,8 +228,9 @@ func advance(delta: float, now: float, director: PacingDirector, busy: bool, rea
 		if _wait > 0.0:
 			break
 		# Al terminar una ola, la historia espera a que Matías termine lo que jugaba y lea cómo le fue. El momento ya
-		# empezó, así que la ola siguiente espera con él.
-		if step_index == 0 and beat.is_after_wave() and not ready:
+		# empezó, así que la ola siguiente espera con él. Espera en cada paso, no solo en el primero: si llega un video
+		# de la calma, lo que sigue se escribe cuando termina de descargarlo, también con los amigos separados (S21u).
+		if beat.is_after_wave() and not ready:
 			break
 		if step_index >= beat.steps.size():
 			finished_beats.append(beat_index)

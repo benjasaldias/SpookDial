@@ -539,7 +539,9 @@ func test_jugando_bien_la_historia_llega_entera() -> bool:
 	return true
 
 
-## Jugando bien, una ola casi no espera a la historia: a lo más 10 s (el límite es 45).
+## Jugando bien, una ola casi no espera a la historia: a lo más 15 s (el límite es 45). Eran 10 hasta S21u, cuando lo
+## que cuentan al terminar una ola empezó a detenerse mientras se descarga el video de la calma (Difícil 3 llega a
+## 10,7 s y Extremo 1 a 9 s).
 func test_jugando_bien_la_final_casi_no_espera() -> bool:
 	var catalog: ContentCatalog = load("res://data/catalog.tres")
 	for difficulty: DifficultyData in catalog.difficulties:
@@ -549,7 +551,7 @@ func test_jugando_bien_la_final_casi_no_espera() -> bool:
 			for seed_value in SEEDS:
 				var hold: float = BalanceModel.simulate(night, catalog.balance, seed_value + 1,
 						BalanceModel.attention_for(difficulty), catalog.friends)["story_hold"]
-				check(hold <= 10.0, "%s, noche %d, semilla %d: una ola esperó %.1f s" % [difficulty.id, night.number,
+				check(hold <= 15.0, "%s, noche %d, semilla %d: una ola esperó %.1f s" % [difficulty.id, night.number,
 						seed_value + 1, hold])
 	return true
 
