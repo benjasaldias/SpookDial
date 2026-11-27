@@ -4,6 +4,46 @@ La entrada más reciente va arriba, y sus listas de pendientes son la lista vige
 
 ---
 
+## Sesión 21x — 27 de noviembre de 2026 — El menú como cinta VHS y los sonidos de Benja
+
+Benja quiere un menú más atractivo: más zoom, enfocado en la ventana y las cortinas que mueve el viento, con estática de cámara retro o de VHS (con una captura de Five Nights at Freddy's de referencia, pero más suave), y los sonidos que dejó en `audio/sfx/`: un trozo breve y al azar del sonido de VHS que se corte de golpe al arreglarse el glitch, el sonido de glitch al azar y espaciado, y la respiración fantasma y el breath stinger, que se acerquen y se alejen sin cortarse. Para el juego: el golpe en la puerta y el stinger en las alucinaciones, y la respiración de zombie, más grave y con menos agudos, para la criatura de la ventana. Durante la sesión respondió: los pasos del pasillo (un archivo que apareció mientras se trabajaba) no se usan por ahora; el stinger va como alucinación, y el golpe en la puerta se suma a la lista (los golpes en la ventana se quedan). Sin commits: se le pregunta a Benja (regla 11).
+
+### Realizado
+
+- **El encuadre del menú:** el cuarto con **zoom ×2 exacto** (`Room` en −400, −144): arriba la barra de las cortinas, la ventana con la luna y las cortinas a la izquierda, y los botones sobre la pared, sin tapar la tela. "La parte superior del escritorio" se entendió como la parte de arriba de la escena; con ×2 no cabe además la mesa. El Dim bajó de 0,55 a 0,3, porque tapaba las cortinas.
+- **La cinta VHS** (`shaders/vhs.gdshader`, en el nodo `Vhs`, un `ColorRect` entre el cuarto y los botones que lee la pantalla): grano estirado a lo ancho que cambia 24 veces por segundo, líneas, el rojo y el azul un poco corridos, un temblor leve de las líneas, una franja de tracking que baja, viñeta y un parpadeo leve. Con `glitch`, franjas corridas, un salto, más estática y los colores separados. Cada efecto es un parámetro del Inspector. Revisado en capturas (`C:\dev\capturas\s21x\menu_*.png`).
+- **Lo que pasa en el menú** (`MenuHaunt`, lógica pura, y `MenuVhs`): un **glitch corto** cada 4 a 10 s (0,08 a 0,26 s) con un trozo al azar del sonido de VHS, solo de donde suena algo (0 a 0,3 s y 1 a 1,27 s), que **se corta de golpe al arreglarse**; un **glitch largo** cada 18 a 35 s con una de las 6 ráfagas del sonido de glitch (medidas en el archivo, separadas por silencios), con la imagen a tirones; y **una presencia** cada 15 a 30 s: uno de los 6 respiros de la respiración fantasma con su eco (2 de cada 3) o el stinger, que sube suave (2,5 s; el stinger, 1,2 s, porque su golpe está al principio), baja suave hasta 0 al final de su tramo y **cruza de un lado al otro** (un `AudioStreamPlayer2D`; medido en la grabación: entra por un lado y sale por el otro). Los glitches no se juntan. Con "Reducir destellos" el glitch se ve a 35 %.
+- **Los volúmenes, medidos** con una grabación del menú (Movie Maker, con las esperas acortadas): el glitch largo quedaba en −22 LUFS y bajó 2 dB (−16 dB en el nodo; el archivo es muy fuerte); las respiraciones, entre −24 y −30, y el trozo de VHS en unos −28, cerca del viento (−29). Muestra: `C:\dev\capturas\s21x\menu_sonidos_muestra.mp3` (pasa todo mucho más seguido que en el juego).
+- **La respiración de la criatura** (`creature_breathing_monster.ogg`, con `tools/process_recordings.py`, nuevo): los primeros 50 s de la grabación de zombie (después se aleja y baja 10 dB), **6 semitonos más grave y un 15 % más lenta** (con el formante también más grave, que la hace sonar a un cuerpo más grande), sin el retumbo bajo 40 Hz, con los graves +4 dB y los agudos −9 dB sobre 1800 Hz, un compresor suave y su final empalmado con su comienzo; en bucle y a la sonoridad de la de antes. En el espectrograma, la raspa de zombie (1,1 y 2,5 kHz) bajó a unos 800 Hz. Cada visita empieza en un punto al azar (con su propio azar, para no cambiar las partidas de una semilla). Los golpes en el vidrio no cambiaron. Para elegir: `respiracion_zombie_original.mp3`, `respiracion_monstruo.mp3` (la que quedó), `_menos_grave` y `_mas_grave` en la misma carpeta.
+- **Las alucinaciones:** se suman `hallucination_door_knock.wav` (a −20 LUFS, como los golpes en la ventana) y `hallucination_breath_stinger.wav` (sus 6 s útiles, a −22). Como el stinger dura 6 s, una alucinación **se apaga en 0,3 s** si empieza un audio o una ronda de Audio Sync.
+- Pruebas: `test_menu_haunt.gd` (9, nueva), 5 en `test_main_menu.gd` (el zoom, la cinta que tapa solo el cuarto, el glitch que suena y se corta, "Reducir destellos" y la respiración que se acerca y se aleja), 2 en `test_screamer_manager.gd` (la alucinación que se apaga y la respiración del monstruo, y la lista de 8 alucinaciones) y 1 en `test_sounds.gd` (las grabaciones procesadas y las del menú). **969 pruebas OK, 400 noches al azar sin fallas y 8 partidas completas por el menú sin fallas.**
+- Documentos: `CLAUDE.md` (la decisión y lo técnico), el diseño v2 (§5, §10.2, §11 y §17), `docs/04` (AI), `sonidos_pendiente.md`, `audio/source/creditos.md` y `docs/00_log.md`.
+
+### Errores encontrados
+
+- Con el Dim en 0,55, la viñeta y la estática, las cortinas casi no se veían: se vio en la primera captura.
+- Con la misma subida de 2,5 s, el stinger casi no se habría oído (su golpe está en el primer medio segundo): cada respiración tiene ahora su propia subida.
+- Las dos formas de medir la sonoridad no coinciden (`sound_lib` y el `ebur128` de ffmpeg difieren hasta 6 dB en estos archivos); se usó la de `sound_lib`, la misma de todos los sonidos del juego.
+
+### Pendientes Código
+
+- [x] Commits (autorizados, sin push): `334daf9`, la continuación de S21w, y el de S21x, con las 8 grabaciones de Benja.
+- [ ] Si Benja elige otra respiración para la criatura: cambiar `MONSTER_SEMITONES`, `MONSTER_TEMPO` y `MONSTER_HIGH_CUT_DB` en `tools/process_recordings.py`, regenerar, revisar `loop=true` en su `.import` y reimportar.
+- [ ] **S21v** (Opus 5.5 · high), de S21u.
+- Siguen abiertos los demás pendientes de código de S21u y S21m.
+
+### Pendientes Externos
+
+- [ ] **Probar el menú, la respiración y las alucinaciones** (`docs/04`, AI), y ajustar en el Inspector el encuadre, la estática, las esperas o los volúmenes si hace falta.
+- [ ] **Escuchar las respiraciones** (`C:\dev\capturas\s21x\`) y decir si la criatura queda así, más grave o menos grave.
+- [ ] **Decir para qué son los pasos mojados** (`freesound_community-wet-steps-on-liquid-and-dirt-59506.mp3`, llegó durante la sesión sin indicaciones; no se usa).
+- [ ] **Confirmar de dónde son los 8 sonidos nuevos** y su licencia (`audio/source/creditos.md`; por el nombre parecen de Pixabay).
+- [ ] **Probar el arte animado, la hora y el viento** (`docs/04`, AH).
+- [ ] Opcional, en el arte: los cuadros 1 y 17 de `Wind` no son iguales a `Open` en la cortina derecha (`arte_pendiente.md`).
+- Siguen abiertos los pendientes externos de S21u y S21m.
+
+---
+
 ## Sesión 21w (continuación) — 27 de noviembre de 2026 — El viento apagado con las cortinas cerradas y el viento en el menú
 
 Benja contestó las preguntas de S21w: con las cortinas cerradas, el viento se oye apagado pero sigue mientras dura la ráfaga; que no se oiga durante Audio Sync, como estaba; el viento también en el menú, empezando con una ráfaga; el sonido es de Pixabay, gratis, y autorizó los commits. También pidió que Claude deje de comentar en qué versión queda algo o si es para la v1: eso lo decide él, y si Claude quiere comentarlo, que pregunte.

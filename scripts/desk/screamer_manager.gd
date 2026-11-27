@@ -8,7 +8,12 @@ extends Node
 ## revisar si sigue ahí (decisión de Benja, 7 de noviembre). Después del susto guionado empieza su chat guionado
 ## (decisión de Benja).
 ## Con Sanity bajo suenan alucinaciones: golpes, pasos, susurros y rasguños, y también la estática y el
-## celular, que no vienen de nada (decisión de Benja). Nada de esto empieza durante una ronda de Audio Sync.
+## celular, que no vienen de nada (decisión de Benja). Desde el 27 de noviembre se suman el golpe en una puerta y una
+## respiración (el breath stinger), grabaciones que dejó Benja. Nada de esto empieza durante una ronda de Audio Sync,
+## y si una empieza mientras suena una alucinación (el stinger dura 6 s), la alucinación se apaga en
+## HALLUCINATION_FADE segundos.
+## La respiración de la criatura es desde el 27 de noviembre la grabación de zombie de Benja, más grave y con menos
+## agudos (tools/process_recordings.py): dura casi un minuto, así que cada vez empieza en un punto al azar.
 ## Hasta el arte de Benja (docs/06 §3), los screamers usan las piezas del escritorio y la figura de la ventana.
 ## Con "Reducir destellos" (diseño §19), la señal previa y el apagón de las luces se oscurecen una sola vez,
 ## más suave, en lugar de parpadear.
@@ -47,6 +52,8 @@ const HALLUCINATION_SIDES: Array[Vector2] = [Vector2(-200, 360), Vector2(1480, 3
 const HIDDEN_BREATHING_DB := -9.0
 ## Segundos que tarda la criatura en desvanecerse al retirarse.
 const LEAVE_SECONDS := 0.4
+## Segundos que tarda en apagarse una alucinación cuando empieza algo que hay que escuchar.
+const HALLUCINATION_FADE := 0.3
 
 ## Dónde está la criatura de la ventana: lejos, detrás de un panel que tapa la ventana, o a la vista.
 enum Creature { AWAY, HIDDEN, SEEN }
@@ -93,6 +100,11 @@ var _window_visible := true
 var _figure_tween: Tween
 ## Hay algo en la ventana que hace sombra, si la cortina lo deja.
 var _casts_shadow := false
+## Elige desde dónde suena la respiración de la criatura. Va aparte del azar de la noche, para no cambiar las partidas
+## de una semilla.
+var _sound_rng := RandomNumberGenerator.new()
+## Apaga la alucinación que suena, o null.
+var _hallucination_fade: Tween
 
 @onready var _hallucination: AudioStreamPlayer2D = $Hallucination
 @onready var _breathing: AudioStreamPlayer = $CreatureBreathing
@@ -103,6 +115,7 @@ func setup(requests: RequestManager, night: NightManager) -> void:
 	_requests = requests
 	_night = night
 	_clock = HallucinationClock.new(requests.catalog.balance, requests.rng)
+	_sound_rng.randomize()
 	_phone_rest = phone.position
 	# El sonido ambiente se repite sin fin.
 	ambient.finished.connect(ambient.play)
@@ -124,6 +137,8 @@ func advance(delta: float, view: Screamer.View, busy: bool) -> void:
 	if _requests == null or _night.ended:
 		return
 	_window_visible = view.desk_visible
+	if busy:
+		_quiet_hallucination()
 	_advance_creature(delta)
 	var calm := not busy and not is_warning() and not _night.is_paused() and not is_creature_near()
 	if _clock.advance(delta, _requests.state.sanity, calm):
@@ -288,7 +303,7 @@ func _refresh_creature_sound() -> void:
 		return
 	_breathing.volume_db = 0.0 if _creature == Creature.SEEN else HIDDEN_BREATHING_DB
 	if not _breathing.playing:
-		_breathing.play()
+		_breathing.play(_sound_rng.randf_range(0.0, _breathing.stream.get_length()))
 	if _creature == Creature.HIDDEN and not _knocks.playing:
 		_knocks.play()
 
@@ -329,11 +344,24 @@ func _hallucinate() -> void:
 		return
 	var rng := _requests.rng
 	var sound := hallucination_sounds[rng.randi_range(0, hallucination_sounds.size() - 1)]
+	if _hallucination_fade != null:
+		_hallucination_fade.kill()
+		_hallucination_fade = null
 	_hallucination.stream = sound
 	_hallucination.position = HALLUCINATION_SIDES[rng.randi_range(0, HALLUCINATION_SIDES.size() - 1)]
 	_hallucination.volume_db = _clock.volume_db(_requests.state.sanity)
 	_hallucination.play()
 	hallucinated.emit(sound)
+
+
+## Apaga en HALLUCINATION_FADE segundos la alucinación que suena, sin cortarla de golpe.
+func _quiet_hallucination() -> void:
+	if not _hallucination.playing or _hallucination_fade != null:
+		return
+	_hallucination_fade = create_tween()
+	_hallucination_fade.tween_property(_hallucination, ^"volume_db", -60.0, HALLUCINATION_FADE)
+	_hallucination_fade.tween_callback(_hallucination.stop)
+	_hallucination_fade.tween_callback(func() -> void: _hallucination_fade = null)
 
 
 ## La oscuridad durante la señal previa: dos parpadeos, o un oscurecer suave.

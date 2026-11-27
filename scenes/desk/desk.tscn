@@ -2,7 +2,7 @@
 
 [ext_resource type="AudioStream" uid="uid://ctno13g5p3bi6" path="res://audio/sfx/ambient_room.wav" id="ambient_sound"]
 [ext_resource type="SpriteFrames" uid="uid://d26cbt6jfsuqk" path="res://art/sprites/background_sprite.aseprite" id="background"]
-[ext_resource type="AudioStream" uid="uid://bnx5a3x3as7v0" path="res://audio/sfx/scare_creature_breathing.wav" id="breathing_sound"]
+[ext_resource type="AudioStream" uid="uid://pg0xd32ocvjp" path="res://audio/sfx/creature_breathing_monster.ogg" id="breathing_sound"]
 [ext_resource type="SpriteFrames" uid="uid://dymqijgkckdby" path="res://art/sprites/cables_sprite.aseprite" id="cables"]
 [ext_resource type="Script" uid="uid://bfrdidb4aojyl" path="res://scripts/desk/look_camera.gd" id="camera_script"]
 [ext_resource type="Resource" path="res://data/catalog.tres" id="catalog"]
@@ -44,6 +44,8 @@
 [ext_resource type="FontFile" uid="uid://b63ns5mvcbpwv" path="res://fonts/departure_mono/DepartureMono-Regular.otf" id="pixel_font"]
 [ext_resource type="Script" uid="uid://xc3ewrwvhyd7" path="res://scripts/desk/request_manager.gd" id="requests_script"]
 [ext_resource type="AudioStream" uid="uid://w4nwo5hh3m6j" path="res://audio/sfx/hallucination_scratch.wav" id="scratch_sound"]
+[ext_resource type="AudioStream" uid="uid://kgxs7ak33t45" path="res://audio/sfx/hallucination_door_knock.wav" id="door_knock_sound"]
+[ext_resource type="AudioStream" uid="uid://dy7ijoka43jeb" path="res://audio/sfx/hallucination_breath_stinger.wav" id="breath_stinger_sound"]
 [ext_resource type="Script" uid="uid://wsfapsqsikna" path="res://scripts/desk/screamer_manager.gd" id="screamers_script"]
 [ext_resource type="AudioStream" uid="uid://55h8qq616loj" path="res://audio/sfx/photo_shutter.wav" id="shutter_sound"]
 [ext_resource type="AudioStream" uid="uid://bcmtqxi4rc1js" path="res://audio/sfx/scare_slam.wav" id="slam_sound"]
@@ -297,7 +299,7 @@ darkness = NodePath("../Darkness")
 curtain_shade = NodePath("../CurtainShade")
 notebook = NodePath("../UI/NotebookPanel")
 ambient = NodePath("../Ambient")
-hallucination_sounds = Array[AudioStream]([ExtResource("knock_sound"), ExtResource("steps_sound"), ExtResource("whisper_sound"), ExtResource("scratch_sound"), ExtResource("static_sound"), ExtResource("phone_sound")])
+hallucination_sounds = Array[AudioStream]([ExtResource("knock_sound"), ExtResource("door_knock_sound"), ExtResource("breath_stinger_sound"), ExtResource("steps_sound"), ExtResource("whisper_sound"), ExtResource("scratch_sound"), ExtResource("static_sound"), ExtResource("phone_sound")])
 
 [node name="CurtainsSound" type="AudioStreamPlayer" parent="Screamers" unique_id=732715926]
 stream = ExtResource("curtains_sound")

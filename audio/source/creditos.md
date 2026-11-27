@@ -16,8 +16,16 @@ Para reemplazar una, deja el archivo nuevo con el mismo nombre y vuelve a correr
 
 ## Sonidos que dejó Benja
 
-Se usan tal cual, sin pasar por `tools/make_sounds.py`.
+No pasan por `tools/make_sounds.py`. Los que el juego usa recortados, con otro volumen o, en el caso de la respiración de la criatura, más graves, salen de `tools/process_recordings.py` (S21x), que deja el original sin tocar y escribe el resultado en `audio/sfx/` con otro nombre.
 
 | Archivo | Dónde suena | Licencia | Autor | Origen |
 | --- | --- | --- | --- | --- |
 | `audio/sfx/dragon-studio-cemetery-wind-467488.mp3` | El viento de las ráfagas (S21w), en las noches y en el menú | Licencia de contenido de Pixabay: gratis, sin obligación de dar crédito | Dragon Studio | Pixabay (lo confirmó Benja el 27 de noviembre; su número es el 467488) |
+| `audio/sfx/freesound_community-vhs-glitch-84951.mp3` | El menú (S21x): un trozo breve en cada glitch corto | **Por confirmar.** Por el nombre, de Pixabay, cuya licencia no obliga a dar crédito | freesound_community, según el nombre | **Por confirmar** (Benja); su número sería el 84951 |
+| `audio/sfx/soundreality-glitch-effect-3-530928.mp3` | El menú (S21x): una de sus 6 ráfagas en cada glitch largo | **Por confirmar.** Por el nombre, de Pixabay | SoundReality, según el nombre | **Por confirmar** (Benja); 530928 |
+| `audio/sfx/tanweraman-horror-ghost-breath-392363.mp3` | El menú (S21x): la respiración que se acerca y se aleja | **Por confirmar.** Por el nombre, de Pixabay | tanweraman, según el nombre | **Por confirmar** (Benja); 392363 |
+| `audio/sfx/freesound_community-breath-stinger1-96164.mp3` | El menú (S21x), tal cual, y las alucinaciones, recortado a 6 s (`hallucination_breath_stinger.wav`) | **Por confirmar.** Por el nombre, de Pixabay | freesound_community, según el nombre | **Por confirmar** (Benja); 96164 |
+| `audio/sfx/freesound_community-zombie-breathing-54693.mp3` | La respiración de la criatura de la ventana (`creature_breathing_monster.ogg`): sus primeros 50 s, 6 semitonos más grave, más lenta y con menos agudos | **Por confirmar.** Por el nombre, de Pixabay | freesound_community, según el nombre | **Por confirmar** (Benja); 54693 |
+| `audio/sfx/soundreality-door-knock-175164.mp3` | Las alucinaciones (`hallucination_door_knock.wav`), con el volumen de los golpes en la ventana | **Por confirmar.** Por el nombre, de Pixabay | SoundReality, según el nombre | **Por confirmar** (Benja); 175164 |
+| `audio/sfx/freesound_community-footsteps_hallway-6417.mp3` | **No se usa** (decisión de Benja, 27 de noviembre: nada por ahora) | **Por confirmar.** Por el nombre, de Pixabay | freesound_community, según el nombre | **Por confirmar** (Benja); 6417 |
+| `audio/sfx/freesound_community-wet-steps-on-liquid-and-dirt-59506.mp3` | **No se usa:** llegó durante S21x sin indicaciones (Benja dirá para qué es) | **Por confirmar.** Por el nombre, de Pixabay | freesound_community, según el nombre | **Por confirmar** (Benja); 59506 |

@@ -1074,3 +1074,25 @@ Los videos de las tarjetas del tutorial no cambian: no muestran el chat, el cuad
 - **Qué tan apagado suena con las cortinas cerradas:** en la misma escena, selecciona **Wind** (el nodo de arriba, no WindSound) y cambia en el **Inspector**: **Muffled Cutoff Hz** (hoy 200; más bajo suena más apagado: con 400 casi no se nota, porque el viento es un aullido entre 350 y 500 Hz) o **Muffled Db** (hoy 0; lo baja además). Guarda con **Ctrl+S**.
 - **La velocidad de las animaciones** sale de la duración de cada frame en Aseprite: Godot la respeta tal cual (sin redondear; `round_fps` está apagado en la importación de las cortinas, el escritorio, el celular, el micrófono y el mixer).
 - **Capas de referencia:** hoy Godot importa también las capas ocultas, así que una capa `ref_` se vería en el juego. Si quieres usar una, avísale a Claude para excluirla.
+
+## AI. Probar el menú con zoom y cinta VHS, la respiración de la criatura y las alucinaciones nuevas (S21x)
+
+**Estado: pendiente.** Unos 8 minutos. No hay nada que hacer en la interfaz de Godot: Claude ya importó tus archivos y dejó la respiración de la criatura en bucle.
+
+1. **El encuadre del menú.** Abre el juego (**F5**). **Verifica:** el cuarto se ve con zoom: arriba la barra de las cortinas, la ventana con la luna a la izquierda y las cortinas moviéndose con el viento; los botones van a la derecha, sobre la pared, sin tapar la tela de las cortinas. Los píxeles del arte se ven parejos (es ×2 exacto).
+2. **La cinta VHS.** Mira el fondo unos segundos. **Verifica:** hay grano que cambia rápido, líneas horizontales, un leve temblor y, cada tanto, una franja más ruidosa que baja por la pantalla. Es más suave que la referencia de FNAF. Los botones y el texto no tienen estática.
+3. **Los glitches cortos.** Cada 4 a 10 s. **Verifica:** la imagen se descompone un instante (franjas corridas, colores separados, un salto) y suena un trozo del sonido de VHS que **se corta justo cuando la imagen se arregla**. Cada uno suena distinto.
+4. **El glitch largo.** Cada 18 a 35 s (el primero, antes de unos 15 s). **Verifica:** suena una ráfaga del sonido de glitch de 1,5 a 2 s y, mientras suena, la imagen se descompone a tirones.
+5. **Lo que respira.** Cada 15 a 30 s (el primero, antes de unos 12 s). **Verifica:** una respiración (la fantasma, con eco, o el breath stinger) **se acerca y se aleja**: el volumen sube suave, pasa de un lado al otro de los audífonos y baja hasta desaparecer, sin cortarse de golpe.
+6. **Reducir destellos.** **Opciones** > activa **Reducir destellos** > vuelve. **Verifica:** los glitches se ven más suaves.
+7. **La criatura de la ventana.** Juega una noche desde la 2 (**Continuar** o Nueva partida en la noche que tengas) hasta que la criatura se asome. **Verifica:** su respiración suena más grave y menos a zombie, con los golpes en el vidrio encima, como antes. Si prefieres otra, escucha `C:\dev\capturas\s21x\respiracion_monstruo_menos_grave.mp3` y `respiracion_monstruo_mas_grave.mp3` y dile a Claude cuál.
+8. **Las alucinaciones.** Deja bajar Sanity (cortinas cerradas y sin el celular) hasta que suenen sonidos que no vienen de nada. **Verifica:** entre ellos ahora hay golpes en una puerta y una respiración con eco (el stinger), además de los golpes en la ventana. Si abres un audio de un amigo mientras suena el stinger, se apaga en un momento.
+
+**Si quieres ajustar algo:**
+
+- **El encuadre:** abre `scenes/menu/main_menu.tscn`; en **Scene** selecciona **Room** y en el **Inspector**, **Transform** > **Position** (hoy x −400, y −144: más negativo mueve el cuarto a la izquierda o hacia arriba; usa números pares para que los píxeles queden parejos). **Scale** debe quedar en 2. Guarda con **Ctrl+S**.
+- **Qué tan oscuro se ve el fondo:** en la misma escena, selecciona **Dim** y cambia el último número (el alfa) de **Color** en el **Inspector** (hoy 0,3; antes era 0,55). Guarda con **Ctrl+S**.
+- **Cuánta estática:** selecciona **Vhs**; en el **Inspector**, **Material** > **Shader Parameters**: **Noise** (el grano, hoy 0,1), **Scanlines** (las líneas, 0,12), **Color Shift** (los colores corridos, 0,6), **Wobble** (el temblor, 0,6), **Band Strength** (la franja que baja, 0,5) y **Vignette** (las esquinas, 0,3). Con 0, cada efecto se apaga. Guarda con **Ctrl+S**.
+- **Cada cuánto pasa cada cosa y cuánto dura:** con **Vhs** seleccionado, en el **Inspector**, los grupos **Glitch Corto**, **Glitch Largo** y **Respiración** (x: lo menos, y: lo más, en segundos). **Stinger Chance** es qué tan seguido la respiración es el stinger (hoy 0,35).
+- **El volumen de cada sonido del menú:** despliega **Vhs** en **Scene** y selecciona **ClipSound** (el trozo de VHS, hoy 0), **BurstSound** (el glitch largo, −16), **GhostBreath** (−3) o **BreathStinger** (0); cambia **Volume dB** (más cerca de 0 es más fuerte). Guarda con **Ctrl+S**.
+- **La lista de alucinaciones:** abre `scenes/desk/desk.tscn`, selecciona **Screamers** y en el **Inspector**, **Hallucination Sounds**: cada elemento es un sonido que puede tocar. Para quitar uno, el ícono de basura de su fila.

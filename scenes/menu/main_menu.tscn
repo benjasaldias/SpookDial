@@ -12,6 +12,15 @@
 [ext_resource type="PackedScene" path="res://scenes/ui/options_panel.tscn" id="options_panel"]
 [ext_resource type="Script" path="res://scripts/desk/wind.gd" id="wind_script"]
 [ext_resource type="AudioStream" uid="uid://lgjknnyuywdv" path="res://audio/sfx/dragon-studio-cemetery-wind-467488.mp3" id="wind_sound"]
+[ext_resource type="Shader" path="res://shaders/vhs.gdshader" id="vhs_shader"]
+[ext_resource type="Script" path="res://scripts/ui/menu_vhs.gd" id="vhs_script"]
+[ext_resource type="AudioStream" uid="uid://jbj8v0ydcrfp" path="res://audio/sfx/freesound_community-vhs-glitch-84951.mp3" id="vhs_sound"]
+[ext_resource type="AudioStream" uid="uid://7pgie6rsxm71" path="res://audio/sfx/soundreality-glitch-effect-3-530928.mp3" id="glitch_sound"]
+[ext_resource type="AudioStream" uid="uid://g2bqr8p70tpu" path="res://audio/sfx/tanweraman-horror-ghost-breath-392363.mp3" id="ghost_breath_sound"]
+[ext_resource type="AudioStream" uid="uid://637sundl1nf5" path="res://audio/sfx/freesound_community-breath-stinger1-96164.mp3" id="breath_stinger_sound"]
+
+[sub_resource type="ShaderMaterial" id="vhs_material"]
+shader = ExtResource("vhs_shader")
 
 [node name="MainMenu" type="Control"]
 layout_mode = 3
@@ -29,6 +38,8 @@ anchor_bottom = 1.0
 color = Color(0.012, 0.024, 0.043, 1)
 
 [node name="Room" type="Node2D" parent="."]
+position = Vector2(-400, -144)
+scale = Vector2(2, 2)
 
 [node name="Background" type="AnimatedSprite2D" parent="Room"]
 sprite_frames = ExtResource("background")
@@ -79,13 +90,42 @@ stream = ExtResource("wind_sound")
 volume_db = -13.0
 bus = &"Wind"
 
+[node name="Vhs" type="ColorRect" parent="."]
+material = SubResource("vhs_material")
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+script = ExtResource("vhs_script")
+
+[node name="ClipSound" type="AudioStreamPlayer" parent="Vhs"]
+stream = ExtResource("vhs_sound")
+bus = &"Effects"
+
+[node name="BurstSound" type="AudioStreamPlayer" parent="Vhs"]
+stream = ExtResource("glitch_sound")
+volume_db = -16.0
+bus = &"Effects"
+
+[node name="GhostBreath" type="AudioStreamPlayer2D" parent="Vhs"]
+stream = ExtResource("ghost_breath_sound")
+volume_db = -3.0
+max_distance = 3000.0
+bus = &"Effects"
+
+[node name="BreathStinger" type="AudioStreamPlayer2D" parent="Vhs"]
+stream = ExtResource("breath_stinger_sound")
+max_distance = 3000.0
+bus = &"Effects"
+
 [node name="Dim" type="ColorRect" parent="."]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 mouse_filter = 2
-color = Color(0.01, 0.02, 0.06, 0.55)
+color = Color(0.01, 0.02, 0.06, 0.3)
 
 [node name="Center" type="CenterContainer" parent="."]
 layout_mode = 1

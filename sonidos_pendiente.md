@@ -1,6 +1,6 @@
 # Sonidos
 
-Todos los sonidos del juego, dónde suena cada uno y qué falta. Actualizado el 12 de noviembre de 2026 (sesión S21j).
+Todos los sonidos del juego, dónde suena cada uno y qué falta. Actualizado el 27 de noviembre de 2026 (sesión S21x).
 
 ## Cómo se hacen
 
@@ -110,7 +110,8 @@ Si el amigo decide solo (se acabó el tiempo), no suena ninguno. Las recetas son
 
 | Archivo | Dura | Cómo suena |
 | --- | --- | --- |
-| `scare_creature_breathing.wav` | 8 s, en bucle | Tres respiros pesados al otro lado del vidrio, con un gruñido ronco al exhalar |
+| `creature_breathing_monster.ogg` | 59,4 s, en bucle | **Desde S21x** (pedido de Benja): la respiración de zombie que dejó Benja (`freesound_community-zombie-breathing-54693.mp3`, sus primeros 50 s), **6 semitonos más grave, un 15 % más lenta** (como de pulmones más grandes), con los agudos 9 dB más bajos sobre 1800 Hz y los graves 4 dB más altos bajo 160 Hz, para que suene menos a zombie y más a monstruo. Un compresor suave la deja pareja, para que detrás de un panel siempre se oiga algo. Cada visita empieza en un punto al azar del archivo, y su final empalma con su comienzo. |
+| `scare_creature_breathing.wav` | 8 s, en bucle | **Ya no se usa** (era la respiración sintetizada): tres respiros pesados con un gruñido ronco al exhalar. Para volver a ella, en Godot: `scenes/desk/desk.tscn` > `Screamers` > `CreatureBreathing` > **Stream**. |
 | `scare_creature_knocks.wav` | 7 s | Golpes en el vidrio en tres tandas, cada vez más fuertes, en los mismos segundos de siempre (0,6, 1,1, 2,9, 3,35, 3,8, 5,4, 5,8, 6,2 y 6,5). Entre la segunda y la tercera tanda, las garras raspan el vidrio. |
 
 ## La Mano y el flash (Plan 9.1)
@@ -142,10 +143,40 @@ El volumen del crujido se ajusta en `Volume Db` del nodo `Hands/CreakSound` de `
 | `hallucination_steps.wav` | 2 s | Pasos lentos sobre el piso de madera, en otra pieza, con una tabla que cruje |
 | `hallucination_whisper.wav` | 2 s | Un susurro pegado al oído, sin palabras |
 | `hallucination_scratch.wav` | 1,5 s | Uñas que raspan la madera, tres veces |
+| `hallucination_door_knock.wav` | 1,85 s | **Desde S21x:** golpes en una puerta, la grabación de Benja (`soundreality-door-knock-175164.mp3`) con el volumen de los golpes en la ventana (-20 LUFS). Se suma a la lista (decisión de Benja). |
+| `hallucination_breath_stinger.wav` | 6 s | **Desde S21x:** una respiración con eco que se apaga, el breath stinger de Benja (`freesound_community-breath-stinger1-96164.mp3`) hasta que su eco casi no se oye, a -22 LUFS, como el susurro y los pasos. |
 
-Las alucinaciones también reusan `interference_static.wav` y `scare_phone.wav`.
+Las alucinaciones también reusan `interference_static.wav` y `scare_phone.wav`. La lista está en `scenes/desk/desk.tscn` > `Screamers` > **Hallucination Sounds** (cada vez suena una al azar). Si empieza un audio de un amigo o una ronda de Audio Sync mientras suena una, se apaga en 0,3 s, sin cortarse de golpe (`HALLUCINATION_FADE` en `screamer_manager.gd`).
+
+**Los pasos del pasillo** (`freesound_community-footsteps_hallway-6417.mp3`) no se usan por ahora (decisión de Benja, 27 de noviembre).
 
 **El viento de las ráfagas** (S21w, pedido de Benja): `dragon-studio-cemetery-wind-467488.mp3`, que dejó Benja (12,6 s, estéreo, −16 LUFS). No lo genera `tools/make_sounds.py`. Suena mientras dura una ráfaga, en las noches y en el menú: empieza en un punto al azar del archivo, sube en 1 s y se apaga en los últimos 1,5 s, y se repite si la ráfaga dura más que el archivo (está importado en bucle). Va al canal `Wind`, que pasa por Ambiente (lo regula el volumen "Ambiente" de las opciones), a −13 dB (el nodo `Wind/WindSound`; queda en unos −29 LUFS, más fuerte que el ambiente del cuarto y más bajo que los screamers). **Con las cortinas cerradas se oye apagado** (decisión de Benja, 27 de noviembre): un pasa bajos en 200 Hz, que en 0,3 s baja el aullido del viento (está entre 350 y 500 Hz) y deja el rumor grave. No suena durante una ronda de Audio Sync ni un audio de un amigo. Para escucharlo sin jugar: `C:\dev\capturas\s21w\viento_abierto.mp3`, `viento_cerrado.mp3` y `viento_abierto_y_cerrado.mp3` (grabados del juego, se cierra a los 3 s). **Para cambiar el volumen:** en Godot, abre `scenes/desk/desk.tscn`, selecciona `Wind` > `WindSound` y cambia **Volume dB** en el Inspector (más cerca de 0 es más fuerte); en el menú es `scenes/menu/main_menu.tscn`, el mismo nodo. **Para que suene más o menos apagado:** selecciona `Wind` y cambia **Muffled Cutoff Hz** (más bajo, más apagado) o **Muffled Db** (lo baja además). **Cada cuánto sopla y cuánto dura:** `wind_gap` y `wind_loops` en `data/balance.tres` (grupo Viento).
+
+## Las grabaciones procesadas (`tools/process_recordings.py`, S21x)
+
+La respiración de la criatura, el golpe en la puerta y el stinger de las alucinaciones salen de las grabaciones de Benja con `tools/process_recordings.py`, que **no toca los originales**: recorta el tramo, ecualiza y deja cada uno en su sonoridad, igual que `make_sounds.py`. Para volver a generarlos (con el editor cerrado, y después volver a importar):
+
+```bash
+/usr/bin/python3 tools/process_recordings.py                              # los 3
+/usr/bin/python3 tools/process_recordings.py creature_breathing_monster   # solo la respiración
+```
+
+**Qué tan grave suena la criatura** se cambia arriba del script: `MONSTER_SEMITONES` (-6; más negativo, más grave), `MONSTER_TEMPO` (0,85; más bajo, más lenta) y `MONSTER_HIGH_CUT_DB` (-9; más negativo, menos agudos). Para escuchar antes de elegir: `C:\dev\capturas\s21x\respiracion_zombie_original.mp3` (el original), `respiracion_monstruo.mp3` (la que quedó), `respiracion_monstruo_menos_grave.mp3` (-4 semitonos, 0,9, -7 dB) y `respiracion_monstruo_mas_grave.mp3` (-9 semitonos, 0,8, -11 dB). El archivo procesado va en bucle: si lo regeneras, revisa que su `.import` siga con `loop=true`.
+
+## El menú (S21x, pedido de Benja)
+
+El fondo del menú es una cinta VHS vieja (`shaders/vhs.gdshader`) y suena así. Todos van en el canal Effects (volumen "Efectos" de las opciones) y usan los archivos de Benja tal cual.
+
+| Archivo | Cuándo | Cómo |
+| --- | --- | --- |
+| `freesound_community-vhs-glitch-84951.mp3` | En cada glitch corto (cada 4 a 10 s) | Suena un trozo al azar de 0,08 a 0,26 s, solo de donde el archivo tiene sonido (0 a 0,3 s y 1 a 1,27 s), y **se corta de golpe cuando la imagen se arregla** |
+| `soundreality-glitch-effect-3-530928.mp3` | En cada glitch largo (cada 18 a 35 s) | Suena entera una de sus 6 ráfagas (de 1,5 a 1,9 s, separadas por silencios), mientras la imagen se descompone a tirones. A -16 dB, porque el archivo es muy fuerte (-10 LUFS) |
+| `tanweraman-horror-ghost-breath-392363.mp3` | Una presencia (cada 15 a 30 s desde la anterior), 2 de cada 3 veces | Suena uno de sus 6 respiros con su eco (de 6,6 a 12,5 s), desde 1 s antes del respiro: el volumen sube suave en 2,5 s, como si se acercara, y baja suave hasta 0 al final, como si se alejara, mientras pasa de un lado al otro. Nunca se corta de golpe. A -3 dB |
+| `freesound_community-breath-stinger1-96164.mp3` | Una presencia, 1 de cada 3 veces | Igual, con sus primeros 6 s y una subida de 1,2 s (su golpe está al principio). A 0 dB |
+
+Medido en una grabación del menú: el glitch largo queda en unos -24 LUFS, la respiración y el stinger entre -24 y -30, y el trozo de VHS en unos -28, cerca del viento (-29). Para escuchar una muestra (con las esperas acortadas, así que pasa todo mucho más seguido que en el juego): `C:\dev\capturas\s21x\menu_sonidos_muestra.mp3`.
+
+**Para ajustarlo en Godot:** abre `scenes/menu/main_menu.tscn` y selecciona `Vhs`. En el Inspector, los grupos **Glitch Corto**, **Glitch Largo** y **Respiración** tienen cada cuánto pasa cada cosa (x: lo menos, y: lo más, en segundos), cuánto dura, los tramos de cada archivo y qué tan seguido sale el stinger (`Stinger Chance`). El volumen de cada sonido es **Volume dB** de su nodo, hijo de `Vhs`: `ClipSound`, `BurstSound`, `GhostBreath` y `BreathStinger`.
 
 ## Audio Sync e interferencias
 
@@ -167,7 +198,7 @@ Son del Plan 10 (sonido y pulido):
 
 - Cuando llega un video y cuando se recibe.
 - Los clics del menú, de los botones y del chat.
-- La música o el ambiente del menú principal.
+- La música del menú principal (desde S21x tiene viento, glitches y respiraciones, pero no música).
 - **La música de la noche** (Plan 9.8, la consigue Benja): `audio/music/calm.ogg` (eerie, para el silencio y las calmas) y `audio/music/wave.ogg` (tensa, para las olas). Que se puedan repetir sin corte, de 1 a 3 minutos, en Ogg Vorbis, con una licencia que permita publicar el juego (CC0 o similar; anota de dónde salen en `audio/source/creditos.md`). Basta con dejarlas ahí con esos nombres: el escritorio las encuentra solo y cambia entre las 2 con un fundido de 2 s. Van en el volumen "Ambiente" de las opciones.
 - La pantalla final: ganar una noche, perderla y la victoria.
 - Los pasos de los amigos, si los quieres.

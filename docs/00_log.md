@@ -16,7 +16,7 @@ Estados: ✅ completada · ▶ siguiente · ⏳ pendiente · ✏️ modificada �
 | **Modelo** | **Opus 5.5** |
 | **Esfuerzo** | **high** |
 | **Qué escribirle a Claude** | `Lee CLAUDE.md, docs/00_log.md y resumen.md. Esta es la sesión S22: las correcciones tras las pruebas con personas. Estas son las notas: …` |
-| **Tu parte antes** | Probar AE (las noches 1, 3, 4 y 5), AF (la letra y el tutorial aparte), AG (la noche 2) y AH (el arte animado y el viento) en `docs/04`; hacer las pruebas con personas; corregir los textos nuevos (`docs/36`, "Tu lista"; `OPTIONS_TEXT_SIZE`, `ENTRY_UNCONSCIOUS` y `CHAT_UNCONSCIOUS` en `ui.csv`). Decidir si la noche 3 lleva una segunda pregunta y si las calmas de la noche 2 vuelven a lo de antes del 25-nov (`docs/38`, "Resultado"). |
+| **Tu parte antes** | Probar AE (las noches 1, 3, 4 y 5), AF (la letra y el tutorial aparte), AG (la noche 2), AH (el arte animado y el viento) y AI (el menú como cinta VHS y los sonidos nuevos) en `docs/04`; hacer las pruebas con personas; corregir los textos nuevos (`docs/36`, "Tu lista"; `OPTIONS_TEXT_SIZE`, `ENTRY_UNCONSCIOUS` y `CHAT_UNCONSCIOUS` en `ui.csv`). Decidir si la noche 3 lleva una segunda pregunta y si las calmas de la noche 2 vuelven a lo de antes del 25-nov (`docs/38`, "Resultado"). |
 | **Está terminada cuando** | Las correcciones están en el juego, `run_tests.gd` y `test_balance.gd` pasan y la prueba al azar no falla. |
 
 **En paralelo:** F5a (la versión para los testers, solo si juegan en itch.io) y las demás sesiones de Fable (F0 y F4 a F8), con su calendario en `docs/34` §4.
@@ -68,7 +68,7 @@ Solo se ejecutan los documentos `docs/NN_plan_*.md` que **no** son hojas de ruta
 | `docs/05_plan_produccion.md` | Alcance por prioridad y calendario por semana | No |
 | `docs/02_bucle_central.md` | Detalle de la mecánica central y plantilla de entidades | No (referencia) |
 | `docs/03_plan_arte.md` | Reglas del pipeline de arte y arte faltante | No (referencia) |
-| `docs/04_instrucciones_godot.md` | Lo que tú haces en Godot | Tú, cuando haya pasos pendientes (hoy: L, M, O, P, Q, R, S, T, U, V, W, X, Y, AA, AB, AC, AD, AE, AF y AG; la Z, de itch.io, es de Benja) |
+| `docs/04_instrucciones_godot.md` | Lo que tú haces en Godot | Tú, cuando haya pasos pendientes (hoy: L, M, O, P, Q, R, S, T, U, V, W, X, Y, AA, AB, AC, AD, AE, AF, AG, AH y AI; la Z, de itch.io, es de Benja) |
 | `docs/01_analisis_diseno.md` | Análisis de la sesión 1 | No (histórico) |
 | `spook_dial_design.md` | Qué es el juego (diseño v2) | No (referencia principal) |
 | `resumen.md` | Detalle de cada sesión: hecho, errores y pendientes | No |
@@ -132,7 +132,8 @@ Hay dos tipos de sesión, que se alternan:
 | **S21u** | 25 nov | **La historia de después de la ola espera la descarga de un video**: cada paso espera, no solo el primero, y un video soltado que no llega cuenta como abierto (`resumen.md`, Sesión 21u) | Corrección | Opus 5.5 | — | ✅ |
 | **S21v** | Antes de S22 | **Que la historia se pueda seguir mientras se hace otra cosa**: la historia que espera durante Audio Sync, el cuadro de la llamada y la entrada "Todos" (pedido de Benja tras su tester; el prompt, en el chat de S21u) | Plan y ejecución | Opus 5.5 · high | Autorizar commits | ⏳ |
 | **S21w** | 26 y 27 nov | **El arte animado de Benja**: la hora del celular con sus dígitos (sin la barrita de batería), el celular, el micrófono y el mixer animados, los tags nuevos del escritorio y las ráfagas de viento en las cortinas, el escritorio y el menú, con su sonido, que se oye apagado con las cortinas cerradas (`resumen.md`, Sesión 21w y su continuación) | Código, sin plan aparte | Sonnet 5.5, después Opus 5.5 | Probar AH | ✅ |
-| **S22** | Después del 25 nov | Correcciones tras las pruebas con personas (contenido congelado el 25) | Corrección | Opus 5.5 · high | Probar AE, AF, AG y AH; pruebas con 3 a 5 personas | ▶ |
+| **S21x** | 27 nov | **El menú como cinta VHS y los sonidos de Benja**: el cuarto con zoom ×2 en la ventana y las cortinas, la cinta VHS con glitches y sus sonidos, algo que respira y se acerca, la respiración de la criatura más grave y el golpe en la puerta y el stinger como alucinaciones (`resumen.md`, Sesión 21x) | Código, sin plan aparte | Opus 5.5 | Probar AI; escuchar la respiración; confirmar de dónde son los sonidos | ✅ |
+| **S22** | Después del 25 nov | Correcciones tras las pruebas con personas (contenido congelado el 25) | Corrección | Opus 5.5 · high | Probar AE, AF, AG, AH y AI; pruebas con 3 a 5 personas | ▶ |
 | S23 | 30 nov | Escribir el Plan 10: sonido, pulido y versión (propuesta: lo hace F4 en Fable 5.2 · high, `docs/35`) | Plan | Opus 5.5 · high | Los sonidos que faltan (`sonidos_pendiente.md`); los de S21d ya no son de relleno | ⏳ |
 | S24 | 1–5 dic | Ejecutar el Plan 10 → versión candidata (propuesta: F4, y F5b para la versión) | Ejecución | Sonnet 5.5 · high | — | ⏳ |
 | F6 | 1–8 dic | El juego en inglés, si alcanza (`docs/35`) | Traducción | Fable 5.2 · high | El glosario | ⏳ |
@@ -148,6 +149,7 @@ Hay dos tipos de sesión, que se alternan:
 
 | Fecha | Cambio |
 | --- | --- |
+| 27-nov | ✏️ **S21x, nueva** (27 de noviembre, Opus 5.5): Benja pidió un menú más atractivo: el cuarto con zoom en la ventana y las cortinas, una cinta VHS con glitches y los sonidos que dejó (el trozo de VHS que se corta al arreglarse, el glitch largo y respiraciones que se acercan y se alejan). También la respiración de zombie más grave para la criatura, y el golpe en la puerta y el stinger en las alucinaciones. 969 pruebas OK, 400 noches al azar y 8 partidas por el menú sin fallas. **S21v sigue pendiente antes de S22.** Detalle en `resumen.md`, Sesión 21x. |
 | 27-nov | ✏️ **S21w siguió el 27 de noviembre** (Opus 5.5): commits de S21u y S21w; con las cortinas cerradas el viento se oye apagado (un pasa bajos en 200 Hz, medido con el audio grabado del juego) y el menú empieza con una ráfaga. La regla 6 de `CLAUDE.md` cambió: qué entra en cada versión lo decide Benja. 952 pruebas OK, 400 noches al azar y 8 partidas por el menú sin fallas. **S21v sigue pendiente antes de S22.** Detalle en `resumen.md`, Sesión 21w (continuación). |
 | 26-nov | ✏️ **S21w, nueva** (26 de noviembre; empezó en Sonnet 5.5 y siguió en Opus 5.5): Benja animó sus sprites y pidió la hora del celular con sus dígitos y ráfagas de viento en las cortinas y el escritorio. Eligió quitar la barrita de batería del celular del escritorio. 951 pruebas OK, 400 noches al azar sin fallas, los dígitos revisados píxel a píxel en capturas del juego y los 4 videos del tutorial regrabados. **S21v sigue pendiente antes de S22.** Detalle en `resumen.md`, Sesión 21w. |
 | 25-nov | ✏️ **S21u, nueva** (25 de noviembre, Opus 5.5): lo que cuentan al terminar una ola se escribía mientras Benja descargaba un video. Ahora cada paso de esos momentos espera, y un video soltado que no llega porque su amigo está aturdido o sin señal cuenta como abierto. El umbral de "la final casi no espera" pasó de 10 a 15 s. 934 pruebas OK y 400 noches al azar sin fallas. Se propone **S21v** (la historia mientras se hace otra cosa) antes de S22. Detalle en `resumen.md`, Sesión 21u. |

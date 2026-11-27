@@ -286,8 +286,48 @@ func test_alucinaciones_con_sanity_bajo() -> bool:
 	_process(desk, 60)
 	check(sounds.size() >= 4, "con Sanity en 1, varias: %d" % sounds.size())
 	var allowed: Array = screamers.hallucination_sounds
-	check_eq(allowed.size(), 6, "golpes, pasos, susurros, rasguños, la estática y el celular")
+	check_eq(allowed.size(), 8,
+			"golpes en la ventana y en la puerta, el breath stinger, pasos, susurros, rasguños, la estática y el celular")
+	var paths := allowed.map(func(sound: AudioStream) -> String: return sound.resource_path)
+	for path: String in ["res://audio/sfx/hallucination_door_knock.wav", "res://audio/sfx/hallucination_breath_stinger.wav"]:
+		check(paths.has(path), "se suma " + path.get_file() + " (decisión de Benja, 27 de noviembre)")
 	check(sounds.all(func(sound: AudioStream) -> bool: return allowed.has(sound)), "solo esos")
+	desk.free()
+	return true
+
+
+## Una alucinación larga (el stinger dura 6 s) se apaga en un momento, sin cortarse de golpe, cuando empieza algo que
+## hay que escuchar: un audio o una ronda de Audio Sync.
+func test_una_alucinacion_se_apaga_si_hay_que_escuchar() -> bool:
+	var desk := _make_desk()
+	var screamers := _screamers(desk)
+	var player := screamers.get_node("Hallucination") as AudioStreamPlayer2D
+	player.stream = load("res://audio/sfx/hallucination_breath_stinger.wav")
+	player.volume_db = -6.0
+	player.play()
+	screamers.advance(0.1, desk._scare_view(), false)
+	check(player.playing, "sin nada que escuchar, sigue")
+	screamers.advance(0.1, desk._scare_view(), true)
+	check(player.playing, "no se corta de golpe")
+	for tween: Tween in desk.get_tree().get_processed_tweens():
+		tween.custom_step(screamers.HALLUCINATION_FADE * 0.5)
+	check(player.playing and player.volume_db < -6.0, "va bajando: %.1f dB" % player.volume_db)
+	for tween: Tween in desk.get_tree().get_processed_tweens():
+		tween.custom_step(screamers.HALLUCINATION_FADE)
+	check(not player.playing, "se apagó")
+	desk.free()
+	return true
+
+
+## La respiración de la criatura es la grabación de Benja, más grave y en bucle (pedido de Benja, 27 de noviembre).
+func test_la_respiracion_de_la_criatura_es_la_del_monstruo() -> bool:
+	var desk := _make_desk()
+	var breathing := _screamers(desk).get_node("CreatureBreathing") as AudioStreamPlayer
+	check_eq(breathing.stream.resource_path, "res://audio/sfx/creature_breathing_monster.ogg", "la del monstruo")
+	check((breathing.stream as AudioStreamOggVorbis).loop, "en bucle")
+	_screamers(desk).play(ScareKind.Kind.JUMPSCARE)
+	check(breathing.playing, "suena al llegar la criatura")
+	check((_screamers(desk).get_node("CreatureKnocks") as AudioStreamPlayer).playing, "con sus golpes en el vidrio")
 	desk.free()
 	return true
 

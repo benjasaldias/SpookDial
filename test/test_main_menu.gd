@@ -253,3 +253,104 @@ func test_el_menu_empieza_con_viento() -> bool:
 	menu.free()
 	return true
 
+
+## El cuarto se ve con zoom ×2 exacto (la regla 10 lo permite), con la ventana entera a la izquierda, a la vista
+## (pedido de Benja, 27 de noviembre).
+func test_el_cuarto_con_zoom_en_la_ventana() -> bool:
+	var menu := _make_menu(-1)
+	var room := menu.get_node("Room") as Node2D
+	check_eq(room.scale, Vector2(2, 2), "zoom ×2 exacto")
+	check_eq(room.position, room.position.round(), "en posiciones enteras")
+	var window := menu.get_node("Room/Window") as AnimatedSprite2D
+	var size := window.sprite_frames.get_frame_texture(window.animation, 0).get_size()
+	var top_left := room.transform * window.position
+	var bottom_right := room.transform * (window.position + size)
+	check(top_left.x >= 0.0 and top_left.y >= 0.0 and bottom_right.y <= 720.0, "la ventana se ve entera")
+	check(bottom_right.x <= 700.0, "a la izquierda, lejos de los botones: %s" % bottom_right.x)
+	menu.free()
+	return true
+
+
+## La cinta VHS va entre el cuarto y los botones: tapa el cuarto, pero no el menú, y no recibe clics.
+func test_la_cinta_vhs_tapa_solo_el_cuarto() -> bool:
+	var menu := _make_menu(-1)
+	var vhs := menu.get_node("Vhs") as ColorRect
+	check(vhs.get_index() > menu.get_node("Room").get_index(), "encima del cuarto")
+	check(vhs.get_index() < menu.get_node("Center").get_index(), "debajo de los botones")
+	check_eq(vhs.mouse_filter, Control.MOUSE_FILTER_IGNORE, "no recibe clics")
+	var material := vhs.material as ShaderMaterial
+	check(material != null and material.shader.resource_path == "res://shaders/vhs.gdshader", "con su shader")
+	menu.free()
+	return true
+
+
+## En un glitch corto suena un trozo del sonido de VHS, que se corta cuando la imagen se arregla.
+func test_el_glitch_suena_y_se_corta() -> bool:
+	var menu := _make_menu(-1)
+	var vhs := menu.get_node("Vhs")
+	vhs.setup(4)
+	var clip := vhs.get_node("ClipSound") as AudioStreamPlayer
+	var material := vhs.material as ShaderMaterial
+	var saw_glitch := false
+	var saw_cut := false
+	for _step in 600:
+		vhs.advance(0.02)
+		if vhs.haunt.glitch_left > 0.0:
+			saw_glitch = true
+			check(clip.playing, "suena mientras dura el glitch")
+			check_eq(material.get_shader_parameter(&"glitch"), 1.0, "la imagen se descompone")
+		elif saw_glitch and vhs.haunt.burst_left <= 0.0:
+			saw_cut = true
+			check(not clip.playing, "se corta al arreglarse")
+			break
+	check(saw_glitch and saw_cut, "hubo un glitch y terminó")
+	menu.free()
+	return true
+
+
+## Con "Reducir destellos", los glitches se ven más suaves.
+func test_reducir_destellos_suaviza_el_glitch() -> bool:
+	var menu := _make_menu(-1)
+	var settings := GameSettings.new()
+	settings.reduce_flashes = true
+	menu.setup(-1, settings)
+	var vhs := menu.get_node("Vhs")
+	vhs.setup(4)
+	var material := vhs.material as ShaderMaterial
+	var strongest := 0.0
+	for _step in 600:
+		vhs.advance(0.02)
+		strongest = maxf(strongest, material.get_shader_parameter(&"glitch"))
+	check(strongest > 0.0 and strongest < 0.5, "más suave: %.2f" % strongest)
+	menu.free()
+	return true
+
+
+## La respiración se acerca y se aleja: empieza y termina sin oírse, y nunca se corta de golpe.
+func test_la_respiracion_del_menu_se_acerca_y_se_aleja() -> bool:
+	var menu := _make_menu(-1)
+	var vhs := menu.get_node("Vhs")
+	vhs.setup(4)
+	var started := false
+	var loudest := -80.0
+	var last_db := -80.0
+	for _step in 3000:
+		vhs.advance(0.02)
+		var player: AudioStreamPlayer2D = vhs.presence_player()
+		if player == null:
+			if started:
+				break
+			continue
+		if not started:
+			started = true
+			check(player.volume_db <= -40.0, "empieza sin oírse: %.1f dB" % player.volume_db)
+		check(player.playing, "suena")
+		loudest = maxf(loudest, player.volume_db)
+		last_db = player.volume_db
+	check(started, "hubo una presencia en un minuto")
+	check(loudest > -10.0, "se acerca: %.1f dB" % loudest)
+	check(last_db <= -40.0, "se aleja hasta no oírse antes de parar: %.1f dB" % last_db)
+	for player: AudioStreamPlayer2D in [vhs.get_node("GhostBreath"), vhs.get_node("BreathStinger")]:
+		check(not player.playing, "al terminar, se detiene")
+	menu.free()
+	return true

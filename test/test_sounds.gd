@@ -75,6 +75,36 @@ func test_los_sonidos_se_cargan() -> bool:
 	return true
 
 
+## Las grabaciones de Benja procesadas con tools/process_recordings.py (S21x), y cuántos segundos duran.
+const RECORDINGS := {
+	"creature_breathing_monster.ogg": 59.4,
+	"hallucination_door_knock.wav": 1.85,
+	"hallucination_breath_stinger.wav": 6.0,
+}
+## Las grabaciones que el menú usa tal cual (S21x).
+const MENU_RECORDINGS: Array[String] = [
+	"freesound_community-vhs-glitch-84951.mp3",
+	"soundreality-glitch-effect-3-530928.mp3",
+	"tanweraman-horror-ghost-breath-392363.mp3",
+	"freesound_community-breath-stinger1-96164.mp3",
+]
+
+
+func test_las_grabaciones_procesadas_se_cargan() -> bool:
+	for file_name: String in RECORDINGS:
+		var stream: AudioStream = load("res://audio/sfx/" + file_name)
+		check(stream != null, "se carga " + file_name)
+		if stream != null:
+			check(absf(stream.get_length() - RECORDINGS[file_name]) < 0.05, "%s dura %s s: %s" % [file_name,
+					RECORDINGS[file_name], stream.get_length()])
+	var breathing: AudioStreamOggVorbis = load("res://audio/sfx/creature_breathing_monster.ogg")
+	check(breathing != null and breathing.loop, "la respiración de la criatura va en bucle")
+	for file_name: String in MENU_RECORDINGS:
+		var stream: AudioStreamMP3 = load("res://audio/sfx/" + file_name)
+		check(stream != null and not stream.loop, "se carga %s, sin bucle" % file_name)
+	return true
+
+
 func test_el_ambiente_y_la_respiracion_van_en_bucle() -> bool:
 	for sound_name: String in LOOPING_SOUNDS:
 		var stream: AudioStreamWAV = load("res://audio/sfx/%s.wav" % sound_name)

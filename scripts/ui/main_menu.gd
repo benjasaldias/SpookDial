@@ -8,6 +8,8 @@ extends Control
 ## en esta lista.
 ## Es provisional hasta el arte del menú y el logo (docs/06 §3).
 ## Desde el 27-nov (pedido de Benja), el viento también sopla en el menú, y la primera ráfaga empieza al abrirlo.
+## Desde el 27-nov (pedido de Benja, S21x), el cuarto se ve con zoom ×2 (la ventana y las cortinas) y como una cinta
+## VHS vieja, con glitches y algo que respira cerca de la ventana (MenuVhs, el nodo Vhs).
 
 signal continue_pressed
 ## Se eligió empezar una partida nueva en `difficulty`.
@@ -62,6 +64,7 @@ var _settings := GameSettings.new()
 @onready var _choice_options: VBoxContainer = $Center/Box/Difficulty/Options
 @onready var _options: Control = $OptionsPanel
 @onready var _wind: Node = $Wind
+@onready var _vhs: ColorRect = $Vhs
 
 ## La noche guardada, o -1 si no hay partida.
 var _saved_night := -1
@@ -78,6 +81,7 @@ var _chosen: DifficultyData
 
 func _ready() -> void:
 	_wind.setup(BALANCE, 0, true)
+	_vhs.setup()
 	_new_game.text = tr(TEXT_KEYS["NewGame"])
 	_options_button.text = tr(TEXT_KEYS["Options"])
 	_quit.text = tr(TEXT_KEYS["Quit"])
@@ -103,6 +107,7 @@ func _ready() -> void:
 	yes.pressed.connect(func() -> void: new_game_pressed.emit(_chosen))
 	no.pressed.connect(_show_main)
 	_options.changed.connect(settings_changed.emit)
+	_options.changed.connect(func(changed: GameSettings) -> void: _vhs.reduce_flashes = changed.reduce_flashes)
 	if use_game_state:
 		var game := get_node("/root/GameState")
 		setup(game.continue_night(), game.settings, game.catalog.find_difficulty(game.save.stored_difficulty()),
@@ -120,9 +125,10 @@ func _ready() -> void:
 		setup(-1, _settings)
 
 
-## El viento del menú: con las cortinas siempre abiertas y nada que escuchar encima.
+## El viento del menú, con las cortinas siempre abiertas y nada que escuchar encima, y la cinta VHS.
 func _process(delta: float) -> void:
 	_wind.advance(delta, false)
+	_vhs.advance(delta)
 
 
 ## Muestra Continuar si hay una partida guardada (`saved_night`, o -1, en `saved_difficulty`), usa `settings` en las
@@ -133,6 +139,7 @@ func setup(saved_night: int, settings: GameSettings, saved_difficulty: Difficult
 		tutorial_done := false) -> void:
 	_saved_night = saved_night
 	_settings = settings
+	_vhs.reduce_flashes = settings.reduce_flashes
 	_tutorial_done = tutorial_done
 	_continue.visible = saved_night >= 0
 	_continue.text = tr(TEXT_KEYS["Continue"]).format({"night": saved_night})
