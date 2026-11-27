@@ -46,14 +46,16 @@ Duran 3 s, con el lugar de fondo. **Son parte del juego:** lo que se oye cambia 
 | `calchona_bleat_tone_snorting.wav` | Tres bufidos fuertes y la pata que golpea la tierra | Ídem |
 | `cuero_whistle_yes.wav` | Un silbido de dos notas que suben, como alguien que llama del otro lado del agua | El lago: el agua en la orilla |
 | `cuero_whistle_no.wav` | Ningún silbido | Ídem |
-| `viuda_heels_slow.wav` | 4 pasos de taco sobre piedra | Un camino junto a un estero |
-| `viuda_heels_fast.wav` | 10 pasos de taco, rápidos | Ídem |
-| `trauco_ground_muddy.wav` | 4 pasos que se hunden en el barro y chapotean al salir | El bosque de noche |
+| `viuda_heels_slow.wav` | **Desde S21x:** los pasos del pasillo que dejó Benja (`freesound_community-footsteps_hallway-6417.mp3`, de 25 a 30 s). Dura **5 s** | Un camino junto a un estero |
+| `viuda_heels_fast.wav` | **Desde S21x:** el mismo tramo al doble de rápido, sin cambiar la altura (pedido de Benja). Dura **2,5 s** | Ídem |
+| `trauco_ground_muddy.wav` | **Desde S21x:** los primeros 3 s de los pasos en agua y barro que dejó Benja (`freesound_community-wet-steps-on-liquid-and-dirt-59506.mp3`) | El bosque de noche |
 | `trauco_ground_dry.wav` | 4 pasos que crujen en tierra seca y hojas | Ídem |
 | `basilisco_crows_once.wav` | Un canto de gallo real, apagado, como bajo el piso | Adentro de una casa: un zumbido y un reloj |
 | `basilisco_crows_twice.wav` | El mismo canto dos veces, con un silencio claro entre los dos | Ídem |
 | `imbunche_baby_cry_yes.wav` | Gruñidos roncos y, entre ellos, el llanto de una guagua, lejos | La cueva: retumbo, viento y gotas |
 | `imbunche_baby_cry_no.wav` | Solo gruñidos | Ídem |
+
+**Los pasos grabados** (S21x, pedido de Benja): se igualan a la sonoridad de los pasos sintetizados que reemplazan y sus picos se limitan a 9 dB sobre ella (`STEPS_CREST_DB`), porque el celular normaliza cada audio a su pico y un golpe suelto bajaba todo lo demás. Así los 2 de la Viuda y los 2 del Trauco quedan a menos de 0,5 dB entre sí, y el volumen no delata la respuesta. Los tramos son `HALLWAY_SPAN` y `WET_SPAN` en `make_sounds.py`. Para escucharlos: `C:\dev\capturas\s21x\pista_*.mp3`. Los pasos sintetizados de antes (`heel()` y `squelch()`) siguen en el script.
 
 **El tutorial** (S21j): León manda un audio de las tripas de Gonzalo, para enseñar a escucharlos. Es la observación "¿Tiene hambre?" de su página.
 
@@ -147,8 +149,6 @@ El volumen del crujido se ajusta en `Volume Db` del nodo `Hands/CreakSound` de `
 | `hallucination_breath_stinger.wav` | 6 s | **Desde S21x:** una respiración con eco que se apaga, el breath stinger de Benja (`freesound_community-breath-stinger1-96164.mp3`) hasta que su eco casi no se oye, a -22 LUFS, como el susurro y los pasos. |
 
 Las alucinaciones también reusan `interference_static.wav` y `scare_phone.wav`. La lista está en `scenes/desk/desk.tscn` > `Screamers` > **Hallucination Sounds** (cada vez suena una al azar). Si empieza un audio de un amigo o una ronda de Audio Sync mientras suena una, se apaga en 0,3 s, sin cortarse de golpe (`HALLUCINATION_FADE` en `screamer_manager.gd`).
-
-**Los pasos del pasillo** (`freesound_community-footsteps_hallway-6417.mp3`) no se usan por ahora (decisión de Benja, 27 de noviembre).
 
 **El viento de las ráfagas** (S21w, pedido de Benja): `dragon-studio-cemetery-wind-467488.mp3`, que dejó Benja (12,6 s, estéreo, −16 LUFS). No lo genera `tools/make_sounds.py`. Suena mientras dura una ráfaga, en las noches y en el menú: empieza en un punto al azar del archivo, sube en 1 s y se apaga en los últimos 1,5 s, y se repite si la ráfaga dura más que el archivo (está importado en bucle). Va al canal `Wind`, que pasa por Ambiente (lo regula el volumen "Ambiente" de las opciones), a −13 dB (el nodo `Wind/WindSound`; queda en unos −29 LUFS, más fuerte que el ambiente del cuarto y más bajo que los screamers). **Con las cortinas cerradas se oye apagado** (decisión de Benja, 27 de noviembre): un pasa bajos en 200 Hz, que en 0,3 s baja el aullido del viento (está entre 350 y 500 Hz) y deja el rumor grave. No suena durante una ronda de Audio Sync ni un audio de un amigo. Para escucharlo sin jugar: `C:\dev\capturas\s21w\viento_abierto.mp3`, `viento_cerrado.mp3` y `viento_abierto_y_cerrado.mp3` (grabados del juego, se cierra a los 3 s). **Para cambiar el volumen:** en Godot, abre `scenes/desk/desk.tscn`, selecciona `Wind` > `WindSound` y cambia **Volume dB** en el Inspector (más cerca de 0 es más fuerte); en el menú es `scenes/menu/main_menu.tscn`, el mismo nodo. **Para que suene más o menos apagado:** selecciona `Wind` y cambia **Muffled Cutoff Hz** (más bajo, más apagado) o **Muffled Db** (lo baja además). **Cada cuánto sopla y cuánto dura:** `wind_gap` y `wind_loops` en `data/balance.tres` (grupo Viento).
 

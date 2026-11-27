@@ -20,8 +20,9 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import numpy as np  # noqa: E402
 
 from sound_lib import (RATE, attack_decay, bandpass, brown, bubble, compress, decay, fade, fit, formants,  # noqa: E402
-                       friction, generator, highpass, hump, impulse_train, load, loop_seamless, loudness, lowpass,
-                       master, modes, moving_resonance, muffle, pad, peaking, phone, pink, place, radio, resonance, reverb,
+                       friction, generator, highpass, hump, impulse_train, limit, load, loop_seamless, loudness,
+                       lowpass, master, modes, moving_resonance, muffle, pad, peaking, phone, pink, place, radio,
+                       resonance, reverb,
                        room_ir, samples, silence, smooth_random, soft_clip, speed, strike, tempo, timeline, white, write)
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -611,14 +612,14 @@ def lake(seed):
     return out
 
 
-def stream_side(seed):
+def stream_side(seed, seconds=CLUE_SECONDS):
     """Un camino junto a un estero: el agua que corre, lejos, y un grillo."""
     rng = generator(seed)
-    out = 0.12 * bandpass(pink(CLUE_SECONDS, seed), 400, 3000) * smooth_random(CLUE_SECONDS, seed + 1, 6, 0.6, 1)
-    for _ in range(90):
+    out = 0.12 * bandpass(pink(seconds, seed), 400, 3000) * smooth_random(seconds, seed + 1, 6, 0.6, 1)
+    for _ in range(int(90 * seconds / CLUE_SECONDS)):
         place(out, bubble(0.03, rng.uniform(300, 1500), rng.uniform(0.004, 0.01)) * rng.uniform(0.01, 0.04),
-              rng.uniform(0, CLUE_SECONDS))
-    return lowpass(out, 3000) + crickets(CLUE_SECONDS, seed + 3, 1, 0.02)
+              rng.uniform(0, seconds))
+    return lowpass(out, 3000) + crickets(seconds, seed + 3, 1, 0.02)
 
 
 def forest(seed):
@@ -733,6 +734,31 @@ def crunch(seed):
     return out
 
 
+# Las grabaciones de pasos que dejó Benja (27 de noviembre), en audio/sfx/. Reemplazan a los pasos sintetizados, con
+# la sonoridad de aquellos, para que el volumen no delate la respuesta.
+HALLWAY_STEPS = SFX / "freesound_community-footsteps_hallway-6417.mp3"
+WET_STEPS = SFX / "freesound_community-wet-steps-on-liquid-and-dirt-59506.mp3"
+# Los tramos que eligió Benja: del pasillo, de 25 a 30 s; de los pasos en agua, los primeros segundos.
+HALLWAY_SPAN = (25.0, 30.0)
+WET_SPAN = (0.0, CLUE_SECONDS)
+
+
+# Cuánto pueden pasar los picos de una grabación de pasos sobre su sonoridad, en dB. El celular normaliza cada audio
+# a su pico, así que un golpe suelto más fuerte (en el pasillo, cerca del segundo 29,5) bajaría todo lo demás.
+STEPS_CREST_DB = 9.0
+
+
+def recorded_steps(path, span, lufs, ratio=1.0):
+    """Un tramo de una grabación de pasos, con la sonoridad `lufs` y los picos limitados. Con `ratio` 2, el doble de
+    rápido sin cambiar la altura (atempo), como pidió Benja para la Viuda que camina rápido."""
+    steps = fade(load(path, *span), 0.01, 0.05)
+    if ratio != 1.0:
+        steps = tempo(steps, ratio)
+    steps = steps * 10 ** ((lufs - loudness(steps)) / 20)
+    steps = limit(steps, lufs + STEPS_CREST_DB)
+    return steps * 10 ** ((lufs - loudness(steps)) / 20)
+
+
 def muffled_crow(seed, ratio):
     """El canto del gallo, apagado, como si saliera de debajo del piso. `ratio` lo acelera sin cambiar su altura."""
     crow = tempo(source("small_rooster_crowing.ogg", 2.66, 4.3), ratio)
@@ -767,8 +793,8 @@ def stomach_growl(seconds, seed):
 def clue_groups():
     """Los audios que mandan los amigos, por entidad: {nombre del archivo: muestras}. Los de una misma entidad
     comparten el fondo y la ganancia, así que solo cambia lo que hay que distinguir."""
-    def mix(background, sounds):
-        out = fit(background.copy(), CLUE_SECONDS)
+    def mix(background, sounds, seconds=CLUE_SECONDS):
+        out = fit(background.copy(), seconds)
         for sound, at, gain in sounds:
             place(out, sound, at, gain)
         return out
@@ -777,6 +803,14 @@ def clue_groups():
     steps_at = (0.15, 0.85, 1.55, 2.25)
     growls = [(growl(0.3, 2.24), 0.05, 0.9), (growl(22.66, 24.2), 2.0, 0.8)]
     cabin = reverb(0.1 * lowpass(pink(CLUE_SECONDS, 58), 500), CABIN, 0.3)
+    # Los pasos sintetizados de antes, pasados por el celular: su sonoridad es la de las grabaciones que los
+    # reemplazan. La Viuda lenta y la rápida quedan igual de fuertes, y el barro, como la tierra seca.
+    heels_lufs = loudness(mix(silence(CLUE_SECONDS), [(reverb(pad(heel(80 + k), 0.6), OUTDOORS, 0.12), at,
+                                                       1.0 - 0.1 * (k % 2)) for k, at in enumerate((0.3, 1.1, 1.9, 2.7))]))
+    squelch_lufs = loudness(mix(silence(CLUE_SECONDS), [(crunch(110 + k), at, 0.8) for k, at in enumerate(steps_at)]))
+    slow_seconds = HALLWAY_SPAN[1] - HALLWAY_SPAN[0]
+    slow_steps = recorded_steps(HALLWAY_STEPS, HALLWAY_SPAN, heels_lufs)
+    fast_steps = recorded_steps(HALLWAY_STEPS, HALLWAY_SPAN, heels_lufs, 2.0)
     return [
         {
             # El tutorial: las tripas de Gonzalo, en la cabaña (o nada, si acaba de comer).
@@ -803,13 +837,14 @@ def clue_groups():
             "cuero_whistle_no": mix(lake(53), []),
         },
         {
-            "viuda_heels_slow": mix(stream_side(54), [(reverb(pad(heel(80 + k), 0.6), OUTDOORS, 0.12), at, 1.0 - 0.1 * (k % 2))
-                                                      for k, at in enumerate((0.3, 1.1, 1.9, 2.7))]),
-            "viuda_heels_fast": mix(stream_side(54), [(reverb(pad(heel(90 + k), 0.6), OUTDOORS, 0.12), 0.2 + 0.28 * k,
-                                                       1.0 - 0.1 * (k % 2)) for k in range(10)]),
+            # Desde el 27 de noviembre, los pasos del pasillo que dejó Benja: de 25 a 30 s, y al doble de rápido. Duran
+            # 5 y 2,5 s, sobre el mismo fondo.
+            "viuda_heels_slow": mix(stream_side(54, slow_seconds), [(slow_steps, 0.0, 1.0)], slow_seconds),
+            "viuda_heels_fast": mix(stream_side(54, slow_seconds), [(fast_steps, 0.0, 1.0)], slow_seconds / 2),
         },
         {
-            "trauco_ground_muddy": mix(forest(55), [(squelch(100 + k), at, 1.0) for k, at in enumerate(steps_at)]),
+            # Desde el 27 de noviembre, los pasos en agua que dejó Benja (sus primeros 3 s).
+            "trauco_ground_muddy": mix(forest(55), [(recorded_steps(WET_STEPS, WET_SPAN, squelch_lufs), 0.0, 1.0)]),
             "trauco_ground_dry": mix(forest(55), [(crunch(110 + k), at, 0.8) for k, at in enumerate(steps_at)]),
         },
         {

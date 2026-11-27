@@ -42,7 +42,8 @@ const SOUNDS := {
 ## Los sonidos que se repiten sin pausa: su importación los deja en bucle (edit/loop_mode).
 const LOOPING_SOUNDS: Array[String] = ["ambient_room", "scare_creature_breathing"]
 
-## Los audios que mandan los amigos, en audio/clues/ (decisión de Benja, 7 de noviembre). Duran 3 s.
+## Los audios que mandan los amigos, en audio/clues/ (decisión de Benja, 7 de noviembre). Duran 3 s, salvo los de
+## CLUE_LENGTHS.
 const CLUE_SOUNDS: Array[String] = [
 	"tutorial_stomach_yes", "tutorial_stomach_no",
 	"tue_tue_cries_one", "tue_tue_cries_three", "tue_tue_cries_none",
@@ -54,6 +55,9 @@ const CLUE_SOUNDS: Array[String] = [
 	"imbunche_baby_cry_yes", "imbunche_baby_cry_no",
 ]
 const CLUE_SECONDS := 3.0
+## Los que duran distinto: desde el 27 de noviembre, los pasos de la Viuda son la grabación del pasillo de Benja, de
+## 25 a 30 s, y al doble de rápido.
+const CLUE_LENGTHS := {"viuda_heels_slow": 5.0, "viuda_heels_fast": 2.5}
 
 
 func test_los_audios_de_los_amigos_se_cargan() -> bool:
@@ -61,7 +65,9 @@ func test_los_audios_de_los_amigos_se_cargan() -> bool:
 		var stream: AudioStream = load("res://audio/clues/%s.wav" % sound_name)
 		check(stream is AudioStreamWAV, "se carga " + sound_name)
 		if stream != null:
-			check(absf(stream.get_length() - CLUE_SECONDS) < 0.01, "%s dura %s s" % [sound_name, stream.get_length()])
+			var seconds: float = CLUE_LENGTHS.get(sound_name, CLUE_SECONDS)
+			check(absf(stream.get_length() - seconds) < 0.01, "%s dura %s s: %s" % [sound_name, seconds,
+					stream.get_length()])
 	return true
 
 

@@ -1086,7 +1086,8 @@ Los videos de las tarjetas del tutorial no cambian: no muestran el chat, el cuad
 5. **Lo que respira.** Cada 15 a 30 s (el primero, antes de unos 12 s). **Verifica:** una respiración (la fantasma, con eco, o el breath stinger) **se acerca y se aleja**: el volumen sube suave, pasa de un lado al otro de los audífonos y baja hasta desaparecer, sin cortarse de golpe.
 6. **Reducir destellos.** **Opciones** > activa **Reducir destellos** > vuelve. **Verifica:** los glitches se ven más suaves.
 7. **La criatura de la ventana.** Juega una noche desde la 2 (**Continuar** o Nueva partida en la noche que tengas) hasta que la criatura se asome. **Verifica:** su respiración suena más grave y menos a zombie, con los golpes en el vidrio encima, como antes. Si prefieres otra, escucha `C:\dev\capturas\s21x\respiracion_monstruo_menos_grave.mp3` y `respiracion_monstruo_mas_grave.mp3` y dile a Claude cuál.
-8. **Las alucinaciones.** Deja bajar Sanity (cortinas cerradas y sin el celular) hasta que suenen sonidos que no vienen de nada. **Verifica:** entre ellos ahora hay golpes en una puerta y una respiración con eco (el stinger), además de los golpes en la ventana. Si abres un audio de un amigo mientras suena el stinger, se apaga en un momento.
+8. **Los pasos de La Viuda y del Trauco.** En una noche con La Viuda o El Trauco, pregunta "¿Qué oyes?" y escucha el audio. **Verifica:** La Viuda lenta son los pasos del pasillo (5 s) y la rápida, los mismos al doble (2,5 s); el barro del Trauco son los pasos en agua. Cada par suena igual de fuerte. Sin jugar: `C:\dev\capturas\s21x\pista_*.mp3`.
+9. **Las alucinaciones.** Deja bajar Sanity (cortinas cerradas y sin el celular) hasta que suenen sonidos que no vienen de nada. **Verifica:** entre ellos ahora hay golpes en una puerta y una respiración con eco (el stinger), además de los golpes en la ventana. Si abres un audio de un amigo mientras suena el stinger, se apaga en un momento.
 
 **Si quieres ajustar algo:**
 

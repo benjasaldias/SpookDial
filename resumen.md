@@ -16,6 +16,7 @@ Benja quiere un menú más atractivo: más zoom, enfocado en la ventana y las co
 - **Los volúmenes, medidos** con una grabación del menú (Movie Maker, con las esperas acortadas): el glitch largo quedaba en −22 LUFS y bajó 2 dB (−16 dB en el nodo; el archivo es muy fuerte); las respiraciones, entre −24 y −30, y el trozo de VHS en unos −28, cerca del viento (−29). Muestra: `C:\dev\capturas\s21x\menu_sonidos_muestra.mp3` (pasa todo mucho más seguido que en el juego).
 - **La respiración de la criatura** (`creature_breathing_monster.ogg`, con `tools/process_recordings.py`, nuevo): los primeros 50 s de la grabación de zombie (después se aleja y baja 10 dB), **6 semitonos más grave y un 15 % más lenta** (con el formante también más grave, que la hace sonar a un cuerpo más grande), sin el retumbo bajo 40 Hz, con los graves +4 dB y los agudos −9 dB sobre 1800 Hz, un compresor suave y su final empalmado con su comienzo; en bucle y a la sonoridad de la de antes. En el espectrograma, la raspa de zombie (1,1 y 2,5 kHz) bajó a unos 800 Hz. Cada visita empieza en un punto al azar (con su propio azar, para no cambiar las partidas de una semilla). Los golpes en el vidrio no cambiaron. Para elegir: `respiracion_zombie_original.mp3`, `respiracion_monstruo.mp3` (la que quedó), `_menos_grave` y `_mas_grave` en la misma carpeta.
 - **Las alucinaciones:** se suman `hallucination_door_knock.wav` (a −20 LUFS, como los golpes en la ventana) y `hallucination_breath_stinger.wav` (sus 6 s útiles, a −22). Como el stinger dura 6 s, una alucinación **se apaga en 0,3 s** si empieza un audio o una ronda de Audio Sync.
+- **Los pasos de La Viuda y del Trauco** (pedido de Benja, después del primer cierre): `viuda_heels_slow` es la grabación del pasillo de 25 a 30 s (5 s) y `viuda_heels_fast`, el mismo tramo al doble de rápido sin cambiar la altura (2,5 s); `trauco_ground_muddy`, los primeros 3 s de los pasos en agua. Se igualan a la sonoridad de los pasos sintetizados y sus picos se limitan a 9 dB sobre ella: el celular normaliza cada audio a su pico, y sin el límite el barro quedaba 5 dB más bajo que la tierra seca (y la Viuda lenta, 7 dB más baja que la rápida). Ahora los 4 quedan a menos de 0,5 dB entre sí. `test_sounds.gd` acepta las duraciones nuevas. Para escucharlos: `C:\dev\capturas\s21x\pista_*.mp3`.
 - Pruebas: `test_menu_haunt.gd` (9, nueva), 5 en `test_main_menu.gd` (el zoom, la cinta que tapa solo el cuarto, el glitch que suena y se corta, "Reducir destellos" y la respiración que se acerca y se aleja), 2 en `test_screamer_manager.gd` (la alucinación que se apaga y la respiración del monstruo, y la lista de 8 alucinaciones) y 1 en `test_sounds.gd` (las grabaciones procesadas y las del menú). **969 pruebas OK, 400 noches al azar sin fallas y 8 partidas completas por el menú sin fallas.**
 - Documentos: `CLAUDE.md` (la decisión y lo técnico), el diseño v2 (§5, §10.2, §11 y §17), `docs/04` (AI), `sonidos_pendiente.md`, `audio/source/creditos.md` y `docs/00_log.md`.
 
@@ -23,11 +24,12 @@ Benja quiere un menú más atractivo: más zoom, enfocado en la ventana y las co
 
 - Con el Dim en 0,55, la viñeta y la estática, las cortinas casi no se veían: se vio en la primera captura.
 - Con la misma subida de 2,5 s, el stinger casi no se habría oído (su golpe está en el primer medio segundo): cada respiración tiene ahora su propia subida.
+- Igualar la sonoridad de los pasos grabados no bastaba: el filtro del celular normaliza al pico, así que un golpe suelto bajaba todo el audio. Se limitan los picos.
 - Las dos formas de medir la sonoridad no coinciden (`sound_lib` y el `ebur128` de ffmpeg difieren hasta 6 dB en estos archivos); se usó la de `sound_lib`, la misma de todos los sonidos del juego.
 
 ### Pendientes Código
 
-- [x] Commits (autorizados, sin push): `334daf9`, la continuación de S21w, y el de S21x, con las 8 grabaciones de Benja.
+- [x] Commits (autorizados, sin push): `334daf9`, la continuación de S21w; `26d5952`, S21x con las 8 grabaciones de Benja, y el de los pasos de La Viuda y del Trauco.
 - [ ] Si Benja elige otra respiración para la criatura: cambiar `MONSTER_SEMITONES`, `MONSTER_TEMPO` y `MONSTER_HIGH_CUT_DB` en `tools/process_recordings.py`, regenerar, revisar `loop=true` en su `.import` y reimportar.
 - [ ] **S21v** (Opus 5.5 · high), de S21u.
 - Siguen abiertos los demás pendientes de código de S21u y S21m.
@@ -36,7 +38,7 @@ Benja quiere un menú más atractivo: más zoom, enfocado en la ventana y las co
 
 - [ ] **Probar el menú, la respiración y las alucinaciones** (`docs/04`, AI), y ajustar en el Inspector el encuadre, la estática, las esperas o los volúmenes si hace falta.
 - [ ] **Escuchar las respiraciones** (`C:\dev\capturas\s21x\`) y decir si la criatura queda así, más grave o menos grave.
-- [ ] **Decir para qué son los pasos mojados** (`freesound_community-wet-steps-on-liquid-and-dirt-59506.mp3`, llegó durante la sesión sin indicaciones; no se usa).
+- [ ] **Escuchar los pasos nuevos de La Viuda y del Trauco** (`C:\dev\capturas\s21x\pista_*.mp3`, o en el juego).
 - [ ] **Confirmar de dónde son los 8 sonidos nuevos** y su licencia (`audio/source/creditos.md`; por el nombre parecen de Pixabay).
 - [ ] **Probar el arte animado, la hora y el viento** (`docs/04`, AH).
 - [ ] Opcional, en el arte: los cuadros 1 y 17 de `Wind` no son iguales a `Open` en la cortina derecha (`arte_pendiente.md`).
