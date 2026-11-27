@@ -4,6 +4,39 @@ La entrada más reciente va arriba, y sus listas de pendientes son la lista vige
 
 ---
 
+## Sesión 21w (continuación) — 27 de noviembre de 2026 — El viento apagado con las cortinas cerradas y el viento en el menú
+
+Benja contestó las preguntas de S21w: con las cortinas cerradas, el viento se oye apagado pero sigue mientras dura la ráfaga; que no se oiga durante Audio Sync, como estaba; el viento también en el menú, empezando con una ráfaga; el sonido es de Pixabay, gratis, y autorizó los commits. También pidió que Claude deje de comentar en qué versión queda algo o si es para la v1: eso lo decide él, y si Claude quiere comentarlo, que pregunte.
+
+### Realizado
+
+- **Commits** (autorizados, sin push): `92a09bf`, S21u (sus 5 archivos de código, y el resumen y el registro solo con lo de S21u), y `28690cd`, S21w.
+- **El viento es de afuera:** las ráfagas ya no dependen de las cortinas (`WindGusts.advance()` ya no recibe `allowed`). Con las cortinas cerradas, las cortinas y la luz quedan quietas, y el sonido se apaga en 0,3 s con un pasa bajos: el canal nuevo `Wind` (en `default_bus_layout.tres`, manda a Ambience, así que lo regula el volumen "Ambiente") lleva un `AudioEffectLowPassFilter`, y `Wind` mueve su corte entre 20500 Hz y `muffled_cutoff_hz`. Al abrirlas a mitad de una ráfaga, se mueven de nuevo y se oye claro.
+- **El corte, medido con el audio del juego:** se grabó el juego con `--write-movie` (3 s con las cortinas abiertas y 3 s cerradas, solo con el viento) y se comparó con ffmpeg. En 400 Hz casi no se notaba, porque el viento es un aullido entre 350 y 500 Hz; quedó en **200 Hz**, sin bajar el volumen aparte: el aullido baja unos 8 dB y el rumor grave queda igual. `muffled_cutoff_hz` y `muffled_db` se ajustan en el Inspector (nodo `Wind`). Muestras para escuchar: `C:\dev\capturas\s21w\viento_abierto.mp3`, `viento_cerrado.mp3` y `viento_abierto_y_cerrado.mp3`.
+- **El viento en el menú:** su propio nodo `Wind`, con la primera ráfaga al abrirse (`WindGusts.start_now()`); revisado en capturas (las cortinas en los cuadros 1, 6 y 10 a los 0,1, 0,6 y 1,1 s).
+- **La regla 6 de `CLAUDE.md`** (alcance) cambió con el pedido de Benja.
+- Pruebas: en `test_wind.gd`, el viento apagado con las cortinas cerradas y las ráfagas que llegan con ellas cerradas; en `test_wind_gusts.gd`, la primera ráfaga enseguida; en `test_main_menu.gd`, el menú que empieza con viento; en `test_game_settings.gd`, el canal `Wind` con su filtro. **952 pruebas OK, 400 noches al azar sin fallas y 8 partidas completas por el menú sin fallas.**
+- Documentos: `CLAUDE.md`, el diseño v2, `docs/04` (AH), `sonidos_pendiente.md`, `audio/source/creditos.md` (Pixabay) y `docs/00_log.md`.
+
+### Errores encontrados
+
+- Con el corte en 400 Hz, el filtro funcionaba, pero casi no se oía la diferencia: se vio en el espectrograma de la grabación del juego.
+
+### Pendientes Código
+
+- [x] Commits de S21u y S21w.
+- [ ] **Commit de esta continuación** (preguntarle a Benja).
+- [ ] **S21v** (Opus 5.5 · high), de S21u.
+- Siguen abiertos los demás pendientes de código de S21u y S21m.
+
+### Pendientes Externos
+
+- [ ] **Probar el arte animado, la hora y el viento** (`docs/04`, AH, ahora con el viento apagado y el menú), y ajustar `wind_gap`, `wind_loops`, el volumen o qué tan apagado suena si hace falta.
+- [ ] Opcional, en el arte: los cuadros 1 y 17 de `Wind` no son iguales a `Open` en la cortina derecha (`arte_pendiente.md`).
+- Siguen abiertos los pendientes externos de S21u y S21m.
+
+---
+
 ## Sesión 21w — 26 de noviembre de 2026 — El arte animado de Benja: la hora del celular con sus dígitos y el viento
 
 Benja está animando sus sprites. Preguntó cómo hacer los dígitos de la hora del celular para que respeten la perspectiva, y después los entregó (`digits_sprite`) junto con el celular, las cortinas, el escritorio, el micrófono y el mixer animados. Pidió revisar los tags de todos sus `.aseprite`, ráfagas de viento espaciadas en las cortinas y el escritorio, con un sonido que dejó en `audio/sfx/`, y revisar que todo se viera bien. Eligió quitar la barrita de batería del celular del escritorio. La sesión empezó en Sonnet 5.5 y siguió en Opus 5.5. Sin commits: se le pregunta a Benja (regla 11). Los cambios de S21u, todavía sin commit, siguen en el árbol de trabajo junto a estos.

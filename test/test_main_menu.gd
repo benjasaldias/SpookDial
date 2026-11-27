@@ -241,3 +241,15 @@ func test_sin_descripciones() -> bool:
 			[String(tr("MENU_LOCKED")).format({"difficulty": tr(_normal().name_key)})], "solo el candado de Difícil")
 	menu.free()
 	return true
+
+
+## El viento también sopla en el menú, y la primera ráfaga empieza al abrirlo (pedido de Benja, 27 de noviembre).
+func test_el_menu_empieza_con_viento() -> bool:
+	var menu := _make_menu(-1)
+	menu._process(0.05)
+	check_eq((menu.get_node("Room/Curtains") as AnimatedSprite2D).animation, &"Wind", "las cortinas con viento")
+	check_eq((menu.get_node("Room/DeskSurface") as AnimatedSprite2D).animation, &"IdleWind", "la luz se mueve")
+	check((menu.get_node("Wind/WindSound") as AudioStreamPlayer).playing, "suena el viento")
+	menu.free()
+	return true
+

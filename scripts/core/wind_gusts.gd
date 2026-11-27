@@ -1,8 +1,9 @@
 extends RefCounted
-## Las ráfagas de viento (pedido de Benja, 26 de noviembre): cada tanto, el viento mueve las cortinas abiertas unas
-## vueltas enteras de su animación, y entre una ráfaga y la siguiente pasan unos segundos al azar (wind_gap y
-## wind_loops, en balance.tres). Con las cortinas cerradas no sopla: la ráfaga en curso se corta y la que tocaba se
-## salta. Lógica pura: lleva el tiempo, y Wind (scripts/desk/wind.gd) lo muestra y lo hace sonar.
+## Las ráfagas de viento (pedido de Benja, 26 de noviembre): cada tanto sopla unas vueltas enteras de la animación de
+## las cortinas, y entre una ráfaga y la siguiente pasan unos segundos al azar (wind_gap y wind_loops, en
+## balance.tres). El viento es de afuera: sopla igual con las cortinas cerradas, y entonces solo se oye apagado
+## (decisión de Benja, 27 de noviembre). Lógica pura: lleva el tiempo, y Wind (scripts/desk/wind.gd) lo muestra y lo
+## hace sonar.
 
 ## Segundos que tarda el viento en subir al empezar una ráfaga…
 const FADE_IN_SECONDS := 1.0
@@ -31,31 +32,26 @@ func _init(balance: BalanceData, rng: RandomNumberGenerator, cycle_seconds: floa
 	_wait = _next_gap()
 
 
-## Avanza `delta` segundos. Sin `allowed` (las cortinas cerradas) no sopla: la ráfaga en curso se corta, y si tocaba
-## una, se salta y se espera la siguiente.
-func advance(delta: float, allowed: bool) -> void:
+## Avanza `delta` segundos: al terminar la calma empieza una ráfaga, y al terminar la ráfaga, otra calma.
+func advance(delta: float) -> void:
 	if blowing:
 		time += delta
-		if not allowed or time >= length:
-			stop()
+		if time >= length:
+			blowing = false
+			_wait = _next_gap()
 		return
 	_wait -= delta
-	if _wait > 0.0:
-		return
-	if allowed:
+	if _wait <= 0.0:
 		blowing = true
 		time = 0.0
 		length = _rng.randi_range(_balance.wind_loops.x, _balance.wind_loops.y) * _cycle
-	else:
-		_wait = _next_gap()
 
 
-## Corta la ráfaga, si hay una, y empieza la espera de la siguiente.
-func stop() -> void:
+## La primera ráfaga empieza en el próximo avance, sin esperar la calma (así empieza el menú; pedido de Benja, 27 de
+## noviembre).
+func start_now() -> void:
 	if not blowing:
-		return
-	blowing = false
-	_wait = _next_gap()
+		_wait = 0.0
 
 
 ## En qué parte de su vuelta va la ráfaga, en segundos desde el comienzo de la vuelta.

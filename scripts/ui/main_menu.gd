@@ -7,6 +7,7 @@ extends Control
 ## mientras no se haya terminado, no pide confirmar (no toca la partida guardada) y, al terminarlo, el menú vuelve a abrirse
 ## en esta lista.
 ## Es provisional hasta el arte del menú y el logo (docs/06 §3).
+## Desde el 27-nov (pedido de Benja), el viento también sopla en el menú, y la primera ráfaga empieza al abrirlo.
 
 signal continue_pressed
 ## Se eligió empezar una partida nueva en `difficulty`.
@@ -19,6 +20,8 @@ signal settings_changed(settings: GameSettings)
 
 const GameSettings := preload("res://scripts/core/game_settings.gd")
 const PixelText := preload("res://scripts/ui/pixel_text.gd")
+## Cada cuánto sopla el viento y cuánto dura: lo mismo que en las noches.
+const BALANCE := preload("res://data/balance.tres")
 
 ## Los textos (ui.csv), por el nombre de su nodo. MENU_CONTINUE lleva {night}.
 const TEXT_KEYS := {
@@ -58,6 +61,7 @@ var _settings := GameSettings.new()
 @onready var _choice: Control = $Center/Box/Difficulty
 @onready var _choice_options: VBoxContainer = $Center/Box/Difficulty/Options
 @onready var _options: Control = $OptionsPanel
+@onready var _wind: Node = $Wind
 
 ## La noche guardada, o -1 si no hay partida.
 var _saved_night := -1
@@ -73,6 +77,7 @@ var _chosen: DifficultyData
 
 
 func _ready() -> void:
+	_wind.setup(BALANCE, 0, true)
 	_new_game.text = tr(TEXT_KEYS["NewGame"])
 	_options_button.text = tr(TEXT_KEYS["Options"])
 	_quit.text = tr(TEXT_KEYS["Quit"])
@@ -113,6 +118,11 @@ func _ready() -> void:
 		settings_changed.connect(func(_settings_changed: GameSettings) -> void: game.save_settings())
 	else:
 		setup(-1, _settings)
+
+
+## El viento del menú: con las cortinas siempre abiertas y nada que escuchar encima.
+func _process(delta: float) -> void:
+	_wind.advance(delta, false)
 
 
 ## Muestra Continuar si hay una partida guardada (`saved_night`, o -1, en `saved_difficulty`), usa `settings` en las

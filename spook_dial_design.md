@@ -7,8 +7,9 @@
 - El detalle de la mecánica central (reglas, valores numéricos, modelo de datos) está en `docs/02_bucle_central.md`.
 - El orden de trabajo y el calendario están en `docs/05_plan_produccion.md`.
 
-Última actualización: 26 de noviembre de 2026.
+Última actualización: 27 de noviembre de 2026.
 
+- 27 de noviembre (S21w): con las cortinas cerradas, el viento sigue y se oye apagado; el menú también tiene viento y empieza con una ráfaga. Benja decide qué entra en cada versión.
 - 26 de noviembre (S21w, el arte animado de Benja): **la hora del celular del escritorio usa los dígitos de Benja**, inclinados como la pantalla; el celular, el micrófono y el mixer tienen su animación; **el celular del escritorio ya no muestra la batería** (se ve al abrirlo), y **cada tanto, una ráfaga de viento mueve las cortinas y la luz de la luna**, con su sonido.
 - 25 de noviembre (decisiones de Benja, tras ver la letra en una laptop): **los párrafos del chat y del cuaderno van en JetBrains Mono** y lo corto sigue en Departure Mono; la letra cambia de tamaño sin saltos y hay una opción "Tamaño del texto"; se borran la línea "▲ LEÓN PIDE AYUDA" y las ayudas de abajo del mixer. **El tutorial es un modo aparte**, el primero de la lista de dificultades, y Normal empieza en la noche 1.
 - 26 de octubre: identificación por características, acción de mayor riesgo y cuota cubierta por los envíos. En la sesión 8, señuelos, barra de identificación, estática por frase y preguntas con 5 s o menos.
@@ -134,7 +135,7 @@ Cada objeto cumple una función:
 | **Celular** | Muestra la hora, con dígitos que dibujó Benja inclinados como la pantalla para no romper la perspectiva (26 de noviembre), y su pantalla tiene una animación: una burbuja que sube, toca la hora y revienta, y un perrito que guiña. Al abrirlo se scrollea con la rueda del mouse para recuperar Sanity (§10). Desde el 26 de noviembre, la batería se ve solo al abrirlo (decisión de Benja: la barrita del escritorio cruzaba la burbuja). |
 | **Diales** (en la pared) | Connection, Sanity y Trust. Tienen cara de manómetro, un ícono propio y un LED de alerta, para que no dependan del color. Cada uno conserva el color de su aguja: Connection verde, Sanity roja y Trust amarilla. |
 | **Micrófono** | Su LED parpadea (ambientación, animación de Benja). |
-| **Ventana y cortinas** | Las cortinas se abren y se cierran con un clic (§10.2). Por la ventana se asoma la criatura (§11). **Cada tanto, una ráfaga de viento** mueve en loop las cortinas abiertas y la luz de la luna sobre el escritorio, al mismo ritmo, con el sonido del viento a volumen bajo-medio; entre una ráfaga y otra pasan unos segundos (pedido de Benja, 26 de noviembre). Es solo ambiente: no cambia nada de la noche. |
+| **Ventana y cortinas** | Las cortinas se abren y se cierran con un clic (§10.2). Por la ventana se asoma la criatura (§11). **Cada tanto, una ráfaga de viento** mueve en loop las cortinas abiertas y la luz de la luna sobre el escritorio, al mismo ritmo, con el sonido del viento a volumen bajo-medio; entre una ráfaga y otra pasan unos segundos (pedido de Benja, 26 de noviembre). Es solo ambiente: no cambia nada de la noche. **El viento es de afuera** (decisión de Benja, 27 de noviembre): con las cortinas cerradas sigue soplando y se oye apagado, y las cortinas y la luz quedan quietas. Durante una ronda de Audio Sync o un audio de un amigo no se oye. El menú también tiene viento, y empieza con una ráfaga. |
 
 ## 7. Interfaz
 

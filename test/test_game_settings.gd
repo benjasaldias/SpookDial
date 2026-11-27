@@ -68,17 +68,25 @@ func test_el_volumen_de_cada_canal() -> bool:
 	return true
 
 
-## Cada sonido va a su canal: el ambiente del cuarto y el viento (26 de noviembre) a Ambience, y todo lo demás a
-## Effects.
+## Cada sonido va a su canal: el ambiente del cuarto a Ambience, el viento a Wind (que pasa por Ambience y lo apaga con
+## las cortinas cerradas; 27 de noviembre), y todo lo demás a Effects.
 func test_cada_sonido_en_su_canal() -> bool:
 	for path: String in ["res://scenes/desk/desk.tscn", "res://scenes/ui/mixer_view.tscn",
-			"res://scenes/ui/chat_panel.tscn"]:
+			"res://scenes/ui/chat_panel.tscn", "res://scenes/menu/main_menu.tscn"]:
 		var scene := (load(path) as PackedScene).instantiate()
 		var players := scene.find_children("*", "AudioStreamPlayer", true, false)
 		players.append_array(scene.find_children("*", "AudioStreamPlayer2D", true, false))
 		check(not players.is_empty(), "%s tiene sonidos" % path)
 		for player: Node in players:
-			var expected := &"Ambience" if player.name in [&"Ambient", &"WindSound"] else &"Effects"
+			var expected := &"Effects"
+			if player.name == &"Ambient":
+				expected = &"Ambience"
+			elif player.name == &"WindSound":
+				expected = &"Wind"
 			check_eq(player.get("bus"), expected, "%s: %s" % [path.get_file(), player.name])
 		scene.free()
+	var wind := AudioServer.get_bus_index(&"Wind")
+	check(wind >= 0, "existe el canal Wind")
+	check_eq(AudioServer.get_bus_send(wind), &"Ambience", "Wind pasa por Ambience: lo regula el volumen del ambiente")
+	check(AudioServer.get_bus_effect(wind, 0) is AudioEffectLowPassFilter, "con un pasa bajos para apagarlo")
 	return true

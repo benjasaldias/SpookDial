@@ -342,7 +342,7 @@ desk_surface = NodePath("../DeskPlane/DeskSurface")
 [node name="WindSound" type="AudioStreamPlayer" parent="Wind"]
 stream = ExtResource("wind_sound")
 volume_db = -13.0
-bus = &"Ambience"
+bus = &"Wind"
 
 [node name="Hands" type="Node" parent="." unique_id=1833702324 node_paths=PackedStringArray("sprite", "flash_overlay", "dials")]
 script = ExtResource("hands_script")

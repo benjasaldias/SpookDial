@@ -4,7 +4,8 @@ extends SceneTree
 ## ventana. Sin parallax, cada píxel del arte es un píxel de la captura.
 ## Uso: ~/tools/godot-wsl.sh --path "$PWD" -s res://test/capture_s21w.gd -- /mnt/c/dev/capturas/s21w --no-parallax
 ## Guarda en esa carpeta: desk.png (el escritorio entero), phone_HHMM_fN.png (el celular a esa hora, en el cuadro N,
-## ampliado ×6), wind_TTT.png (el escritorio entero a los TTT ms de una ráfaga) y menu.png.
+## ampliado ×6), wind_TTT.png (el escritorio entero a los TTT ms de una ráfaga) y menu_TTT.png (el menú a los TTT ms de
+## abrirse: empieza con viento).
 
 const DESK := preload("res://scenes/desk/desk.tscn")
 const MENU := preload("res://scenes/menu/main_menu.tscn")
@@ -55,8 +56,12 @@ func _capture() -> void:
 	desk.free()
 	var menu := MENU.instantiate()
 	root.add_child(menu)
-	await create_timer(0.5).timeout
-	(await _screen()).save_png(folder + "/menu.png")
+	# El menú avanza su viento solo: se capturan 3 momentos de la primera ráfaga.
+	var opened := Time.get_ticks_msec()
+	for time: float in [0.1, 0.6, 1.1]:
+		while Time.get_ticks_msec() - opened < time * 1000.0:
+			await process_frame
+		(await _screen()).save_png("%s/menu_%04d.png" % [folder, roundi(time * 1000.0)])
 	menu.free()
 	await create_timer(0.2).timeout
 	print("Capturas guardadas en ", folder)

@@ -1058,17 +1058,19 @@ Los videos de las tarjetas del tutorial no cambian: no muestran el chat, el cuad
 
 ## AH. Probar el arte animado, la hora del celular y el viento (S21w)
 
-**Estado: pendiente.** Unos 5 minutos, en cualquier noche (por ejemplo, **Continuar**). No hay nada que hacer en la interfaz de Godot: Claude ya importó tus archivos.
+**Estado: pendiente.** Unos 7 minutos, en cualquier noche (por ejemplo, **Continuar**). No hay nada que hacer en la interfaz de Godot: Claude ya importó tus archivos.
 
 1. **La hora del celular.** Mira el celular del escritorio. **Verifica:** la hora usa tus dígitos, inclinados como la pantalla, y avanza un minuto cada poco más de 1 s; los dos puntos quedan con el mismo espacio a cada lado; la burbuja sube, toca la hora y revienta, y el perrito guiña. Ya no está la barrita verde de la batería (se ve al abrir el celular).
 2. **El micrófono y el mixer.** **Verifica:** el LED del micrófono y las luces del mixer se animan solos, con tus tiempos.
 3. **El viento.** Espera con las cortinas abiertas (la primera ráfaga llega entre 10 y 20 s después de empezar). **Verifica:** las cortinas se mueven 2 a 4 vueltas de su animación, la luz de la luna se mueve sobre el escritorio al mismo ritmo, y suena el viento, que sube al empezar y se apaga al terminar. Entre una ráfaga y otra pasan entre 10 y 20 s.
-4. **Con las cortinas cerradas.** Ciérralas en medio de una ráfaga. **Verifica:** se cierran quietas, el viento se apaga en menos de medio segundo y no vuelve a soplar hasta que las abras.
+4. **Con las cortinas cerradas.** Ciérralas en medio de una ráfaga. **Verifica:** se cierran quietas, la luz del escritorio deja de moverse y el viento sigue, pero apagado (más grave y más bajo), hasta que termina la ráfaga. Con las cortinas cerradas siguen llegando ráfagas, también apagadas. Al abrirlas a mitad de una ráfaga, se mueven de nuevo y se oye claro. Para comparar sin jugar: `C:\dev\capturas\s21w\viento_abierto_y_cerrado.mp3` (grabado del juego; se cierra a los 3 s).
 5. **Audio Sync.** Sincroniza a un amigo durante una ráfaga. **Verifica:** el viento no se oye mientras juegas la ronda (las cortinas siguen moviéndose detrás del mixer).
+6. **El menú.** Vuelve al menú (pausa con `Esc` > **Volver al menú**). **Verifica:** apenas aparece, las cortinas y la luz se mueven con el viento y se oye; después, las ráfagas llegan cada 10 a 20 s, como en la noche.
 
 **Si quieres ajustar algo:**
 
 - **Cada cuánto sopla y cuánto dura:** en **FileSystem** abre `data/balance.tres`; en el **Inspector**, grupo **Viento**: **Wind Gap** son los segundos de calma entre ráfagas (mínimo y máximo, al azar) y **Wind Loops**, cuántas vueltas de la animación de las cortinas dura cada ráfaga. Guarda con **Ctrl+S**.
-- **El volumen del viento:** abre `scenes/desk/desk.tscn`, en **Scene** selecciona **Wind** > **WindSound** y cambia **Volume dB** en el **Inspector** (hoy −13; más cerca de 0 es más fuerte). Guarda con **Ctrl+S**.
+- **El volumen del viento:** abre `scenes/desk/desk.tscn`, en **Scene** selecciona **Wind** > **WindSound** y cambia **Volume dB** en el **Inspector** (hoy −13; más cerca de 0 es más fuerte). Guarda con **Ctrl+S**. El menú tiene el mismo nodo en `scenes/menu/main_menu.tscn`.
+- **Qué tan apagado suena con las cortinas cerradas:** en la misma escena, selecciona **Wind** (el nodo de arriba, no WindSound) y cambia en el **Inspector**: **Muffled Cutoff Hz** (hoy 200; más bajo suena más apagado: con 400 casi no se nota, porque el viento es un aullido entre 350 y 500 Hz) o **Muffled Db** (hoy 0; lo baja además). Guarda con **Ctrl+S**.
 - **La velocidad de las animaciones** sale de la duración de cada frame en Aseprite: Godot la respeta tal cual (sin redondear; `round_fps` está apagado en la importación de las cortinas, el escritorio, el celular, el micrófono y el mixer).
 - **Capas de referencia:** hoy Godot importa también las capas ocultas, así que una capa `ref_` se vería en el juego. Si quieres usar una, avísale a Claude para excluirla.

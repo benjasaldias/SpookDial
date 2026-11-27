@@ -10,6 +10,8 @@
 [ext_resource type="SpriteFrames" path="res://art/sprites/curtains_sprite.aseprite" id="curtains"]
 [ext_resource type="SpriteFrames" path="res://art/sprites/desk_sprite.aseprite" id="desk_surface"]
 [ext_resource type="PackedScene" path="res://scenes/ui/options_panel.tscn" id="options_panel"]
+[ext_resource type="Script" path="res://scripts/desk/wind.gd" id="wind_script"]
+[ext_resource type="AudioStream" uid="uid://lgjknnyuywdv" path="res://audio/sfx/dragon-studio-cemetery-wind-467488.mp3" id="wind_sound"]
 
 [node name="MainMenu" type="Control"]
 layout_mode = 3
@@ -66,6 +68,16 @@ position = Vector2(0, 505)
 sprite_frames = ExtResource("desk_surface")
 animation = &"Idle"
 centered = false
+
+[node name="Wind" type="Node" parent="." node_paths=PackedStringArray("curtains", "desk_surface")]
+script = ExtResource("wind_script")
+curtains = NodePath("../Room/Curtains")
+desk_surface = NodePath("../Room/DeskSurface")
+
+[node name="WindSound" type="AudioStreamPlayer" parent="Wind"]
+stream = ExtResource("wind_sound")
+volume_db = -13.0
+bus = &"Wind"
 
 [node name="Dim" type="ColorRect" parent="."]
 layout_mode = 1

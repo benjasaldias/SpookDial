@@ -12,11 +12,11 @@ func _gusts(seed_value := 5) -> WindGusts:
 	return WindGusts.new(BalanceData.new(), rng, CYCLE)
 
 
-## Avanza de a 0,1 s hasta que empieza una ráfaga, o `limit` segundos. Devuelve los segundos que pasaron.
-func _until_gust(gusts: WindGusts, allowed := true, limit := 60.0) -> float:
+## Avanza de a 0,1 s hasta que empieza una ráfaga, o 60 s. Devuelve los segundos que pasaron.
+func _until_gust(gusts: WindGusts) -> float:
 	var waited := 0.0
-	while not gusts.blowing and waited < limit:
-		gusts.advance(0.1, allowed)
+	while not gusts.blowing and waited < 60.0:
+		gusts.advance(0.1)
 		waited += 0.1
 	return waited
 
@@ -47,9 +47,9 @@ func test_dura_vueltas_enteras() -> bool:
 func test_la_rafaga_termina_y_vuelve_la_calma() -> bool:
 	var gusts := _gusts()
 	_until_gust(gusts)
-	gusts.advance(gusts.length - 0.05, true)
+	gusts.advance(gusts.length - 0.05)
 	check(gusts.blowing, "todavía sopla")
-	gusts.advance(0.1, true)
+	gusts.advance(0.1)
 	check(not gusts.blowing, "terminó")
 	var waited := _until_gust(gusts)
 	check(waited >= BalanceData.new().wind_gap.x - 0.11, "la siguiente espera su calma: %.1f" % waited)
@@ -61,29 +61,21 @@ func test_sabe_en_que_parte_de_la_vuelta_va() -> bool:
 	var gusts := _gusts()
 	_until_gust(gusts)
 	check(is_equal_approx(gusts.cycle_progress(), 0.0), "empieza al principio de la vuelta")
-	gusts.advance(CYCLE * 1.5, true)
+	gusts.advance(CYCLE * 1.5)
 	check(is_equal_approx(gusts.cycle_progress(), 0.5), "en la segunda vuelta, a la mitad")
 	check(is_equal_approx(gusts.cycle_time(), CYCLE / 2.0), "a la mitad, en segundos")
 	return true
 
 
-## Con las cortinas cerradas no sopla: la ráfaga que tocaba se salta y se espera otra calma.
-func test_con_las_cortinas_cerradas_no_sopla() -> bool:
+## En el menú, la primera ráfaga empieza enseguida (pedido de Benja, 27 de noviembre); la siguiente espera su calma.
+func test_la_primera_rafaga_puede_empezar_ya() -> bool:
 	var gusts := _gusts()
-	var waited := _until_gust(gusts, false, 120.0)
-	check(not gusts.blowing, "en 2 minutos cerradas, nunca")
-	waited = _until_gust(gusts)
-	check(waited >= BalanceData.new().wind_gap.x - 0.11 or gusts.blowing, "al abrirlas, espera su calma")
-	return true
-
-
-## Si se cierran a mitad de una ráfaga, se corta.
-func test_cerrar_las_cortinas_corta_la_rafaga() -> bool:
-	var gusts := _gusts()
-	_until_gust(gusts)
-	gusts.advance(0.5, false)
-	check(not gusts.blowing, "se cortó")
-	check(is_equal_approx(gusts.loudness(), 0.0), "y no suena")
+	gusts.start_now()
+	gusts.advance(0.01)
+	check(gusts.blowing, "sopla desde el principio")
+	gusts.advance(gusts.length)
+	check(not gusts.blowing, "terminó")
+	check(_until_gust(gusts) >= BalanceData.new().wind_gap.x - 0.11, "la siguiente espera su calma")
 	return true
 
 
@@ -93,8 +85,8 @@ func test_sube_y_se_apaga() -> bool:
 	check(is_equal_approx(gusts.loudness(), 0.0), "en calma, nada")
 	_until_gust(gusts)
 	check(gusts.loudness() < 0.2, "empieza bajo")
-	gusts.advance(WindGusts.FADE_IN_SECONDS, true)
+	gusts.advance(WindGusts.FADE_IN_SECONDS)
 	check(gusts.loudness() > 0.9, "sube en un segundo")
-	gusts.advance(gusts.length - gusts.time - 0.1, true)
+	gusts.advance(gusts.length - gusts.time - 0.1)
 	check(gusts.loudness() < 0.1, "al final, casi apagado")
 	return true

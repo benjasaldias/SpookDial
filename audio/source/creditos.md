@@ -20,4 +20,4 @@ Se usan tal cual, sin pasar por `tools/make_sounds.py`.
 
 | Archivo | Dónde suena | Licencia | Autor | Origen |
 | --- | --- | --- | --- | --- |
-| `audio/sfx/dragon-studio-cemetery-wind-467488.mp3` | El viento de las ráfagas (S21w): suena mientras el viento mueve las cortinas | **Por confirmar.** Por el nombre, parece de Pixabay, cuya licencia no obliga a dar crédito | Dragon Studio, según el nombre | **Por confirmar** (Benja) |
+| `audio/sfx/dragon-studio-cemetery-wind-467488.mp3` | El viento de las ráfagas (S21w), en las noches y en el menú | Licencia de contenido de Pixabay: gratis, sin obligación de dar crédito | Dragon Studio | Pixabay (lo confirmó Benja el 27 de noviembre; su número es el 467488) |

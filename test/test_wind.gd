@@ -99,19 +99,46 @@ func test_la_rafaga_termina_en_calma() -> bool:
 	return true
 
 
-## Cerrar las cortinas corta el viento: no se mueven, el escritorio queda quieto y el sonido se apaga.
-func test_cerrar_las_cortinas_corta_el_viento() -> bool:
+## El corte del pasa bajos del canal Wind, en Hz.
+func _cutoff() -> float:
+	var bus := AudioServer.get_bus_index(&"Wind")
+	return (AudioServer.get_bus_effect(bus, 0) as AudioEffectLowPassFilter).cutoff_hz
+
+
+## Con las cortinas cerradas la ráfaga sigue: las cortinas y la luz quedan quietas y el viento se oye apagado
+## (decisión de Benja, 27 de noviembre). Al abrirlas, se mueven de nuevo y se oye claro.
+func test_con_las_cortinas_cerradas_se_oye_apagado() -> bool:
 	var desk := _make_desk()
+	var wind := _wind(desk)
 	_until_gust(desk)
 	_blow(desk, 1.0)
+	check(_cutoff() > 20000.0, "abiertas, se oye claro")
 	_curtains(desk).clicked.emit()
 	check_eq(_curtains(desk).animation, &"Closed", "cerradas")
 	check_eq(_desk_surface(desk).animation, &"Idle", "el escritorio quieto")
 	_blow(desk, 0.5)
-	check(not _sound(desk).playing, "el sonido se apagó")
-	_blow(desk, 60.0)
-	check(not _wind(desk).is_blowing(), "cerradas, no vuelve a soplar")
-	check_eq(_curtains(desk).animation, &"Closed", "siguen cerradas")
+	check(wind.is_blowing(), "la ráfaga sigue")
+	check(wind.is_sounding(), "y se oye")
+	check(is_equal_approx(wind.muffle(), 1.0), "apagado")
+	check(absf(_cutoff() - wind.muffled_cutoff_hz) < 1.0, "con el pasa bajos: %.0f Hz" % _cutoff())
+	_curtains(desk).clicked.emit()
+	check_eq(_curtains(desk).animation, &"Wind", "al abrirlas, se mueven otra vez")
+	_blow(desk, 0.5)
+	check(is_equal_approx(wind.muffle(), 0.0), "y se oye claro")
+	desk.free()
+	return true
+
+
+## Con las cortinas cerradas también llegan ráfagas: suenan apagadas desde el principio.
+func test_con_las_cortinas_cerradas_tambien_sopla() -> bool:
+	var desk := _make_desk()
+	_curtains(desk).clicked.emit()
+	_blow(desk, 0.5)
+	_until_gust(desk)
+	check_eq(_curtains(desk).animation, &"Closed", "las cortinas quietas")
+	_blow(desk, 1.0)
+	check(_wind(desk).is_sounding(), "se oye")
+	check(is_equal_approx(_wind(desk).muffle(), 1.0), "apagado")
 	desk.free()
 	return true
 
