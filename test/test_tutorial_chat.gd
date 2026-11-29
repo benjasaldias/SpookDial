@@ -37,7 +37,8 @@ func _until(step: TutorialChat.Step) -> TutorialChat:
 func test_saluda_y_pide_preguntar_que_ve() -> bool:
 	var chat := TutorialChat.new()
 	var reply := chat.start()
-	check_eq(reply.lines(), [TutorialChat.HELLO_KEY, TutorialChat.GUESS_KEY], "saluda y pide que le pregunten")
+	check_eq(reply.lines(), [TutorialChat.HELLO_KEY, TutorialChat.INTRO_KEY, TutorialChat.ASK_INTRO_KEY,
+			TutorialChat.GUESS_KEY], "saluda y pide que le pregunten")
 	check_eq(reply.value_of(TutorialChat.Command.FOCUS), TutorialChat.Focus.ASK_SIGHT, "parpadea «¿Qué ves?»")
 	check_eq(chat.step, TutorialChat.Step.ASK_SIGHT, "espera la pregunta")
 	return true

@@ -561,14 +561,14 @@ func test_en_el_tutorial_leon_escribe() -> bool:
 	check(request != null and request.timer_paused, "la de León, con el temporizador en espera")
 	check_eq(_leon_lines(events), [_line(TutorialChat.HELLO_KEY)], "saluda, sin el mensaje inicial de siempre")
 	_run(manager, 6.0)
-	check_eq(_leon_lines(events), [_line(TutorialChat.HELLO_KEY), _line(TutorialChat.GUESS_KEY)],
+	check_eq(_leon_lines(events).slice(0, 2), [_line(TutorialChat.HELLO_KEY), _line(TutorialChat.INTRO_KEY)],
 			"la segunda línea, después de la primera")
 	manager.free()
 	return true
 
 
 ## Avanza el tutorial hasta que León termine lo pendiente, como mucho `seconds` segundos.
-func _until_idle(manager: RequestManager, seconds := 40.0) -> void:
+func _until_idle(manager: RequestManager, seconds := 120.0) -> void:
 	for _step in roundi(seconds * 2.0):
 		if not manager.tutorial_busy():
 			return
@@ -590,7 +590,9 @@ func _tutorial_until_best(manager: RequestManager) -> FriendRequest:
 	manager.tutorial_audio_played(0, Fixtures.make_audio(1.0))
 	manager.ask(0, ClueCategory.Kind.ENVIRONMENT)
 	_click(manager, 0, request.traits[1].id)
+	_until_idle(manager)
 	_run_night(manager, 3.0)
+	_until_idle(manager)
 	manager.tutorial_page_opened()
 	_until_idle(manager)
 	return request
@@ -602,11 +604,11 @@ func _tutorial_until_demo(manager: RequestManager) -> void:
 	var rule := RuleEvaluator.applicable_rule(request.entity, request.situation)
 	manager.answer(0, request.entity.find_action(rule.correct_action_id))
 	manager.answer(0, request.entity.find_action(rule.risky_action_id))
-	_run_night(manager, 30.0)
+	_until_idle(manager)
 	manager.state.holding_download = 0
 	_run_night(manager, 11.0)
 	manager.state.holding_download = -1
-	_run_night(manager, 15.0)
+	_until_idle(manager)
 
 
 ## Lo que hay que apretar se puede usar cuando León terminó de escribir, y nada del escritorio está desbloqueado al
@@ -738,7 +740,7 @@ func test_en_el_tutorial_la_estatica_y_la_senal() -> bool:
 	manager.tutorial_view(0)
 	_run(manager, 1.0)
 	check_eq(manager.state.friends[0].signal_level, 100.0, "primero explica, con señal")
-	_until_idle(manager, 60.0)
+	_until_idle(manager)
 	var tapped := _messages(events).filter(func(message: ChatMessage) -> bool:
 		return message.tokens.any(func(token: ChatMessage.Token) -> bool: return token.covered))
 	check_eq(tapped.size(), 1, "solo una línea con estática: las demás se leen")

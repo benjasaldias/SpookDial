@@ -948,6 +948,25 @@ Igual que en la guía anterior: **Add… > Windows Desktop**, **Binary Format > 
 5. Guarda en **Draft**, prueba la página y recién ahí pon **Public**.
 6. **Verifica en el navegador:** que se oigan los sonidos (el primer clic los activa), que se vean la letra y los videos de la noche 0, que «Continuar» recuerde la partida tras cerrar y reabrir la pestaña, y que no aparezca el botón «Salir».
 
+### 6. Subir una versión nueva (cada vez que cambie el juego)
+
+**Estado: se repite en cada versión.** Las plantillas y los 2 presets ya existen (pasos 1 a 3 hechos), así que solo hay que exportar, empaquetar y reemplazar. Unos 20 minutos.
+
+1. **Borra los zips viejos** en el Explorador: `C:\dev\builds\web\SpookDial_web.zip`, `C:\dev\builds\web\index.zip` y, si existe, `C:\dev\builds\windows\SpookDial_windows.zip`. Si quedan dentro de `builds\web\`, se meterían en el zip nuevo.
+2. **(Opcional) El número de versión:** Godot > **Project > Export…** > selecciona **Windows Desktop** > pestaña **Options** > busca **Product Version** (hoy `0.2.1`) y súbelo, por ejemplo a `0.4.0`. Así sabes qué versión tiene cada tester (clic derecho en el `.exe` > Propiedades > Detalles).
+3. **Exportar las dos:** en la misma ventana **Export**, pulsa **Export All…** (abajo) > **Release**. Espera a que terminen las 2 barras. Si no ves **Export All…**: selecciona **Web** > **Export Project…** > desmarca **Export With Debug** > **Save** (la ruta ya está puesta); después lo mismo con **Windows Desktop**. Si pregunta si reemplazar archivos, **Sí**.
+4. **Verifica:** en `C:\dev\builds\web\` y `C:\dev\builds\windows\` la columna *Fecha de modificación* dice hoy, y en `windows\` no hay un `SpookDial.console.exe` (si lo hay, quedó con debug: repite con Release).
+5. **Probar la web en tu PC:** pídele a Claude que levante un servidor en `C:\dev\builds\web\` (o en una terminal de esa carpeta, `python -m http.server 8000`) y entra a `http://localhost:8000`. El doble clic a `index.html` no funciona. **Verifica:** el menú con la cinta VHS, que suene al primer clic y que la noche 1 empiece.
+6. **Probar el `.exe`:** doble clic a `C:\dev\builds\windows\SpookDial.exe`. **Verifica:** abre el menú y la noche 1 empieza.
+7. **Empaquetar:** como en el paso 4. El zip de Windows lleva `SpookDial.exe`, las **2** licencias de las fuentes (`fonts\departure_mono\OFL.txt` y `fonts\jetbrains_mono\OFL.txt`; renómbralas `OFL_DepartureMono.txt` y `OFL_JetBrainsMono.txt`, porque se llaman igual) y `audio\source\creditos.md`.
+8. **Reemplazar en itch.io:** entra a tu página > **Edit game** > **Uploads**:
+   1. **Upload files** > `SpookDial_web.zip`. En el archivo nuevo marca **This file will be played in the browser**.
+   2. **Upload files** > `SpookDial_windows.zip`. En el archivo nuevo marca **Windows**.
+   3. En los 2 archivos **viejos** (los de fecha anterior), el ícono de la papelera o **Delete**.
+   4. Revisa que **Embed options** siga en 1280 × 720 y que **SharedArrayBuffer support** siga apagado.
+   5. **Save** abajo del todo.
+9. **Verifica en itch.io:** abre la página (si está en Draft, con el enlace de vista previa) y recarga con `Ctrl+F5` para que no use la versión guardada del navegador. **Verifica** lo mismo del paso 5, y que la descarga baje el zip nuevo (mira su tamaño o su fecha).
+
 ---
 
 ## AA. Probar la noche que termina cuando se acaba, y la nota (Plan 9.9)

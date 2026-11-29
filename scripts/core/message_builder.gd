@@ -162,10 +162,11 @@ static func incident(data: IncidentData, translate: Callable) -> ChatMessage:
 	return message
 
 
-## Una línea del amigo o de Matías, sin solicitud: la opción elegida o cómo le fue en un accidente.
-static func line(sender: ChatMessage.Sender, key: String, translate: Callable) -> ChatMessage:
+## Una línea del amigo o de Matías, sin solicitud: la opción elegida o cómo le fue en un accidente. Con `emphasis` (el
+## tutorial), *así* se destaca en amarillo y ~así~ en azul.
+static func line(sender: ChatMessage.Sender, key: String, translate: Callable, emphasis := false) -> ChatMessage:
 	var message := ChatMessage.new(sender, null)
-	message.add_fragment(_text(translate, key))
+	message.add_fragment(_text(translate, key), &"", false, emphasis)
 	return message
 
 

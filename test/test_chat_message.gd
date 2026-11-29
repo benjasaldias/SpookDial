@@ -114,3 +114,18 @@ func test_informacion_perdida() -> bool:
 	(nothing.tokens[2] as ChatMessage.Token).covered = true
 	check(nothing.lost_information(), "en la respuesta de nada, cualquier palabra tapada cuenta")
 	return true
+
+
+## En el tutorial (con `emphasis`), *así* se destaca en amarillo y ~así~ en azul, sin clickearse (pedido de Benja, 27-nov).
+func test_en_el_tutorial_se_destacan_palabras() -> bool:
+	var message := ChatMessage.new(ChatMessage.Sender.FRIEND, null)
+	message.add_fragment("Clic en las *CARACTERÍSTICAS*; su ~STATUS~ manda.", &"", false, true)
+	check_eq(message.plain_text(), "Clic en las CARACTERÍSTICAS; su STATUS manda.", "sin las marcas")
+	var yellow := message.tokens.filter(func(token: ChatMessage.Token) -> bool: return token.is_emphasis)
+	var blue := message.tokens.filter(func(token: ChatMessage.Token) -> bool: return token.is_observation)
+	check_eq(yellow.map(func(token: ChatMessage.Token) -> String: return token.text), ["CARACTERÍSTICAS"], "en amarillo")
+	check_eq(blue.map(func(token: ChatMessage.Token) -> String: return token.text), ["STATUS"], "en azul")
+	check(not message.tokens.any(func(token: ChatMessage.Token) -> bool: return token.is_clue()), "nada clickeable")
+	var plain := _message("Un ~raro~ olor")
+	check_eq(plain.plain_text(), "Un ~raro~ olor", "fuera del tutorial, las virgulillas no cambian nada")
+	return true

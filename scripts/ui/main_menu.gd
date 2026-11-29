@@ -80,6 +80,9 @@ var _chosen: DifficultyData
 
 
 func _ready() -> void:
+	# El nombre del juego en la ventana (decisión de Benja, 27-nov). No se cambia application/config/name porque
+	# movería la carpeta user:// (el guardado y las opciones).
+	get_window().title = "KALKU"
 	_wind.setup(BALANCE, 0, true)
 	_vhs.setup()
 	_new_game.text = tr(TEXT_KEYS["NewGame"])

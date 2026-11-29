@@ -381,3 +381,17 @@ func test_un_mensaje_de_golpe_se_ve_entero() -> bool:
 	check(letters.is_empty(), "no escribe letras")
 	view.free()
 	return true
+
+
+## Las palabras destacadas del tutorial van en el amarillo de las características y el azul de las observaciones.
+func test_las_palabras_destacadas_del_tutorial() -> bool:
+	var message := ChatMessage.new(ChatMessage.Sender.FRIEND, null)
+	message.add_fragment("Las *CARACTERÍSTICAS* y su ~STATUS~", &"", false, true)
+	var view := _make_view(message)
+	var label := _label(view)
+	check_eq(label.get_parsed_text(), "Las CARACTERÍSTICAS y su STATUS", "sin las marcas")
+	check(label.text.contains("[color=#%s]CARACTERÍSTICAS[/color]" % ChatMessageView.CLUE_COLOR), "en amarillo")
+	check(label.text.contains("[color=#%s]STATUS[/color]" % ChatMessageView.OBSERVATION_COLOR), "en azul")
+	check(not label.text.contains("[url"), "sin enlaces")
+	view.free()
+	return true

@@ -53,6 +53,76 @@ Sesión de pulido estético pedida por Benja: la pantalla de victoria se sentía
 
 ---
 
+## Sesión 21z — 27 de noviembre de 2026 — KALKU en el menú y en la ventana
+
+Sesión corta fuera de la secuencia, pedida por Benja: poner el nombre nuevo (decisión del 27-nov) en el menú y en la ventana. Sin commit: se le pregunta a Benja (regla 11).
+
+### Realizado
+
+- **El título del menú dice "KALKU"** (`scenes/menu/main_menu.tscn`, el `Label` `Center/Box/Title`): es texto, no un arte de Benja, así que conserva la letra, el ámbar y el tamaño de 66. Revisado en capturas (`test/capture_s21x.gd`) a 1280×720 y 1920×1080: calza centrado en el marco, sobre la cinta VHS y el cuarto con zoom.
+- **La ventana se llama "KALKU"**: lo pone `scripts/ui/main_menu.gd` al abrir el menú (`get_window().title`). **No se cambió `application/config/name`** porque de ese nombre sale la carpeta `user://`: cambiarlo dejaría atrás el guardado, el progreso y las opciones de quien ya jugó.
+- 971 pruebas OK.
+
+### Errores encontrados
+
+- Ninguno.
+
+### Pendientes Código
+
+- [ ] **Lo que queda con "Spook Dial"** (se le pregunta a Benja antes): `project.godot` (`config/name`; se puede cambiar sin perder el guardado si se activa `use_custom_user_dir` con la carpeta vieja), `export_presets.cfg` (`application/product_name="Spook Dial"` y el archivo `SpookDial.exe`) y los documentos. Ningún texto de `data/text/*.csv` lo dice.
+- [ ] **Commit del tráiler** (preguntarle a Benja): `test/record_trailer.gd`, `tools/trailer/`, `docs/39_plan_trailer.md` y la música de `audio/music/` (o moverla fuera del proyecto: no la usa el juego y se iría en la exportación).
+- [ ] Iterar el tráiler con lo que diga Benja (tiempos, textos, música): se cambia `tools/trailer/edl.py` y se vuelve a correr `render_trailer.py`.
+- [ ] **S21v** (Opus 5.5 · high), de S21u.
+- Siguen abiertos los demás pendientes de código de S21x, S21u y S21m.
+
+### Pendientes Externos
+
+- [ ] **Ver el tráiler** y decir qué cambiar.
+- [ ] **Subirlo a YouTube** como no listado, con el título "KALKU – entrega 5" y la descripción de `youtube_descripcion.txt`.
+- [ ] **Guardar el certificado de licencia de Pixabay** de las 2 pistas (por si YouTube reclama) y confirmar de dónde son (`audio/source/creditos.md`).
+- [ ] **El nombre en itch.io:** cambiar el título (y, si quieres, la dirección, que hoy es `spook-dial`) y la pantalla de título. Si cambia la dirección, actualizar el enlace de la descripción antes de subir el video.
+- [ ] Ver el menú con "KALKU" y la ventana con su nombre (abrir el juego desde Godot).
+- Siguen abiertos los pendientes externos de S21x, S21u y S21m.
+
+---
+
+## Sesión 21y — 27 de noviembre de 2026 — El tráiler de KALKU (entrega 5)
+
+La entrega 5 pide un video de cerca de 1 minuto con gameplay, en YouTube, con el título "Nombre Juego – entrega 5" y el enlace al juego. Benja pidió un tráiler al estilo de los de survival horror (como el de FNAF): muchos cortes, zooms a lo que se hace, tarjetas negras con texto y sonidos que transmitan el suspenso y el ritmo rápido. Primero se planificó en el chat (aprobado, `docs/39_plan_trailer.md`). Benja eligió **la música** (un coro y un soundscape de Pixabay que dejó en `audio/music/`), **el final** (pedidos de ayuda cada vez más rápidos y solo el título, en vez de una frase) y **el nombre nuevo del juego: KALKU** (en mapudungun, el brujo que trabaja con fuerzas malignas), entre opciones que propuso Claude (Wekufe quedó fuera: ya hay un juego de rol de terror chileno con ese nombre en itch.io). Sin commits: se le pregunta a Benja (regla 11).
+
+### Realizado
+
+- **El tráiler: `C:\dev\trailer\kalku_entrega_5.mp4`**, 60,5 s a 2560×1440 y 30 cuadros por segundo (305 MB), con el audio a −14 LUFS según `sound_lib` (−15 según ffmpeg; YouTube normaliza a −14) y los picos bajo −1 dB. Revisado cuadro a cuadro (uno cada 0,67 s). Cuatro actos: la premisa (el vlog, la llamada grupal, el cuarto), cómo se juega sobre un latido a 100 por minuto (PREGUNTA, IDENTIFICA, RESPONDE, el daño, Audio Sync y la descarga), el cuarto (la criatura en la ventana, la Mano y el flash, Snapgram y los medidores) y el clímax ("¡Mati, ayuda!!" de los 3, cada vez más rápido, hasta "MATI, MANDA AYUDA POR FAVOR!!"), 1 s de silencio y **KALKU** sobre el menú como cinta VHS.
+- **Las tomas son el juego real, guionado** (`test/record_trailer.gd`, 13 tomas): cada una arma su situación con una semilla fija y la juega con un cursor visible. Como la ventana no puede pasar del tamaño de la pantalla (la 1 es de 1536×960), el juego se dibuja en un `SubViewport` fuera de pantalla a **3840×2160** (×3 exacto) y cada cuadro se guarda como PNG; el audio sale del Movie Maker. Cada toma deja `marks.json` con el cuadro y el lugar de lo importante, para que la edición sepa dónde hacer zoom. `tools/trailer/record_takes.sh` las graba en `C:\dev\trailer\takes\` (unos 5 GB, fuera de OneDrive).
+- **La edición es un guion en texto** (`tools/trailer/edl.py`): cada tramo, su toma, su cámara (quieta con acercamiento, de una vista a otra, zoom de golpe o por tramos), su temblor, sus glitches y su texto. `tools/trailer/render_trailer.py` lo monta (`--preview` a 720p; `--frames` saca cuadros sueltos para revisar) y `tools/trailer/trailer_audio.py` sintetiza el latido, los golpes, el riser, los barridos y los clics, y reordena el coro por sus respiraciones (2,5, 16,25 a 18 y 32,5 a 34,25 s) para que su crecida más fuerte caiga en el clímax.
+- **El texto para YouTube**, en `C:\dev\trailer\youtube_descripcion.txt` (título, descripción, enlace a itch.io y crédito de la música).
+- **Las pistas de Kevin MacLeod** que se compararon ("Hush" y "Decisions", CC BY 4.0) quedaron en `C:\dev\trailer\musica_referencia\`; no se usan.
+- Documentos: `docs/39_plan_trailer.md`, `audio/source/creditos.md` (la música del tráiler), `CLAUDE.md` (el nombre y lo técnico) y `docs/00_log.md`.
+
+### Errores encontrados
+
+- **`--resolution` no agranda lo que graba el Movie Maker**, y la ventana no puede pasar del tamaño de la pantalla: por eso el `SubViewport`.
+- **Una respuesta incorrecta hiere con cierta probabilidad**, así que la primera toma del error salió sin daño; la toma fuerza el daño (solo en la grabación).
+- **El render se colgó dos veces** sin memoria: los cuadros listos se acumulaban esperando al codificador. Ahora va por tandas y con 8 procesos.
+
+### Pendientes Código
+
+- [ ] **Commit del tráiler** (preguntarle a Benja): `test/record_trailer.gd`, `tools/trailer/`, `docs/39_plan_trailer.md` y la música de `audio/music/` (o moverla fuera del proyecto: no la usa el juego y se iría en la exportación).
+- [ ] **Cambiar el nombre del juego a KALKU** cuando Benja lo pida: el título del menú, `project.godot` (`config/name`), los nombres de la exportación y los documentos.
+- [ ] Iterar el tráiler con lo que diga Benja (tiempos, textos, música): se cambia `tools/trailer/edl.py` y se vuelve a correr `render_trailer.py`.
+- [ ] **S21v** (Opus 5.5 · high), de S21u.
+- Siguen abiertos los demás pendientes de código de S21x, S21u y S21m.
+
+### Pendientes Externos
+
+- [ ] **Ver el tráiler** y decir qué cambiar.
+- [ ] **Subirlo a YouTube** como no listado, con el título "KALKU – entrega 5" y la descripción de `youtube_descripcion.txt`.
+- [ ] **Guardar el certificado de licencia de Pixabay** de las 2 pistas (por si YouTube reclama) y confirmar de dónde son (`audio/source/creditos.md`).
+- [ ] **El nombre en itch.io:** cambiar el título (y, si quieres, la dirección, que hoy es `spook-dial`) y la pantalla de título. Si cambia la dirección, actualizar el enlace de la descripción antes de subir el video.
+- Siguen abiertos los pendientes externos de S21x, S21u y S21m.
+
+---
+
 ## Sesión 21x — 27 de noviembre de 2026 — El menú como cinta VHS y los sonidos de Benja
 
 Benja quiere un menú más atractivo: más zoom, enfocado en la ventana y las cortinas que mueve el viento, con estática de cámara retro o de VHS (con una captura de Five Nights at Freddy's de referencia, pero más suave), y los sonidos que dejó en `audio/sfx/`: un trozo breve y al azar del sonido de VHS que se corte de golpe al arreglarse el glitch, el sonido de glitch al azar y espaciado, y la respiración fantasma y el breath stinger, que se acerquen y se alejen sin cortarse. Para el juego: el golpe en la puerta y el stinger en las alucinaciones, y la respiración de zombie, más grave y con menos agudos, para la criatura de la ventana. Durante la sesión respondió: los pasos del pasillo (un archivo que apareció mientras se trabajaba) no se usan por ahora; el stinger va como alucinación, y el golpe en la puerta se suma a la lista (los golpes en la ventana se quedan). Sin commits: se le pregunta a Benja (regla 11).

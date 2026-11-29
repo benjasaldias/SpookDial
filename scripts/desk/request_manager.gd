@@ -66,8 +66,10 @@ const STORY_TRUST_FLOOR := 1.0
 const STORY_MIN_DECISION_TIME := 10.0
 
 ## En el tutorial, León escribe sus líneas de a una: cada una espera lo que tarda en escribirse la anterior (las letras
-## por segundo del chat) y una pausa para leerla.
+## por segundo del chat), lo que tarda en leerse (palabras por segundo) y una pausa. Desde el 27-nov, con la lectura,
+## porque Benja lo encontró rápido (antes, solo lo que tarda en escribirse y 1 s).
 const TUTORIAL_CHARS_PER_SECOND := 60.0
+const TUTORIAL_WORDS_PER_SECOND := 5.0
 ## El aviso de un amigo que empezó herido (ui.csv). Lleva {friend}, {health} y {max}.
 const WOUNDED_START_KEY := "CHAT_WOUNDED_START"
 const TUTORIAL_LINE_PAUSE := 1.0
@@ -985,11 +987,26 @@ func _do_tutorial(item: TutorialChat.Item) -> void:
 ## Una línea del tutorial en el chat de `friend_index`. Sin estática al azar, para que se lea; la de `fixed_static`, con
 ## una de cada 3 palabras tapadas, siempre igual (docs/26 §4.3).
 func _tutorial_line(friend_index: int, key: String, fixed_static: bool) -> void:
-	var message := MessageBuilder.line(ChatMessage.Sender.FRIEND, key, tr)
+	var message := MessageBuilder.line(ChatMessage.Sender.FRIEND, key, tr, true)
+	# La pausa para leer va solo entre líneas del guion: si después de esta no viene otra, lo que León pide se puede usar
+	# apenas termina de escribirla (pedido de Benja, 27-nov).
+	var text := message.plain_text()
+	_tutorial_wait = tutorial_line_seconds(text) if _line_pending() else text.length() / TUTORIAL_CHARS_PER_SECOND
 	if fixed_static:
 		ChatStatic.apply_fixed(message)
 	message_added.emit(friend_index, message)
-	_tutorial_wait = tr(key).length() / TUTORIAL_CHARS_PER_SECOND + TUTORIAL_LINE_PAUSE
+
+
+## Al tutorial todavía le queda otra línea por escribir en lo que tiene pendiente.
+func _line_pending() -> bool:
+	return _tutorial_items.any(func(item: TutorialChat.Item) -> bool:
+		return item.command in [TutorialChat.Command.LINE, TutorialChat.Command.STATIC_LINE, TutorialChat.Command.DEMO_LINE])
+
+
+## Lo que espera el tutorial después de una línea con `text`, cuando viene otra: escribirla, leerla y una pausa.
+static func tutorial_line_seconds(text: String) -> float:
+	var words := text.split(" ", false).size()
+	return text.length() / TUTORIAL_CHARS_PER_SECOND + words / TUTORIAL_WORDS_PER_SECOND + TUTORIAL_LINE_PAUSE
 
 
 ## Llega la solicitud de la demostración (la siguiente fija), con su tiempo en espera hasta que se abra su chat. El

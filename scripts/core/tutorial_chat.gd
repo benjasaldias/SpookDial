@@ -37,6 +37,8 @@ enum Command { LINE, DEMO_LINE, FOCUS, UNLOCK, SEND_VIDEO, START_DEMO, DEMO_HURT
 
 ## Las líneas de León (ui.csv), en el orden en que pueden aparecer.
 const HELLO_KEY := "TUTORIAL_LEON_HELLO"
+const INTRO_KEY := "TUTORIAL_LEON_INTRO"
+const ASK_INTRO_KEY := "TUTORIAL_LEON_ASK_INTRO"
 const GUESS_KEY := "TUTORIAL_LEON_GUESS"
 const COST_KEY := "TUTORIAL_LEON_COST"
 const MARK_KEY := "TUTORIAL_LEON_MARK"
@@ -69,8 +71,8 @@ const GONZALO_ALONE_KEY := "TUTORIAL_GONZALO_ALONE"
 const GONZALO_HURT_KEY := "TUTORIAL_GONZALO_HURT"
 ## Lo que dice el título de las respuestas en su chat, que no se pueden usar (ui.csv).
 const GONZALO_WATCH_KEY := "TUTORIAL_GONZALO_WATCH"
-const ALL_KEYS: Array[String] = [HELLO_KEY, GUESS_KEY, COST_KEY, MARK_KEY, DECOY_KEY, BLUE_KEY, ASK_SOUND_KEY,
-		LISTEN_KEY, HEARD_KEY, AMBIENT_KEY, NAME_KEY, DECIDE_KEY, BEST_KEY, RETRY_KEY, BEST_OK_KEY, WORST_KEY,
+const ALL_KEYS: Array[String] = [HELLO_KEY, INTRO_KEY, ASK_INTRO_KEY, GUESS_KEY, COST_KEY, MARK_KEY, DECOY_KEY,
+		BLUE_KEY, ASK_SOUND_KEY, LISTEN_KEY, HEARD_KEY, AMBIENT_KEY, NAME_KEY, DECIDE_KEY, BEST_KEY, RETRY_KEY, BEST_OK_KEY, WORST_KEY,
 		WORST_RETRY_KEY, WORST_OK_KEY, DOWNLOAD_KEY, VIDEO_OK_KEY, GONZALO_KEY, NO_ANSWER_KEY, STATIC_KEY,
 		STATIC_EXPLAIN_KEY, SIGNAL_CUT_KEY, BACK_KEY, READY_KEY, GONZALO_HELP_KEY, GONZALO_ALONE_KEY,
 		GONZALO_HURT_KEY, GONZALO_WATCH_KEY]
@@ -145,7 +147,8 @@ var _decoy_joked := false
 ## Empieza: León saluda y pide que le pregunten qué ve.
 func start() -> Reply:
 	step = Step.ASK_SIGHT
-	return Reply.new().say(HELLO_KEY).say(GUESS_KEY).then(Command.FOCUS, Focus.ASK_SIGHT)
+	return Reply.new().say(HELLO_KEY).say(INTRO_KEY).say(ASK_INTRO_KEY).say(GUESS_KEY) \
+			.then(Command.FOCUS, Focus.ASK_SIGHT)
 
 
 ## El jugador preguntó por `category`.

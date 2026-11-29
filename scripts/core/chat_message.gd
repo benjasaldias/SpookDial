@@ -13,6 +13,8 @@ enum Tone { DANGER, GOOD }
 const COVER_TEXT := "▒▒▒"
 ## Una frase entre asteriscos, un espacio o una palabra con sus signos pegados.
 const PIECE_PATTERN := "\\*[^*]+\\*|\\s+|[^\\s*]+"
+## Con `emphasis`, además, las palabras entre virgulillas (~STATUS~) van en azul.
+const EMPHASIS_PATTERN := "\\*[^*]+\\*|~[^~]+~|\\s+|[^\\s*~]+"
 
 
 ## Una pieza del mensaje: una palabra, un espacio o una frase clickeable.
@@ -26,6 +28,9 @@ class Token:
 	## Es parte de una observación, lo que decide la fila de la tabla: el chat la muestra en azul (decisión de Benja,
 	## 11 de noviembre).
 	var is_observation := false
+	## Una palabra destacada en amarillo, que no se clickea: lo que el tutorial llama "características" (pedido de
+	## Benja, 27 de noviembre).
+	var is_emphasis := false
 
 	func _init(token_text: String, token_clue_id: StringName = &"") -> void:
 		text = token_text
@@ -72,18 +77,22 @@ func _init(message_sender: Sender, message_request: FriendRequest) -> void:
 
 ## Agrega una oración. Con `clue_id`, su frase entre asteriscos se vuelve clickeable;
 ## sin `clue_id`, los asteriscos se quitan y la frase queda como texto normal. Con `observation`, sus piezas quedan
-## marcadas como una observación.
-func add_fragment(text: String, clue_id: StringName = &"", observation := false) -> void:
+## marcadas como una observación. Con `emphasis` (las líneas del tutorial), lo que va entre asteriscos se destaca en
+## amarillo y lo que va entre virgulillas, en azul, sin clickearse.
+func add_fragment(text: String, clue_id: StringName = &"", observation := false, emphasis := false) -> void:
 	if not tokens.is_empty():
 		tokens.append(Token.new(" "))
-	for piece: RegExMatch in RegEx.create_from_string(PIECE_PATTERN).search_all(text):
+	var pattern := EMPHASIS_PATTERN if emphasis else PIECE_PATTERN
+	for piece: RegExMatch in RegEx.create_from_string(pattern).search_all(text):
 		var piece_text := piece.get_string()
 		var token: Token
-		if piece_text.begins_with("*"):
-			token = Token.new(piece_text.substr(1, piece_text.length() - 2), clue_id)
+		var marked := piece_text.length() > 2 and (piece_text.begins_with("*") or (emphasis and piece_text.begins_with("~")))
+		if marked:
+			token = Token.new(piece_text.substr(1, piece_text.length() - 2), &"" if emphasis else clue_id)
 		else:
 			token = Token.new(piece_text)
-		token.is_observation = observation
+		token.is_observation = observation or (marked and emphasis and piece_text.begins_with("~"))
+		token.is_emphasis = marked and emphasis and piece_text.begins_with("*")
 		tokens.append(token)
 
 

@@ -10,6 +10,7 @@
 Última actualización: 28 de noviembre de 2026.
 
 - 28 de noviembre (S21aa, pedido de Benja: la victoria se sentía blanda): **la pantalla de victoria es un momento de alivio, como el resumen de Cuphead.** El cuarto se calla, el fondo se aclara como un amanecer, a la izquierda aparecen en orden lo que duró la noche, la espera, las vidas y los videos (con rombos para los puntos de la nota) y a la derecha, un **medallón de estética mapuche** con la nota: S de oro, A de plata, B de cobre y C de cobre gastado. Los medallones son de Benja (a ×7) y los sonidos, de pueblos originarios, los busca él (§5).
+- 27 de noviembre (S21y, decisión de Benja): **el juego se llama KALKU** (en mapudungun, el brujo que trabaja con fuerzas malignas: los brujos de Chiloé están detrás de todo y quieren a Matías). Ya va en el tráiler de la entrega 5 (`docs/39_plan_trailer.md`); el menú, el proyecto e itch.io se cambian aparte.
 - 27 de noviembre (S21x, pedidos de Benja): **el menú se ve con zoom en la ventana y las cortinas, como una cinta VHS vieja**, con glitches, sus sonidos y algo que respira cerca; **la criatura de la ventana respira con una grabación de zombie más grave**, y **el golpe en una puerta y una respiración se suman a las alucinaciones**. Los audios de los pasos de La Viuda y del barro del Trauco son grabaciones de Benja: la Viuda que camina rápido es la misma grabación al doble.
 - 27 de noviembre (S21w): con las cortinas cerradas, el viento sigue y se oye apagado; el menú también tiene viento y empieza con una ráfaga. Benja decide qué entra en cada versión.
 - 26 de noviembre (S21w, el arte animado de Benja): **la hora del celular del escritorio usa los dígitos de Benja**, inclinados como la pantalla; el celular, el micrófono y el mixer tienen su animación; **el celular del escritorio ya no muestra la batería** (se ve al abrirlo), y **cada tanto, una ráfaga de viento mueve las cortinas y la luz de la luna**, con su sonido.
@@ -40,7 +41,7 @@
 
 ## 1. Identificación
 
-- **Título:** Spook Dial (juego de palabras con *speed dial*).
+- **Título:** **KALKU** desde el 27 de noviembre (decisión de Benja; en mapudungun, el brujo que trabaja con fuerzas malignas). Antes, Spook Dial (juego de palabras con *speed dial*).
 - **Plataforma:** PC (Windows).
 - **Género:** terror psicológico, simulación de escritorio, puzzle de reglas bajo presión.
 - **Audiencia:** 13 años o más.

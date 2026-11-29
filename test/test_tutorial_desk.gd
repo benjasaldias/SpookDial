@@ -47,11 +47,19 @@ func _hold_download(desk: Node2D, pressed: bool) -> void:
 
 
 ## Avanza hasta que `done` se cumpla, como mucho `seconds` segundos.
-func _play_until(desk: Node2D, done: Callable, seconds := 40.0) -> void:
+func _play_until(desk: Node2D, done: Callable, seconds := 120.0) -> void:
 	for _step in roundi(seconds * 2.0):
 		if done.call():
 			return
 		_play(desk, 0.5)
+
+
+## Juega hasta que llegó la solicitud de León y el tutorial no tiene nada pendiente: León terminó de escribir.
+func _settle(desk: Node2D) -> void:
+	var manager := desk.get_node("RequestManager")
+	_play_until(desk, func() -> bool: return manager.tutorial_guide() >= 0 and not manager.tutorial_busy())
+	# El chat se pone al día en el paso siguiente.
+	_play(desk, 0.5)
 
 
 ## Lo que escribió León hasta ahora, en orden.
@@ -64,7 +72,8 @@ func _leon_lines(desk: Node2D) -> Array:
 
 
 func _said(desk: Node2D, key: String) -> bool:
-	return _leon_lines(desk).has(String(TranslationServer.translate(key)))
+	# Las marcas de color (*amarillo* y ~azul~) no se ven.
+	return _leon_lines(desk).has(String(TranslationServer.translate(key)).replace("*", "").replace("~", ""))
 
 
 func test_sin_aviso_arriba() -> bool:
@@ -131,7 +140,7 @@ func test_en_el_chat_solo_lo_que_pide_leon() -> bool:
 	desk.get_node("DeskPlane/Entries/EntryLeon").pressed.emit()
 	_play(desk, 5.5)
 	check(_question(desk, ClueCategory.Kind.SIGHT).disabled, "mientras León escribe, nada")
-	_play(desk, 8.0)
+	_settle(desk)
 	var sight := _question(desk, ClueCategory.Kind.SIGHT)
 	check(not sight.disabled, "terminó: «¿Qué ves?» se puede apretar")
 	check(sight.get_node("Highlight").active, "y parpadea")
@@ -143,7 +152,7 @@ func test_en_el_chat_solo_lo_que_pide_leon() -> bool:
 	var answer_view: Node = desk.get_node("UI/ChatPanel").message_views(0).filter(func(view: Node) -> bool:
 		return view.message.plain_text().contains("lentes"))[0]
 	check(not answer_view.links_enabled, "las frases no se clickean mientras León explica")
-	_play(desk, 12.0)
+	_settle(desk)
 	check(answer_view.links_enabled, "cuando pide marcar, sí")
 	check(answer_view.attention, "y laten")
 	check(not sight.get_node("Highlight").active, "la pregunta ya no parpadea")
@@ -173,7 +182,7 @@ func test_el_tutorial_de_punta_a_punta() -> bool:
 	var manager := desk.get_node("RequestManager")
 	var next := []
 	desk.next_night_requested.connect(func() -> void: next.append(true))
-	_play(desk, 9.0)
+	_settle(desk)
 	var request: FriendRequest = manager.requests[0]
 	check(request != null, "llegó la solicitud de León")
 	if request == null:
@@ -186,11 +195,11 @@ func test_el_tutorial_de_punta_a_punta() -> bool:
 	manager.ask(0, ClueCategory.Kind.SIGHT)
 	var answer: ChatMessage = messages[-1]
 	check(answer.plain_text().contains("lentes") and answer.plain_text().contains("polerón"), "lo que ve: " + answer.plain_text())
-	_play(desk, 8.0)
+	_settle(desk)
 	check(_said(desk, TutorialChat.COST_KEY), "explica lo que cuesta preguntar")
 	manager.click_clue(answer, &"red_hoodie")
 	manager.click_clue(answer, &"glasses")
-	_play(desk, 12.0)
+	_settle(desk)
 	check(_said(desk, TutorialChat.DECOY_KEY), "bromea con el señuelo")
 	check(_said(desk, TutorialChat.BLUE_KEY), "explica lo azul")
 	check(_said(desk, TutorialChat.ASK_SOUND_KEY), "pide preguntar qué oye")
@@ -199,28 +208,28 @@ func test_el_tutorial_de_punta_a_punta() -> bool:
 	check(audio.audio != null, "manda un audio: las tripas")
 	_play(desk, 5.0)
 	manager.tutorial_audio_played(0, audio.audio)
-	_play(desk, 10.0)
+	_settle(desk)
 	check(_said(desk, TutorialChat.HEARD_KEY), "son sus tripas")
 	check(_said(desk, TutorialChat.AMBIENT_KEY), "pide preguntar por el ambiente")
 	manager.ask(0, ClueCategory.Kind.ENVIRONMENT)
 	manager.click_clue(messages[-1], &"bad_smell")
 	_play(desk, 4.0)
 	check_eq(request.identification, FriendRequest.Identification.REVEALED, "apareció el nombre")
-	_play(desk, 6.0)
+	_settle(desk)
 	var chat := desk.get_node("UI/ChatPanel")
 	check(desk.get_node("DeskPlane/Notebook").enabled, "el cuaderno se desbloqueó")
 	check((chat.get_node("%EntityName/Highlight") as Node).active, "parpadea el nombre")
 	(desk.get_node("UI/ChatPanel/%EntityName") as Button).pressed.emit()
 	check((desk.get_node("UI/NotebookPanel") as Control).visible, "se abrió su página")
-	_play(desk, 10.0)
+	_settle(desk)
 	check(_said(desk, TutorialChat.BEST_KEY), "pide la mejor")
 	check(chat._highlights[TutorialChat.Focus.ANSWERS].active, "parpadean las hojas")
 	var rule := RuleEvaluator.applicable_rule(request.entity, request.situation)
 	manager.answer(0, request.entity.find_action(&"pizza"))
-	_play(desk, 4.0)
+	_settle(desk)
 	check(_said(desk, TutorialChat.RETRY_KEY), "la de la pizza no: enojado gana, porque es la primera fila")
 	manager.answer(0, request.entity.find_action(rule.correct_action_id))
-	_play(desk, 8.0)
+	_settle(desk)
 	check(_said(desk, TutorialChat.WORST_KEY), "pide la peor")
 	manager.answer(0, request.entity.find_action(rule.risky_action_id))
 	_play_until(desk, func() -> bool: return manager.state.videos.offer_for(0) != null)
@@ -235,7 +244,7 @@ func test_el_tutorial_de_punta_a_punta() -> bool:
 	var demo: FriendRequest = manager.requests[1]
 	check(demo != null, "Gonzalo pide ayuda")
 	check(_says(desk, 1, TutorialChat.GONZALO_HELP_KEY), "con su línea")
-	_play(desk, 2.0)
+	_settle(desk)
 	var gonzalo_entry := desk.get_node("DeskPlane/Entries/EntryGonzalo")
 	check(gonzalo_entry.enabled, "su entrada se desbloqueó")
 	check(gonzalo_entry.highlighted, "y parpadea")
@@ -247,12 +256,12 @@ func test_el_tutorial_de_punta_a_punta() -> bool:
 	check(not (chat.get_node("%Progress") as Control).visible, "ni hay nada que identificar")
 	_play(desk, 10.0)
 	check(manager.requests[1] == null, "se le acabó el tiempo")
-	_play(desk, 6.0)
+	_settle(desk)
 	check(_says(desk, 1, TutorialChat.GONZALO_ALONE_KEY), "cuenta qué hizo solo")
 	check_eq(manager.state.friends[1].health, 3, "sin efecto real")
 	check(desk.get_node("DeskPlane/Entries/EntryLeon").highlighted, "parpadea la entrada de León")
 	desk.get_node("DeskPlane/Entries/EntryLeon").pressed.emit()
-	_play_until(desk, func() -> bool: return not manager.state.friends[0].is_online(), 60.0)
+	_play_until(desk, func() -> bool: return not manager.state.friends[0].is_online(), 120.0)
 	check(_said(desk, TutorialChat.NO_ANSWER_KEY), "León explica qué pasó")
 	check(messages.any(func(message: ChatMessage) -> bool:
 		return message.tokens.any(func(token: ChatMessage.Token) -> bool: return token.covered)), "una línea tapada")

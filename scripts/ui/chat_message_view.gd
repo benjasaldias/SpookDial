@@ -226,6 +226,8 @@ func _token_bbcode(token: ChatMessage.Token) -> String:
 		return text
 	if token.is_observation:
 		return _colored(text, OBSERVATION_COLOR)
+	if token.is_emphasis:
+		return _colored(text, CLUE_COLOR)
 	if not token.is_clue():
 		return text
 	match message.request.clue_state(token.clue_id):

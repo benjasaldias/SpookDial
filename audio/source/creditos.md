@@ -29,3 +29,12 @@ No pasan por `tools/make_sounds.py`. Los que el juego usa recortados, con otro v
 | `audio/sfx/soundreality-door-knock-175164.mp3` | Las alucinaciones (`hallucination_door_knock.wav`), con el volumen de los golpes en la ventana | **Por confirmar.** Por el nombre, de Pixabay | SoundReality, según el nombre | **Por confirmar** (Benja); 175164 |
 | `audio/sfx/freesound_community-footsteps_hallway-6417.mp3` | Los pasos de La Viuda (`viuda_heels_slow` y `viuda_heels_fast`, de 25 a 30 s, el rápido al doble), con `tools/make_sounds.py` | **Por confirmar.** Por el nombre, de Pixabay | freesound_community, según el nombre | **Por confirmar** (Benja); 6417 |
 | `audio/sfx/freesound_community-wet-steps-on-liquid-and-dirt-59506.mp3` | Los pasos en el barro del Trauco (`trauco_ground_muddy`, sus primeros 3 s), con `tools/make_sounds.py` | **Por confirmar.** Por el nombre, de Pixabay | freesound_community, según el nombre | **Por confirmar** (Benja); 59506 |
+
+## Música del tráiler (S21y)
+
+Las dos pistas que dejó Benja en `audio/music/` para el tráiler de KALKU. El juego no las usa (busca `calm.ogg` y `wave.ogg`). `tools/trailer/edl.py` reordena el coro por sus frases y usa el soundscape solo en sus graves.
+
+| Archivo | Dónde suena | Licencia | Autor | Origen |
+| --- | --- | --- | --- | --- |
+| `audio/music/tomas_herudek-creepy-female-choir-singing-amp-breathing-247697.mp3` | La música del tráiler: un coro de mujeres con respiraciones | Licencia de contenido de Pixabay, según el nombre: gratis, sin obligación de dar crédito. **Guardar su certificado de licencia** por si YouTube reclama (Content ID) | tomas_herudek | Pixabay, número 247697 (**por confirmar**, Benja) |
+| `audio/music/universfield-dark-horror-soundscape-345814.mp3` | Debajo del comienzo y del cuarto en el tráiler, solo sus graves | Igual que el anterior | Universfield | Pixabay, número 345814 (**por confirmar**, Benja) |
