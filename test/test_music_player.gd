@@ -38,3 +38,16 @@ func test_la_calma_y_la_ola_con_un_fundido() -> bool:
 	check_eq(player.get_node("Calm").bus, &"Ambience", "en el volumen del ambiente")
 	player.free()
 	return true
+
+
+## Al ganar la noche, la música se apaga con el fundido (S21aa): la pantalla de victoria es un alivio.
+func test_se_calla_al_ganar() -> bool:
+	var player := _make_player(true)
+	player.start()
+	player.advance(MusicPlayer.FADE_SECONDS)
+	player.intense = true
+	player.silenced = true
+	player.advance(MusicPlayer.FADE_SECONDS)
+	check_eq([player.calm_level, player.wave_level], [0.0, 0.0], "ni la calma ni la ola")
+	player.free()
+	return true

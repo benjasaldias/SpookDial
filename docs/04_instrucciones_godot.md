@@ -1097,3 +1097,24 @@ Los videos de las tarjetas del tutorial no cambian: no muestran el chat, el cuad
 - **Cada cuánto pasa cada cosa y cuánto dura:** con **Vhs** seleccionado, en el **Inspector**, los grupos **Glitch Corto**, **Glitch Largo** y **Respiración** (x: lo menos, y: lo más, en segundos). **Stinger Chance** es qué tan seguido la respiración es el stinger (hoy 0,35).
 - **El volumen de cada sonido del menú:** despliega **Vhs** en **Scene** y selecciona **ClipSound** (el trozo de VHS, hoy 0), **BurstSound** (el glitch largo, −16), **GhostBreath** (−3) o **BreathStinger** (0); cambia **Volume dB** (más cerca de 0 es más fuerte). Guarda con **Ctrl+S**.
 - **La lista de alucinaciones:** abre `scenes/desk/desk.tscn`, selecciona **Screamers** y en el **Inspector**, **Hallucination Sounds**: cada elemento es un sonido que puede tocar. Para quitar uno, el ícono de basura de su fila.
+
+## AJ. Probar la pantalla de victoria (S21aa)
+
+**Estado: pendiente.** Unos 5 minutos. No hay nada que hacer en la interfaz de Godot: Claude ya importó tus medallones, los rombos y los sonidos provisionales.
+
+1. **Mírala sin jugar.** Abre `C:\dev\capturas\s21aa\victoria_a.mp4` (con sonido) y las capturas de la misma carpeta: `s21aa_1280_a_final.png`, `s_final`, `b_final`, `c_final`, `victory` (la noche 5) y `lost` (la derrota, que no cambió). Están también a 1920×1080 (`s21aa_1920_*`).
+2. **Gana una noche.** Juega la noche 1 en Normal (**F5** > **Nueva partida** > **Normal**) hasta ganarla. **Verifica:** la música, el viento y el ambiente se callan; el fondo se aclara de abajo hacia arriba en bandas de píxeles, como un amanecer apagado; aparecen "NOCHE 1" y "Llegaste a las …".
+3. **Las líneas.** **Verifica:** a la izquierda aparecen, una por una y con un golpe de tambor, **TIEMPO** (lo que duró la noche), **ESPERA** (tus segundos por pedido / la meta), **VIDAS** (las que les quedan / las que tenían) y **CONTENIDO** (videos / cuota). Cada valor sube contando con tics, y en ESPERA y VIDAS se llenan los rombos de sus puntos, uno por uno, con un tintineo.
+4. **El medallón.** **Verifica:** después de medio segundo de silencio, a la derecha sale tu medallón (a ×7, con los píxeles parejos y sin esquinas negras) de la oscuridad hasta su metal, con un golpe grave, chapitas que tintinean, un resplandor detrás y un temblor leve; un brillo lo cruza y abajo aparece "Nota …" en el color de su metal.
+5. **El alivio.** **Verifica:** suena una trutruka lejana y aparecen lo que viene ("Para la noche 2, el cuaderno suma: …") y los botones.
+6. **Saltarla.** Gana otra noche (o reintenta) y, mientras aparecen las líneas, haz clic o aprieta cualquier tecla. **Verifica:** todo queda a la vista de una vez y los botones funcionan.
+7. **Reducir destellos.** Con **Opciones** > **Reducir destellos** activado, el medallón aparece sin el brillo que lo cruza.
+
+**Si quieres ajustar algo:**
+
+- **Tus medallones** ya están: salen de `art/sprites/medallion_sprite.aseprite` (un tag por nota) y se ven a ×7. Si los cambias en Aseprite, al volver a abrir Godot se reimportan solos. Si cambias su tamaño, avísale a Claude para centrar el resplandor y el nombre.
+- **El color de cada metal** (los rombos, el nombre de la nota y el resplandor): **EndScreen** > **Inspector** > **Metal Colors**. **Glow Alpha** es qué tan fuerte es el resplandor (hoy 0,45; con 0 se apaga).
+- **El amanecer:** selecciona **Dawn**; en el **Inspector**, **Material** > **Shader Parameters**: **Inner Color** (el color de abajo; su alfa es qué tan claro llega), **Start** (desde qué altura empieza, hoy 0,3), **Steps** (cuántas bandas, hoy 7). Guarda con **Ctrl+S**.
+- **El volumen de cada sonido:** despliega **Sounds** en **Scene** y selecciona **Stat**, **Tick**, **Pip**, **Medal** o **Dawn**; cambia **Volume dB** (más cerca de 0 es más fuerte). Para cambiar el sonido, arrastra tu archivo al casillero **Stream** (o déjalo en `audio/sfx/` con el mismo nombre, `sonidos_pendiente.md`).
+- **Los tiempos** de la secuencia están en `scripts/ui/end_screen.gd` (`FIRST_LINE_AT`, `COUNT_SECONDS`, `PIP_GAP`, `LINE_GAP`, `MEDAL_PAUSE` y `MEDAL_SECONDS`): pídeselos a Claude.
+

@@ -56,6 +56,8 @@ const PacingDirector := preload("res://scripts/core/pacing_director.gd")
 const VIDEOS_KEY := "PC_VIDEOS"
 const VIDEOS_SHORT_KEY := "PC_VIDEOS_SHORT"
 const VIDEOS_SHORT_COLOR := Color(1.0, 0.3, 0.37)
+## Lo que tarda el cuarto en callarse al ganar la noche (S21aa): lo mismo que tarda en aparecer la pantalla de victoria.
+const HUSH_SECONDS := 1.5
 
 ## Qué página del cuaderno tiene abierta cada amigo. La usan el cuaderno y los botones de respuesta del chat.
 var notebook_memory: NotebookMemory
@@ -89,9 +91,15 @@ var unlocks_on_win: Array[DifficultyData] = []
 @onready var _pause_menu: Control = $Overlay/PauseMenu
 @onready var _tutorial_cards: Control = $Overlay/TutorialCards
 @onready var _music: Node = $Music
+## Lo que se calla al ganar la noche (S21aa), además de la música y el viento: el ambiente y lo que esté sonando de la
+## criatura o de una alucinación.
+@onready var _room_sounds: Array[Node] = [$Ambient, $Screamers/CreatureBreathing, $Screamers/CreatureKnocks,
+		$Screamers/Hallucination]
 
 ## Las opciones del jugador que se aplicaron; el menú de pausa las cambia.
 var _settings := GameSettings.new()
+## Se ganó la noche y el cuarto se calló (S21aa): el viento ya no se oye.
+var _hushed := false
 
 
 ## Qué amigos tenían anunciada una interferencia en el frame anterior: la estática suena al empezar el aviso.
@@ -162,7 +170,7 @@ func _process(delta: float) -> void:
 	var busy: bool = _mixer.is_playing() or _chat_panel.is_audio_playing()
 	_screamers.advance(delta, _scare_view(), busy)
 	_hands.advance(delta)
-	_wind.advance(delta, busy)
+	_wind.advance(delta, busy or _hushed)
 
 
 ## Lo que se ve del escritorio, para elegir un screamer: el chat, el mixer y el celular ampliado tapan la
@@ -186,6 +194,7 @@ func apply_settings(settings: GameSettings) -> void:
 	_screamers.reduce_flashes = settings.reduce_flashes
 	_hands.reduce_flashes = settings.reduce_flashes
 	_stat_bars.reduce_flashes = settings.reduce_flashes
+	_end_screen.reduce_flashes = settings.reduce_flashes
 	_chat_panel.reduce_flashes = settings.reduce_flashes
 	$LookCamera.set_look(not settings.still_camera)
 	_requests.timer_scale = settings.timer_scale()
@@ -296,7 +305,27 @@ func _on_night_ended(ending: NightState.Ending, fatal_request: FriendRequest) ->
 	if ending == NightState.Ending.WON:
 		for difficulty: DifficultyData in unlocks_on_win:
 			unlocked.append(tr(difficulty.name_key))
+		hush_room()
 	_end_screen.show_ending(ending, _requests.state, fatal_request, names, night_number, pages, unlocked)
+
+
+## Se ganó la noche: el cuarto se calla en HUSH_SECONDS (S21aa). La música y el viento bajan solos y lo demás que suene
+## (el ambiente, la criatura, una alucinación) se apaga. Así la pantalla de victoria es un alivio.
+func hush_room() -> void:
+	_hushed = true
+	_music.silenced = true
+	var tween := create_tween().set_parallel()
+	for player: Node in _room_sounds:
+		if player.playing:
+			tween.tween_property(player, ^"volume_db", -60.0, HUSH_SECONDS).set_ease(Tween.EASE_IN)
+	tween.chain().tween_callback(func() -> void:
+		for player: Node in _room_sounds:
+			player.stop())
+
+
+## Se calló el cuarto al ganar.
+func is_hushed() -> bool:
+	return _hushed
 
 
 ## Matías respondió una consulta (Plan 9.10: pedido de Benja): un chime breve si fue la correcta y el obturador de una

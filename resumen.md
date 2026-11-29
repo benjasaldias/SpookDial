@@ -4,6 +4,55 @@ La entrada más reciente va arriba, y sus listas de pendientes son la lista vige
 
 ---
 
+## Sesión 21aa — 28 de noviembre de 2026 — La pantalla de victoria
+
+Sesión de pulido estético pedida por Benja: la pantalla de victoria se sentía blanda. Pidió que, como en Cuphead, se mostraran a la izquierda y en orden los indicadores del rendimiento ("Tiempo: MM:SS", "Vidas: X/9", "Contenido: N/M") y después, a la derecha, un medallón con la nota, de estética de medallones mapuche (cobre, plata y quizás oro), con placeholders hasta que él dibuje los sprites; que diera sensación de victoria y alivio sin romper la estética, y que tuviera efectos de sonido, provisionales hasta que él consiga sonidos de pueblos originarios. Respondió 4 preguntas (eligió las recomendadas): **Tiempo** es lo que duró la noche y va además una línea de **Espera** (lo que de verdad da la nota); **S oro, A plata, B cobre y C cobre gastado con pátina**; **sin marco, sobre un amanecer**; y **rombos** con los puntos de la nota. Aprobó el diseño antes de programarlo. Sin commits: se le pregunta a Benja (regla 11).
+
+### Realizado
+
+- **La secuencia de la victoria** (`scripts/ui/end_screen.gd`, `scenes/ui/end_screen.tscn`), al ganar una noche de la 1 a la 5, en unos 7 s: el cuarto se calla en 1,5 s mientras se oscurece; sin marco, el fondo se aclara de abajo hacia arriba como un amanecer apagado, en bandas con trama de píxeles; arriba, "NOCHE 1" en ámbar y "Llegaste a las …"; a la izquierda, una por una y con un golpe de kultrún, **TIEMPO**, **ESPERA**, **VIDAS** y **CONTENIDO**, con puntos guía, el valor que sube contando con tics y, en Espera y Vidas, 3 rombos que se llenan en el metal de la nota; medio segundo de silencio; a la derecha, **el medallón sale de la oscuridad** (en 5 escalones de luz), cae 10 px, aparece un resplandor con trama detrás, la pantalla tiembla 2 px, lo cruza un brillo y aparece "Nota A" en su metal; al final, la trutruka del alivio, lo que viene ("Para la noche 2, el cuaderno suma: …", o la victoria y lo desbloqueado) y los botones. **Un clic o una tecla la salta.** Con "Reducir destellos", sin el brillo. La derrota y el final del tutorial siguen con el marco de antes.
+- **Lo que se muestra** (`scripts/core/night_results.gd`, nuevo, lógica pura): la duración (los segundos de la noche, sin pausas ni la espera de la llamada), la espera redondeada contra la meta, las vidas que quedan contra las del comienzo (`health + health_lost`: 9, o 7 en Extremo, porque su herida inicial no cuenta para la nota), los videos contra la cuota (pueden pasar de la cuota con la calavera) y los puntos y la letra de `NightGrade`. `EndingText.outlook()` es el resumen sin la línea de los videos, que ya es una línea de la pantalla; `grade_detail()` se quitó.
+- **Cada línea** es `scenes/ui/end_stat_row.tscn` (`scripts/ui/end_stat_row.gd`) y sus puntos guía, `scripts/ui/leader_dots.gd`. El marco (`framed_box.gd`) se puede apagar (`framed`).
+- **Los medallones de Benja** (`art/sprites/medallion_sprite.aseprite`, que dibujó durante la sesión y pidió integrar): 4 cuadros de 36×36 con sus tags (`C`, `B`, `A` y `S`), que Aseprite Wizard importa como `SpriteFrames` (`EndScreen.medal_frames`). Como son pocos píxeles, Benja pidió verlos lo más grande posible: **a ×7** (252×252, entero para que cada píxel quede parejo; `MEDAL_SCALE`), con la zona del medallón agrandada a 260×300 y el resplandor centrado. Dos arreglos al cargarlos, sin tocar su archivo: cada cuadro se copia a una textura suelta (el recorte de la hoja hacía que el brillo se calculara sobre los 144 px de la hoja) y **el negro de su capa de fondo que toca el borde se vuelve transparente** (las esquinas se veían como un cuadrado negro; el negro de adentro, como las patas de choike, se queda). El color de cada metal (los rombos, "Nota …" y el resplandor) se sacó de su paleta. Los medallones provisionales de Claude y su receta en `make_ui_art.py` se quitaron; el script sigue generando los rombos (`end_pip_full.png` y `end_pip_empty.png`).
+- **Dos shaders:** `shaders/dither_glow.gdshader` (degradado vertical o radial en pocas bandas con trama de Bayer de 4×4, en píxeles del arte: el amanecer y el resplandor) y `shaders/medal_shine.gdshader` (la luz que sube en escalones y el brillo en diagonal, que no pinta el contorno negro).
+- **Los sonidos provisionales** (`tools/make_sounds.py`): `end_stat` (kultrún), `end_tick` (una semilla en una calabaza), `end_pip` (chapitas de plata), `end_medal` (kultrún y una lluvia de chapitas) y `end_dawn` (una trutruka lejana que sube una quinta sobre un zumbido grave), todos por el canal "Efectos". Medidos en un video del juego: el cuarto se calla en medio segundo, el golpe del medallón es lo más fuerte (−13 dB) tras un silencio total y la trutruka queda debajo (−22 dB).
+- **El cuarto se calla al ganar** (`Desk.hush_room()`): la música (`MusicPlayer.silenced`), el viento (como en Audio Sync) y un fundido del ambiente, la criatura y una alucinación. Al perder, sigue sonando.
+- **Textos nuevos** en `ui.csv`: `END_NIGHT_LABEL`, `END_STAT_TIME`, `END_STAT_WAIT`, `END_STAT_WAIT_VALUE`, `END_STAT_LIVES` y `END_STAT_CONTENT`. Se quitaron `END_WAIT` y `END_LIVES`.
+- **Para revisar:** capturas en `C:\dev\capturas\s21aa\` a 1280×720 y 1920×1080 (las 4 notas, la noche 5 y la derrota; `test/capture_s21aa.gd`) y **`victoria_a.mp4`, con sonido** (`test/record_s21aa.gd`).
+- Pruebas: `test_night_results.gd` (5, nueva), 4 nuevas en `test_end_screen.gd` (la secuencia en orden, el clic que la salta, el medallón y el metal de cada nota, sin secuencia al perder ni en el tutorial) y 2 actualizadas, 1 en `test_desk_scene.gd` (el cuarto se calla al ganar y no al perder), 1 en `test_music_player.gd`, `test_ending_text.gd` (`outlook()` y los textos) y `test_sounds.gd` (los 5 sonidos). **Todas las pruebas OK, 400 noches al azar sin fallas y 8 partidas completas por el menú sin fallas.**
+- Documentos: `CLAUDE.md` (la decisión y lo técnico), el diseño v2 (§5 y la lista de decisiones), `docs/04` (AJ), `arte_pendiente.md` (los medallones y los rombos), `sonidos_pendiente.md` (los 5 sonidos y qué buscar) y `docs/00_log.md`.
+
+### Errores encontrados
+
+- **El resplandor no se veía:** con 320 px y alfa 0,3 quedaba casi negro en la primera captura; ahora mide 440 px con alfa 0,45 (`glow_alpha`).
+- **La letra del medallón no se leía** a 44 px (trazo de 2 px, clara sobre el centro claro): ahora va a 66 px y grabada en oscuro.
+- **El sonido del alivio iba por "Ambiente"**, y la convención (que revisa `test_game_settings.gd`) es que solo el ambiente del cuarto vaya por ahí: pasó a "Efectos".
+- El script de captura se colgó al asignar un arreglo sin tipo a `unlocks_on_win` (solo en la captura).
+
+### Pendientes Código
+
+- [x] **Commit de S21aa** (pedido por Benja al integrar sus medallones): solo lo de esta sesión.
+- [ ] **Siguen sin commit, por no ser de S21aa:** los cambios de S21y y S21z y la reescritura de los textos del tutorial que hizo Benja (`ui.csv`, `chat_message.gd`, `message_builder.gd`, `tutorial_chat.gd`, `request_manager.gd`, `chat_message_view.gd` y sus pruebas). Preguntarle a Benja.
+- [x] Integrar los medallones de Benja (hecho en esta misma sesión, a ×7).
+- [ ] **Integrar los sonidos de pueblos originarios** cuando estén: si no son `.wav`, cambiar las rutas en `end_screen.tscn`, y ajustar las duraciones en `test_sounds.gd`. Si `end_dawn` dura mucho más de 9 s, que no tape el botón de la noche siguiente.
+- [ ] **Lo que queda con "Spook Dial"** (se le pregunta a Benja antes): `project.godot` (`config/name`), `export_presets.cfg` y los documentos.
+- [ ] **Commit del tráiler** (preguntarle a Benja): `test/record_trailer.gd`, `tools/trailer/`, `docs/39_plan_trailer.md` y la música de `audio/music/` (o moverla fuera del proyecto).
+- [ ] Iterar el tráiler con lo que diga Benja.
+- [ ] **S21v** (Opus 5.5 · high), de S21u.
+- Siguen abiertos los demás pendientes de código de S21x, S21u y S21m.
+
+### Pendientes Externos
+
+- [ ] **Probar la pantalla de victoria** (`docs/04`, AJ), o ver primero `C:\dev\capturas\s21aa\victoria_a.mp4`.
+- [x] Dibujar los 4 medallones (los integró Claude en esta sesión). Opcional: dejar transparentes las esquinas de la capa negra de fondo (el juego ya las quita).
+- [ ] **Buscar los 5 sonidos de pueblos originarios** (`sonidos_pendiente.md`, "La pantalla de victoria"), con una licencia que permita publicar el juego, y anotar de dónde salen en `audio/source/creditos.md`.
+- [ ] **Corregir los textos nuevos** de `ui.csv`: `END_NIGHT_LABEL` ("NOCHE {night}"), `END_STAT_TIME` ("TIEMPO"), `END_STAT_WAIT` ("ESPERA"), `END_STAT_WAIT_VALUE` ("{seconds} s / {goal} s"), `END_STAT_LIVES` ("VIDAS") y `END_STAT_CONTENT` ("CONTENIDO"). Ojo: "Llegaste a las 05:53" (la hora del juego) y "TIEMPO 06:52" (lo que duró la noche) se parecen; si confunde, "DURACIÓN" o "6 min 52 s" lo distinguen.
+- [ ] **Ver el tráiler**, subirlo a YouTube, guardar el certificado de Pixabay y cambiar el nombre en itch.io (de S21y y S21z).
+- [ ] Ver el menú con "KALKU" y la ventana con su nombre (de S21z).
+- Siguen abiertos los pendientes externos de S21x, S21u y S21m.
+
+---
+
 ## Sesión 21x — 27 de noviembre de 2026 — El menú como cinta VHS y los sonidos de Benja
 
 Benja quiere un menú más atractivo: más zoom, enfocado en la ventana y las cortinas que mueve el viento, con estática de cámara retro o de VHS (con una captura de Five Nights at Freddy's de referencia, pero más suave), y los sonidos que dejó en `audio/sfx/`: un trozo breve y al azar del sonido de VHS que se corte de golpe al arreglarse el glitch, el sonido de glitch al azar y espaciado, y la respiración fantasma y el breath stinger, que se acerquen y se alejen sin cortarse. Para el juego: el golpe en la puerta y el stinger en las alucinaciones, y la respiración de zombie, más grave y con menos agudos, para la criatura de la ventana. Durante la sesión respondió: los pasos del pasillo (un archivo que apareció mientras se trabajaba) no se usan por ahora; el stinger va como alucinación, y el golpe en la puerta se suma a la lista (los golpes en la ventana se quedan). Sin commits: se le pregunta a Benja (regla 11).

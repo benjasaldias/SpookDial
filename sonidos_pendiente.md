@@ -1,6 +1,6 @@
 # Sonidos
 
-Todos los sonidos del juego, dónde suena cada uno y qué falta. Actualizado el 27 de noviembre de 2026 (sesión S21x).
+Todos los sonidos del juego, dónde suena cada uno y qué falta. Actualizado el 28 de noviembre de 2026 (sesión S21aa).
 
 ## Cómo se hacen
 
@@ -108,6 +108,20 @@ Las recetas son `chat_notify()` y `wave_stinger()` en `make_sounds.py`. Para gen
 
 Si el amigo decide solo (se acabó el tiempo), no suena ninguno. Las recetas son `request_correct()` y `photo_shutter()`; para generar solo estos: `/usr/bin/python3 tools/make_sounds.py request_correct photo_shutter`.
 
+## La pantalla de victoria (S21aa): provisionales, para cambiar por sonidos de pueblos originarios
+
+Benja busca sonidos de pueblos originarios para estos 5 (pedido del 28 de noviembre). Mientras tanto, los sintetiza `make_sounds.py` imitando instrumentos mapuche: el kultrún (el tambor de cuero sobre un cuenco de madera), las chapitas de plata de una trapelakucha y una trutruka lejana. Todos van por el canal "Efectos". Para cambiar uno, deja tu archivo en `audio/sfx/` **con el mismo nombre** (en `.wav`; si es `.ogg` o `.mp3`, avísale a Claude para cambiar la ruta en `scenes/ui/end_screen.tscn`) y avisa si dura distinto (`test/test_sounds.gd`).
+
+| Archivo | Cuándo | Cómo suena hoy | Dura | Qué buscar |
+| --- | --- | --- | --- | --- |
+| `end_stat.wav` | Aparece cada línea del resumen (Tiempo, Espera, Vidas y Contenido) | Un golpe seco de kultrún, a −20 LUFS | 0,8 s | Un golpe de kultrún o de otro tambor de cuero |
+| `end_tick.wav` | El valor de una línea sube contando: uno por número, como mucho cada 45 ms, con la altura un poco al azar | Una semilla que golpea dentro de una calabaza, muy breve, a RMS −32 dB | 0,05 s | Un solo golpe de una wada (sonajero de calabaza) o de semillas, muy corto |
+| `end_pip.wav` | Se llena un rombo de los puntos de la nota; cada rombo suena un poco más agudo | Dos chapitas de plata que tintinean, a RMS −33 dB | 0,5 s | Una chapita de plata o un cascabel (kaskawilla), suave |
+| `end_medal.wav` | Aparece el medallón de la nota, después de medio segundo de silencio | Dos golpes graves de kultrún y una lluvia de chapitas de plata que se apaga, a −17 LUFS | 3,2 s | Un golpe grave de kultrún con cascabeles o una trapelakucha que se sacude |
+| `end_dawn.wav` | Al final, cuando aparecen lo que viene y los botones: el alivio | Una trutruka lejana que sube una quinta y se queda, sobre un zumbido grave, a −24 LUFS | 9 s | Una trutruka o una pifilka lejanas, o un canto suave; algo que diga "amaneció" sin ser alegre |
+
+Al ganar, **el cuarto se calla** en 1,5 s (la música, el viento, el ambiente y la criatura), así que estos suenan solos. Para escuchar la secuencia completa: `C:\dev\capturas\s21aa\victoria_a.mp4`. Las recetas son `end_stat()`, `end_tick()`, `end_pip()`, `end_medal()` y `end_dawn()`; para generar solo estos: `/usr/bin/python3 tools/make_sounds.py end_stat end_tick end_pip end_medal end_dawn`.
+
 ## La criatura en la ventana
 
 | Archivo | Dura | Cómo suena |
@@ -200,5 +214,5 @@ Son del Plan 10 (sonido y pulido):
 - Los clics del menú, de los botones y del chat.
 - La música del menú principal (desde S21x tiene viento, glitches y respiraciones, pero no música).
 - **La música de la noche** (Plan 9.8, la consigue Benja): `audio/music/calm.ogg` (eerie, para el silencio y las calmas) y `audio/music/wave.ogg` (tensa, para las olas). Que se puedan repetir sin corte, de 1 a 3 minutos, en Ogg Vorbis, con una licencia que permita publicar el juego (CC0 o similar; anota de dónde salen en `audio/source/creditos.md`). Basta con dejarlas ahí con esos nombres: el escritorio las encuentra solo y cambia entre las 2 con un fundido de 2 s. Van en el volumen "Ambiente" de las opciones.
-- La pantalla final: ganar una noche, perderla y la victoria.
+- La pantalla final al perder una noche (ganarla, también la noche 5, tiene sus sonidos provisionales desde S21aa, arriba).
 - Los pasos de los amigos, si los quieres.

@@ -3,7 +3,7 @@ extends Node
 ## olas, con un fundido de FADE_SECONDS al cambiar. Ayuda a distinguir cuándo los amigos solo graban el vlog y cuándo
 ## piden ayuda. Las pistas las consigue Benja (audio/music/calm.ogg y wave.ogg, en bucle); mientras no estén, no suena
 ## nada. Van en el bus del ambiente, así que las controla el volumen "Ambiente" de las opciones.
-## El escritorio dice cuándo es una ola (`intense`).
+## El escritorio dice cuándo es una ola (`intense`) y, al ganar la noche, que se calle (`silenced`).
 
 const CALM_PATH := "res://audio/music/calm.ogg"
 const WAVE_PATH := "res://audio/music/wave.ogg"
@@ -13,6 +13,8 @@ const BUS := &"Ambience"
 
 ## Es una ola: suena la pista tensa.
 var intense := false
+## Se ganó la noche (S21aa): las 2 pistas se apagan con el fundido.
+var silenced := false
 ## El volumen de cada pista, de 0 a 1.
 var calm_level := 0.0
 var wave_level := 0.0
@@ -56,8 +58,8 @@ func is_playing() -> bool:
 ## Avanza el fundido `delta` segundos: la pista del momento sube y la otra baja.
 func advance(delta: float) -> void:
 	var step := delta / FADE_SECONDS
-	calm_level = move_toward(calm_level, 0.0 if intense else 1.0, step)
-	wave_level = move_toward(wave_level, 1.0 if intense else 0.0, step)
+	calm_level = move_toward(calm_level, 0.0 if intense or silenced else 1.0, step)
+	wave_level = move_toward(wave_level, 1.0 if intense and not silenced else 0.0, step)
 	_calm.volume_db = linear_to_db(maxf(calm_level, 0.001))
 	_wave.volume_db = linear_to_db(maxf(wave_level, 0.001))
 

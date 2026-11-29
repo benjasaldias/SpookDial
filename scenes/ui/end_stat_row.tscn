@@ -1,0 +1,52 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/ui/end_stat_row.gd" id="row_script"]
+[ext_resource type="Script" path="res://scripts/ui/leader_dots.gd" id="dots_script"]
+[ext_resource type="FontFile" path="res://fonts/departure_mono/DepartureMono-Regular.otf" id="pixel_font"]
+[ext_resource type="Texture2D" path="res://art/ui/end_pip_empty.png" id="pip_empty"]
+
+[node name="EndStatRow" type="HBoxContainer"]
+theme_override_constants/separation = 12
+script = ExtResource("row_script")
+
+[node name="Name" type="Label" parent="."]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.56, 0.63, 0.78, 1)
+theme_override_fonts/font = ExtResource("pixel_font")
+theme_override_font_sizes/font_size = 22
+
+[node name="Dots" type="Control" parent="."]
+layout_mode = 2
+size_flags_horizontal = 3
+mouse_filter = 2
+script = ExtResource("dots_script")
+
+[node name="Value" type="Label" parent="."]
+custom_minimum_size = Vector2(132, 0)
+layout_mode = 2
+theme_override_fonts/font = ExtResource("pixel_font")
+theme_override_font_sizes/font_size = 22
+horizontal_alignment = 2
+
+[node name="Pips" type="HBoxContainer" parent="."]
+custom_minimum_size = Vector2(41, 0)
+layout_mode = 2
+theme_override_constants/separation = 4
+
+[node name="Pip0" type="TextureRect" parent="Pips"]
+layout_mode = 2
+mouse_filter = 2
+texture = ExtResource("pip_empty")
+stretch_mode = 3
+
+[node name="Pip1" type="TextureRect" parent="Pips"]
+layout_mode = 2
+mouse_filter = 2
+texture = ExtResource("pip_empty")
+stretch_mode = 3
+
+[node name="Pip2" type="TextureRect" parent="Pips"]
+layout_mode = 2
+mouse_filter = 2
+texture = ExtResource("pip_empty")
+stretch_mode = 3

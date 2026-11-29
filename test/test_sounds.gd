@@ -34,6 +34,12 @@ const SOUNDS := {
 	# El chime de una respuesta correcta y el obturador de la calavera (Plan 9.10).
 	"request_correct": 0.5,
 	"photo_shutter": 0.4,
+	# La pantalla de victoria (S21aa), provisionales: el kultrún, el conteo, el rombo, el medallón y el alivio.
+	"end_stat": 0.8,
+	"end_tick": 0.05,
+	"end_pip": 0.5,
+	"end_medal": 3.2,
+	"end_dawn": 9.0,
 	"voice_leon": 0.05,
 	"voice_gonzalo": 0.066,
 	"voice_agustin": 0.034,

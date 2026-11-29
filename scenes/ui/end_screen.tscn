@@ -4,14 +4,61 @@
 [ext_resource type="Script" path="res://scripts/ui/framed_box.gd" id="framed_box"]
 [ext_resource type="Script" path="res://scripts/ui/end_screen.gd" id="screen_script"]
 [ext_resource type="FontFile" path="res://fonts/departure_mono/DepartureMono-Regular.otf" id="pixel_font"]
+[ext_resource type="Shader" path="res://shaders/dither_glow.gdshader" id="glow_shader"]
+[ext_resource type="Shader" path="res://shaders/medal_shine.gdshader" id="shine_shader"]
+[ext_resource type="PackedScene" path="res://scenes/ui/end_stat_row.tscn" id="stat_row"]
+[ext_resource type="SpriteFrames" path="res://art/sprites/medallion_sprite.aseprite" id="medal_frames"]
+[ext_resource type="AudioStream" path="res://audio/sfx/end_stat.wav" id="stat_sound"]
+[ext_resource type="AudioStream" path="res://audio/sfx/end_tick.wav" id="tick_sound"]
+[ext_resource type="AudioStream" path="res://audio/sfx/end_pip.wav" id="pip_sound"]
+[ext_resource type="AudioStream" path="res://audio/sfx/end_medal.wav" id="medal_sound"]
+[ext_resource type="AudioStream" path="res://audio/sfx/end_dawn.wav" id="dawn_sound"]
+
+[sub_resource type="ShaderMaterial" id="dawn_material"]
+shader = ExtResource("glow_shader")
+shader_parameter/inner_color = Color(0.4, 0.33, 0.4, 0.55)
+shader_parameter/outer_color = Color(0, 0, 0, 0)
+shader_parameter/radial = false
+shader_parameter/art_size = Vector2(1280, 720)
+shader_parameter/steps = 7.0
+shader_parameter/start = 0.3
+shader_parameter/power = 1.5
+shader_parameter/strength = 0.0
+
+[sub_resource type="ShaderMaterial" id="glow_material"]
+shader = ExtResource("glow_shader")
+shader_parameter/inner_color = Color(0.79, 0.81, 0.85, 0.3)
+shader_parameter/outer_color = Color(0, 0, 0, 0)
+shader_parameter/radial = true
+shader_parameter/art_size = Vector2(440, 440)
+shader_parameter/steps = 6.0
+shader_parameter/start = 0.0
+shader_parameter/power = 1.1
+shader_parameter/strength = 0.0
+
+[sub_resource type="ShaderMaterial" id="shine_material"]
+shader = ExtResource("shine_shader")
+shader_parameter/light = 0.0
+shader_parameter/light_steps = 5.0
+shader_parameter/sweep = -1.0
+shader_parameter/sweep_width = 0.035
+shader_parameter/shine_color = Color(1, 0.98, 0.9, 1)
+shader_parameter/shine_amount = 0.65
 
 [node name="EndScreen" type="Control"]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
-script = ExtResource("screen_script")
 theme = ExtResource("menu_theme")
+script = ExtResource("screen_script")
+medal_frames = ExtResource("medal_frames")
+metal_colors = Dictionary[String, Color]({
+"A": Color(0.75, 0.75, 0.75, 1),
+"B": Color(0.7, 0.42, 0.28, 1),
+"C": Color(0.2, 0.57, 0.5, 1),
+"S": Color(1, 0.84, 0, 1)
+})
 
 [node name="Shade" type="ColorRect" parent="."]
 layout_mode = 1
@@ -19,6 +66,15 @@ anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 color = Color(0.012, 0.024, 0.043, 0.92)
+
+[node name="Dawn" type="ColorRect" parent="."]
+visible = false
+material = SubResource("dawn_material")
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
 
 [node name="Center" type="CenterContainer" parent="."]
 layout_mode = 1
@@ -29,8 +85,16 @@ anchor_bottom = 1.0
 [node name="Box" type="VBoxContainer" parent="Center"]
 custom_minimum_size = Vector2(640, 0)
 layout_mode = 2
-script = ExtResource("framed_box")
 theme_override_constants/separation = 18
+script = ExtResource("framed_box")
+
+[node name="Kicker" type="Label" parent="Center/Box"]
+visible = false
+layout_mode = 2
+theme_override_colors/font_color = Color(0.95, 0.72, 0.3, 1)
+theme_override_fonts/font = ExtResource("pixel_font")
+theme_override_font_sizes/font_size = 22
+horizontal_alignment = 1
 
 [node name="Title" type="Label" parent="Center/Box"]
 layout_mode = 2
@@ -38,11 +102,60 @@ theme_override_fonts/font = ExtResource("pixel_font")
 theme_override_font_sizes/font_size = 33
 horizontal_alignment = 1
 
-[node name="Grade" type="Label" parent="Center/Box"]
+[node name="Results" type="HBoxContainer" parent="Center/Box"]
 visible = false
 layout_mode = 2
+theme_override_constants/separation = 56
+alignment = 1
+
+[node name="Stats" type="VBoxContainer" parent="Center/Box/Results"]
+custom_minimum_size = Vector2(520, 0)
+layout_mode = 2
+size_flags_vertical = 4
+theme_override_constants/separation = 16
+
+[node name="Time" parent="Center/Box/Results/Stats" instance=ExtResource("stat_row")]
+layout_mode = 2
+
+[node name="Wait" parent="Center/Box/Results/Stats" instance=ExtResource("stat_row")]
+layout_mode = 2
+
+[node name="Lives" parent="Center/Box/Results/Stats" instance=ExtResource("stat_row")]
+layout_mode = 2
+
+[node name="Content" parent="Center/Box/Results/Stats" instance=ExtResource("stat_row")]
+layout_mode = 2
+
+[node name="Medal" type="Control" parent="Center/Box/Results"]
+custom_minimum_size = Vector2(260, 300)
+layout_mode = 2
+mouse_filter = 2
+
+[node name="Glow" type="ColorRect" parent="Center/Box/Results/Medal"]
+material = SubResource("glow_material")
+layout_mode = 0
+offset_left = -90.0
+offset_top = -94.0
+offset_right = 350.0
+offset_bottom = 346.0
+mouse_filter = 2
+
+[node name="Sprite" type="TextureRect" parent="Center/Box/Results/Medal"]
+material = SubResource("shine_material")
+layout_mode = 0
+offset_left = 4.0
+offset_right = 256.0
+offset_bottom = 252.0
+mouse_filter = 2
+expand_mode = 1
+
+[node name="Caption" type="Label" parent="Center/Box/Results/Medal"]
+layout_mode = 0
+offset_top = 266.0
+offset_right = 260.0
+offset_bottom = 292.0
 theme_override_fonts/font = ExtResource("pixel_font")
-theme_override_font_sizes/font_size = 66
+theme_override_font_sizes/font_size = 22
 horizontal_alignment = 1
 
 [node name="Body" type="RichTextLabel" parent="Center/Box"]
@@ -73,3 +186,27 @@ theme_override_font_sizes/font_size = 22
 layout_mode = 2
 theme_override_fonts/font = ExtResource("pixel_font")
 theme_override_font_sizes/font_size = 22
+
+[node name="Sounds" type="Node" parent="."]
+
+[node name="Stat" type="AudioStreamPlayer" parent="Sounds"]
+stream = ExtResource("stat_sound")
+bus = &"Effects"
+
+[node name="Tick" type="AudioStreamPlayer" parent="Sounds"]
+stream = ExtResource("tick_sound")
+max_polyphony = 3
+bus = &"Effects"
+
+[node name="Pip" type="AudioStreamPlayer" parent="Sounds"]
+stream = ExtResource("pip_sound")
+max_polyphony = 3
+bus = &"Effects"
+
+[node name="Medal" type="AudioStreamPlayer" parent="Sounds"]
+stream = ExtResource("medal_sound")
+bus = &"Effects"
+
+[node name="Dawn" type="AudioStreamPlayer" parent="Sounds"]
+stream = ExtResource("dawn_sound")
+bus = &"Effects"

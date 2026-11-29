@@ -16,7 +16,7 @@ Estados: ✅ completada · ▶ siguiente · ⏳ pendiente · ✏️ modificada �
 | **Modelo** | **Opus 5.5** |
 | **Esfuerzo** | **high** |
 | **Qué escribirle a Claude** | `Lee CLAUDE.md, docs/00_log.md y resumen.md. Esta es la sesión S22: las correcciones tras las pruebas con personas. Estas son las notas: …` |
-| **Tu parte antes** | Probar AE (las noches 1, 3, 4 y 5), AF (la letra y el tutorial aparte), AG (la noche 2), AH (el arte animado y el viento) y AI (el menú como cinta VHS y los sonidos nuevos) en `docs/04`; hacer las pruebas con personas; corregir los textos nuevos (`docs/36`, "Tu lista"; `OPTIONS_TEXT_SIZE`, `ENTRY_UNCONSCIOUS` y `CHAT_UNCONSCIOUS` en `ui.csv`). Decidir si la noche 3 lleva una segunda pregunta y si las calmas de la noche 2 vuelven a lo de antes del 25-nov (`docs/38`, "Resultado"). |
+| **Tu parte antes** | Probar AE (las noches 1, 3, 4 y 5), AF (la letra y el tutorial aparte), AG (la noche 2), AH (el arte animado y el viento) AI (el menú como cinta VHS y los sonidos nuevos) y AJ (la pantalla de victoria) en `docs/04`; hacer las pruebas con personas; corregir los textos nuevos (`docs/36`, "Tu lista"; `OPTIONS_TEXT_SIZE`, `ENTRY_UNCONSCIOUS` y `CHAT_UNCONSCIOUS` en `ui.csv`). Decidir si la noche 3 lleva una segunda pregunta y si las calmas de la noche 2 vuelven a lo de antes del 25-nov (`docs/38`, "Resultado"). |
 | **Está terminada cuando** | Las correcciones están en el juego, `run_tests.gd` y `test_balance.gd` pasan y la prueba al azar no falla. |
 
 **En paralelo:** F5a (la versión para los testers, solo si juegan en itch.io) y las demás sesiones de Fable (F0 y F4 a F8), con su calendario en `docs/34` §4.
@@ -68,7 +68,7 @@ Solo se ejecutan los documentos `docs/NN_plan_*.md` que **no** son hojas de ruta
 | `docs/05_plan_produccion.md` | Alcance por prioridad y calendario por semana | No |
 | `docs/02_bucle_central.md` | Detalle de la mecánica central y plantilla de entidades | No (referencia) |
 | `docs/03_plan_arte.md` | Reglas del pipeline de arte y arte faltante | No (referencia) |
-| `docs/04_instrucciones_godot.md` | Lo que tú haces en Godot | Tú, cuando haya pasos pendientes (hoy: L, M, O, P, Q, R, S, T, U, V, W, X, Y, AA, AB, AC, AD, AE, AF, AG, AH y AI; la Z, de itch.io, es de Benja) |
+| `docs/04_instrucciones_godot.md` | Lo que tú haces en Godot | Tú, cuando haya pasos pendientes (hoy: L, M, O, P, Q, R, S, T, U, V, W, X, Y, AA, AB, AC, AD, AE, AF, AG, AH, AI y AJ; la Z, de itch.io, es de Benja) |
 | `docs/01_analisis_diseno.md` | Análisis de la sesión 1 | No (histórico) |
 | `spook_dial_design.md` | Qué es el juego (diseño v2) | No (referencia principal) |
 | `resumen.md` | Detalle de cada sesión: hecho, errores y pendientes | No |
@@ -133,7 +133,8 @@ Hay dos tipos de sesión, que se alternan:
 | **S21v** | Antes de S22 | **Que la historia se pueda seguir mientras se hace otra cosa**: la historia que espera durante Audio Sync, el cuadro de la llamada y la entrada "Todos" (pedido de Benja tras su tester; el prompt, en el chat de S21u) | Plan y ejecución | Opus 5.5 · high | Autorizar commits | ⏳ |
 | **S21w** | 26 y 27 nov | **El arte animado de Benja**: la hora del celular con sus dígitos (sin la barrita de batería), el celular, el micrófono y el mixer animados, los tags nuevos del escritorio y las ráfagas de viento en las cortinas, el escritorio y el menú, con su sonido, que se oye apagado con las cortinas cerradas (`resumen.md`, Sesión 21w y su continuación) | Código, sin plan aparte | Sonnet 5.5, después Opus 5.5 | Probar AH | ✅ |
 | **S21x** | 27 nov | **El menú como cinta VHS y los sonidos de Benja**: el cuarto con zoom ×2 en la ventana y las cortinas, la cinta VHS con glitches y sus sonidos, algo que respira y se acerca, la respiración de la criatura más grave, el golpe en la puerta y el stinger como alucinaciones, y los pasos grabados de La Viuda y del barro del Trauco (`resumen.md`, Sesión 21x) | Código, sin plan aparte | Opus 5.5 | Probar AI; escuchar la respiración; confirmar de dónde son los sonidos | ✅ |
-| **S22** | Después del 25 nov | Correcciones tras las pruebas con personas (contenido congelado el 25) | Corrección | Opus 5.5 · high | Probar AE, AF, AG, AH y AI; pruebas con 3 a 5 personas | ▶ |
+| **S21aa** | 28 nov | **La pantalla de victoria** (pedido de Benja: se sentía blanda): como el resumen de Cuphead, el cuarto que se calla y se aclara como un amanecer, 4 líneas que suben contando con los rombos de sus puntos y el medallón de la nota de estética mapuche (S oro, A plata, B cobre y C cobre gastado), con los medallones de Benja a ×7 y sonidos provisionales (`resumen.md`, Sesión 21aa) | Diseño corto y código, sin plan aparte | Opus 5.5 | Probar AJ; buscar los sonidos de pueblos originarios | ✅ |
+| **S22** | Después del 25 nov | Correcciones tras las pruebas con personas (contenido congelado el 25) | Corrección | Opus 5.5 · high | Probar AE, AF, AG, AH, AI y AJ; pruebas con 3 a 5 personas | ▶ |
 | S23 | 30 nov | Escribir el Plan 10: sonido, pulido y versión (propuesta: lo hace F4 en Fable 5.2 · high, `docs/35`) | Plan | Opus 5.5 · high | Los sonidos que faltan (`sonidos_pendiente.md`); los de S21d ya no son de relleno | ⏳ |
 | S24 | 1–5 dic | Ejecutar el Plan 10 → versión candidata (propuesta: F4, y F5b para la versión) | Ejecución | Sonnet 5.5 · high | — | ⏳ |
 | F6 | 1–8 dic | El juego en inglés, si alcanza (`docs/35`) | Traducción | Fable 5.2 · high | El glosario | ⏳ |

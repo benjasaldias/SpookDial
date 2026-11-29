@@ -1,6 +1,6 @@
 # Arte pendiente
 
-Todo el arte que falta para la v1, en un solo lugar. Actualizado el 12 de noviembre de 2026 (sesión S21l).
+Todo el arte que falta para la v1, en un solo lugar. Actualizado el 28 de noviembre de 2026 (sesión S21aa).
 
 - **Cómo usar esta lista:** dibuja en el orden que prefieras y avísale a Claude cuando una pieza esté lista. La integración se hace en una sesión aparte.
 - **Mientras tanto:** todo lo marcado "provisional" ya funciona en el juego con un reemplazo hecho en Godot, así que nada bloquea la programación.
@@ -28,7 +28,9 @@ Todo el arte que falta para la v1, en un solo lugar. Actualizado el 12 de noviem
 | **Diales rediseñados** | Como `dial_sprite` (112×113) | Cara de manómetro con un ícono para cada uno (Connection, Sanity y Trust) y un LED de alerta. La aguja sigue siendo `arrow_sprite`. | `dial_sprite` con cara de reloj. |
 | ~~**Celular del escritorio sin la hora** y **dígitos**~~ ✅ tuyos (S21w, 26-nov) | `phone_sprite` (86×55, con los dos puntos y su animación) y `digits_sprite` (10 cuadros de 11×12, uno por dígito, con el dígito de nombre) | El celular con la burbuja y el perrito, y los dígitos inclinados como la pantalla. | Godot pone los 4 dígitos en x 29, 40, 55 y 66, y y 5, dentro del celular (2 px entre los dos puntos y cualquier dígito). Si cambias el tamaño de los dígitos o mueves los dos puntos, avisa para moverlos. |
 | **Bocetos del cuaderno** (la hoja y las pestañas ya están: ✅ Claude) | Unos 96×96 | **Un boceto por entidad** (7 en total), dibujado como a lápiz en la hoja cuadriculada. | La hoja de cuaderno universitario (`art/ui/notebook_page.png`) y las pestañas como notas adhesivas, en Departure Mono. Sin bocetos. Ver `C:\dev\capturas\arte_notebook.png`. |
-| Pantallas de victoria y derrota (opcional) | 1280×720 | Un fondo propio para "Llegaste a las 06:00" y "Perdiste la noche", si quieres más que el marco. | El escritorio oscurecido y un marco de placa (`art/ui/menu_frame.png`, de Claude) con botones de aparato. Ver `C:\dev\capturas\arte_summary.png`. |
+| ~~**Medallones de la nota**~~ ✅ tuyos (`art/sprites/medallion_sprite.aseprite`, 28-nov) | 36×36, un cuadro por nota con su tag (`C`, `B`, `A` y `S`) | El juego los muestra a ×7 (252×252). Tu capa negra de fondo llena el cuadro: el juego vuelve transparente solo el negro de las esquinas, el que toca el borde, y el de adentro se queda. Si dejas las esquinas transparentes en Aseprite, no cambia nada. | Integrados en S21aa. Si cambias el tamaño, avisa para acomodar el resplandor y el nombre. |
+| Rombos de los puntos (opcional) | 11×11 cada uno | `end_pip_full.png` (en grises: Godot lo tiñe del metal de la nota) y `end_pip_empty.png` (un engaste oscuro). | Provisionales de Claude (`art/ui/end_pip_*.png`). |
+| Pantalla de derrota (opcional) | 1280×720 | Un fondo propio para "Perdiste la noche", si quieres más que el marco. La victoria ya no usa marco (S21aa): es el escritorio que se aclara como un amanecer. | El escritorio oscurecido y un marco de placa (`art/ui/menu_frame.png`, de Claude) con botones de aparato. Ver `C:\dev\capturas\s21aa\s21aa_1280_lost.png`. |
 
 ## 2. Media: piezas de las entradas del PC y del escritorio
 

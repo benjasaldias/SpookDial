@@ -7,16 +7,19 @@ Reemplaza a los dibujos provisionales hechos con rectángulos en Godot (sesión 
 - el marco del celular de Snapgram, la placa de las barras de arriba y las barras de señal de las entradas del PC;
 - el marco y los botones del menú, la pausa y las pantallas del final de la noche;
 - desde el Plan 9.3, el chat: los íconos de las preguntas y de sus estados, el cuaderno junto al nombre de la entidad,
-  la señal del botón de sincronizar y las hojas de las respuestas.
+  la señal del botón de sincronizar y las hojas de las respuestas;
+- desde S21aa, los rombos de los puntos de la nota, en la pantalla de victoria.
 
 Usa la paleta de los sprites de Benja (el mixer y el cuaderno del escritorio): colores planos, contorno negro de
 1 px y sombreado simple. El arte de Benja no se toca. Benja puede retocar estos PNG en Aseprite, pero se pisan si se
 vuelve a correr este script.
 
 Uso, desde la carpeta del proyecto: /usr/bin/python3 tools/make_ui_art.py   (necesita Pillow y numpy)
+     Solo el arte de la pantalla de victoria (S21aa): /usr/bin/python3 tools/make_ui_art.py end
 """
 import math
 import random
+import sys
 from pathlib import Path
 
 import numpy as np
@@ -992,8 +995,53 @@ def chat_art():
     return art
 
 
-def main():
+# --- La pantalla de victoria (S21aa): los rombos de los puntos de la nota ---------------------------------------------
+# Los medallones son de Benja (art/sprites/medallion_sprite.aseprite, 28 de noviembre); los provisionales que generaba este
+# script se quitaron.
+
+
+def light_dot(dx, dy, radius):
+    """Qué tanto mira hacia la luz, que viene de arriba a la izquierda: de -1 (abajo a la derecha) a 1."""
+    return -(dx + dy) / (math.sqrt(2) * max(radius, 1.0))
+
+
+def end_pip(full):
+    """Un rombo de los puntos de la nota (11×11): lleno, en grises para que Godot lo tiña del metal de la nota, o vacío,
+    como un engaste oscuro."""
+    image = Image.new("RGBA", (11, 11), (0, 0, 0, 0))
+    px = image.load()
+    for y in range(11):
+        for x in range(11):
+            d = abs(x - 5) + abs(y - 5)
+            if d > 5:
+                continue
+            if d == 5:
+                px[x, y] = BLACK if full else rgb("#5a6078")
+            elif full:
+                lean = light_dot(x - 5, y - 5, 5)
+                px[x, y] = rgb("#ffffff") if lean > 0.3 else rgb("#9a9a9a") if lean < -0.3 else rgb("#d2d2d2")
+            else:
+                px[x, y] = rgb("#0c1020")
+    return image
+
+
+def end_art():
+    """Todo el arte de la pantalla de victoria, como {nombre: imagen}."""
+    art = {"end_pip_full": end_pip(True)}
+    art["end_pip_empty"] = end_pip(False)
+    return art
+
+
+def main(groups):
+    """Sin argumentos, todo. Con `end`, solo el arte de la pantalla de victoria (S21aa): así no se pisan los PNG que
+    Benja haya retocado."""
     OUT.mkdir(parents=True, exist_ok=True)
+    if groups:
+        if "end" in groups:
+            for name, image in end_art().items():
+                image.save(OUT / f"{name}.png")
+        print("Arte de interfaz en", OUT, "(" + ", ".join(groups) + ")")
+        return
     mixer_body().save(OUT / "mixer_body.png")
     mixer_fader_cap().save(OUT / "mixer_fader_cap.png")
     notebook_page().save(OUT / "notebook_page.png")
@@ -1015,8 +1063,10 @@ def main():
     menu_lock().save(OUT / "menu_lock.png")
     for name, image in chat_art().items():
         image.save(OUT / f"{name}.png")
+    for name, image in end_art().items():
+        image.save(OUT / f"{name}.png")
     print("Arte de interfaz en", OUT)
 
 
 if __name__ == "__main__":
-    main()
+    main(sys.argv[1:])

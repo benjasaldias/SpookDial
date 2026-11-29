@@ -544,6 +544,96 @@ def photo_shutter():
     return short_master(fade(reverb(pad(out, 0.1), CABIN, 0.08), 0.0, 0.05), -22)
 
 
+# --- La pantalla de victoria (S21aa) --------------------------------------------------------------------------------
+# Provisionales: Benja busca sonidos de pueblos originarios para reemplazarlos (sonidos_pendiente.md). Imitan un kultrún
+# (el tambor de cuero sobre un cuenco de madera), las chapitas de plata de la platería mapuche y una trutruka lejana.
+
+# La membrana del kultrún (hz, tau en segundos, amplitud): grave, con los modos de un parche que no son armónicos.
+KULTRUN = [(118, 0.16, 1.0), (188, 0.09, 0.55), (252, 0.06, 0.35), (318, 0.04, 0.22), (430, 0.025, 0.12)]
+# Una chapita de plata que choca con otra: aguda, breve y brillante.
+SILVER = [(3150, 0.05, 1.0), (4710, 0.035, 0.7), (6290, 0.025, 0.45), (8120, 0.015, 0.25)]
+
+
+def kultrun_hit(seconds, seed, strength=1.0, pitch=1.0):
+    """Un golpe de kultrún: el palillo en el cuero, el tono que cae un poco y el cuenco de madera que resuena."""
+    bank = [(hz * pitch, tau * (0.8 + 0.4 * strength), amp) for hz, tau, amp in KULTRUN]
+    body = strike(seconds, bank, 0.006, seed=seed, jitter=0.02, brightness=0.25)
+    t = timeline(seconds)
+    drop = np.sin(2 * np.pi * np.cumsum(pitch * (96 + 40 * np.exp(-t / 0.04))) / RATE) * attack_decay(seconds, 0.002, 0.12)
+    bowl = resonance(white(seconds, seed + 7) * decay(seconds, 0.02), 640 * pitch, 6) * 0.25
+    return body + 0.8 * drop + bowl
+
+
+def end_stat():
+    """Aparece una línea del resumen: un golpe seco de kultrún."""
+    out = silence(0.7)
+    place(out, kultrun_hit(0.6, 901), 0.0)
+    return master(fade(reverb(pad(out, 0.1), OUTDOORS, 0.18), 0.0, 0.1), -20)
+
+
+def end_tick():
+    """El valor de una línea sube contando: una semilla que golpea dentro de una calabaza, muy breve."""
+    seconds = 0.05
+    seed = highpass(bandpass(white(seconds, 902), 1800, 5200), 900) * attack_decay(seconds, 0.0006, 0.008)
+    hollow = resonance(white(seconds, 903) * decay(seconds, 0.004), 1350, 12) * 0.5
+    return short_master(fade(seed + hollow, 0.0, 0.01), -32)
+
+
+def end_pip():
+    """Se llena un rombo de la nota: una chapita de plata que tintinea."""
+    out = silence(0.4)
+    place(out, strike(0.3, SILVER, 0.0008, seed=904, jitter=0.02, brightness=0.2), 0.0)
+    place(out, strike(0.25, [(hz * 1.12, tau, amp) for hz, tau, amp in SILVER], 0.0008, seed=905), 0.035, 0.45)
+    return short_master(fade(reverb(pad(lowpass(out, 9000), 0.1), OUTDOORS, 0.15), 0.0, 0.08), -33)
+
+
+def end_medal():
+    """Aparece el medallón: dos golpes graves de kultrún y una lluvia de chapitas de plata que se apaga, como una
+    trapelakucha que se sacude."""
+    seconds = 2.8
+    out = silence(seconds)
+    place(out, kultrun_hit(1.4, 906, 1.4, 0.82), 0.0, 1.0)
+    place(out, kultrun_hit(1.2, 907, 1.2, 0.82), 0.16, 0.7)
+    rng = np.random.default_rng(908)
+    at = 0.04
+    for index in range(26):
+        ratio = rng.uniform(0.85, 1.25)
+        bank = [(hz * ratio, tau * rng.uniform(0.8, 1.6), amp) for hz, tau, amp in SILVER]
+        clink = strike(0.35, bank, 0.0006, seed=910 + index, jitter=0.03, brightness=0.15)
+        place(out, clink, at, 0.5 * np.exp(-at / 0.7) * rng.uniform(0.5, 1.0))
+        at += rng.uniform(0.015, 0.06) * (1 + at)
+    return master(fade(reverb(pad(out, 0.4), OUTDOORS, 0.3), 0.0, 0.4), -17)
+
+
+def horn(seconds, notes, seed):
+    """Una trutruka lejana: un caño largo que zumba con los labios. `notes` son (hz, desde) y la altura se desliza de una
+    a otra."""
+    t = timeline(seconds)
+    frequency = np.full_like(t, notes[0][0])
+    for (low, _), (high, start) in zip(notes, notes[1:]):
+        glide = np.clip((t - start) / 0.35, 0.0, 1.0)
+        frequency = np.where(t >= start, low + (high - low) * glide ** 0.6, frequency)
+    vibrato = 1 + 0.004 * np.sin(2 * np.pi * 4.6 * t) * np.clip((t - 0.8) / 1.0, 0.0, 1.0)
+    phase = 2 * np.pi * np.cumsum(frequency * vibrato) / RATE
+    tone = sum(np.sin(k * phase) / k ** 0.85 for k in range(1, 14))
+    breath = bandpass(white(seconds, seed), 300, 1400) * 0.06
+    return lowpass(tone + breath, 1700, 2)
+
+
+def end_dawn():
+    """El alivio, cuando ya está todo a la vista: una trutruka lejana que sube una quinta y se queda, sobre un zumbido
+    grave y abierto, como el amanecer en el campo."""
+    seconds = 8.0
+    out = silence(seconds)
+    t = timeline(seconds)
+    drone = sum(np.sin(2 * np.pi * hz * t + 0.2 * np.sin(2 * np.pi * 0.13 * t)) * amp
+                for hz, amp in ((87.3, 1.0), (130.8, 0.6), (174.6, 0.3)))
+    place(out, lowpass(drone, 600) * hump(seconds, 0.45, 1.2), 0.0, 0.25)
+    call = horn(5.6, [(174.6, 0.0), (261.6, 1.6)], 909) * attack_decay(5.6, 0.6, 2.6) * hump(5.6, 0.4, 0.8)
+    place(out, call, 0.5, 0.5)
+    return master(fade(reverb(pad(out, 1.0), LAKE, 0.5), 0.3, 1.5), -24)
+
+
 # --- Voces de los amigos --------------------------------------------------------------------------------------------
 
 def murmur(seconds, f0, vowel, nasal, seed):
@@ -907,6 +997,12 @@ SFX_SOUNDS = {
     "wave_stinger": wave_stinger,
     "request_correct": request_correct,
     "photo_shutter": photo_shutter,
+    # La pantalla de victoria (S21aa), provisionales: el kultrún, el conteo, el rombo, el medallón y el alivio.
+    "end_stat": end_stat,
+    "end_tick": end_tick,
+    "end_pip": end_pip,
+    "end_medal": end_medal,
+    "end_dawn": end_dawn,
     # León: tono medio; Gonzalo: grave y redondo; Agustín: agudo y nasal.
     "voice_leon": lambda: murmur(0.05, 135, VOWELS["a"], 0.3, 1),
     "voice_gonzalo": lambda: murmur(0.066, 100, VOWELS["o"], 0.35, 2),

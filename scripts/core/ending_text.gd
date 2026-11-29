@@ -22,11 +22,9 @@ const NEW_PAGES_KEY := "END_NEW_PAGES"
 const NO_NEW_PAGES_KEY := "END_NO_NEW_PAGES"
 ## Al terminar una dificultad, la que se desbloqueó (ui.csv; lleva {difficulty}).
 const UNLOCKED_KEY := "END_UNLOCKED"
-## La nota al ganar una noche (Plan 9.9; ui.csv): END_GRADE lleva {grade}; END_WAIT, {seconds} y {goal}; END_LIVES,
-## {lives}.
+## La nota al ganar una noche (Plan 9.9; ui.csv): END_GRADE lleva {grade}. Desde S21aa, la espera y las vidas son líneas
+## de la pantalla de victoria (NightResults), no del texto.
 const GRADE_KEY := "END_GRADE"
-const WAIT_KEY := "END_WAIT"
-const LIVES_KEY := "END_LIVES"
 ## La última noche: al ganarla, el juego termina (diseño §5).
 const LAST_NIGHT := 5
 ## Por qué terminó la noche (ui.csv). END_WON y END_QUOTA llevan {received} y {quota}, y END_QUOTA también {time};
@@ -75,8 +73,16 @@ static func summary(night_number: int, state: NightState, new_pages: Array[Strin
 		unlocked: Array[String] = []) -> String:
 	if night_number == 0:
 		return _line(translate, TUTORIAL_KEY, {})
-	var lines := PackedStringArray([_line(translate, REASON_KEYS[NightState.Ending.WON],
-			{"received": state.videos.received, "quota": state.videos.quota}), ""])
+	return _line(translate, REASON_KEYS[NightState.Ending.WON], {"received": state.videos.received,
+			"quota": state.videos.quota}) + "\n\n" + outlook(night_number, new_pages, translate, unlocked)
+
+
+## Lo que viene después de ganar la noche `night_number`, sin los videos: las páginas nuevas del cuaderno para la noche
+## siguiente o, al ganar la última, la victoria y lo que se desbloqueó. La pantalla de victoria (S21aa) lo muestra debajo
+## del medallón, porque los videos ya son una de sus líneas.
+static func outlook(night_number: int, new_pages: Array[String], translate: Callable,
+		unlocked: Array[String] = []) -> String:
+	var lines := PackedStringArray()
 	if night_number >= LAST_NIGHT:
 		lines.append(_line(translate, VICTORY_KEY, {}))
 		for difficulty: String in unlocked:
@@ -93,12 +99,6 @@ static func summary(night_number: int, state: NightState, new_pages: Array[Strin
 ## El título de la nota: "Nota A" (Plan 9.9).
 static func grade_title(grade: String, translate: Callable) -> String:
 	return _text(translate, GRADE_KEY).format({"grade": grade})
-
-
-## Lo que dio la nota: cuánto esperaron los amigos por pedido, contra la meta, y las vidas que perdieron.
-static func grade_detail(state: NightState, translate: Callable) -> String:
-	var wait := _line(translate, WAIT_KEY, {"seconds": roundi(state.average_wait()), "goal": roundi(state.wait_goal)})
-	return wait + "\n" + _line(translate, LIVES_KEY, {"lives": state.lives_lost()})
 
 
 ## Por qué terminó la noche y, si murió un amigo, qué pasó en `fatal_request`.

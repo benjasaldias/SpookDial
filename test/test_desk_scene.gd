@@ -490,6 +490,25 @@ func test_al_terminar_la_noche_aparece_la_pantalla() -> bool:
 	return true
 
 
+## Al ganar la noche, el cuarto se calla (S21aa): la música, el viento y el ambiente bajan a silencio, y la pantalla de
+## victoria es un alivio. Al perder, el cuarto sigue sonando.
+func test_al_ganar_el_cuarto_se_calla() -> bool:
+	var desk := _make_desk()
+	var ambient := desk.get_node("Ambient") as AudioStreamPlayer
+	ambient.play()
+	desk._on_night_ended(NightState.Ending.SANITY, null)
+	check(not desk.is_hushed(), "al perder, no")
+	desk._on_night_ended(NightState.Ending.WON, null)
+	check(desk.is_hushed(), "al ganar, sí")
+	check(desk.get_node("Music").silenced, "la música se apaga")
+	for tween: Tween in desk.get_tree().get_processed_tweens():
+		tween.custom_step(desk.HUSH_SECONDS + 0.1)
+	check(not ambient.playing, "el ambiente se detiene")
+	check(desk.get_node("Overlay/EndScreen").is_revealing(), "empieza la secuencia de la victoria")
+	desk.free()
+	return true
+
+
 func test_las_entradas_muestran_la_senal() -> bool:
 	var desk := _make_desk()
 	var state := _state(desk)
