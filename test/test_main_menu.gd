@@ -1,6 +1,7 @@
 extends "res://test/test_case.gd"
 ## El menú principal (diseño §5): Continuar (solo con una partida guardada), Nueva partida, Opciones y Salir. Desde S21i,
-## Nueva partida pide elegir la dificultad, y Continuar dice cuál es (docs/26 §3.5).
+## Nueva partida pide elegir la dificultad, y Continuar dice cuál es (docs/26 §3.5). Desde el 30-nov (S22), el fondo es el
+## arte del título, con el logo de Benja y los botones flotando sin marco; la noche guardada sale junto a Continuar.
 
 const MENU := preload("res://scenes/menu/main_menu.tscn")
 const Fixtures := preload("res://test/content_fixtures.gd")
@@ -73,11 +74,25 @@ func test_con_partida_se_continua() -> bool:
 	return true
 
 
-## Continuar dice la noche y la dificultad de la partida guardada: "Continuar: noche 2 · Difícil".
+## Continuar dice solo "Continuar"; la noche y la dificultad de la partida guardada ("Noche 2 · Difícil") aparecen a su
+## derecha mientras el mouse está encima o tiene el foco (pedido de Benja, 30-nov).
 func test_continuar_dice_la_dificultad() -> bool:
 	var menu := _make_menu(2, &"hard", false)
-	var expected := "%s · %s" % [String(tr("MENU_CONTINUE")).format({"night": 2}), tr(_hard().name_key)]
-	check_eq(_button(menu, "Continue").text, expected, "la noche 2 en Difícil")
+	var continue_button := _button(menu, "Continue")
+	var info := continue_button.get_node("ContinueInfo") as Label
+	check_eq(continue_button.text, tr("MENU_CONTINUE"), "solo Continuar")
+	var expected := "%s · %s" % [String(tr("MENU_CONTINUE_INFO")).format({"night": 2}), tr(_hard().name_key)]
+	check_eq(info.text, expected, "la noche 2 en Difícil")
+	check(not menu.continue_info_shown(), "escondida al empezar")
+	continue_button.mouse_entered.emit()
+	check(menu.continue_info_shown(), "con el mouse encima, se ve")
+	check(info.position.x > continue_button.size.x, "a la derecha del botón")
+	continue_button.mouse_exited.emit()
+	check(not menu.continue_info_shown(), "al salir el mouse, se esconde")
+	continue_button.grab_focus()
+	check(menu.continue_info_shown(), "con el foco, se ve")
+	continue_button.release_focus()
+	check(not menu.continue_info_shown(), "sin el foco, se esconde")
 	menu.free()
 	return true
 
@@ -244,38 +259,48 @@ func test_sin_descripciones() -> bool:
 
 
 ## El viento también sopla en el menú, y la primera ráfaga empieza al abrirlo (pedido de Benja, 27 de noviembre).
+## Desde el 30-nov, el viento es el del arte del título (el mismo sonido y las mismas ráfagas), con la sombra de la criatura.
 func test_el_menu_empieza_con_viento() -> bool:
 	var menu := _make_menu(-1)
-	menu._process(0.05)
-	check_eq((menu.get_node("Room/Curtains") as AnimatedSprite2D).animation, &"Wind", "las cortinas con viento")
-	check_eq((menu.get_node("Room/DeskSurface") as AnimatedSprite2D).animation, &"IdleWind", "la luz se mueve")
-	check((menu.get_node("Wind/WindSound") as AudioStreamPlayer).playing, "suena el viento")
+	menu.get_node("TitleArt")._process(0.05)
+	check_eq((menu.get_node("TitleArt/Room/Curtains") as AnimatedSprite2D).animation, &"Wind", "las cortinas con viento")
+	check_eq((menu.get_node("TitleArt/Room/DeskSurface") as AnimatedSprite2D).animation, &"EnemyWind",
+			"la luz se mueve, con la sombra de la criatura")
+	var sound := menu.get_node("TitleArt/Wind/WindSound") as AudioStreamPlayer
+	check(sound.playing, "suena el viento")
+	check_eq(sound.bus, &"Wind", "por su canal, como antes")
+	check_eq(menu.get_node("TitleArt/Wind")._full_db, -13.0, "al mismo volumen")
 	menu.free()
 	return true
 
 
-## El cuarto se ve con zoom ×2 exacto (la regla 10 lo permite), con la ventana entera a la izquierda, a la vista
-## (pedido de Benja, 27 de noviembre).
-func test_el_cuarto_con_zoom_en_la_ventana() -> bool:
+## El fondo es el arte del título, sin su título ni la capa que oscurecía; encima va el logo de Benja a ×3 exacto, y los
+## botones flotan sin marco entre el logo y el PC (pedido de Benja, 30-nov).
+func test_el_arte_del_titulo_y_el_logo() -> bool:
 	var menu := _make_menu(-1)
-	var room := menu.get_node("Room") as Node2D
-	check_eq(room.scale, Vector2(2, 2), "zoom ×2 exacto")
-	check_eq(room.position, room.position.round(), "en posiciones enteras")
-	var window := menu.get_node("Room/Window") as AnimatedSprite2D
-	var size := window.sprite_frames.get_frame_texture(window.animation, 0).get_size()
-	var top_left := room.transform * window.position
-	var bottom_right := room.transform * (window.position + size)
-	check(top_left.x >= 0.0 and top_left.y >= 0.0 and bottom_right.y <= 720.0, "la ventana se ve entera")
-	check(bottom_right.x <= 700.0, "a la izquierda, lejos de los botones: %s" % bottom_right.x)
+	var art := menu.get_node("TitleArt")
+	check(not (art.get_node("Title") as CanvasItem).visible, "sin el título del arte")
+	check(not menu.has_node("Dim"), "sin la capa que oscurecía")
+	var logo := menu.get_node("Logo") as TextureRect
+	check_eq(logo.size, logo.texture.get_size() * 3.0, "el logo a ×3 exacto")
+	check_eq(logo.position, logo.position.round(), "en posiciones enteras")
+	var center := menu.get_node("Center") as Control
+	check(center.position.y >= logo.position.y + logo.size.y, "los botones, debajo del logo")
+	check(center.position.y + center.size.y <= 433.0, "y sobre el PC")
+	check(menu.get_node("Center/Box").get_script() == null, "la columna, sin el marco")
+	var continue_button := _button(menu, "Continue")
+	check(continue_button.get_theme_stylebox(&"normal") is StyleBoxEmpty, "los botones, sin fondo")
+	check_eq(continue_button.get_theme_color(&"font_color"), Color(0.95, 0.72, 0.3, 1), "en ámbar")
 	menu.free()
 	return true
 
 
-## La cinta VHS va entre el cuarto y los botones: tapa el cuarto, pero no el menú, y no recibe clics.
+## La cinta VHS va entre el cuarto y los botones: tapa el cuarto, pero no el logo ni el menú, y no recibe clics.
 func test_la_cinta_vhs_tapa_solo_el_cuarto() -> bool:
 	var menu := _make_menu(-1)
 	var vhs := menu.get_node("Vhs") as ColorRect
-	check(vhs.get_index() > menu.get_node("Room").get_index(), "encima del cuarto")
+	check(vhs.get_index() > menu.get_node("TitleArt").get_index(), "encima del cuarto")
+	check(vhs.get_index() < menu.get_node("Logo").get_index(), "debajo del logo")
 	check(vhs.get_index() < menu.get_node("Center").get_index(), "debajo de los botones")
 	check_eq(vhs.mouse_filter, Control.MOUSE_FILTER_IGNORE, "no recibe clics")
 	var material := vhs.material as ShaderMaterial
@@ -298,7 +323,7 @@ func test_el_glitch_suena_y_se_corta() -> bool:
 		if vhs.haunt.glitch_left > 0.0:
 			saw_glitch = true
 			check(clip.playing, "suena mientras dura el glitch")
-			check_eq(material.get_shader_parameter(&"glitch"), 1.0, "la imagen se descompone")
+			check_eq(material.get_shader_parameter(&"glitch"), vhs.glitch_strength, "la imagen se descompone")
 		elif saw_glitch and vhs.haunt.burst_left <= 0.0:
 			saw_cut = true
 			check(not clip.playing, "se corta al arreglarse")

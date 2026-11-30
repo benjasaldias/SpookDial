@@ -8,7 +8,9 @@ Reemplaza a los dibujos provisionales hechos con rectángulos en Godot (sesión 
 - el marco y los botones del menú, la pausa y las pantallas del final de la noche;
 - desde el Plan 9.3, el chat: los íconos de las preguntas y de sus estados, el cuaderno junto al nombre de la entidad,
   la señal del botón de sincronizar y las hojas de las respuestas;
-- desde S21aa, los rombos de los puntos de la nota, en la pantalla de victoria.
+- desde S21aa, los rombos de los puntos de la nota, en la pantalla de victoria;
+- desde S22 (30-nov), la paleta con que se iluminan la portada y el título (title_palette.png: una fila por luz, de lo
+  más oscuro a lo más claro). La silueta de Matías es de Benja (art/sprites/mati_title_sprite.aseprite).
 
 Usa la paleta de los sprites de Benja (el mixer y el cuaderno del escritorio): colores planos, contorno negro de
 1 px y sombreado simple. El arte de Benja no se toca. Benja puede retocar estos PNG en Aseprite, pero se pisan si se
@@ -16,6 +18,7 @@ vuelve a correr este script.
 
 Uso, desde la carpeta del proyecto: /usr/bin/python3 tools/make_ui_art.py   (necesita Pillow y numpy)
      Solo el arte de la pantalla de victoria (S21aa): /usr/bin/python3 tools/make_ui_art.py end
+     Solo el arte del título (S22): /usr/bin/python3 tools/make_ui_art.py title
 """
 import math
 import random
@@ -1032,6 +1035,25 @@ def end_art():
     return art
 
 
+# El arte del título (S22, 30-nov). La paleta: la fila 0 es la luz de la pantalla (azul y saturada) y la fila 1, la de la
+# ventana (blanca azulina y apagada); las 2 primeras columnas son iguales, para que la oscuridad sea una sola.
+TITLE_PALETTE = [
+    ["#020307", "#060a17", "#0c1733", "#142a5e", "#1d4594", "#2a68cf", "#4f97f5", "#a9d4ff"],
+    ["#020307", "#060a17", "#0f141f", "#1a2132", "#2a3449", "#435068", "#6f7f9c", "#c8d6ea"],
+]
+def title_palette():
+    image = Image.new("RGBA", (len(TITLE_PALETTE[0]), len(TITLE_PALETTE)))
+    for row, colors in enumerate(TITLE_PALETTE):
+        for column, code in enumerate(colors):
+            image.putpixel((column, row), rgb(code))
+    return image
+
+
+def title_art():
+    """El arte del título, como {nombre: imagen}."""
+    return {"title_palette": title_palette()}
+
+
 def main(groups):
     """Sin argumentos, todo. Con `end`, solo el arte de la pantalla de victoria (S21aa): así no se pisan los PNG que
     Benja haya retocado."""
@@ -1039,6 +1061,9 @@ def main(groups):
     if groups:
         if "end" in groups:
             for name, image in end_art().items():
+                image.save(OUT / f"{name}.png")
+        if "title" in groups:
+            for name, image in title_art().items():
                 image.save(OUT / f"{name}.png")
         print("Arte de interfaz en", OUT, "(" + ", ".join(groups) + ")")
         return
@@ -1064,6 +1089,8 @@ def main(groups):
     for name, image in chat_art().items():
         image.save(OUT / f"{name}.png")
     for name, image in end_art().items():
+        image.save(OUT / f"{name}.png")
+    for name, image in title_art().items():
         image.save(OUT / f"{name}.png")
     print("Arte de interfaz en", OUT)
 

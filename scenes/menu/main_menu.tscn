@@ -2,16 +2,10 @@
 
 [ext_resource type="Script" path="res://scripts/ui/main_menu.gd" id="menu_script"]
 [ext_resource type="Theme" path="res://scenes/ui/menu_theme.tres" id="menu_theme"]
-[ext_resource type="Script" path="res://scripts/ui/framed_box.gd" id="framed_box"]
-[ext_resource type="SpriteFrames" path="res://art/sprites/background_sprite.aseprite" id="background"]
-[ext_resource type="SpriteFrames" path="res://art/sprites/window_sprite.aseprite" id="window"]
-[ext_resource type="SpriteFrames" path="res://art/sprites/exterior_sprite.aseprite" id="exterior"]
-[ext_resource type="SpriteFrames" path="res://art/sprites/glasspane_sprite.aseprite" id="glasspane"]
-[ext_resource type="SpriteFrames" path="res://art/sprites/curtains_sprite.aseprite" id="curtains"]
-[ext_resource type="SpriteFrames" path="res://art/sprites/desk_sprite.aseprite" id="desk_surface"]
+[ext_resource type="Theme" path="res://scenes/ui/title_menu_theme.tres" id="title_menu_theme"]
+[ext_resource type="PackedScene" path="res://scenes/menu/title_art.tscn" id="title_art"]
+[ext_resource type="Texture2D" path="res://art/sprites/kalku_title_logo_sprite.aseprite" id="logo"]
 [ext_resource type="PackedScene" path="res://scenes/ui/options_panel.tscn" id="options_panel"]
-[ext_resource type="Script" path="res://scripts/desk/wind.gd" id="wind_script"]
-[ext_resource type="AudioStream" uid="uid://lgjknnyuywdv" path="res://audio/sfx/dragon-studio-cemetery-wind-467488.mp3" id="wind_sound"]
 [ext_resource type="Shader" path="res://shaders/vhs.gdshader" id="vhs_shader"]
 [ext_resource type="Script" path="res://scripts/ui/menu_vhs.gd" id="vhs_script"]
 [ext_resource type="AudioStream" uid="uid://jbj8v0ydcrfp" path="res://audio/sfx/freesound_community-vhs-glitch-84951.mp3" id="vhs_sound"]
@@ -21,6 +15,14 @@
 
 [sub_resource type="ShaderMaterial" id="vhs_material"]
 shader = ExtResource("vhs_shader")
+shader_parameter/noise = 0.05
+shader_parameter/noise_brightness = 0.5
+shader_parameter/scanlines = 0.06
+shader_parameter/color_shift = 0.3
+shader_parameter/wobble = 0.3
+shader_parameter/band_strength = 0.25
+shader_parameter/vignette = 0.2
+shader_parameter/flicker = 0.02
 
 [node name="MainMenu" type="Control"]
 layout_mode = 3
@@ -37,58 +39,8 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 color = Color(0.012, 0.024, 0.043, 1)
 
-[node name="Room" type="Node2D" parent="."]
-position = Vector2(-400, -144)
-scale = Vector2(2, 2)
-
-[node name="Background" type="AnimatedSprite2D" parent="Room"]
-sprite_frames = ExtResource("background")
-centered = false
-
-[node name="Window" type="AnimatedSprite2D" parent="Room"]
-position = Vector2(266, 114)
-sprite_frames = ExtResource("window")
-centered = false
-
-[node name="ExteriorClip" type="Control" parent="Room"]
-clip_contents = true
-layout_mode = 3
-offset_left = 273.0
-offset_top = 121.0
-offset_right = 524.0
-offset_bottom = 418.0
-mouse_filter = 2
-
-[node name="Exterior" type="AnimatedSprite2D" parent="Room/ExteriorClip"]
-sprite_frames = ExtResource("exterior")
-centered = false
-
-[node name="GlassPane" type="AnimatedSprite2D" parent="Room"]
-position = Vector2(273, 121)
-sprite_frames = ExtResource("glasspane")
-centered = false
-
-[node name="Curtains" type="AnimatedSprite2D" parent="Room"]
-position = Vector2(219, 92)
-sprite_frames = ExtResource("curtains")
-animation = &"Open"
-centered = false
-
-[node name="DeskSurface" type="AnimatedSprite2D" parent="Room"]
-position = Vector2(0, 505)
-sprite_frames = ExtResource("desk_surface")
-animation = &"Idle"
-centered = false
-
-[node name="Wind" type="Node" parent="." node_paths=PackedStringArray("curtains", "desk_surface")]
-script = ExtResource("wind_script")
-curtains = NodePath("../Room/Curtains")
-desk_surface = NodePath("../Room/DeskSurface")
-
-[node name="WindSound" type="AudioStreamPlayer" parent="Wind"]
-stream = ExtResource("wind_sound")
-volume_db = -13.0
-bus = &"Wind"
+[node name="TitleArt" parent="." instance=ExtResource("title_art")]
+show_title = false
 
 [node name="Vhs" type="ColorRect" parent="."]
 material = SubResource("vhs_material")
@@ -98,6 +50,9 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 mouse_filter = 2
 script = ExtResource("vhs_script")
+glitch_gap = Vector2(10, 20)
+glitch_strength = 0.6
+burst_gap = Vector2(40, 70)
 
 [node name="ClipSound" type="AudioStreamPlayer" parent="Vhs"]
 stream = ExtResource("vhs_sound")
@@ -119,52 +74,55 @@ stream = ExtResource("breath_stinger_sound")
 max_distance = 3000.0
 bus = &"Effects"
 
-[node name="Dim" type="ColorRect" parent="."]
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
+[node name="Logo" type="TextureRect" parent="."]
+layout_mode = 0
+offset_left = 430.0
+offset_top = 30.0
+offset_right = 850.0
+offset_bottom = 150.0
 mouse_filter = 2
-color = Color(0.01, 0.02, 0.06, 0.3)
+texture = ExtResource("logo")
+expand_mode = 1
+stretch_mode = 0
 
 [node name="Center" type="CenterContainer" parent="."]
 layout_mode = 1
 anchors_preset = -1
-anchor_left = 0.5
 anchor_right = 1.0
-anchor_bottom = 1.0
+offset_top = 160.0
+offset_bottom = 428.0
+theme = ExtResource("title_menu_theme")
 
 [node name="Box" type="VBoxContainer" parent="Center"]
 custom_minimum_size = Vector2(440, 0)
 layout_mode = 2
-script = ExtResource("framed_box")
-theme_override_constants/separation = 14
-
-[node name="Title" type="Label" parent="Center/Box"]
-layout_mode = 2
-theme_override_colors/font_color = Color(0.95, 0.72, 0.3, 1)
-theme_override_font_sizes/font_size = 66
-text = "KALKU"
-horizontal_alignment = 1
-
-[node name="Space" type="Control" parent="Center/Box"]
-custom_minimum_size = Vector2(0, 22)
-layout_mode = 2
+theme_override_constants/separation = 10
 
 [node name="Continue" type="Button" parent="Center/Box"]
 layout_mode = 2
+size_flags_horizontal = 4
+theme_override_font_sizes/font_size = 22
+
+[node name="ContinueInfo" type="Label" parent="Center/Box/Continue"]
+visible = false
+layout_mode = 0
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.72, 0.54, 0.23, 1)
 theme_override_font_sizes/font_size = 22
 
 [node name="NewGame" type="Button" parent="Center/Box"]
 layout_mode = 2
+size_flags_horizontal = 4
 theme_override_font_sizes/font_size = 22
 
 [node name="Options" type="Button" parent="Center/Box"]
 layout_mode = 2
+size_flags_horizontal = 4
 theme_override_font_sizes/font_size = 22
 
 [node name="Quit" type="Button" parent="Center/Box"]
 layout_mode = 2
+size_flags_horizontal = 4
 theme_override_font_sizes/font_size = 22
 
 [node name="Confirm" type="VBoxContainer" parent="Center/Box"]

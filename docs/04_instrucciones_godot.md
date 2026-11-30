@@ -1165,3 +1165,21 @@ Los videos de las tarjetas del tutorial no cambian: no muestran el chat, el cuad
 4. **El video de la Mano.** Empieza el **Tutorial** y llega a las tarjetas del final (o, si ya lo terminaste, vuelve a elegirlo en la lista de dificultades). En la tarjeta de la Mano, **verifica:** se ve el brazo negro avanzar por la pared hasta el dial de arriba (Connection), agarrarlo y bajarlo; después sube el celular, el cursor aprieta **⚡FLASH**, destella y la Mano desaparece.
 
 **Si quieres ajustar algo:** el color del fantasma, el tamaño del triangulito o cuánto antes entra (hoy, una corchea) están en el código: pídeselos a Claude.
+
+
+## AM. Probar el menú con el arte del título (S22, 30-nov)
+
+**Estado: pendiente.** Unos 3 minutos. No hay nada que hacer en la interfaz de Godot: Claude ya importó tu logo y tu sprite de Matías.
+
+1. **Mira las capturas.** En `C:\dev\capturas\menu_titulo\`: `1_menu.png`, `2_continuar.png` (el mouse sobre Continuar) y `3_dificultad.png`.
+2. **Ábrelo.** **F5** en el editor. **Verifica:** el cuarto a oscuras con la pantalla azul, tu logo arriba, nítido, y los botones en ámbar y sin marco entre el logo y el PC: Continuar (si hay partida), Nueva partida, Opciones y Salir. Encima, la cinta VHS con sus glitches, la respiración y el viento, como antes.
+3. **Continuar.** Pasa el mouse sobre **Continuar**. **Verifica:** a su derecha aparece "Noche N · Dificultad", y se va al sacar el mouse. Con el teclado (Tab), lo mismo cuando Continuar tiene el foco.
+4. **Nueva partida.** **Verifica:** la lista de dificultades cabe entre el logo y el PC, con la marcada más clara.
+
+**Si quieres ajustar algo:**
+
+- **Las luces o la paleta:** abre `scenes/menu/title_art.tscn`, selecciona el nodo raíz **TitleArt** y cambia los valores de **Pantalla**, **Ventana** y **Cuarto** en el **Inspector**; se ven al tiro en el editor. La paleta es `art/ui/title_palette.png` (8×2: arriba la luz de la pantalla, abajo la de la ventana), y se edita en Aseprite.
+- **El lugar del logo o de los botones:** en `scenes/menu/main_menu.tscn`, el nodo **Logo** (Layout > Transform > Position; su tamaño debe quedar en 420×120 para que sea ×3) y el nodo **Center** (Top y Bottom de sus offsets: la columna se centra entre ellos).
+- **Los colores de los botones:** `scenes/ui/title_menu_theme.tres` (doble clic > **Button** > **Colors**).
+- **El texto de la noche guardada:** `data/text/ui.csv`, la línea `MENU_CONTINUE_INFO`.
+

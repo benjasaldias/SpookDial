@@ -23,6 +23,9 @@ const SILENT_DB := -60.0
 @export_group("Glitch corto")
 ## Segundos entre dos glitches cortos (x: lo menos, y: lo más).
 @export var glitch_gap := Vector2(4.0, 10.0)
+## Qué tanto se descompone la imagen en un glitch (corto o largo), de 0 a 1. Desde el 30-nov, 0,6 en el menú (pedido de
+## Benja: el filtro era invasivo).
+@export_range(0.0, 1.0, 0.05) var glitch_strength := 1.0
 ## Cuánto dura un glitch corto, en segundos (y su trozo del sonido de VHS).
 @export var glitch_seconds := Vector2(0.08, 0.26)
 ## Los tramos del sonido de VHS donde suena algo (x: desde, y: hasta, en segundos): de ahí sale cada trozo.
@@ -148,6 +151,6 @@ func _set_glitch(level: float) -> void:
 	var shader := material as ShaderMaterial
 	if shader == null:
 		return
-	shader.set_shader_parameter(&"glitch", level * (GENTLE_GLITCH if reduce_flashes else 1.0))
+	shader.set_shader_parameter(&"glitch", level * glitch_strength * (GENTLE_GLITCH if reduce_flashes else 1.0))
 	if haunt != null:
 		shader.set_shader_parameter(&"glitch_seed", haunt.glitch_seed)

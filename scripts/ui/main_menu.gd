@@ -6,10 +6,12 @@ extends Control
 ## Desde el 25-nov (decisión de Benja), el tutorial es un modo aparte: es la primera opción de la lista, viene marcada
 ## mientras no se haya terminado, no pide confirmar (no toca la partida guardada) y, al terminarlo, el menú vuelve a abrirse
 ## en esta lista.
-## Es provisional hasta el arte del menú y el logo (docs/06 §3).
 ## Desde el 27-nov (pedido de Benja), el viento también sopla en el menú, y la primera ráfaga empieza al abrirlo.
-## Desde el 27-nov (pedido de Benja, S21x), el cuarto se ve con zoom ×2 (la ventana y las cortinas) y como una cinta
-## VHS vieja, con glitches y algo que respira cerca de la ventana (MenuVhs, el nodo Vhs).
+## Desde el 27-nov (pedido de Benja, S21x), el fondo se ve como una cinta VHS vieja, con glitches y algo que respira cerca
+## de la ventana (MenuVhs, el nodo Vhs).
+## Desde el 30-nov (pedido de Benja, S22), el fondo es el arte del título (scenes/menu/title_art.tscn, que trae el viento
+## de siempre), con el logo de Benja a ×3 arriba y los botones flotando sin marco, en ámbar, entre el logo y el PC.
+## Continuar dice solo "Continuar": la noche y la dificultad aparecen a su derecha al pasar el mouse o al tener el foco.
 
 signal continue_pressed
 ## Se eligió empezar una partida nueva en `difficulty`.
@@ -22,12 +24,11 @@ signal settings_changed(settings: GameSettings)
 
 const GameSettings := preload("res://scripts/core/game_settings.gd")
 const PixelText := preload("res://scripts/ui/pixel_text.gd")
-## Cada cuánto sopla el viento y cuánto dura: lo mismo que en las noches.
-const BALANCE := preload("res://data/balance.tres")
 
-## Los textos (ui.csv), por el nombre de su nodo. MENU_CONTINUE lleva {night}.
+## Los textos (ui.csv), por el nombre de su nodo. MENU_CONTINUE_INFO lleva {night}.
 const TEXT_KEYS := {
 	"Continue": "MENU_CONTINUE",
+	"ContinueInfo": "MENU_CONTINUE_INFO",
 	"NewGame": "MENU_NEW_GAME",
 	"Tutorial": "MENU_TUTORIAL",
 	"Options": "MENU_OPTIONS",
@@ -40,8 +41,10 @@ const TEXT_KEYS := {
 	"Start": "MENU_START",
 	"Back": "MENU_BACK",
 }
-## Lo que separa la noche de la dificultad en Continuar: "Continuar: noche 3 · Normal".
+## Lo que separa la noche de la dificultad junto a Continuar: "Noche 3 · Normal".
 const DIFFICULTY_SEPARATOR := " · "
+## Cuántos píxeles a la derecha de Continuar va la noche guardada.
+const CONTINUE_INFO_GAP := 22.0
 ## El candado de una dificultad bloqueada (art/ui/, pixel art de Claude), del tamaño que lo deja nítido junto a su letra.
 const LOCK_ICON := preload("res://art/ui/menu_lock.png")
 const LOCK_PIXELS := 11
@@ -56,6 +59,7 @@ const LOCKED_COLOR := Color(0.95, 0.72, 0.3, 1)
 var _settings := GameSettings.new()
 
 @onready var _continue: Button = $Center/Box/Continue
+@onready var _continue_info: Label = $Center/Box/Continue/ContinueInfo
 @onready var _new_game: Button = $Center/Box/NewGame
 @onready var _options_button: Button = $Center/Box/Options
 @onready var _quit: Button = $Center/Box/Quit
@@ -63,7 +67,6 @@ var _settings := GameSettings.new()
 @onready var _choice: Control = $Center/Box/Difficulty
 @onready var _choice_options: VBoxContainer = $Center/Box/Difficulty/Options
 @onready var _options: Control = $OptionsPanel
-@onready var _wind: Node = $Wind
 @onready var _vhs: ColorRect = $Vhs
 
 ## La noche guardada, o -1 si no hay partida.
@@ -77,13 +80,14 @@ var _tutorial_button: Button
 var _tutorial_done := false
 ## La dificultad elegida, que espera la confirmación.
 var _chosen: DifficultyData
+## El mouse está sobre Continuar.
+var _continue_hovered := false
 
 
 func _ready() -> void:
 	# El nombre del juego en la ventana (decisión de Benja, 27-nov). No se cambia application/config/name porque
 	# movería la carpeta user:// (el guardado y las opciones).
 	get_window().title = "KALKU"
-	_wind.setup(BALANCE, 0, true)
 	_vhs.setup()
 	_new_game.text = tr(TEXT_KEYS["NewGame"])
 	_options_button.text = tr(TEXT_KEYS["Options"])
@@ -101,7 +105,12 @@ func _ready() -> void:
 	back.text = tr(TEXT_KEYS["Back"])
 	_confirm.hide()
 	_choice.hide()
+	_continue.text = tr(TEXT_KEYS["Continue"])
 	_continue.pressed.connect(continue_pressed.emit)
+	_continue.mouse_entered.connect(_set_continue_hovered.bind(true))
+	_continue.mouse_exited.connect(_set_continue_hovered.bind(false))
+	_continue.focus_entered.connect(_update_continue_info)
+	_continue.focus_exited.connect(_update_continue_info)
 	_new_game.pressed.connect(_show_choice)
 	_options_button.pressed.connect(func() -> void: _options.open(_settings))
 	_quit.pressed.connect(quit_pressed.emit)
@@ -128,9 +137,9 @@ func _ready() -> void:
 		setup(-1, _settings)
 
 
-## El viento del menú, con las cortinas siempre abiertas y nada que escuchar encima, y la cinta VHS.
+## La cinta VHS. El viento lo lleva el arte del título (TitleArt), como antes el menú: las cortinas siempre abiertas y nada
+## que escuchar encima.
 func _process(delta: float) -> void:
-	_wind.advance(delta, false)
 	_vhs.advance(delta)
 
 
@@ -145,10 +154,29 @@ func setup(saved_night: int, settings: GameSettings, saved_difficulty: Difficult
 	_vhs.reduce_flashes = settings.reduce_flashes
 	_tutorial_done = tutorial_done
 	_continue.visible = saved_night >= 0
-	_continue.text = tr(TEXT_KEYS["Continue"]).format({"night": saved_night})
+	_continue_info.text = tr(TEXT_KEYS["ContinueInfo"]).format({"night": saved_night})
 	if saved_difficulty != null:
-		_continue.text += DIFFICULTY_SEPARATOR + tr(saved_difficulty.name_key)
+		_continue_info.text += DIFFICULTY_SEPARATOR + tr(saved_difficulty.name_key)
 	_build_choice(difficulties, locked, with_tutorial)
+	_update_continue_info()
+
+
+## La noche guardada se ve a la derecha de Continuar mientras el mouse está encima o tiene el foco (pedido de Benja,
+## 30-nov).
+func continue_info_shown() -> bool:
+	return _continue_info.visible
+
+
+func _set_continue_hovered(hovered: bool) -> void:
+	_continue_hovered = hovered
+	_update_continue_info()
+
+
+func _update_continue_info() -> void:
+	_continue_info.visible = _continue.is_visible_in_tree() and (_continue_hovered or _continue.has_focus())
+	_continue_info.reset_size()
+	_continue_info.position = Vector2(_continue.size.x + CONTINUE_INFO_GAP,
+			roundf((_continue.size.y - _continue_info.size.y) / 2.0))
 
 
 ## Una opción por dificultad, con su descripción debajo. La marcada se ve iluminada (como al pasar el mouse), y una
@@ -180,14 +208,16 @@ func _build_choice(difficulties: Array[DifficultyData], locked: Array[Difficulty
 ## Una opción de la lista: el botón con `text`. Una bloqueada lleva el candado. Desde el 25-nov no lleva descripción
 ## (pedido de Benja).
 func _add_option(text: String, is_locked: bool) -> Button:
-	var marked := get_theme_stylebox(&"hover", &"Button")
-	var marked_color := get_theme_color(&"font_hover_color", &"Button")
+	# El estilo del tema de la columna (title_menu_theme): la marcada se ve como al pasar el mouse.
+	var marked := _choice_options.get_theme_stylebox(&"hover", &"Button")
+	var marked_color := _choice_options.get_theme_color(&"font_hover_color", &"Button")
 	var button := Button.new()
 	button.toggle_mode = true
 	button.button_group = _group
 	button.text = text
 	button.disabled = is_locked
 	button.add_theme_font_size_override(&"font_size", OPTION_FONT_SIZE)
+	button.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
 	for state: StringName in [&"pressed", &"hover_pressed"]:
 		button.add_theme_stylebox_override(state, marked)
 	for state: StringName in [&"font_pressed_color", &"font_hover_pressed_color"]:
@@ -230,6 +260,7 @@ func _set_main_visible(shown: bool) -> void:
 	for button: Button in [_continue, _new_game, _options_button]:
 		button.visible = shown
 	_quit.visible = shown and _can_quit()
+	_update_continue_info()
 
 
 ## En el navegador no se puede cerrar el juego desde adentro: la pestaña la cierra el jugador.

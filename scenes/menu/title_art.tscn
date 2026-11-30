@@ -1,0 +1,279 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/ui/title_art.gd" id="title_script"]
+[ext_resource type="Shader" path="res://shaders/title_light.gdshader" id="light"]
+[ext_resource type="Texture2D" path="res://art/ui/title_palette.png" id="palette"]
+[ext_resource type="Texture2D" path="res://art/sprites/mati_title_sprite.aseprite" id="matias"]
+[ext_resource type="SpriteFrames" path="res://art/sprites/background_sprite.aseprite" id="background"]
+[ext_resource type="SpriteFrames" path="res://art/sprites/window_sprite.aseprite" id="window"]
+[ext_resource type="SpriteFrames" path="res://art/sprites/exterior_sprite.aseprite" id="exterior"]
+[ext_resource type="SpriteFrames" path="res://art/sprites/enemy_sprite.aseprite" id="enemy"]
+[ext_resource type="SpriteFrames" path="res://art/sprites/glasspane_sprite.aseprite" id="glasspane"]
+[ext_resource type="SpriteFrames" path="res://art/sprites/curtains_sprite.aseprite" id="curtains"]
+[ext_resource type="SpriteFrames" path="res://art/sprites/dial_sprite.aseprite" id="dial"]
+[ext_resource type="SpriteFrames" path="res://art/sprites/arrow_sprite.aseprite" id="arrow"]
+[ext_resource type="SpriteFrames" path="res://art/sprites/desk_sprite.aseprite" id="desk_surface"]
+[ext_resource type="SpriteFrames" path="res://art/sprites/notebook_sprite.aseprite" id="notebook"]
+[ext_resource type="SpriteFrames" path="res://art/sprites/microphone_sprite.aseprite" id="microphone"]
+[ext_resource type="SpriteFrames" path="res://art/sprites/phone_sprite.aseprite" id="phone"]
+[ext_resource type="SpriteFrames" path="res://art/sprites/mixer_sprite.aseprite" id="mixer"]
+[ext_resource type="SpriteFrames" path="res://art/sprites/cables_sprite.aseprite" id="cables"]
+[ext_resource type="SpriteFrames" path="res://art/sprites/pc_sprite.aseprite" id="pc"]
+[ext_resource type="SpriteFrames" path="res://art/sprites/entry_sprite.aseprite" id="entry"]
+[ext_resource type="Script" path="res://scripts/desk/wind.gd" id="wind_script"]
+[ext_resource type="AudioStream" uid="uid://lgjknnyuywdv" path="res://audio/sfx/dragon-studio-cemetery-wind-467488.mp3" id="wind_sound"]
+[ext_resource type="FontFile" path="res://fonts/departure_mono/DepartureMono-Regular.otf" id="title_font"]
+
+[sub_resource type="ShaderMaterial" id="wall"]
+shader = ExtResource("light")
+shader_parameter/facing_screen = 0.1
+shader_parameter/facing_window = 0.2
+
+[sub_resource type="ShaderMaterial" id="window_frame"]
+shader = ExtResource("light")
+shader_parameter/facing_screen = 0.25
+shader_parameter/facing_window = 0.6
+
+[sub_resource type="ShaderMaterial" id="outdoor"]
+shader = ExtResource("light")
+shader_parameter/mode = 1
+
+[sub_resource type="ShaderMaterial" id="creature"]
+shader = ExtResource("light")
+shader_parameter/mode = 2
+
+[sub_resource type="ShaderMaterial" id="glass"]
+shader = ExtResource("light")
+shader_parameter/facing_screen = 0.15
+shader_parameter/facing_window = 0.5
+
+[sub_resource type="ShaderMaterial" id="curtain"]
+shader = ExtResource("light")
+shader_parameter/facing_screen = 0.3
+shader_parameter/facing_window = 0.2
+
+[sub_resource type="ShaderMaterial" id="dial_face"]
+shader = ExtResource("light")
+shader_parameter/facing_screen = 0.14
+shader_parameter/facing_window = 0.1
+
+[sub_resource type="ShaderMaterial" id="desk"]
+shader = ExtResource("light")
+shader_parameter/facing_screen = 1.0
+shader_parameter/facing_window = 0.4
+shader_parameter/albedo_scale = 0.6
+
+[sub_resource type="ShaderMaterial" id="object"]
+shader = ExtResource("light")
+shader_parameter/facing_screen = 0.6
+shader_parameter/facing_window = 0.4
+
+[sub_resource type="ShaderMaterial" id="computer"]
+shader = ExtResource("light")
+shader_parameter/mode = 3
+shader_parameter/facing_screen = 0.45
+shader_parameter/facing_window = 0.2
+shader_parameter/emissive_rect = Vector4(31, 5, 260, 130)
+
+[sub_resource type="ShaderMaterial" id="screen_entry"]
+shader = ExtResource("light")
+shader_parameter/mode = 3
+shader_parameter/emissive_rect = Vector4(0, 0, 243, 26)
+
+[sub_resource type="ShaderMaterial" id="backlit"]
+shader = ExtResource("light")
+shader_parameter/mode = 4
+
+[sub_resource type="LabelSettings" id="title_style"]
+font = ExtResource("title_font")
+font_size = 110
+font_color = Color(0.95, 0.72, 0.3, 1)
+shadow_size = 0
+shadow_color = Color(0.008, 0.012, 0.027, 1)
+shadow_offset = Vector2(0, 10)
+
+[node name="TitleArt" type="Node2D"]
+script = ExtResource("title_script")
+palette = ExtResource("palette")
+
+[node name="Room" type="Node2D" parent="."]
+
+[node name="Background" type="AnimatedSprite2D" parent="Room"]
+material = SubResource("wall")
+sprite_frames = ExtResource("background")
+centered = false
+
+[node name="Window" type="AnimatedSprite2D" parent="Room"]
+material = SubResource("window_frame")
+position = Vector2(266, 114)
+sprite_frames = ExtResource("window")
+centered = false
+
+[node name="ExteriorClip" type="Control" parent="Room"]
+clip_contents = true
+layout_mode = 3
+anchors_preset = 0
+offset_left = 273.0
+offset_top = 121.0
+offset_right = 524.0
+offset_bottom = 418.0
+mouse_filter = 2
+
+[node name="Exterior" type="AnimatedSprite2D" parent="Room/ExteriorClip"]
+material = SubResource("outdoor")
+sprite_frames = ExtResource("exterior")
+centered = false
+
+[node name="Enemy" type="AnimatedSprite2D" parent="Room"]
+material = SubResource("creature")
+position = Vector2(300, 172)
+sprite_frames = ExtResource("enemy")
+centered = false
+
+[node name="GlassPane" type="AnimatedSprite2D" parent="Room"]
+material = SubResource("glass")
+position = Vector2(273, 121)
+sprite_frames = ExtResource("glasspane")
+centered = false
+
+[node name="Curtains" type="AnimatedSprite2D" parent="Room"]
+material = SubResource("curtain")
+position = Vector2(219, 92)
+sprite_frames = ExtResource("curtains")
+animation = &"Open"
+centered = false
+
+[node name="DialConnection" type="AnimatedSprite2D" parent="Room"]
+material = SubResource("dial_face")
+position = Vector2(840, 89)
+sprite_frames = ExtResource("dial")
+centered = false
+
+[node name="DialSanity" type="AnimatedSprite2D" parent="Room"]
+material = SubResource("dial_face")
+position = Vector2(840, 219)
+sprite_frames = ExtResource("dial")
+centered = false
+
+[node name="DialTrust" type="AnimatedSprite2D" parent="Room"]
+material = SubResource("dial_face")
+position = Vector2(840, 348)
+sprite_frames = ExtResource("dial")
+centered = false
+
+[node name="NeedleConnection" type="AnimatedSprite2D" parent="Room"]
+material = SubResource("dial_face")
+position = Vector2(896, 145)
+rotation = 0.7
+sprite_frames = ExtResource("arrow")
+animation = &"green"
+centered = false
+offset = Vector2(-7, -43)
+
+[node name="NeedleSanity" type="AnimatedSprite2D" parent="Room"]
+material = SubResource("dial_face")
+position = Vector2(896, 274)
+rotation = -0.4
+sprite_frames = ExtResource("arrow")
+animation = &"red"
+centered = false
+offset = Vector2(-7, -43)
+
+[node name="NeedleTrust" type="AnimatedSprite2D" parent="Room"]
+material = SubResource("dial_face")
+position = Vector2(896, 403)
+rotation = 1.2
+sprite_frames = ExtResource("arrow")
+animation = &"yellow"
+centered = false
+offset = Vector2(-7, -43)
+
+[node name="DeskSurface" type="AnimatedSprite2D" parent="Room"]
+material = SubResource("desk")
+position = Vector2(0, 505)
+sprite_frames = ExtResource("desk_surface")
+animation = &"Enemy"
+centered = false
+
+[node name="Notebook" type="AnimatedSprite2D" parent="Room"]
+material = SubResource("object")
+position = Vector2(1017, 562)
+sprite_frames = ExtResource("notebook")
+centered = false
+
+[node name="Microphone" type="AnimatedSprite2D" parent="Room"]
+material = SubResource("object")
+position = Vector2(830, 571)
+sprite_frames = ExtResource("microphone")
+autoplay = "default"
+centered = false
+
+[node name="Phone" type="AnimatedSprite2D" parent="Room"]
+material = SubResource("object")
+position = Vector2(357, 618)
+sprite_frames = ExtResource("phone")
+centered = false
+
+[node name="Mixer" type="AnimatedSprite2D" parent="Room"]
+material = SubResource("object")
+position = Vector2(130, 565)
+sprite_frames = ExtResource("mixer")
+centered = false
+
+[node name="Cables" type="AnimatedSprite2D" parent="Room"]
+material = SubResource("object")
+position = Vector2(241, 504)
+sprite_frames = ExtResource("cables")
+centered = false
+
+[node name="PC" type="AnimatedSprite2D" parent="Room"]
+material = SubResource("computer")
+position = Vector2(479, 433)
+sprite_frames = ExtResource("pc")
+centered = false
+
+[node name="EntryLeon" type="AnimatedSprite2D" parent="Room"]
+material = SubResource("screen_entry")
+position = Vector2(518, 454)
+sprite_frames = ExtResource("entry")
+animation = &"idle"
+centered = false
+
+[node name="EntryGonzalo" type="AnimatedSprite2D" parent="Room"]
+material = SubResource("screen_entry")
+position = Vector2(518, 494)
+sprite_frames = ExtResource("entry")
+animation = &"idle"
+centered = false
+
+[node name="EntryAgustin" type="AnimatedSprite2D" parent="Room"]
+material = SubResource("screen_entry")
+position = Vector2(518, 534)
+sprite_frames = ExtResource("entry")
+animation = &"idle"
+centered = false
+
+[node name="Matias" type="Sprite2D" parent="Room"]
+material = SubResource("backlit")
+position = Vector2(354, 436)
+texture = ExtResource("matias")
+centered = false
+
+[node name="Title" type="Label" parent="."]
+offset_left = 440.0
+offset_top = 6.0
+offset_right = 840.0
+offset_bottom = 136.0
+text = "KALKU"
+label_settings = SubResource("title_style")
+horizontal_alignment = 1
+
+[node name="Wind" type="Node" parent="." node_paths=PackedStringArray("curtains", "desk_surface")]
+script = ExtResource("wind_script")
+curtains = NodePath("../Room/Curtains")
+desk_surface = NodePath("../Room/DeskSurface")
+
+[node name="WindSound" type="AudioStreamPlayer" parent="Wind"]
+stream = ExtResource("wind_sound")
+volume_db = -13.0
+bus = &"Wind"

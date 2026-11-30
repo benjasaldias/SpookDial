@@ -4,6 +4,45 @@ La entrada más reciente va arriba, y sus listas de pendientes son la lista vige
 
 ---
 
+## Sesión 22 (cuarta parte) — 30 de noviembre de 2026 — El arte del título: la portada de itch.io y el menú
+
+Benja quería una portada para itch.io que no fuera solo el título sobre negro. Eligió la idea de Claude: el cuarto a oscuras, Matías de espaldas frente al PC y la criatura en la ventana, que también fuera la pantalla de título. Pidió que fuera bien oscura, con pocos colores y solo 2 luces (la pantalla, azul y potente, y la ventana, tenue y blanca azulina), siluetas casi negras, el foco en el título, una máscara de oscuridad gradual y realista, el viento de las cortinas y un color cohesivo. Después hizo la silueta de Matías en su silla alta y el logo, y pidió exportar a la mayor resolución práctica, el GIF y el menú con el arte nuevo, conservando la cinta VHS y todos sus sonidos.
+
+### Realizado
+
+- **La luz** (`shaders/title_light.gdshader`): cada sprite se ilumina según dónde está en el cuarto. La pantalla y la ventana son luces de área que bajan con el cuadrado de la distancia, cada sprite recibe una parte de cada una (la pared y las cortinas poca; el escritorio toda la de la pantalla), un resplandor en el aire aclara de a poco la oscuridad alrededor de la pantalla, el exterior lo ilumina la luna, la criatura es negra con sus ojos rojos, la pantalla brilla pareja y la silueta de Matías es casi negra con un borde de luz donde la toca la pantalla. Todo se reduce a una paleta de 8 azules por luz (`art/ui/title_palette.png`, editable en Aseprite) con una trama de Bayer en los píxeles del arte.
+- **La escena** (`scenes/menu/title_art.tscn`, `scripts/ui/title_art.gd`): los sprites del cuarto en su lugar del juego, la silueta de Benja frente a la pantalla, la criatura en la ventana con su sombra en el escritorio y el viento de siempre. Las luces se ajustan en el Inspector y se ven en el editor.
+- **La silueta de Matías:** primero una provisional de Claude (con audífonos), reemplazada por la de Benja (`art/sprites/mati_title_sprite.aseprite`, 572×390). Tenía 12 huequitos que se veían como chispas; Benja los arregló.
+- **La portada A** (la elegida): centrada en el PC, con la ventana corrida 60 px para que entren la criatura y el título, y sin los diales. **Exportada** (`tools/export_title_art.sh`) a `C:\dev\capturas\titulo_final\`: los PNG ×4 (la pantalla de 5120×2880 y las portadas de 2520×2000, sin suavizar, comprobados píxel a píxel) y los **GIF ×2** de la pantalla (2560×1440) y de la portada A (1260×1000): un loop sin cortes de 7,7 s con una ráfaga de 3 vueltas, solo con los colores de la paleta.
+- **El menú** (`scenes/menu/main_menu.tscn`, `scripts/ui/main_menu.gd`): el arte del título de fondo, con la cinta VHS encima y todos sus sonidos, la respiración y el viento iguales que antes (el viento es el del arte: mismo sonido, volumen, canal y ráfagas). Sin la capa que oscurecía ni el marco. El logo de Benja (`kalku_title_logo_sprite`, 140×40) a ×3 arriba, y los botones flotando en ámbar entre el logo y el PC (`scenes/ui/title_menu_theme.tres`): Continuar, Nueva partida, Opciones y Salir (Benja eligió dejarlo). Continuar dice solo "Continuar", y "Noche N · Dificultad" aparece a su derecha con el mouse encima o con el foco. La confirmación y la lista de dificultades también flotan.
+- **La cinta VHS, más suave** (Benja: era invasiva): en el material del menú (`main_menu.tscn`), el grano baja de 0,1 a 0,05, las líneas de 0,12 a 0,06, los colores corridos y el temblor de 0,6 a 0,3, la franja de tracking de 0,5 a 0,25, el parpadeo de 0,04 a 0,02 y la viñeta de 0,3 a 0,2; los glitches cortos llegan cada 10 a 20 s (antes 4 a 10) y los largos cada 40 a 70 s (antes 18 a 35), y descomponen la imagen al 60 % (`glitch_strength`, nuevo en `MenuVhs`). Los sonidos no cambian. Capturas: `C:\dev\capturas\menu_titulo_v2\`.
+- **Textos:** `MENU_CONTINUE` pasa a "Continuar" y se agrega `MENU_CONTINUE_INFO` ("Noche {night}") en `ui.csv`.
+- Pruebas: `test_main_menu.gd` actualizado (la noche guardada al pasar el mouse y con el foco, el viento del arte, el logo a ×3, la columna sin marco y la cinta VHS entre el arte y el logo). **994 pruebas OK** y 4 partidas enteras por el menú sin fallas (`play_flow.gd`).
+- Documentos: `CLAUDE.md` (la decisión, la regla 10 con el logo a ×3 y lo técnico), el diseño v2 (§5 y los cambios), `arte_pendiente.md`, `docs/04` (AM) y `docs/00_log.md`.
+
+### Errores encontrados
+
+- **Godot no reimporta solo un PNG cambiado** al correr un script: siguió usando la silueta vieja hasta correr `--import`.
+- **Un hueco transparente dentro de una silueta se ve como una chispa** con el borde de luz.
+- Los GIF agrandados no caben en memoria si ffmpeg calcula la paleta en la misma pasada: se hace en 2.
+
+### Pendientes Código
+
+- [ ] **Commit de esta parte** (preguntarle a Benja).
+- [ ] Iterar el menú con lo que diga Benja (el lugar del logo y de los botones, el color al pasar el mouse, el candado de la dificultad bloqueada, que casi no se ve sobre el arte).
+- [ ] Si Benja quiere, volver a exportar las portadas y los GIF con su logo en vez del título en Departure Mono.
+- [ ] **S22 sigue** con las próximas notas que dé Benja.
+- Siguen abiertos los demás pendientes de código de la segunda parte de S22.
+
+### Pendientes Externos
+
+- [ ] **Probar el menú nuevo** (`docs/04`, AM).
+- [ ] **Subir la portada A y su GIF a itch.io** (`C:\dev\capturas\titulo_final\`).
+- [ ] **Corregir el texto nuevo** de `ui.csv`: `MENU_CONTINUE_INFO` ("Noche {night}").
+- Siguen abiertos los demás pendientes externos de la segunda parte de S22.
+
+---
+
 ## Sesión 22 (tercera parte) — 30 de noviembre de 2026 — La flecha, el destello y el sonido, juntos
 
 Benja, al revisar el ritmo: la flechita de arriba y el destello de cada cuadrito no parecían sincronizados (el destello iba siguiendo a la flecha). Pidió que ambos sigan el audio, que el cuadrito se ilumine cuando la flecha está en su borde izquierdo y que cambie al siguiente cuando la flecha pasa el borde derecho del anterior, y un video de ambos sobre una pista sin la base.
