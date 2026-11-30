@@ -43,8 +43,10 @@ var failed := false
 
 ## Los aplausos del patrón que Matías ya acertó.
 var _hits: Array[int] = []
-## La próxima corchea que suena, contada desde el comienzo de la cuenta.
+## La próxima corchea a la que llega la ronda, contada desde el comienzo de la cuenta.
 var _next_step := 0
+## La próxima corchea cuyo sonido falta lanzar (sounds_due).
+var _next_sound := 0
 
 
 func _init(beat_count: int, bpm: float, tap_tolerance: float, rng: RandomNumberGenerator) -> void:
@@ -159,10 +161,10 @@ func countdown_beats() -> float:
 	return (elapsed - countdown_start()) / step_seconds - index
 
 
-## Dónde va el marcador de la fila, en corcheas desde el comienzo de la parte del amigo o de la de Matías: llega al centro
-## de la luz `k` justo en la corchea `k`, que es cuando aplaude el amigo o cuando tiene que golpear Matías. Así Matías
-## puede seguirlo en vez de recordar el ritmo (feedback de los testers, 29 de noviembre). Entra MARKER_LEAD corcheas
-## antes de cada parte, desde la izquierda; INF si no se ve (en la cuenta, entre las partes y al terminar).
+## Dónde va el marcador de la fila, en corcheas desde el comienzo de la parte del amigo o de la de Matías: llega al borde
+## izquierdo de la luz `k` justo en la corchea `k`, que es cuando aplaude el amigo o cuando tiene que golpear Matías. Así
+## Matías puede seguirlo en vez de recordar el ritmo (feedback de los testers, 29 de noviembre). Entra MARKER_LEAD
+## corcheas antes de cada parte, desde la izquierda; INF si no se ve (en la cuenta, entre las partes y al terminar).
 func marker() -> float:
 	if phase() == Phase.DONE:
 		return INF
@@ -173,8 +175,20 @@ func marker() -> float:
 	return INF
 
 
+## Las corcheas cuyo sonido hay que lanzar ya, `lead` segundos antes de su hora, para que se oigan a tiempo pese a la
+## latencia de la salida de audio (el mixer le pasa la del sistema). Cada corchea sale una vez.
+func sounds_due(lead: float) -> Array[int]:
+	var due: Array[int] = []
+	if phase() == Phase.DONE:
+		return due
+	while _next_sound < total_steps() and _next_sound * step_seconds - lead <= elapsed:
+		due.append(_next_sound)
+		_next_sound += 1
+	return due
+
+
 ## Avanza `delta` segundos y devuelve las corcheas (contadas desde la cuenta) a las que llegó en este paso,
-## para que suenen. Si a Matías se le pasó un aplauso, la ronda sale mal.
+## para que se vean (los sonidos salen antes, con sounds_due). Si a Matías se le pasó un aplauso, la ronda sale mal.
 func advance(delta: float) -> Array[int]:
 	var reached: Array[int] = []
 	if phase() == Phase.DONE:

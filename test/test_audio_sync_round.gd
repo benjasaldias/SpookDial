@@ -123,7 +123,7 @@ func test_el_marcador() -> bool:
 	_advance_to(sync_round, sync_round.call_start() - 0.5 * step)
 	check(is_equal_approx(sync_round.marker(), -0.5), "entra antes del amigo")
 	_advance_to(sync_round, sync_round.call_start() + 3.0 * step)
-	check(is_equal_approx(sync_round.marker(), 3.0), "en la luz 3 cuando suena la corchea 3 del amigo")
+	check(is_equal_approx(sync_round.marker(), 3.0), "en el borde de la luz 3 cuando suena la corchea 3 del amigo")
 	_advance_to(sync_round, sync_round.countdown_start() + 1.0 * step)
 	check(is_inf(sync_round.marker()), "en la cuenta regresiva se va")
 	_advance_to(sync_round, sync_round.response_start() - 0.5 * step)
@@ -186,4 +186,19 @@ func test_con_8_aplausos_dura_dos_compases() -> bool:
 	check(is_equal_approx(sync_round.response_start(), 7.2), "Matías empieza a los 7,2 s: 4 + 16 + 4 corcheas")
 	_tap_pattern(sync_round, 0.05)
 	check(sync_round.succeeded, "sale bien")
+	return true
+
+
+## Los sonidos salen `lead` segundos antes de su corchea, cada uno una sola vez, y en orden.
+func test_los_sonidos_salen_antes() -> bool:
+	var sync_round := _round()
+	var step := sync_round.step_seconds
+	check_eq(sync_round.sounds_due(0.05), [0], "la primera corchea, enseguida")
+	_advance_to(sync_round, step - 0.06)
+	check_eq(sync_round.sounds_due(0.05), [], "todavía no")
+	_advance_to(sync_round, step - 0.04)
+	check_eq(sync_round.sounds_due(0.05), [1], "la segunda, 0,05 s antes")
+	check_eq(sync_round.sounds_due(0.05), [], "una sola vez")
+	_advance_to(sync_round, 3.0 * step - 0.04)
+	check_eq(sync_round.sounds_due(0.05), [2, 3], "las que faltaban, en orden")
 	return true

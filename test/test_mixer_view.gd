@@ -21,6 +21,8 @@ func _make_mixer() -> Control:
 	var mixer := MIXER.instantiate()
 	root.add_child(mixer)
 	mixer.setup(_manager, _manager.catalog.friends)
+	# Sin latencia de audio: los sonidos salen en su corchea (la latencia se prueba aparte).
+	mixer.sound_lead_override = 0.0
 	return mixer
 
 
@@ -455,8 +457,8 @@ func test_el_primer_golpe_un_poco_antes_queda_encendido() -> bool:
 	return true
 
 
-## En el turno de Matías, el ritmo del amigo queda como fantasma en las luces y el marcador pasa por el centro de cada luz
-## cuando hay que golpear: siguiéndolo sale bien, sin recordar el ritmo (feedback de los testers, 29 de noviembre).
+## En el turno de Matías, el ritmo del amigo queda como fantasma en las luces y el marcador llega al borde izquierdo de cada
+## luz cuando hay que golpear: siguiéndolo sale bien, sin recordar el ritmo (feedback de los testers, 29 de noviembre).
 func test_el_ritmo_queda_como_fantasma_y_el_marcador_lo_recorre() -> bool:
 	var mixer := _make_mixer()
 	mixer.open()
@@ -471,9 +473,10 @@ func test_el_ritmo_queda_como_fantasma_y_el_marcador_lo_recorre() -> bool:
 	var left: float = mixer._steps_left()
 	for call_step: int in sync_round.pattern.duplicate():
 		_advance_to(mixer, sync_round.response_start() + call_step * sync_round.step_seconds)
-		var center: float = left + call_step * (mixer.STEP_SIZE + mixer.STEP_GAP) + mixer.STEP_SIZE / 2.0
-		check_eq(mixer.marker_x(), center, "el marcador en el centro de la luz %d" % call_step)
+		var edge: float = left + call_step * (mixer.STEP_SIZE + mixer.STEP_GAP)
+		check_eq(mixer.marker_x(), edge, "el marcador en el borde izquierdo de la luz %d" % call_step)
 		check_eq(mixer.marker_x(), roundf(mixer.marker_x()), "en píxeles enteros")
+		check_eq(mixer.playhead(), call_step, "y esa luz destella (%d)" % call_step)
 		mixer.tap()
 		check_eq(mixer.light(call_step), mixer.HIT_LIGHT, "al acertar, verde (%d)" % call_step)
 	check(is_nan(mixer.marker_x()), "al terminar no hay marcador")
@@ -493,5 +496,58 @@ func test_el_primer_golpe_en_el_mismo_cuadro_queda_encendido() -> bool:
 	mixer._process(0.016)
 	check_eq(sync_round.hits(), [0], "acertó el primero")
 	check_eq(mixer.light(0), mixer.HIT_LIGHT, "y su luz queda verde")
+	_free(mixer)
+	return true
+
+
+## El destello va con la flecha: una luz destella desde que la punta del marcador llega a su borde izquierdo (su corchea)
+## hasta que pasa su borde derecho, y entre dos luces no destella ninguna. Antes destellaba en su corchea, con la flecha
+## ya en su centro, y parecía ir detrás (feedback de Benja, 29 de noviembre).
+func test_el_destello_va_con_la_flecha() -> bool:
+	var mixer := _make_mixer()
+	mixer.open()
+	mixer.start_round(0)
+	var sync_round: AudioSyncRound = mixer.sync_round
+	var left: float = mixer._steps_left()
+	var pitch: float = mixer.STEP_SIZE + mixer.STEP_GAP
+	var mismatches := 0
+	var time := sync_round.call_start() - sync_round.step_seconds
+	while time < sync_round.countdown_start():
+		_advance_to(mixer, time)
+		var tip: float = mixer.marker_x() - left
+		var expected := -1
+		if tip >= 0.0 and fmod(tip, pitch) < mixer.STEP_SIZE:
+			expected = floori(tip / pitch)
+		if mixer.playhead() != expected:
+			mismatches += 1
+		time += 0.007
+	check_eq(mismatches, 0, "en la parte del amigo, el destello es la luz bajo la flecha")
+	for step in mixer.step_count():
+		_advance_to(mixer, sync_round.call_start() + (step - 0.02) * sync_round.step_seconds)
+		check(mixer.playhead() != step, "un instante antes de la corchea %d, su luz no destella" % step)
+		_advance_to(mixer, sync_round.call_start() + step * sync_round.step_seconds)
+		check_eq(mixer.playhead(), step, "en la corchea %d destella su luz" % step)
+		check_eq(mixer.marker_x(), left + step * pitch, "con la flecha en su borde izquierdo (%d)" % step)
+	_free(mixer)
+	return true
+
+
+## Los sonidos del ritmo salen antes de su corchea, tanto como la latencia de la salida de audio, para que se oigan justo
+## cuando destella la luz; lo que se ve no se adelanta.
+func test_los_sonidos_se_adelantan_por_la_latencia() -> bool:
+	var mixer := _make_mixer()
+	mixer.sound_lead_override = 0.05
+	mixer.open()
+	mixer.start_round(0)
+	var sync_round: AudioSyncRound = mixer.sync_round
+	var clap := mixer.get_node("Clap") as AudioStreamPlayer
+	var first := sync_round.call_start()
+	_advance_to(mixer, first - 0.06)
+	clap.stop()
+	_advance_to(mixer, first - 0.04)
+	check(clap.playing, "el aplauso sale 0,05 s antes")
+	check_eq(mixer.light(0), mixer.LIGHT_OFF, "pero su luz todavía no")
+	_advance_to(mixer, first)
+	check_eq(mixer.light(0), mixer.CLAP_LIGHT, "la luz, en su corchea")
 	_free(mixer)
 	return true

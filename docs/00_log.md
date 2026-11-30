@@ -10,7 +10,7 @@ Estados: ✅ completada · ▶ siguiente · ⏳ pendiente · ✏️ modificada �
 
 | | |
 | --- | --- |
-| **Ya hecho (28 y 29 nov)** | **La primera nota de los testers: Audio Sync con cuenta regresiva** (2 golpes de cuenta, «3», «2», «1» y «YA» entre el amigo y Matías, con las luces del amigo encendidas) y la luz del primer golpe que se borraba (`resumen.md`, Sesión 22). **El 29 nov:** el ritmo del amigo queda como fantasma con un marcador que recorre la fila, y el video de la Mano del tutorial, que no la mostraba (`resumen.md`, Sesión 22, segunda parte), en un commit. Falta probarlo (`docs/04`, AK y AL). Siguen las próximas notas que dé Benja. |
+| **Ya hecho (28 y 29 nov)** | **La primera nota de los testers: Audio Sync con cuenta regresiva** (2 golpes de cuenta, «3», «2», «1» y «YA» entre el amigo y Matías, con las luces del amigo encendidas) y la luz del primer golpe que se borraba (`resumen.md`, Sesión 22). **El 29 nov:** el ritmo del amigo queda como fantasma con un marcador que recorre la fila, y el video de la Mano del tutorial, que no la mostraba (`resumen.md`, Sesión 22, segunda parte), en un commit. **El 30 nov:** la flecha, el destello y el sonido, juntos (tercera parte). Falta probarlo (`docs/04`, AK y AL). Siguen las próximas notas que dé Benja. |
 | **Qué se hace** | Corregir lo que salga de tus pruebas (`docs/04`, AE, AF y AG) y de las pruebas con 3 a 5 personas. El contenido ya está congelado (25-nov) y **las 5 noches tienen su historia** (la 2 entró en S21m): no se agregan cosas nuevas, solo se corrige lo que falle o se sienta mal. |
 | **Cuándo** | Cuando tengas las notas de las pruebas. |
 | **Tipo** | Corrección, con código. Si las notas son muchas, primero un plan corto en el chat. |

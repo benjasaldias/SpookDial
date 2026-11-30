@@ -60,6 +60,8 @@ const GHOST_LIGHT := Color(0.29, 0.42, 0.68)
 const MARKER_COLOR := Color(0.85, 0.97, 1.0)
 const MARKER_ROWS: Array[int] = [9, 7, 5, 3, 1]
 const MARKER_TOP := 130.0
+## La latencia de audio más grande que se compensa: más que esto sería un sistema mal configurado.
+const MAX_SOUND_LEAD := 0.1
 const HIT_LIGHT := Color(0.49, 0.88, 0.54)
 const MISS_LIGHT := Color(1.0, 0.3, 0.37)
 const LED_RED := Color(1.0, 0.25, 0.3)
@@ -111,8 +113,10 @@ var _friend_colors: Array[Color] = []
 var _faders: Array[float] = []
 ## Las luces encendidas: corchea de la parte del amigo o de Matías → su color.
 var _lights := {}
-## La corchea que suena ahora en la parte del amigo o en la de Matías, o -1.
-var _playhead := -1
+## Cuánto antes se lanzan los sonidos del ritmo, para que se oigan en su corchea: la latencia de la salida de audio
+## (AudioServer), hasta MAX_SOUND_LEAD. Si es 0 o más, se usa este valor (lo usan las pruebas y las grabaciones).
+var sound_lead_override := -1.0
+var _sound_lead := 0.0
 ## El LED de arriba parpadea con la base.
 var _led := 0.0
 ## Para el parpadeo de los LED de los canales.
@@ -182,7 +186,6 @@ func open() -> void:
 	sync_round = null
 	_rounds_passed = 0
 	_lights.clear()
-	_playhead = -1
 	selected_friend = _weakest_friend()
 	for index in _faders.size():
 		_faders[index] = _manager.state.friends[index].signal_level / 100.0
@@ -227,7 +230,8 @@ func _begin_round() -> void:
 	sync_round = AudioSyncRound.new(mini(beats(), ROUND_BEATS), bpm, balance.audio_sync_tolerance, _manager.rng)
 	_round_finished = false
 	_lights.clear()
-	_playhead = -1
+	_sound_lead = sound_lead_override if sound_lead_override >= 0.0 \
+			else clampf(AudioServer.get_output_latency(), 0.0, MAX_SOUND_LEAD)
 
 
 ## Hay una ronda sonando.
@@ -251,7 +255,7 @@ func tap() -> void:
 		AudioSyncRound.Tap.HIT:
 			_lights[sync_round.hits()[-1]] = HIT_LIGHT
 		AudioSyncRound.Tap.MISS:
-			_lights[maxi(_playhead, 0)] = MISS_LIGHT
+			_lights[_nearest_step()] = MISS_LIGHT
 	if sync_round.phase() == AudioSyncRound.Phase.DONE:
 		_finish_round()
 
@@ -296,6 +300,8 @@ func _process(delta: float) -> void:
 	if is_playing():
 		for step: int in sync_round.advance(delta):
 			_play_step(step)
+		for step: int in sync_round.sounds_due(_sound_lead):
+			_sound_step(step)
 		if sync_round.phase() == AudioSyncRound.Phase.DONE:
 			_finish_round()
 	queue_redraw()
@@ -331,12 +337,10 @@ func _unhandled_input(event: InputEvent) -> void:
 		start_round(selected_friend)
 
 
-## Suena la corchea `step`: la base en cada golpe (bombo y platillo), el aplauso del amigo, con su luz, y cada número
-## de la cuenta regresiva, con su sonido (el «YA», con otro). Durante la cuenta regresiva las luces siguen encendidas.
-## Cuando le toca a Matías, el ritmo del amigo queda como un fantasma, para seguirlo con el marcador.
-func _play_step(step: int) -> void:
+## Los sonidos de la corchea `step`: la base en cada golpe (bombo y platillo), el aplauso del amigo y cada número de la
+## cuenta regresiva (el «YA», con otro). Salen _sound_lead segundos antes de su corchea, para que se oigan en ella.
+func _sound_step(step: int) -> void:
 	if sync_round.is_beat(step):
-		_led = 1.0
 		if step % 4 == 0:
 			_kick.volume_db = 0.0 if sync_round.is_accent(step) else -6.0
 			_kick.play()
@@ -345,6 +349,16 @@ func _play_step(step: int) -> void:
 	var countdown := sync_round.countdown_step(step)
 	if countdown >= 0:
 		(_go if countdown == AudioSyncRound.COUNTDOWN_STEPS - 1 else _count).play()
+	if sync_round.is_clap(step):
+		_clap.play()
+
+
+## Lo que se ve en la corchea `step`: el LED con la base y el aplauso del amigo, con su luz. Durante la cuenta regresiva
+## las luces siguen encendidas. Cuando le toca a Matías, el ritmo del amigo queda como un fantasma, para seguirlo con el
+## marcador.
+func _play_step(step: int) -> void:
+	if sync_round.is_beat(step):
+		_led = 1.0
 	var call_step := sync_round.call_first_step()
 	var response_step := sync_round.response_first_step()
 	if step == response_step:
@@ -354,14 +368,7 @@ func _play_step(step: int) -> void:
 			_lights[clap] = GHOST_LIGHT
 		for hit: int in sync_round.hits():
 			_lights[hit] = HIT_LIGHT
-	if step >= response_step:
-		_playhead = step - response_step
-	elif countdown >= 0:
-		_playhead = -1
-	elif step >= call_step:
-		_playhead = step - call_step
 	if sync_round.is_clap(step):
-		_clap.play()
 		friend_level = 1.0
 		_lights[step - call_step] = CLAP_LIGHT
 
@@ -373,7 +380,6 @@ func _finish_round() -> void:
 	if _round_finished:
 		return
 	_round_finished = true
-	_playhead = -1
 	for call_step: int in sync_round.pattern:
 		_lights[call_step] = HIT_LIGHT if sync_round.hits().has(call_step) else MISS_LIGHT
 	if sync_round.succeeded:
@@ -453,7 +459,7 @@ func _draw_steps() -> void:
 	for index in count:
 		var rect := Rect2(left + index * (STEP_SIZE + STEP_GAP), STEP_TOP, STEP_SIZE, STEP_SIZE)
 		var color := light(index)
-		if index == _playhead:
+		if index == playhead():
 			color = color.lightened(0.4)
 		draw_rect(rect.grow(1), SHADOW_COLOR)
 		draw_rect(rect, color)
@@ -461,18 +467,46 @@ func _draw_steps() -> void:
 			draw_rect(Rect2(rect.position + Vector2(4, 14), Vector2(2, 2)), DIM_COLOR)
 
 
-## La x del centro del marcador, en píxeles enteros del mixer (regla 10), o NAN si no se ve.
+## La x de la punta del marcador, en píxeles enteros del mixer (regla 10), o NAN si no se ve. En la corchea `k` llega al
+## borde izquierdo de la luz `k`.
 func marker_x() -> float:
+	var offset := _marker_offset()
+	return NAN if is_nan(offset) else _steps_left() + offset
+
+
+## La luz que destella ahora: la que tiene la punta del marcador encima, desde su borde izquierdo (su corchea) hasta su
+## borde derecho; entre dos luces, antes y después de la fila, -1. Sale del mismo píxel que el marcador, así que nunca se
+## desfasan (antes destellaba en su corchea, con el marcador ya en su centro, y parecía ir detrás; feedback de Benja,
+## 29 de noviembre).
+func playhead() -> int:
+	var offset := _marker_offset()
+	if is_nan(offset) or offset < 0.0:
+		return -1
+	var index := floori(offset / (STEP_SIZE + STEP_GAP))
+	if index >= step_count() or offset - index * (STEP_SIZE + STEP_GAP) >= STEP_SIZE:
+		return -1
+	return index
+
+
+## Cuántos píxeles lleva la punta del marcador desde el borde izquierdo de la fila (entero), o NAN si no se ve.
+func _marker_offset() -> float:
 	if not is_playing() or step_count() <= 0:
 		return NAN
 	var at := sync_round.marker()
 	if is_inf(at):
 		return NAN
-	return roundf(_steps_left() + at * (STEP_SIZE + STEP_GAP) + STEP_SIZE / 2.0)
+	# El margen evita que el redondeo de la corchea justa deje la punta un píxel antes.
+	return floorf(at * (STEP_SIZE + STEP_GAP) + 0.001)
 
 
-## El marcador de la posición: un triángulo claro sobre la fila que la recorre de forma continua y llega al centro de cada
-## luz en su corchea.
+## La luz de la corchea más cercana en la parte de Matías: donde se marca un golpe que sobró.
+func _nearest_step() -> int:
+	var at := (sync_round.elapsed - sync_round.response_start()) / sync_round.step_seconds
+	return clampi(roundi(at), 0, step_count() - 1)
+
+
+## El marcador de la posición: un triángulo claro sobre la fila que la recorre de forma continua y llega al borde izquierdo
+## de cada luz en su corchea.
 func _draw_marker() -> void:
 	var center := marker_x()
 	if is_nan(center):

@@ -4,6 +4,39 @@ La entrada más reciente va arriba, y sus listas de pendientes son la lista vige
 
 ---
 
+## Sesión 22 (tercera parte) — 30 de noviembre de 2026 — La flecha, el destello y el sonido, juntos
+
+Benja, al revisar el ritmo: la flechita de arriba y el destello de cada cuadrito no parecían sincronizados (el destello iba siguiendo a la flecha). Pidió que ambos sigan el audio, que el cuadrito se ilumine cuando la flecha está en su borde izquierdo y que cambie al siguiente cuando la flecha pasa el borde derecho del anterior, y un video de ambos sobre una pista sin la base.
+
+### Realizado
+
+- **Sí estaban desfasados:** la flecha llegaba al **centro** del cuadrito en el golpe, pero el cuadrito destellaba **en el golpe**, con la flecha ya a la mitad, y seguía así hasta que la flecha iba por la mitad del siguiente. El destello llegaba 5 de los 14 píxeles tarde: entre 75 y 120 ms, según el tempo.
+- **Ahora salen del mismo píxel** (`scripts/ui/mixer_view.gd`): la punta de la flecha llega al **borde izquierdo** de cada cuadrito en su golpe, y un cuadrito destella mientras la punta está encima, desde su borde izquierdo hasta su borde derecho (`playhead()`). En los 4 píxeles entre 2 cuadritos no destella ninguno: así se cumplen las 2 condiciones de Benja a la vez, porque el borde derecho de uno y el izquierdo del siguiente están separados.
+- **El sonido, en el golpe:** los sonidos del ritmo (la base, los aplausos y los bips de la cuenta) se lanzan antes, tanto como la latencia de la salida de audio (`AudioSyncRound.sounds_due()` y `AudioServer.get_output_latency()`, hasta 0,1 s; en el PC de Benja, 10 ms con WASAPI), y lo que se ve no cambia. El golpe de Matías suena al apretar, como antes.
+- **El video** (`test/record_s22_sync.gd`): `C:\dev\capturas\s22\sync_flecha.mp4` y `sync_flecha_lento.mp4` (a la mitad de la velocidad), la fila ampliada ×4 con los VU-metros, a 60, 90 y 145 golpes por minuto, donde solo suenan los aplausos del amigo y los golpes de Matías, que golpea justo a tiempo. **Medido en el video:** en los 1676 cuadros, el cuadrito que destella es el que tiene la punta encima; cada destello empieza con la punta en su borde izquierdo, y cada aplauso y golpe suena en ese mismo cuadro o el siguiente (a menos de 17 ms, que es lo que dura un cuadro del Movie Maker).
+- Pruebas: `test_el_destello_va_con_la_flecha` y `test_los_sonidos_se_adelantan_por_la_latencia` (en `test_mixer_view.gd`), `test_los_sonidos_salen_antes` (en `test_audio_sync_round.gd`), y la del fantasma espera la flecha en el borde izquierdo. **994 pruebas OK y 400 noches al azar sin fallas.**
+- Documentos: `CLAUDE.md`, el diseño v2 (§10.6), `docs/04` (AL) y `docs/00_log.md`.
+
+### Errores encontrados
+
+- **El destello iba detrás de la flecha** (arriba).
+- Al terminar la ronda con el último golpe, la flecha y el destello se van en ese mismo instante (la ronda ya terminó); en el video se nota en el último golpe de cada ronda.
+
+### Pendientes Código
+
+- [ ] **Commit de esta parte** (preguntarle a Benja).
+- [ ] Ajustar el fantasma y el marcador con lo que digan Benja y los testers (el color, el tamaño, cuánto antes entra).
+- [ ] Ajustar la cuenta regresiva con lo que digan Benja y los testers (el tamaño, el bip, cuánto dura).
+- [ ] **S22 sigue** con las próximas notas que dé Benja.
+- Siguen abiertos los demás pendientes de código de la segunda parte de S22.
+
+### Pendientes Externos
+
+- [ ] **Ver `sync_flecha.mp4`** y probar el fantasma y el video de la Mano (`docs/04`, AL).
+- Siguen abiertos los demás pendientes externos de la segunda parte de S22.
+
+---
+
 ## Sesión 22 (segunda parte) — 29 de noviembre de 2026 — El fantasma de Audio Sync y el video de la Mano
 
 Dos notas más de las pruebas con personas. **(1)** En el video de la tarjeta de la Mano (el final del tutorial) la Mano no aparecía. **(2)** El ritmo del mixer era difícil para quien no conoce el género: Benja pidió que, en el turno del jugador, la corrida del amigo quede como fantasma sobre los 8 cuadritos, para no tener que memorizar el ritmo y poder reaccionar siguiendo el marcador de la posición. Benja pidió hacer ambas cosas y un commit (que incluye la primera parte de S22, que no tenía commit), para subir la versión corregida.
