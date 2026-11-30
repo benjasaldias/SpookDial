@@ -4,6 +4,94 @@ La entrada más reciente va arriba, y sus listas de pendientes son la lista vige
 
 ---
 
+## Sesión 22 (segunda parte) — 29 de noviembre de 2026 — El fantasma de Audio Sync y el video de la Mano
+
+Dos notas más de las pruebas con personas. **(1)** En el video de la tarjeta de la Mano (el final del tutorial) la Mano no aparecía. **(2)** El ritmo del mixer era difícil para quien no conoce el género: Benja pidió que, en el turno del jugador, la corrida del amigo quede como fantasma sobre los 8 cuadritos, para no tener que memorizar el ritmo y poder reaccionar siguiendo el marcador de la posición. Benja pidió hacer ambas cosas y un commit (que incluye la primera parte de S22, que no tenía commit), para subir la versión corregida.
+
+### Realizado
+
+- **El video de la Mano** (`test/record_tutorial_clips.gd`): desde S21r, la noche 3 espera la llamada grupal congelada, así que en el clip la Mano nunca avanzaba y se quedaba fuera de la pantalla (x 1280), y las entradas del PC parpadeaban con la alarma de la llamada (se veía en el clip de la ventana). Ahora los clips quitan la historia (`requests.story = null` y `call_opened()`). La Mano parte con las garras ya sobre la pared iluminada (a la derecha la pared es negra, como ella), llega al dial de Connection en unos 4 s, lo agarra y lo baja 1,5 s, y recién entonces sube el celular y el cursor aprieta FLASH (antes el flash llegaba casi al mismo tiempo que ella). **Se regrabaron los 4 videos** (`video/tutorial/`, con `tools/make_tutorial_videos.sh`) y se revisaron cuadro a cuadro: la Mano se ve avanzar, agarrar y desaparecer con el flash, y en la ventana el reloj corre y las entradas no parpadean.
+- **El fantasma del ritmo** (`scripts/ui/mixer_view.gd`): al empezar el turno de Matías, las luces del amigo pasan a un azul apagado (`GHOST_LIGHT`) en lugar de apagarse; las acertadas se ponen verdes encima y, al terminar, lo que faltó se pone rojo, como antes.
+- **El marcador de la posición:** un triangulito claro (9 px de ancho, con borde oscuro) sobre la fila, que la recorre de forma continua en la parte del amigo y en la de Matías, y llega al centro de cada luz justo en su corchea (cuando aplaude el amigo o cuando hay que golpear). Entra una corchea antes de cada parte, desde la izquierda, y no se ve en la cuenta, durante la cuenta regresiva ni al terminar. La lógica es `AudioSyncRound.marker()` (pura) y el dibujo, `MixerView.marker_x()` y `_draw_marker()`, en píxeles enteros. La luz de la corchea actual sigue aclarándose, como antes. Vale en todos los modos y en el tutorial.
+- Pruebas: `test_el_marcador` (en `test_audio_sync_round.gd`) y `test_el_ritmo_queda_como_fantasma_y_el_marcador_lo_recorre` (en `test_mixer_view.gd`), y la del primer golpe adelantado espera el fantasma en vez de las luces apagadas. **991 pruebas OK y 400 noches al azar sin fallas.**
+- Capturas: `C:\dev\capturas\s22\9_amigo_marcador.png`, `10_fantasma.png` y `11_en_la_luz.png` (`test/capture_s22.gd`), y `audio_sync.mp4` regrabado con el fantasma.
+- Documentos: `CLAUDE.md` (la decisión y lo técnico, también lo de los clips), el diseño v2 (§10.6 y la lista de cambios), `docs/02` (§6), `docs/04` (AK actualizado y AL nuevo) y `docs/00_log.md`.
+
+### Errores encontrados
+
+- **Los clips del tutorial se grababan con la noche congelada** (arriba). El de los medidores y el del celular no se notaban porque cambian el estado a mano.
+
+### Pendientes Código
+
+- [x] **Commit de S22** (lo pidió Benja): la primera parte y esta, juntas.
+- [ ] Ajustar el fantasma y el marcador con lo que digan Benja y los testers (el color, el tamaño, cuánto antes entra).
+- [ ] Ajustar la cuenta regresiva con lo que digan Benja y los testers (el tamaño, el bip, cuánto dura).
+- [ ] **S22 sigue** con las próximas notas que dé Benja.
+- [ ] **Integrar los sonidos de pueblos originarios** cuando estén (de S21aa): si no son `.wav`, cambiar las rutas en `end_screen.tscn`, y ajustar las duraciones en `test_sounds.gd`. Si `end_dawn` dura mucho más de 9 s, que no tape el botón de la noche siguiente.
+- [ ] **Lo que queda con "Spook Dial"** (se le pregunta a Benja antes): `project.godot` (`config/name`), `export_presets.cfg` (`application/product_name` y `SpookDial.exe`) y los documentos.
+- [ ] Iterar el tráiler con lo que diga Benja.
+- [ ] **S21v** (Opus 5.5 · high), de S21u.
+- Siguen abiertos los demás pendientes de código de S21x, S21u y S21m.
+
+### Pendientes Externos
+
+- [ ] **Probar el fantasma de Audio Sync y el video de la Mano** (`docs/04`, AL).
+- [ ] **Probar la cuenta regresiva de Audio Sync** (`docs/04`, AK), o ver primero `C:\dev\capturas\s22\audio_sync.mp4`.
+- [ ] **Subir la versión corregida** (Benja).
+- [ ] **Corregir el texto nuevo** de `ui.csv`: `MIXER_GO` ("Ya").
+- [ ] Si quieres otro sonido para la cuenta, buscarlo (`sonidos_pendiente.md`, "Audio Sync e interferencias") y dejarlo con el mismo nombre (`sync_count.wav` y `sync_go.wav`).
+- [ ] **Probar la pantalla de victoria** (`docs/04`, AJ), de S21aa.
+- [ ] **Buscar los 5 sonidos de pueblos originarios** (`sonidos_pendiente.md`, "La pantalla de victoria") y corregir los textos de la victoria (de S21aa).
+- [ ] **Ver el tráiler**, subirlo a YouTube, guardar el certificado de Pixabay y cambiar el nombre en itch.io (de S21y y S21z).
+- Siguen abiertos los pendientes externos de S21x, S21u y S21m.
+
+---
+
+## Sesión 22 — 28 de noviembre de 2026 — Audio Sync con cuenta regresiva (feedback de los testers)
+
+Primera parte de S22, las correcciones tras las pruebas con personas. Muchos testers dijeron que en el ritmo del mixer "se siente muy encima el momento en que uno debe hacer el ritmo". Benja pidió que la cuenta del metrónomo antes del ritmo del amigo sea de 2 golpes en vez de 4; que entre el ritmo del amigo y el turno del jugador haya 2 golpes más, partidos en 4, con "3", "2", "1" y "YA" grandes, blancos y centrados en el mixer, que crezcan al entrar y tengan un sonido característico; y que durante esa espera no se borren las luces del ritmo. Además, un bug visual que vieron los testers: la luz del primer golpe a veces no se encendía, quizás porque golpeaban un poco antes. Sin commits: se le pregunta a Benja (regla 11).
+
+### Realizado
+
+- **La ronda tiene 4 partes** (`scripts/core/audio_sync_round.gd`): la cuenta, de 2 golpes (4 corcheas); el amigo; **la cuenta regresiva**, de 2 golpes (4 corcheas, una por número), y Matías. Sigue durando 24 corcheas (antes 8 + 8 + 8; ahora 4 + 8 + 4 + 8), así que el modelo de equilibrio da lo mismo. La base suena más fuerte al empezar el amigo y al empezar Matías (antes, cada 8 corcheas desde la cuenta, que con la cuenta nueva ya no calzaba). Los golpes durante la cuenta regresiva no cuentan, salvo en los 0,15 s antes del turno de Matías, como antes.
+- **La cuenta regresiva en el mixer** (`scripts/ui/mixer_view.gd`): «3», «2», «1» y «YA» en el centro del mixer, encima de todo, blancos y a 110 px (80 de alto), con un borde oscuro de un píxel de la letra y una sombra. Cada número entra a 44 px, crece hasta 132 y vuelve a 110 en poco más de media corchea, **a saltos de 11 px**, para que la letra pixelada se vea nítida en cada paso (a 1080p queda a 165 px, también nítida). El «YA» sigue creciendo durante la primera corchea de Matías y se va. Mientras dura la cuenta, **las luces del ritmo del amigo siguen encendidas** y abajo dice "¡REPITE EL RITMO!"; al empezar Matías se apagan, como antes.
+- **Los sonidos, provisionales de Claude** (`tools/make_sounds.py`): `sync_count`, un bip seco de 880 Hz, casi cuadrado y con los agudos limados (0,13 s, para que quepa en la corchea más corta, de 0,17 s), y `sync_go`, el mismo bip una octava más alto, más largo y con un brillo encima (0,34 s). Son tonales y más agudos que el bombo, el platillo y el aplauso, así que se distinguen sobre la base. Van por "Efectos" a −3 dB (nodos `Count` y `Go` de `mixer_view.tscn`). Medidos en el video grabado: caen cada corchea, a 90 y a 145 golpes por minuto.
+- **La luz del primer golpe:** el primer golpe se acepta hasta 0,15 s antes de su corchea, pero al llegar esa corchea el mixer apagaba todas las luces (para que el ritmo se recuerde), y con ellas la verde recién encendida. También pasaba con golpes a tiempo: la entrada se procesa antes que el avance del cuadro, así que un golpe en el mismo cuadro llegaba "antes". Ahora, al apagar las luces se vuelven a encender las de los golpes ya acertados.
+- **Texto nuevo:** `MIXER_GO` ("Ya", que el mixer muestra en mayúsculas) en `ui.csv`.
+- **Para revisar:** las capturas de `C:\dev\capturas\s22\` (`1_amigo.png` a `8_primer_golpe.png`, de `test/capture_s22.gd`, que lleva la ronda a mano a cada momento) y **`audio_sync.mp4`, con sonido** (`test/record_s22.gd`): una ronda a 90 golpes por minuto y otra a 145, con el primer golpe un poco antes.
+- Pruebas: 3 nuevas en `test_audio_sync_round.gd` (la cuenta regresiva, cuánto lleva cada número y sin cuenta al fallar) y 3 actualizadas a las partes nuevas; 4 nuevas en `test_mixer_view.gd` (la cuenta con sus sonidos y las luces encendidas, el tamaño a saltos de 11 px, y el primer golpe adelantado y el del mismo cuadro, que antes fallaban) y el texto nuevo; `test_sounds.gd` con los 2 sonidos. `test/balance_model.gd` saca sus corcheas de la ronda. **989 pruebas OK y 400 noches al azar sin fallas.**
+- Documentos: `CLAUDE.md` (la decisión, lo técnico y el aviso sobre importar), el diseño v2 (§10.6 y la lista de cambios), `docs/02` (§6), `docs/04` (AK), `sonidos_pendiente.md` (los 2 sonidos y cómo cambiar el volumen de los del mixer) y `docs/00_log.md`.
+
+### Errores encontrados
+
+- **La luz del primer golpe se borraba** (el bug de los testers; arriba).
+- **Importar con el Godot de Linux rompe los `.aseprite`:** no puede correr el Aseprite de Windows, así que reimportó `medallion_sprite` (más nuevo que su importado) y lo dejó con `valid=false`. Se restauró su `.import` con git, se borró su `.md5` y se reimportó con el Godot de Windows: quedó como antes. Anotado en `CLAUDE.md` ("Godot de Linux para las pruebas").
+- El primer tamaño de la cuenta (88 px) se veía chico en el mixer: quedó en 110.
+
+### Pendientes Código
+
+- [ ] **Commit de S22** (preguntarle a Benja): solo lo de esta sesión.
+- [ ] Ajustar la cuenta regresiva con lo que digan Benja y los testers (el tamaño, el bip, cuánto dura).
+- [ ] **S22 sigue** con las demás notas de las pruebas con personas, si hay.
+- [x] Los cambios de S21y y S21z, la reescritura de los textos del tutorial y el commit del tráiler (entraron en el commit "v0.3.2" de Benja).
+- [ ] **Integrar los sonidos de pueblos originarios** cuando estén (de S21aa): si no son `.wav`, cambiar las rutas en `end_screen.tscn`, y ajustar las duraciones en `test_sounds.gd`. Si `end_dawn` dura mucho más de 9 s, que no tape el botón de la noche siguiente.
+- [ ] **Lo que queda con "Spook Dial"** (se le pregunta a Benja antes): `project.godot` (`config/name`), `export_presets.cfg` (`application/product_name` y `SpookDial.exe`) y los documentos.
+- [ ] Iterar el tráiler con lo que diga Benja.
+- [ ] **S21v** (Opus 5.5 · high), de S21u.
+- Siguen abiertos los demás pendientes de código de S21x, S21u y S21m.
+
+### Pendientes Externos
+
+- [ ] **Probar la cuenta regresiva de Audio Sync** (`docs/04`, AK), o ver primero `C:\dev\capturas\s22\audio_sync.mp4`.
+- [ ] **Corregir el texto nuevo** de `ui.csv`: `MIXER_GO` ("Ya").
+- [ ] Si quieres otro sonido para la cuenta, buscarlo (`sonidos_pendiente.md`, "Audio Sync e interferencias") y dejarlo con el mismo nombre (`sync_count.wav` y `sync_go.wav`).
+- [ ] **Probar la pantalla de victoria** (`docs/04`, AJ), de S21aa.
+- [ ] **Buscar los 5 sonidos de pueblos originarios** (`sonidos_pendiente.md`, "La pantalla de victoria") y corregir los textos de la victoria (de S21aa).
+- [ ] **Ver el tráiler**, subirlo a YouTube, guardar el certificado de Pixabay y cambiar el nombre en itch.io (de S21y y S21z).
+- Siguen abiertos los pendientes externos de S21x, S21u y S21m.
+
+---
+
 ## Sesión 21aa — 28 de noviembre de 2026 — La pantalla de victoria
 
 Sesión de pulido estético pedida por Benja: la pantalla de victoria se sentía blanda. Pidió que, como en Cuphead, se mostraran a la izquierda y en orden los indicadores del rendimiento ("Tiempo: MM:SS", "Vidas: X/9", "Contenido: N/M") y después, a la derecha, un medallón con la nota, de estética de medallones mapuche (cobre, plata y quizás oro), con placeholders hasta que él dibuje los sprites; que diera sensación de victoria y alivio sin romper la estética, y que tuviera efectos de sonido, provisionales hasta que él consiga sonidos de pueblos originarios. Respondió 4 preguntas (eligió las recomendadas): **Tiempo** es lo que duró la noche y va además una línea de **Espera** (lo que de verdad da la nota); **S oro, A plata, B cobre y C cobre gastado con pátina**; **sin marco, sobre un amanecer**; y **rombos** con los puntos de la nota. Aprobó el diseño antes de programarlo. Sin commits: se le pregunta a Benja (regla 11).

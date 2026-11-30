@@ -9,6 +9,9 @@ const SOUNDS := {
 	"sync_tap": 0.12,
 	"sync_success": 0.4,
 	"sync_fail": 0.44,
+	# La cuenta regresiva antes del turno de Matías (28 de noviembre): el bip cabe en la corchea más corta.
+	"sync_count": 0.13,
+	"sync_go": 0.34,
 	"interference_static": 3.0,
 	"ambient_room": 24.0,
 	"scare_curtains": 1.2,

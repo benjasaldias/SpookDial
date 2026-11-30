@@ -175,7 +175,7 @@ func test_sus_textos_existen() -> bool:
 	var mixer_script := preload("res://scripts/ui/mixer_view.gd")
 	for key: String in [mixer_script.TITLE_KEY, mixer_script.YOU_KEY, mixer_script.COUNT_IN_KEY,
 			mixer_script.LISTEN_KEY, mixer_script.YOUR_TURN_KEY, mixer_script.SUCCESS_KEY, mixer_script.FAIL_KEY,
-			mixer_script.NO_SYNC_KEY]:
+			mixer_script.NO_SYNC_KEY, mixer_script.GO_KEY]:
 		check(String(TranslationServer.translate(key)) != key, "falta %s en ui.csv" % key)
 	for key: String in [mixer_script.LISTEN_KEY, mixer_script.SUCCESS_KEY]:
 		check(String(TranslationServer.translate(key)).contains("{friend}"), "%s debe tener {friend}" % key)
@@ -387,5 +387,111 @@ func test_en_el_tutorial_guia_lo_que_hay_que_apretar() -> bool:
 		mixer._process(0.05)
 	check(not mixer.sync_round.succeeded, "sin golpes, falló")
 	check_eq(mixer.guide_rect(), mixer.channel_rect(0), "falló: el canal otra vez, para reintentar")
+	_free(mixer)
+	return true
+
+
+## Entre el amigo y Matías, la cuenta regresiva: «3», «2», «1» y «YA», uno por corchea, cada uno con su sonido, y las
+## luces del ritmo del amigo siguen encendidas (pedido de Benja tras las pruebas con personas, 28 de noviembre).
+func test_la_cuenta_regresiva() -> bool:
+	var mixer := _make_mixer()
+	mixer.open()
+	mixer.start_round(0)
+	var sync_round: AudioSyncRound = mixer.sync_round
+	_advance_to(mixer, sync_round.countdown_start() - 0.01)
+	check_eq(mixer.countdown_text(), "", "mientras aplaude el amigo, no hay cuenta")
+	var count := mixer.get_node("Count") as AudioStreamPlayer
+	var go := mixer.get_node("Go") as AudioStreamPlayer
+	var seen: Array[String] = []
+	for index in AudioSyncRound.COUNTDOWN_STEPS:
+		count.stop()
+		go.stop()
+		_advance_to(mixer, sync_round.countdown_start() + (index + 0.05) * sync_round.step_seconds)
+		seen.append(mixer.countdown_text())
+		var last := index == AudioSyncRound.COUNTDOWN_STEPS - 1
+		check(go.playing if last else count.playing, "el número %d suena" % index)
+		check(not (count.playing if last else go.playing), "con su propio sonido (%d)" % index)
+		for call_step: int in sync_round.pattern:
+			check_eq(mixer.light(call_step), mixer.CLAP_LIGHT, "la luz del aplauso %d sigue encendida" % call_step)
+		check_eq(mixer.status_text(), tr("MIXER_YOUR_TURN"), "abajo dice que viene su turno")
+	check_eq(seen, ["3", "2", "1", tr("MIXER_GO").to_upper()], "3, 2, 1, YA")
+	_free(mixer)
+	return true
+
+
+## La cuenta entra creciendo: chica, un poco más grande de la cuenta y después su tamaño, siempre en múltiplos de 11 px. El
+## «YA» sigue creciendo mientras empieza Matías.
+func test_la_cuenta_entra_creciendo() -> bool:
+	var mixer := _make_mixer()
+	var sizes: Array[int] = []
+	for beats: float in [0.0, 0.1, 0.2, 0.35, 0.5, 0.8, 1.5, 1.99]:
+		sizes.append(mixer.countdown_font_size(beats))
+	for size: int in sizes:
+		check_eq(size % 11, 0, "%d px: múltiplo de 11" % size)
+	check(sizes[0] < mixer.COUNTDOWN_SIZE, "entra chica")
+	check(sizes[3] > mixer.COUNTDOWN_SIZE, "se pasa un poco")
+	check_eq(sizes[5], mixer.COUNTDOWN_SIZE, "y queda en su tamaño")
+	check(sizes[6] > mixer.COUNTDOWN_SIZE and sizes[7] >= sizes[6], "el «YA» sigue creciendo")
+	_free(mixer)
+	return true
+
+
+## Al empezar Matías, las luces del amigo quedan como fantasma, pero el primer golpe se acepta hasta 0,15 s antes: si llegó
+## antes, su luz verde no se borra. Antes se borraba (feedback de los testers, 28 de noviembre).
+func test_el_primer_golpe_un_poco_antes_queda_encendido() -> bool:
+	var mixer := _make_mixer()
+	mixer.open()
+	mixer.start_round(0)
+	var sync_round: AudioSyncRound = mixer.sync_round
+	_advance_to(mixer, sync_round.response_start() - 0.1)
+	mixer.tap()
+	check_eq(sync_round.hits(), [0], "acertó el primero, un poco antes")
+	check_eq(mixer.light(0), mixer.HIT_LIGHT, "su luz, verde")
+	_advance_to(mixer, sync_round.response_start() + 0.05)
+	check_eq(mixer.light(0), mixer.HIT_LIGHT, "sigue verde al empezar su parte")
+	for call_step: int in sync_round.pattern.slice(1):
+		check_eq(mixer.light(call_step), mixer.GHOST_LIGHT, "las del amigo quedan como fantasma (%d)" % call_step)
+	_free(mixer)
+	return true
+
+
+## En el turno de Matías, el ritmo del amigo queda como fantasma en las luces y el marcador pasa por el centro de cada luz
+## cuando hay que golpear: siguiéndolo sale bien, sin recordar el ritmo (feedback de los testers, 29 de noviembre).
+func test_el_ritmo_queda_como_fantasma_y_el_marcador_lo_recorre() -> bool:
+	var mixer := _make_mixer()
+	mixer.open()
+	mixer.start_round(0)
+	var sync_round: AudioSyncRound = mixer.sync_round
+	_advance_to(mixer, sync_round.call_start() - 2.0 * sync_round.step_seconds)
+	check(is_nan(mixer.marker_x()), "en la cuenta no hay marcador")
+	_advance_to(mixer, sync_round.response_start() + 0.01)
+	for index in mixer.step_count():
+		var expected: Color = mixer.GHOST_LIGHT if sync_round.pattern.has(index) else mixer.LIGHT_OFF
+		check_eq(mixer.light(index), expected, "la luz %d: fantasma si aplaudió el amigo" % index)
+	var left: float = mixer._steps_left()
+	for call_step: int in sync_round.pattern.duplicate():
+		_advance_to(mixer, sync_round.response_start() + call_step * sync_round.step_seconds)
+		var center: float = left + call_step * (mixer.STEP_SIZE + mixer.STEP_GAP) + mixer.STEP_SIZE / 2.0
+		check_eq(mixer.marker_x(), center, "el marcador en el centro de la luz %d" % call_step)
+		check_eq(mixer.marker_x(), roundf(mixer.marker_x()), "en píxeles enteros")
+		mixer.tap()
+		check_eq(mixer.light(call_step), mixer.HIT_LIGHT, "al acertar, verde (%d)" % call_step)
+	check(is_nan(mixer.marker_x()), "al terminar no hay marcador")
+	_free(mixer)
+	return true
+
+
+## Un golpe a tiempo puede llegar en el mismo cuadro en que empieza su parte, antes de que el mixer avance: la entrada se
+## procesa antes que _process.
+func test_el_primer_golpe_en_el_mismo_cuadro_queda_encendido() -> bool:
+	var mixer := _make_mixer()
+	mixer.open()
+	mixer.start_round(1)
+	var sync_round: AudioSyncRound = mixer.sync_round
+	_advance_to(mixer, sync_round.response_start() - 0.01)
+	mixer._unhandled_input(_space())
+	mixer._process(0.016)
+	check_eq(sync_round.hits(), [0], "acertó el primero")
+	check_eq(mixer.light(0), mixer.HIT_LIGHT, "y su luz queda verde")
 	_free(mixer)
 	return true

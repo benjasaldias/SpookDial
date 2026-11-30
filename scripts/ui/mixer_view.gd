@@ -9,6 +9,10 @@ extends Control
 ## los aplausos del amigo. Si sale bien, la señal del amigo vuelve a 100; si no, se reintenta.
 ## En la noche 0, cuando León pide sincronizar, parpadea lo que hay que apretar: su canal para empezar (o reintentar) y,
 ## en el turno de Matías, su VU-metro (Plan 9.5, docs/26 §4.2).
+## Entre el amigo y Matías hay una cuenta regresiva («3», «2», «1» y «YA»), grande y blanca en el centro, y las luces del
+## ritmo del amigo siguen encendidas hasta que empieza Matías (pedido de Benja tras las pruebas con personas, 28 de
+## noviembre). En el turno de Matías, el ritmo del amigo queda como un fantasma en las luces y un marcador recorre la fila:
+## no hay que recordarlo, basta golpear cuando el marcador pasa por una luz (feedback de los testers, 29 de noviembre).
 ## Se cierra con clic derecho; Esc y un clic fuera lo cierran desde el escritorio.
 
 const AudioSyncRound := preload("res://scripts/core/audio_sync_round.gd")
@@ -34,6 +38,8 @@ const ROUND_KEY := "MIXER_ROUND"
 const FAIL_RESTART_KEY := "MIXER_FAIL_RESTART"
 ## Lo que dice junto a las luces de ronda (ui.csv).
 const ROUNDS_KEY := "MIXER_ROUNDS"
+## El último número de la cuenta regresiva (ui.csv): los otros son «3», «2» y «1».
+const GO_KEY := "MIXER_GO"
 ## Aplausos de cada ronda. Una noche de 8 aplausos son 2 rondas de 4 seguidas (decisión de Benja, 4 de noviembre).
 const ROUND_BEATS := 4
 
@@ -48,6 +54,12 @@ const DISPLAY_COLOR := Color("5fc6d9")
 const DIM_COLOR := Color(0.45, 0.5, 0.62)
 const LIGHT_OFF := Color(0.2, 0.22, 0.34)
 const CLAP_LIGHT := Color(0.38, 0.62, 1.0)
+## El fantasma del ritmo del amigo en el turno de Matías: el azul de su aplauso, apagado a medias.
+const GHOST_LIGHT := Color(0.29, 0.42, 0.68)
+## El marcador de la posición, sobre la fila: un triángulo que apunta a la luz (filas de su ancho, de arriba abajo).
+const MARKER_COLOR := Color(0.85, 0.97, 1.0)
+const MARKER_ROWS: Array[int] = [9, 7, 5, 3, 1]
+const MARKER_TOP := 130.0
 const HIT_LIGHT := Color(0.49, 0.88, 0.54)
 const MISS_LIGHT := Color(1.0, 0.3, 0.37)
 const LED_RED := Color(1.0, 0.25, 0.3)
@@ -71,6 +83,15 @@ const FADER_TOP := 52.0
 const FADER_HEIGHT := 104.0
 ## Cuánto baja por segundo la aguja de un VU-metro después de un golpe (de 1 a 0).
 const METER_FALL := 3.0
+## La cuenta regresiva: su tamaño (110 px: los números miden 80 de alto), su centro en el mixer y su color. Crece a saltos
+## de 11 px, para que Departure Mono se vea nítida en cada paso, como el pixel art (y a 1080p, 110 × 1,5 también es múltiplo
+## de 11).
+const COUNTDOWN_SIZE := 110
+const COUNTDOWN_CENTER := Vector2(220, 215)
+const COUNTDOWN_COLOR := Color.WHITE
+## El borde de la cuenta, en píxeles de la letra (11 px de la letra son su tamaño): uno alrededor y uno más abajo, de sombra.
+const COUNTDOWN_OUTLINE: Array[Vector2i] = [Vector2i(-1, -1), Vector2i(0, -1), Vector2i(1, -1), Vector2i(-1, 0),
+		Vector2i(1, 0), Vector2i(-1, 1), Vector2i(0, 1), Vector2i(1, 1), Vector2i(-1, 2), Vector2i(0, 2), Vector2i(1, 2)]
 
 var selected_friend := 0
 ## La ronda en curso o la última, o null si todavía no empieza ninguna.
@@ -107,6 +128,8 @@ var _rest_position := Vector2.ZERO
 @onready var _tap: AudioStreamPlayer = $Tap
 @onready var _success: AudioStreamPlayer = $Success
 @onready var _fail: AudioStreamPlayer = $Fail
+@onready var _count: AudioStreamPlayer = $Count
+@onready var _go: AudioStreamPlayer = $Go
 
 
 func _ready() -> void:
@@ -212,6 +235,11 @@ func is_playing() -> bool:
 	return sync_round != null and sync_round.phase() != AudioSyncRound.Phase.DONE
 
 
+## El color de la luz de la corchea `index` de la fila: apagada si no tiene nada.
+func light(index: int) -> Color:
+	return _lights.get(index, LIGHT_OFF)
+
+
 ## Matías golpea: suena su golpe y se levanta su VU-metro. En su parte, la luz de la corchea queda verde si
 ## acertó o roja si el golpe sobró.
 func tap() -> void:
@@ -248,7 +276,7 @@ func status_text() -> String:
 			return round_label + tr(COUNT_IN_KEY)
 		AudioSyncRound.Phase.CALL:
 			return round_label + tr(LISTEN_KEY).format({"friend": friend})
-		AudioSyncRound.Phase.RESPONSE:
+		AudioSyncRound.Phase.COUNTDOWN, AudioSyncRound.Phase.RESPONSE:
 			return round_label + tr(YOUR_TURN_KEY)
 	if sync_round.succeeded:
 		return tr(SUCCESS_KEY).format({"friend": friend})
@@ -303,8 +331,9 @@ func _unhandled_input(event: InputEvent) -> void:
 		start_round(selected_friend)
 
 
-## Suena la corchea `step`: la base en cada golpe (bombo y platillo) y el aplauso del amigo, con su luz.
-## Cuando le toca a Matías, las luces se apagan: el ritmo hay que recordarlo.
+## Suena la corchea `step`: la base en cada golpe (bombo y platillo), el aplauso del amigo, con su luz, y cada número
+## de la cuenta regresiva, con su sonido (el «YA», con otro). Durante la cuenta regresiva las luces siguen encendidas.
+## Cuando le toca a Matías, el ritmo del amigo queda como un fantasma, para seguirlo con el marcador.
 func _play_step(step: int) -> void:
 	if sync_round.is_beat(step):
 		_led = 1.0
@@ -313,17 +342,28 @@ func _play_step(step: int) -> void:
 			_kick.play()
 		else:
 			_tick.play()
-	var response_step := AudioSyncRound.STEPS_PER_BAR + sync_round.steps
+	var countdown := sync_round.countdown_step(step)
+	if countdown >= 0:
+		(_go if countdown == AudioSyncRound.COUNTDOWN_STEPS - 1 else _count).play()
+	var call_step := sync_round.call_first_step()
+	var response_step := sync_round.response_first_step()
 	if step == response_step:
+		# El primer golpe se acepta hasta `tolerance` antes de esta corchea: si ya llegó, su luz verde se queda.
 		_lights.clear()
+		for clap: int in sync_round.pattern:
+			_lights[clap] = GHOST_LIGHT
+		for hit: int in sync_round.hits():
+			_lights[hit] = HIT_LIGHT
 	if step >= response_step:
 		_playhead = step - response_step
-	elif step >= AudioSyncRound.STEPS_PER_BAR:
-		_playhead = step - AudioSyncRound.STEPS_PER_BAR
+	elif countdown >= 0:
+		_playhead = -1
+	elif step >= call_step:
+		_playhead = step - call_step
 	if sync_round.is_clap(step):
 		_clap.play()
 		friend_level = 1.0
-		_lights[step - AudioSyncRound.STEPS_PER_BAR] = CLAP_LIGHT
+		_lights[step - call_step] = CLAP_LIGHT
 
 
 ## Al terminar la ronda, las luces muestran el ritmo: en verde lo que acertó Matías y en rojo lo que se le
@@ -385,11 +425,13 @@ func _draw() -> void:
 	_draw_text_centered(_friend_names[selected_friend].to_upper(), METER_FRIEND.get_center().x, 128,
 			_friend_colors[selected_friend])
 	_draw_steps()
+	_draw_marker()
 	_draw_round_lights()
 	for index in _faders.size():
 		_draw_channel(index)
 	_draw_guide()
 	_draw_text_centered(status_text().to_upper(), SIZE.x / 2.0, 394, DISPLAY_COLOR)
+	_draw_countdown()
 
 
 ## La aguja de un VU-metro: se levanta con cada golpe y vuelve a caer. Sale de debajo de la tapa negra, que es
@@ -407,16 +449,90 @@ func _draw_steps() -> void:
 	var count := step_count()
 	if count <= 0:
 		return
-	var left := (SIZE.x - count * STEP_SIZE - (count - 1) * STEP_GAP) / 2.0
+	var left := _steps_left()
 	for index in count:
 		var rect := Rect2(left + index * (STEP_SIZE + STEP_GAP), STEP_TOP, STEP_SIZE, STEP_SIZE)
-		var color: Color = _lights.get(index, LIGHT_OFF)
+		var color := light(index)
 		if index == _playhead:
 			color = color.lightened(0.4)
 		draw_rect(rect.grow(1), SHADOW_COLOR)
 		draw_rect(rect, color)
 		if index % 2 == 0:
 			draw_rect(Rect2(rect.position + Vector2(4, 14), Vector2(2, 2)), DIM_COLOR)
+
+
+## La x del centro del marcador, en píxeles enteros del mixer (regla 10), o NAN si no se ve.
+func marker_x() -> float:
+	if not is_playing() or step_count() <= 0:
+		return NAN
+	var at := sync_round.marker()
+	if is_inf(at):
+		return NAN
+	return roundf(_steps_left() + at * (STEP_SIZE + STEP_GAP) + STEP_SIZE / 2.0)
+
+
+## El marcador de la posición: un triángulo claro sobre la fila que la recorre de forma continua y llega al centro de cada
+## luz en su corchea.
+func _draw_marker() -> void:
+	var center := marker_x()
+	if is_nan(center):
+		return
+	for row in MARKER_ROWS.size():
+		var width: int = MARKER_ROWS[row]
+		var top := MARKER_TOP + row
+		draw_rect(Rect2(center - floorf(width / 2.0) - 1.0, top - 1.0, width + 2, 2), SHADOW_COLOR)
+	for row in MARKER_ROWS.size():
+		var width: int = MARKER_ROWS[row]
+		draw_rect(Rect2(center - floorf(width / 2.0), MARKER_TOP + row, width, 1), MARKER_COLOR)
+
+
+## Dónde empieza la fila de luces, centrada en el mixer.
+func _steps_left() -> float:
+	var count := step_count()
+	return (SIZE.x - count * STEP_SIZE - (count - 1) * STEP_GAP) / 2.0
+
+
+## El número de la cuenta regresiva que se ve ahora («3», «2», «1» o «YA»), o "" si no hay.
+func countdown_text() -> String:
+	if sync_round == null:
+		return ""
+	var index := sync_round.countdown_index()
+	if index < 0:
+		return ""
+	if index == AudioSyncRound.COUNTDOWN_STEPS - 1:
+		return tr(GO_KEY).to_upper()
+	return str(AudioSyncRound.COUNTDOWN_STEPS - 1 - index)
+
+
+## El tamaño de la letra de la cuenta cuando su número lleva `beats` corcheas a la vista: entra chico, crece un poco más de
+## la cuenta y vuelve a su tamaño. El «YA» sigue creciendo en la corchea siguiente, mientras Matías empieza. Siempre es un
+## múltiplo de 11 px, así que crece a saltos.
+static func countdown_font_size(beats: float) -> int:
+	var scale := 1.0
+	if beats < 0.35:
+		var grow := beats / 0.35
+		scale = lerpf(0.4, 1.2, 1.0 - (1.0 - grow) * (1.0 - grow))
+	elif beats < 0.6:
+		scale = lerpf(1.2, 1.0, (beats - 0.35) / 0.25)
+	elif beats >= 1.0:
+		scale = lerpf(1.0, 1.3, minf(beats - 1.0, 1.0))
+	return maxi(roundi(COUNTDOWN_SIZE * scale / 11.0), 1) * 11
+
+
+## La cuenta regresiva, en el centro del mixer y encima de todo: blanca, con un borde oscuro de un píxel de la letra y una
+## sombra debajo. Sin transparencias: las copias del borde se encimarían.
+func _draw_countdown() -> void:
+	var text := countdown_text()
+	if text.is_empty():
+		return
+	var font_size := countdown_font_size(sync_round.countdown_beats())
+	var pixel := floori(font_size / 11.0)
+	var width := FONT.get_string_size(text, HORIZONTAL_ALIGNMENT_LEFT, -1, font_size).x
+	# Los números y las mayúsculas miden 8 de los 11 píxeles de la letra, desde la línea de base.
+	var origin := Vector2(roundf(COUNTDOWN_CENTER.x - width / 2.0), COUNTDOWN_CENTER.y + pixel * 4)
+	for offset: Vector2i in COUNTDOWN_OUTLINE:
+		draw_string(FONT, origin + Vector2(offset * pixel), text, HORIZONTAL_ALIGNMENT_LEFT, -1, font_size, SHADOW_COLOR)
+	draw_string(FONT, origin, text, HORIZONTAL_ALIGNMENT_LEFT, -1, font_size, COUNTDOWN_COLOR)
 
 
 ## Una luz por ronda, junto a la fila: dice cuántas hay y cuáles se pasaron.

@@ -10,13 +10,14 @@ Estados: ✅ completada · ▶ siguiente · ⏳ pendiente · ✏️ modificada �
 
 | | |
 | --- | --- |
+| **Ya hecho (28 y 29 nov)** | **La primera nota de los testers: Audio Sync con cuenta regresiva** (2 golpes de cuenta, «3», «2», «1» y «YA» entre el amigo y Matías, con las luces del amigo encendidas) y la luz del primer golpe que se borraba (`resumen.md`, Sesión 22). **El 29 nov:** el ritmo del amigo queda como fantasma con un marcador que recorre la fila, y el video de la Mano del tutorial, que no la mostraba (`resumen.md`, Sesión 22, segunda parte), en un commit. Falta probarlo (`docs/04`, AK y AL). Siguen las próximas notas que dé Benja. |
 | **Qué se hace** | Corregir lo que salga de tus pruebas (`docs/04`, AE, AF y AG) y de las pruebas con 3 a 5 personas. El contenido ya está congelado (25-nov) y **las 5 noches tienen su historia** (la 2 entró en S21m): no se agregan cosas nuevas, solo se corrige lo que falle o se sienta mal. |
 | **Cuándo** | Cuando tengas las notas de las pruebas. |
 | **Tipo** | Corrección, con código. Si las notas son muchas, primero un plan corto en el chat. |
 | **Modelo** | **Opus 5.5** |
 | **Esfuerzo** | **high** |
 | **Qué escribirle a Claude** | `Lee CLAUDE.md, docs/00_log.md y resumen.md. Esta es la sesión S22: las correcciones tras las pruebas con personas. Estas son las notas: …` |
-| **Tu parte antes** | Probar AE (las noches 1, 3, 4 y 5), AF (la letra y el tutorial aparte), AG (la noche 2), AH (el arte animado y el viento), AI (el menú como cinta VHS y los sonidos nuevos) y AJ (la pantalla de victoria) en `docs/04`; hacer las pruebas con personas; corregir los textos nuevos (`docs/36`, "Tu lista"; `OPTIONS_TEXT_SIZE`, `ENTRY_UNCONSCIOUS` y `CHAT_UNCONSCIOUS` en `ui.csv`). Decidir si la noche 3 lleva una segunda pregunta y si las calmas de la noche 2 vuelven a lo de antes del 25-nov (`docs/38`, "Resultado"). |
+| **Tu parte antes** | Probar AE (las noches 1, 3, 4 y 5), AF (la letra y el tutorial aparte), AG (la noche 2), AH (el arte animado y el viento), AI (el menú como cinta VHS y los sonidos nuevos), AJ (la pantalla de victoria) y AK (la cuenta regresiva de Audio Sync) en `docs/04`; hacer las pruebas con personas; corregir los textos nuevos (`docs/36`, "Tu lista"; `OPTIONS_TEXT_SIZE`, `ENTRY_UNCONSCIOUS` y `CHAT_UNCONSCIOUS` en `ui.csv`). Decidir si la noche 3 lleva una segunda pregunta y si las calmas de la noche 2 vuelven a lo de antes del 25-nov (`docs/38`, "Resultado"). |
 | **Está terminada cuando** | Las correcciones están en el juego, `run_tests.gd` y `test_balance.gd` pasan y la prueba al azar no falla. |
 
 **En paralelo:** F5a (la versión para los testers, solo si juegan en itch.io) y las demás sesiones de Fable (F0 y F4 a F8), con su calendario en `docs/34` §4.
@@ -69,7 +70,7 @@ Solo se ejecutan los documentos `docs/NN_plan_*.md` que **no** son hojas de ruta
 | `docs/05_plan_produccion.md` | Alcance por prioridad y calendario por semana | No |
 | `docs/02_bucle_central.md` | Detalle de la mecánica central y plantilla de entidades | No (referencia) |
 | `docs/03_plan_arte.md` | Reglas del pipeline de arte y arte faltante | No (referencia) |
-| `docs/04_instrucciones_godot.md` | Lo que tú haces en Godot | Tú, cuando haya pasos pendientes (hoy: L, M, O, P, Q, R, S, T, U, V, W, X, Y, AA, AB, AC, AD, AE, AF, AG, AH, AI y AJ; la Z, de itch.io, es de Benja) |
+| `docs/04_instrucciones_godot.md` | Lo que tú haces en Godot | Tú, cuando haya pasos pendientes (hoy: L, M, O, P, Q, R, S, T, U, V, W, X, Y, AA, AB, AC, AD, AE, AF, AG, AH, AI, AJ, AK y AL; la Z, de itch.io, es de Benja) |
 | `docs/01_analisis_diseno.md` | Análisis de la sesión 1 | No (histórico) |
 | `spook_dial_design.md` | Qué es el juego (diseño v2) | No (referencia principal) |
 | `resumen.md` | Detalle de cada sesión: hecho, errores y pendientes | No |
@@ -137,7 +138,7 @@ Hay dos tipos de sesión, que se alternan:
 | **S21y** | 27 nov | **El tráiler de KALKU** para la entrega 5: 60,5 s con tomas del juego real grabadas a 4K, zooms, tarjetas y el coro que eligió Benja; el nombre nuevo del juego es KALKU (`docs/39_plan_trailer.md`; `resumen.md`, Sesión 21y) | Plan en el chat y código | Opus 5.5 | Ver el tráiler, subirlo a YouTube y cambiar el nombre en itch.io | ✅ |
 | **S21z** | 27 nov | **KALKU en el menú y en la ventana** (sesión corta; `config/name` y la exportación siguen como "Spook Dial" hasta que Benja decida; `resumen.md`, Sesión 21z) | Código | Opus 5.5 | Ver el menú y la ventana | ✅ |
 | **S21aa** | 28 nov | **La pantalla de victoria** (pedido de Benja: se sentía blanda): como el resumen de Cuphead, el cuarto que se calla y se aclara como un amanecer, 4 líneas que suben contando con los rombos de sus puntos y el medallón de la nota de estética mapuche (S oro, A plata, B cobre y C cobre gastado), con los medallones de Benja a ×7 y sonidos provisionales (`resumen.md`, Sesión 21aa) | Diseño corto y código, sin plan aparte | Opus 5.5 | Probar AJ; buscar los sonidos de pueblos originarios | ✅ |
-| **S22** | Después del 25 nov | Correcciones tras las pruebas con personas (contenido congelado el 25) | Corrección | Opus 5.5 · high | Probar AE, AF, AG, AH, AI y AJ; pruebas con 3 a 5 personas | ▶ |
+| **S22** | Desde el 28 nov | Correcciones tras las pruebas con personas (contenido congelado el 25). **Empezó el 28 nov** con la primera nota de los testers: Audio Sync con cuenta regresiva y la luz del primer golpe (`resumen.md`, Sesión 22); el 29 nov, el fantasma del ritmo y el video de la Mano; sigue con las demás notas | Corrección | Opus 5.5 · high | Probar AE, AF, AG, AH, AI, AJ, AK y AL; pruebas con 3 a 5 personas | ▶ |
 | S23 | 30 nov | Escribir el Plan 10: sonido, pulido y versión (propuesta: lo hace F4 en Fable 5.2 · high, `docs/35`) | Plan | Opus 5.5 · high | Los sonidos que faltan (`sonidos_pendiente.md`); los de S21d ya no son de relleno | ⏳ |
 | S24 | 1–5 dic | Ejecutar el Plan 10 → versión candidata (propuesta: F4, y F5b para la versión) | Ejecución | Sonnet 5.5 · high | — | ⏳ |
 | F6 | 1–8 dic | El juego en inglés, si alcanza (`docs/35`) | Traducción | Fable 5.2 · high | El glosario | ⏳ |
@@ -153,6 +154,8 @@ Hay dos tipos de sesión, que se alternan:
 
 | Fecha | Cambio |
 | --- | --- |
+| 28-nov | ✏️ **S22 empezó** (28 de noviembre, Opus 5.5) con la primera nota de los testers: el turno de Audio Sync se les venía encima. La cuenta antes del amigo pasó de 4 a 2 golpes y, entre el amigo y Matías, hay una cuenta regresiva de 2 golpes («3», «2», «1» y «YA», grandes, con su bip) con las luces del amigo encendidas; la ronda dura lo mismo. Se arregló la luz del primer golpe, que se borraba si llegaba un poco antes. 989 pruebas OK y 400 noches al azar sin fallas. **S22 sigue con las demás notas** (y S21v sigue pendiente). Detalle en `resumen.md`, Sesión 22. |
+| 28-nov | ✅ **S21aa, hecha** (28 de noviembre, Opus 5.5): la pantalla de victoria como el resumen de Cuphead, con los medallones de Benja. Detalle en `resumen.md`, Sesión 21aa. |
 | 27-nov | ✏️ **S21z, nueva** (27 de noviembre, Opus 5.5): el título del menú y el de la ventana dicen KALKU; `config/name` no se cambió para no mover la carpeta `user://`. 971 pruebas OK. **S21v sigue pendiente antes de S22.** Detalle en `resumen.md`, Sesión 21z. |
 | 27-nov | ✏️ **S21y, nueva** (27 de noviembre, Opus 5.5): el tráiler de la entrega 5, planificado en el chat y aprobado por Benja, que eligió la música, el final con los pedidos de ayuda y el nombre **KALKU**. Las tomas son el juego real guionado (`test/record_trailer.gd`) y la edición es un guion en texto (`tools/trailer/edl.py`). El video está en `C:\dev\trailer\kalku_entrega_5.mp4`. **S21v sigue pendiente antes de S22.** Detalle en `resumen.md`, Sesión 21y. |
 | 27-nov | ✏️ **S21x, nueva** (27 de noviembre, Opus 5.5): Benja pidió un menú más atractivo: el cuarto con zoom en la ventana y las cortinas, una cinta VHS con glitches y los sonidos que dejó (el trozo de VHS que se corta al arreglarse, el glitch largo y respiraciones que se acercan y se alejan). También la respiración de zombie más grave para la criatura, y el golpe en la puerta y el stinger en las alucinaciones. 969 pruebas OK, 400 noches al azar y 8 partidas por el menú sin fallas. **S21v sigue pendiente antes de S22.** Detalle en `resumen.md`, Sesión 21x. |

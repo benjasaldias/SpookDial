@@ -12,6 +12,9 @@ const NightState := preload("res://scripts/core/night_state.gd")
 ## En el clip de la Mano: dónde sube el celular y desde dónde parte el cursor, en el escritorio de 1280×720.
 const PHONE_IN_CLIP := Vector2(990, 250)
 const CURSOR_START := Vector2(900, 470)
+## Cuántos tirones le faltan a la Mano al empezar el clip (llega en unos 4 s) y cuánto se queda agarrando el dial.
+const HAND_STEPS_LEFT := 7
+const HAND_GRAB_SECONDS := 1.5
 ## La flecha del cursor: # el borde y o el relleno.
 const CURSOR: Array[String] = [
 	"#",
@@ -47,6 +50,11 @@ func _record() -> void:
 	var settings := GameSettings.new()
 	settings.still_camera = true
 	desk.apply_settings(settings)
+	# Sin la historia: la noche 3 espera la llamada grupal (desde S21r) y, congelada, la Mano no avanzaba y las entradas
+	# del PC parpadeaban con la alarma de la llamada.
+	var requests := desk.get_node("RequestManager")
+	requests.story = null
+	requests.call_opened()
 	var state: NightState = desk.get_node("RequestManager").state
 	match OS.get_cmdline_user_args()[0]:
 		"meters":
@@ -100,18 +108,22 @@ func _window(desk: Node2D) -> void:
 	await _wait(1.0)
 
 
-## La Mano avanza hacia un dial; se abre el celular, un cursor va al botón FLASH, lo aprieta y el flash la espanta (Plan
-## 9.5, observación 13 del primer testeo). Para que todo quepa en el recorte, el celular sube a la derecha, bajo los
-## diales, y no en su lugar de siempre.
+## La Mano avanza hacia un dial y lo agarra, y el dial baja; se abre el celular, un cursor va al botón FLASH, lo aprieta y
+## el flash la espanta (Plan 9.5, observación 13 del primer testeo). Parte con las garras ya sobre la pared iluminada (a
+## la derecha la pared es negra, como la Mano). Para que todo quepa en el recorte, el celular sube a la derecha, bajo
+## los diales, y no en su lugar de siempre.
 func _hand(desk: Node2D) -> void:
 	var hands := desk.get_node("Hands")
 	hands.start_visit(NightState.Dial.CONNECTION)
-	hands.visit.step = hands.visit.steps - 9
+	hands.visit.step = hands.visit.steps - HAND_STEPS_LEFT
 	var phone := desk.get_node("UI/PhoneView") as Control
 	phone._rest_position = PHONE_IN_CLIP
 	var cursor := _cursor(desk)
 	cursor.position = CURSOR_START
-	await _wait(4.0)
+	await _wait(0.5)
+	while not hands.visit.is_grabbing():
+		await _wait(0.1)
+	await _wait(HAND_GRAB_SECONDS)
 	desk.open_phone()
 	cursor.visible = true
 	await _wait(0.7)

@@ -7,6 +7,8 @@
 [ext_resource type="AudioStream" path="res://audio/sfx/sync_tap.wav" id="tap"]
 [ext_resource type="AudioStream" path="res://audio/sfx/sync_success.wav" id="success"]
 [ext_resource type="AudioStream" path="res://audio/sfx/sync_fail.wav" id="fail"]
+[ext_resource type="AudioStream" path="res://audio/sfx/sync_count.wav" id="count"]
+[ext_resource type="AudioStream" path="res://audio/sfx/sync_go.wav" id="go"]
 
 [node name="MixerView" type="Control"]
 layout_mode = 3
@@ -43,4 +45,14 @@ bus = &"Effects"
 [node name="Fail" type="AudioStreamPlayer" parent="."]
 stream = ExtResource("fail")
 volume_db = -6.0
+bus = &"Effects"
+
+[node name="Count" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("count")
+volume_db = -3.0
+bus = &"Effects"
+
+[node name="Go" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("go")
+volume_db = -3.0
 bus = &"Effects"

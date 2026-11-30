@@ -25,6 +25,7 @@ extends RefCounted
 const PacingDirector := preload("res://scripts/core/pacing_director.gd")
 const RequestGenerator := preload("res://scripts/core/request_generator.gd")
 const StoryRunner := preload("res://scripts/core/story_runner.gd")
+const AudioSyncRound := preload("res://scripts/core/audio_sync_round.gd")
 
 const REQUEST_ATTENTION := 12.0
 ## En Difícil se identifica leyendo (decisión de Benja, D3). Con 15 s, la noche 5 de Difícil ya no se puede ganar.
@@ -35,8 +36,9 @@ const EXPERT_ATTENTION := 11.0
 const SYNC_RECOVERY := 70.0
 ## Lo que toma abrir el mixer y empezar la ronda, además de la ronda.
 const SYNC_OVERHEAD := 2.0
-## Corcheas de una ronda de Audio Sync: la cuenta (8), los 4 aplausos del amigo (8) y la respuesta (8).
-const SYNC_ROUND_STEPS := 24
+## Corcheas de una ronda de Audio Sync: la cuenta (4), los 4 aplausos del amigo (8), la cuenta regresiva (4) y la
+## respuesta (8). Son 24, como antes del 28 de noviembre (la cuenta era de 8 y no había cuenta regresiva).
+const SYNC_ROUND_STEPS := AudioSyncRound.COUNT_IN_STEPS + AudioSyncRound.COUNTDOWN_STEPS + 16
 const QUESTIONS := 2
 const INCIDENT_ATTENTION := 4.0
 ## El mensaje único de Matías: leerlo y presionar su botón.

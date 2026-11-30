@@ -119,6 +119,32 @@ def sync_fail():
     return master(fade(chime([233.08, 174.61], 0.18, 0.44, 0.1, harsh=True), 0, 0.05), -18)
 
 
+def countdown_beep(hz, seconds, tau):
+    """Un bip del mixer: una onda casi cuadrada (armónicos impares), con los agudos limados, que entra con un leve
+    golpe de tono hacia arriba, como el de un aparato viejo que se enciende."""
+    t = timeline(seconds)
+    frequency = hz * (1 - 0.06 * np.exp(-t / 0.012))
+    phase = 2 * np.pi * np.cumsum(frequency) / RATE
+    tone = sum(np.sin(k * phase) / k for k in (1, 3, 5, 7))
+    return lowpass(tone, 3200, 2) * attack_decay(seconds, 0.002, tau)
+
+
+def sync_count():
+    """La cuenta regresiva antes del turno de Matías («3», «2» y «1»): un bip corto y seco del mixer, más agudo que la
+    base y que el aplauso, para que se distinga sobre ellos. Dura menos que la corchea más corta (0,17 s)."""
+    seconds = 0.13
+    out = countdown_beep(880.0, seconds, 0.045) + 0.35 * countdown_beep(1760.0, seconds, 0.03)
+    return master(fade(reverb(out, CABIN, 0.08), 0, 0.03), -17)
+
+
+def sync_go():
+    """El «YA» de la cuenta regresiva: el mismo bip, una octava más alto, más largo y con un brillo de quinta encima."""
+    seconds = 0.34
+    out = (countdown_beep(1760.0, seconds, 0.11) + 0.5 * countdown_beep(880.0, seconds, 0.09)
+           + 0.25 * countdown_beep(2637.0, seconds, 0.07))
+    return master(fade(reverb(out, CABIN, 0.12), 0, 0.08), -15)
+
+
 # --- Interferencia y ambiente ---------------------------------------------------------------------------------------
 
 def interference_static():
@@ -973,6 +999,9 @@ SFX_SOUNDS = {
     "sync_tap": sync_tap,
     "sync_success": sync_success,
     "sync_fail": sync_fail,
+    # La cuenta regresiva antes del turno de Matías (pedido de Benja tras las pruebas, 28 de noviembre).
+    "sync_count": sync_count,
+    "sync_go": sync_go,
     "interference_static": interference_static,
     "ambient_room": ambient_room,
     "scare_curtains": scare_curtains,

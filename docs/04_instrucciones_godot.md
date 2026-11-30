@@ -1137,3 +1137,31 @@ Los videos de las tarjetas del tutorial no cambian: no muestran el chat, el cuad
 - **El volumen de cada sonido:** despliega **Sounds** en **Scene** y selecciona **Stat**, **Tick**, **Pip**, **Medal** o **Dawn**; cambia **Volume dB** (más cerca de 0 es más fuerte). Para cambiar el sonido, arrastra tu archivo al casillero **Stream** (o déjalo en `audio/sfx/` con el mismo nombre, `sonidos_pendiente.md`).
 - **Los tiempos** de la secuencia están en `scripts/ui/end_screen.gd` (`FIRST_LINE_AT`, `COUNT_SECONDS`, `PIP_GAP`, `LINE_GAP`, `MEDAL_PAUSE` y `MEDAL_SECONDS`): pídeselos a Claude.
 
+
+## AK. Probar la cuenta regresiva de Audio Sync (S22)
+
+**Estado: pendiente.** Unos 3 minutos. No hay nada que hacer en la interfaz de Godot: Claude ya importó los 2 sonidos nuevos.
+
+1. **Mírala sin jugar.** Abre `C:\dev\capturas\s22\audio_sync.mp4` (con sonido: una ronda a 90 golpes por minuto y otra a 145) y las capturas de la misma carpeta, en orden: `1_amigo.png` a `8_primer_golpe.png`.
+2. **Juega una ronda.** Empieza la noche 1 en Normal (**F5** > **Nueva partida** > **Normal**), haz clic en el mixer del escritorio y después en el canal de un amigo. **Verifica:** antes de que aplauda el amigo suenan solo **2 golpes** de la base (antes eran 4).
+3. **La cuenta regresiva.** **Verifica:** cuando el amigo termina, aparecen en el centro del mixer, uno por medio golpe, **«3», «2», «1» y «YA»**, grandes y blancos, cada uno entrando chico y creciendo de golpe, con un bip (el del «YA» es más agudo y largo). Mientras tanto, **las luces azules del ritmo del amigo siguen encendidas** y abajo dice "¡REPITE EL RITMO!". Al empezar tu turno, las luces quedan como un fantasma (azul apagado; ver AL) y el «YA» crece un instante más y se va.
+4. **El primer golpe.** Golpea el primer aplauso (espacio o clic) **justo cuando termina el «YA»**, o un pelo antes. **Verifica:** su luz (la primera de la fila) se enciende verde y se queda verde. Antes, a veces se borraba.
+5. **Más rápido.** Si llegas a una noche de 8 aplausos (la 5 de Normal, o la 4 de Difícil), **verifica** que la cuenta se lee también en la segunda ronda, que va un 15 % más rápida.
+
+**Si quieres ajustar algo:**
+
+- **El volumen de los bips:** abre `scenes/ui/mixer_view.tscn`, selecciona **Count** (el «3», el «2» y el «1») o **Go** (el «YA») y cambia **Volume dB** en el **Inspector** (hoy −3; más cerca de 0 es más fuerte). Guarda con **Ctrl+S**. Para cambiar el sonido, deja tu archivo en `audio/sfx/` con el nombre `sync_count.wav` o `sync_go.wav`.
+- **El tamaño, el lugar y el color de los números** (hoy 110 px, en el centro del mixer, blancos) y **cuánto duran las cuentas** (2 golpes cada una) están en el código: pídeselos a Claude.
+- **El texto «Ya»** está en `data/text/ui.csv`, en la línea `MIXER_GO`.
+
+
+## AL. Probar el fantasma de Audio Sync y el video de la Mano (S22, 29-nov)
+
+**Estado: pendiente.** Unos 3 minutos. No hay nada que hacer en la interfaz de Godot.
+
+1. **Mira las capturas.** En `C:\dev\capturas\s22\`, abre `9_amigo_marcador.png`, `10_fantasma.png` y `11_en_la_luz.png`, y el video `audio_sync.mp4` (con sonido). **Verifica:** sobre la fila de 8 luces hay un **triangulito blanco** que la recorre.
+2. **Juega una ronda.** Empieza la noche 1 en Normal (**F5** > **Nueva partida** > **Normal**), haz clic en el mixer y después en el canal de un amigo. **Verifica:** mientras aplaude el amigo, el triangulito avanza por la fila y pasa por cada luz azul justo cuando suena su aplauso. En tu turno, **las luces del amigo siguen a la vista en un azul más apagado** y el triangulito vuelve a recorrer la fila desde la izquierda.
+3. **Síguelo sin memorizar.** Golpea (espacio o clic) **cada vez que el triangulito está encima de una luz azul apagada**. **Verifica:** cada luz acertada se pone verde y la ronda sale bien.
+4. **El video de la Mano.** Empieza el **Tutorial** y llega a las tarjetas del final (o, si ya lo terminaste, vuelve a elegirlo en la lista de dificultades). En la tarjeta de la Mano, **verifica:** se ve el brazo negro avanzar por la pared hasta el dial de arriba (Connection), agarrarlo y bajarlo; después sube el celular, el cursor aprieta **⚡FLASH**, destella y la Mano desaparece.
+
+**Si quieres ajustar algo:** el color del fantasma, el tamaño del triangulito o cuánto antes entra (hoy, una corchea) están en el código: pídeselos a Claude.

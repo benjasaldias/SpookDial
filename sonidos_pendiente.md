@@ -202,7 +202,11 @@ Medido en una grabación del menú: el glitch largo queda en unos -24 LUFS, la r
 | `sync_tap.wav` | 0,12 s | Los nudillos de Matías contra el escritorio de madera |
 | `sync_success.wav` | 0,4 s | Cuatro notas que suben, con el timbre suave de un aparato viejo |
 | `sync_fail.wav` | 0,44 s | Dos notas graves que bajan, ásperas |
+| `sync_count.wav` | 0,13 s | La cuenta regresiva antes del turno de Matías («3», «2» y «1»; S22): un bip corto y seco del mixer en La (880 Hz), casi cuadrado y con los agudos limados. Cabe en la corchea más corta (0,17 s) |
+| `sync_go.wav` | 0,34 s | El «YA» de la cuenta: el mismo bip una octava más alto, más largo y con un brillo encima |
 | `interference_static.wav` | 3 s | Estática de radio con chasquidos, cortes y un silbido que se mueve |
+
+**El volumen de los sonidos del mixer:** en Godot, abre `scenes/ui/mixer_view.tscn`, selecciona `Kick`, `Tick`, `Clap`, `Tap`, `Success`, `Fail`, `Count` (el «3», el «2» y el «1») o `Go` (el «YA») y cambia **Volume dB** en el Inspector (más cerca de 0 es más fuerte; `Count` y `Go` están en −3). Para cambiar un sonido, deja tu archivo en `audio/sfx/` con el mismo nombre o arrástralo al casillero **Stream**.
 
 ---
 
