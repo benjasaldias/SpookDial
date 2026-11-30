@@ -13,30 +13,46 @@
 [ext_resource type="VideoStream" uid="uid://cwyjbpk422l7o" path="res://video/tutorial/hand.ogv" id="11_hand"]
 [ext_resource type="Resource" path="res://data/friends/gonzalo.tres" id="12_gonzalo_friend"]
 [ext_resource type="Script" uid="uid://b6cxxw6m2aa23" path="res://scripts/data/wave_data.gd" id="13_r8vrr"]
+[ext_resource type="VideoStream" path="res://video/tutorial/en/meters.ogv" id="14_meters_en"]
+[ext_resource type="VideoStream" path="res://video/tutorial/en/phone.ogv" id="15_phone_en"]
+[ext_resource type="VideoStream" path="res://video/tutorial/en/window.ogv" id="16_window_en"]
+[ext_resource type="VideoStream" path="res://video/tutorial/en/hand.ogv" id="17_hand_en"]
 
 [sub_resource type="Resource" id="Card_meters"]
 script = ExtResource("7_card")
 title_key = "TUTORIAL_CARD_METERS_TITLE"
 text_key = "TUTORIAL_CARD_METERS_TEXT"
 video = ExtResource("8_meters")
+localized_videos = {
+"en": ExtResource("14_meters_en")
+}
 
 [sub_resource type="Resource" id="Card_phone"]
 script = ExtResource("7_card")
 title_key = "TUTORIAL_CARD_PHONE_TITLE"
 text_key = "TUTORIAL_CARD_PHONE_TEXT"
 video = ExtResource("9_phone")
+localized_videos = {
+"en": ExtResource("15_phone_en")
+}
 
 [sub_resource type="Resource" id="Card_window"]
 script = ExtResource("7_card")
 title_key = "TUTORIAL_CARD_WINDOW_TITLE"
 text_key = "TUTORIAL_CARD_WINDOW_TEXT"
 video = ExtResource("10_window")
+localized_videos = {
+"en": ExtResource("16_window_en")
+}
 
 [sub_resource type="Resource" id="Card_hand"]
 script = ExtResource("7_card")
 title_key = "TUTORIAL_CARD_HAND_TITLE"
 text_key = "TUTORIAL_CARD_HAND_TEXT"
 video = ExtResource("11_hand")
+localized_videos = {
+"en": ExtResource("17_hand_en")
+}
 
 [sub_resource type="Resource" id="Decoy_red_hoodie"]
 script = ExtResource("4_decoy")

@@ -2,7 +2,7 @@ extends SceneTree
 ## Capturas del Plan 9.5 para revisarlas a ojo: cada paso de la noche 0, las tarjetas, el celular con el botón del flash
 ## y una prueba de negrita. No es una prueba: corre con ventana, a la resolución que se pida.
 ## Uso: timeout 400 ~/tools/godot-wsl.sh --path "$PWD" -s res://test/capture_plan95.gd -- /mnt/c/dev/capturas 1920 1080
-## Guarda plan95_<ancho>_<nombre>.png.
+## Guarda plan95_<ancho>_<nombre>.png. Desde F6, con un idioma al final ("en"), en ese idioma: plan95_<ancho>_en_<nombre>.png.
 
 const DESK := preload("res://scenes/desk/desk.tscn")
 const ChatMessage := preload("res://scripts/core/chat_message.gd")
@@ -18,6 +18,8 @@ const SPEED := 4.0
 var _dir := ""
 var _width := 1280
 var _messages: Array = []
+## Lo que va después del ancho en el nombre de cada captura: el idioma, si se pidió uno.
+var _language := ""
 
 
 func _initialize() -> void:
@@ -29,6 +31,9 @@ func _capture() -> void:
 	_dir = args[0]
 	_width = int(args[1])
 	DisplayServer.window_set_size(Vector2i(_width, int(args[2])))
+	if args.size() > 3:
+		_language = args[3]
+		TranslationServer.set_locale(_language)
 	await create_timer(0.4).timeout
 	await _tutorial()
 	await _phone()
@@ -173,6 +178,7 @@ func _until(done: Callable, seconds := 90.0) -> void:
 func _save(capture_name: String, wait := 0.5) -> void:
 	await create_timer(wait * Engine.time_scale, true).timeout
 	await RenderingServer.frame_post_draw
-	var path := _dir.path_join("plan95_%d_%s.png" % [_width, capture_name])
+	var path := _dir.path_join("plan95_%d_%s%s.png" % [_width, _language + "_" if not _language.is_empty() else "",
+			capture_name])
 	root.get_texture().get_image().save_png(path)
 	print("Captura guardada en ", path)

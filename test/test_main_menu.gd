@@ -379,3 +379,37 @@ func test_la_respiracion_del_menu_se_acerca_y_se_aleja() -> bool:
 		check(not player.playing, "al terminar, se detiene")
 	menu.free()
 	return true
+
+
+## Las Opciones del menú traen el idioma (F6), y al cambiarlo el menú vuelve a escribir sus textos, la noche guardada y
+## la lista de dificultades, con la opción marcada como estaba.
+func test_cambia_de_idioma_al_tiro() -> bool:
+	var previous := TranslationServer.get_locale()
+	TranslationServer.set_locale("es")
+	var menu := _make_menu(3, &"hard", false)
+	# Los nombres de verdad (las dificultades de prueba traen claves inventadas).
+	_normal().name_key = "DIFFICULTY_NORMAL"
+	_hard().name_key = "DIFFICULTY_HARD"
+	var none: Array[DifficultyData] = []
+	menu.setup(3, GameSettings.new(), _hard(), _catalog.difficulties, none)
+	_button(menu, "Options").pressed.emit()
+	check((menu.get_node("OptionsPanel/Center/Box/Language") as Control).visible, "las opciones traen el idioma")
+	(menu.get_node("OptionsPanel") as Control).hide()
+	check_eq(_button(menu, "NewGame").text, "Nueva partida", "en español")
+	var info := menu.get_node("Center/Box/Continue/ContinueInfo") as Label
+	check_eq(info.text, "Noche 3 · Difícil", "la noche guardada en español")
+	_button(menu, "NewGame").pressed.emit()
+	(_options(menu)[1] as Button).button_pressed = true
+	TranslationServer.set_locale("en")
+	check_eq(_button(menu, "NewGame").text, "New game", "en inglés")
+	check_eq(_button(menu, "Continue").text, "Continue", "continuar")
+	check_eq(info.text, "Night 3 · Hard", "la noche guardada en inglés")
+	var names: Array[String] = []
+	for option: Node in _options(menu):
+		names.append((option as Button).text)
+	check_eq(names, ["Normal", "Hard"], "la lista en inglés")
+	check((_options(menu)[1] as Button).button_pressed, "sigue marcada la misma")
+	check_eq((menu.get_node("Center/Box/Difficulty/Title") as Label).text, "Choose the difficulty", "el título de la lista")
+	menu.free()
+	TranslationServer.set_locale(previous)
+	return true

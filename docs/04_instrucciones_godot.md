@@ -1160,7 +1160,7 @@ Los videos de las tarjetas del tutorial no cambian: no muestran el chat, el cuad
 **Estado: pendiente.** Unos 3 minutos. No hay nada que hacer en la interfaz de Godot.
 
 1. **Mira las capturas.** En `C:\dev\capturas\s22\`, abre `9_amigo_marcador.png`, `10_fantasma.png` y `11_en_la_luz.png`, el video `audio_sync.mp4` (con sonido) y **`sync_flecha.mp4`** (y `sync_flecha_lento.mp4`, a la mitad de la velocidad): la fila ampliada, sin la base, con solo los aplausos y tus golpes, a 60, 90 y 145 golpes por minuto. **Verifica:** sobre la fila de 8 luces hay un **triangulito blanco** que la recorre.
-2. **Juega una ronda.** Empieza la noche 1 en Normal (**F5** > **Nueva partida** > **Normal**), haz clic en el mixer y después en el canal de un amigo. **Verifica:** mientras aplaude el amigo, el triangulito avanza por la fila; **cada cuadrito destella mientras la punta del triangulito está encima**, desde su borde izquierdo (justo cuando suena el aplauso) hasta su borde derecho, y entre dos cuadritos no destella ninguno. En tu turno, **las luces del amigo siguen a la vista en un azul más apagado** y el triangulito vuelve a recorrer la fila desde la izquierda.
+2. **Juega una ronda.** Empieza la noche 1 en Normal (**F5** > **Nueva partida** > **Normal**), haz clic en el mixer y después en el canal de un amigo. **Verifica:** mientras aplaude el amigo, el triangulito avanza por la fila; **la punta del triangulito pasa por el centro de cada cuadrito justo cuando suena su aplauso**, y ese cuadrito destella desde ahí hasta que la punta llega al centro del siguiente. En tu turno, **las luces del amigo siguen a la vista en un azul más apagado** y el triangulito vuelve a recorrer la fila desde la izquierda.
 3. **Síguelo sin memorizar.** Golpea (espacio o clic) **cada vez que el triangulito está encima de una luz azul apagada**. **Verifica:** cada luz acertada se pone verde y la ronda sale bien.
 4. **El video de la Mano.** Empieza el **Tutorial** y llega a las tarjetas del final (o, si ya lo terminaste, vuelve a elegirlo en la lista de dificultades). En la tarjeta de la Mano, **verifica:** se ve el brazo negro avanzar por la pared hasta el dial de arriba (Connection), agarrarlo y bajarlo; después sube el celular, el cursor aprieta **⚡FLASH**, destella y la Mano desaparece.
 
@@ -1183,3 +1183,23 @@ Los videos de las tarjetas del tutorial no cambian: no muestran el chat, el cuad
 - **Los colores de los botones:** `scenes/ui/title_menu_theme.tres` (doble clic > **Button** > **Colors**).
 - **El texto de la noche guardada:** `data/text/ui.csv`, la línea `MENU_CONTINUE_INFO`.
 
+
+## AN. Probar el juego en inglés y la elección de idioma (F6, 30-nov)
+
+**Estado: pendiente.** Unos 15 minutos. No hay nada que hacer en la interfaz de Godot: Claude ya importó los textos en inglés, las banderas y los videos del tutorial en inglés. **Abre el editor de nuevo** (Claude cambió la escena principal y reimportó con el editor cerrado).
+
+1. **Mira las capturas.** En `C:\dev\capturas\f6\`: las que empiezan con `f6_en_` (la elección de idioma, el menú, las opciones, el chat con el cuaderno, las 7 páginas, el mixer, el celular, la pausa y los 3 finales) y con `plan95_1280_en_` (el tutorial y sus 4 tarjetas).
+2. **La primera vez.** **F5** en el editor (ahora la escena principal es `scenes/menu/language_select.tscn`). **Verifica:** una pantalla negra con **Language** en ámbar y, debajo, **English** con la bandera de EE. UU. y **Español** con la chilena. Con el mouse encima, el nombre se aclara; también se elige con las flechas y Enter.
+3. **Elige English.** **Verifica:** se abre el menú en inglés (Continue, New game, Options, Quit). Cierra el juego y vuelve a apretar **F5**: **verifica** que ya no pregunta el idioma y abre el menú directo en inglés.
+4. **Cambia el idioma en las Opciones.** En el menú, **Options**. **Verifica:** arriba, la fila **Language** con los 2 botones, marcado English. Aprieta **Español**: **verifica** que el panel y el menú de atrás pasan al español al tiro. Vuelve a English.
+5. **En la pausa no está.** Empieza una noche, aprieta **Esc** y entra a **Options**. **Verifica:** no está la fila del idioma (decisión tuya: se cambia solo desde el menú).
+6. **Juega el tutorial en inglés.** **New game** > **Tutorial** > **Start**. **Verifica:** León habla en inglés, los botones de preguntar dicen SIGHTS?, SOUNDS?, ATMOSPHERE? y TRACES?, y al final las 4 tarjetas muestran sus videos con el escritorio en inglés ("Videos: 0 of 3" en la de la Mano).
+7. **Juega la noche 1 en inglés** y lee la llamada: el canal se llama **Dead Air**. **Verifica:** ningún texto se sale de su lugar (el chat, el cuaderno, las entradas del PC, el mixer y la pantalla del final).
+
+**Para volver a ver la pantalla de idioma:** cierra el juego, abre `%APPDATA%\Godot\app_userdata\Spook Dial\settings.cfg` en el Bloc de notas (Win+R, pega esa ruta y Enter), borra la línea `language="en"` (o `"es"`) y guarda. La próxima vez que abras el juego, vuelve a preguntar.
+
+**Si quieres cambiar algo:**
+
+- **Un texto en inglés:** la columna `en` de `data/text/*.csv` (el guion, mejor en el documento compartido en inglés, y Claude lo copia). Después, Godot lo reimporta solo al volver al editor.
+- **Las banderas:** `art/ui/flag_us.png` y `art/ui/flag_cl.png` (41×28, con el contorno negro). Se redibujan en Aseprite y se exportan como PNG con el mismo nombre, sin escalar.
+- **La palabra "Language":** está fija en `scripts/ui/language_select.gd` (`TITLE_TEXT`), porque se ve antes de elegir idioma.

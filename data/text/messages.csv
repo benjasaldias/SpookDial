@@ -1,502 +1,502 @@
 keys,es,en
-PLACE_FOREST,Estoy en el bosque.,
-PLACE_YARD,Estoy en el patio de la cabaña.,
-PLACE_WOODSHED,Estoy junto a la leñera.,
-TRAIT_BIRD_WITH_FACE,Hay un pájaro con *cara de persona*.,
-TRAIT_BIRD_WITH_FACE_2,"Hay un pájaro raro, *tiene ojos de gente*.",
-TRAIT_BIRD_WITH_FACE_3,"Ese pájaro me miró con *una cara humana*, te juro.",
-TRAIT_BIRD_WITH_FACE_4,Vi un ave con *facciones de persona*.,
-TRAIT_TWO_NOTE_CRY,"Hace rato se oyó un *grito de dos notas*, como de queltehue.",
-TRAIT_TWO_NOTE_CRY_2,"Antes algo hizo *tue… tué*, como si gritara en dos partes.",
-TRAIT_TWO_NOTE_CRY_3,"Se escuchó un *chillido que sube y baja*, siempre igual.",
-TRAIT_TWO_NOTE_CRY_4,"Hubo un *grito partido en dos*, uno alto y uno bajo.",
-TRAIT_OINTMENT_SMELL,Hay un *olor dulzón a ungüento*.,
-TRAIT_OINTMENT_SMELL_2,"Huele a *remedio de abuela*, dulce y pegajoso.",
-TRAIT_OINTMENT_SMELL_3,Hay un *olor a pomada* que marea.,
-TRAIT_OINTMENT_SMELL_4,"Siento un *aroma empalagoso, como de crema*.",
-OBS_TUE_TUE_CIRCLING_OVER_HOUSE,Está dando vueltas sobre la casa del vecino.,
-OBS_TUE_TUE_CIRCLING_PASSING,Pasa volando de árbol en árbol.,
-OBS_TUE_TUE_CRIES_ONE,Gritó una vez y se calló.,
-OBS_TUE_TUE_CRIES_THREE,Gritó tres veces seguidas.,
-OBS_TUE_TUE_CRIES_NONE,"Ahora está callado, no grita.",
-PLACE_DIRT_ROAD,Voy por el camino de tierra.,
-PLACE_PASTURE,"Estoy en el potrero, cerca de la cabaña.",
-TRAIT_LONE_BLEAT,"Hay una *oveja balando sola*, sin rebaño.",
-TRAIT_LONE_BLEAT_2,"Se oye *un balido solitario*, y no hay más ovejas.",
-TRAIT_LONE_BLEAT_3,"Algo hace *beee, beee* y no hay ningún rebaño.",
-TRAIT_LONE_BLEAT_4,Hay *una oveja perdida* que no para de llamar.,
-TRAIT_LONG_TANGLED_HAIR,Tiene *pelo largo y enredado*.,
-TRAIT_LONG_TANGLED_HAIR_2,Tiene *una mata de pelo hecha nudos*.,
-TRAIT_LONG_TANGLED_HAIR_3,Le cuelgan *mechas largas y sucias*.,
-TRAIT_LONG_TANGLED_HAIR_4,Su pelo es *una maraña que le llega a la cintura*.,
-TRAIT_SNAGGED_THREADS,Hay *hebras enganchadas* en las ramas.,
-TRAIT_SNAGGED_THREADS_2,En las ramas quedaron *pelos o fibras colgando*.,
-TRAIT_SNAGGED_THREADS_3,Hay *hilachas* prendidas de los arbustos.,
-OBS_CALCHONA_BLEAT_TONE_WEEPING,Bala como si estuviera llorando.,
-OBS_CALCHONA_BLEAT_TONE_SNORTING,"Bufa fuerte, como enojada.",
-OBS_CALCHONA_APPROACHING_YES,Viene hacia mí.,
-OBS_CALCHONA_APPROACHING_NO,Se queda quieta donde está.,
-PLACE_LAKE_SHORE,Estoy en la orilla del lago.,
-PLACE_DOCK,Estoy en el muelle viejo.,
-TRAIT_FLOATING_HIDE,Hay algo como un *cuero de vaca estirado*.,
-TRAIT_FLOATING_HIDE_2,"Hay algo *plano y peludo, como una alfombra*.",
-TRAIT_FLOATING_HIDE_3,"Veo *una piel extendida*, con garras en los bordes.",
-TRAIT_FLOATING_HIDE_4,Hay *un cuero enorme* que se mueve solo.,
-TRAIT_ICY_MIST,Se levanta una *neblina helada*.,
-TRAIT_ICY_MIST_2,Hay *una niebla que te congela los huesos*.,
-TRAIT_ICY_MIST_3,Se viene *una bruma fría* que no deja ver.,
-TRAIT_ICY_MIST_4,Bajó *una neblina blanca y helada*.,
-TRAIT_DRAG_MARKS,Hay *marcas de arrastre* hacia el agua.,
-TRAIT_DRAG_MARKS_2,"El barro tiene *surcos, como si arrastraran algo*.",
-TRAIT_DRAG_MARKS_3,"Hay *huellas largas, de algo arrastrado*, que van al agua.",
-OBS_CUERO_POSITION_ON_SHORE,"Está en la orilla, estirado sobre una piedra.",
-OBS_CUERO_POSITION_IN_WATER,Está flotando en el agua.,
-OBS_CUERO_WHISTLE_YES,"Se oye un silbido agudo, como si alguien me llamara.",
-OBS_CUERO_WHISTLE_NO,No se oye ningún silbido.,
-PLACE_BRIDGE,Estoy en el puente del estero.,
-TRAIT_BLACK_VEIL,Hay una mujer con un *velo negro* sobre la cara.,
-TRAIT_BLACK_VEIL_2,Hay una mujer con *la cara tapada con un manto oscuro*.,
-TRAIT_BLACK_VEIL_3,"Veo a una señora *de luto, con la cara cubierta*.",
-TRAIT_BLACK_VEIL_4,Hay una mujer y *no se le ve la cara bajo una tela negra*.,
-TRAIT_HEEL_STEPS,Se oyen *pasos de tacos* en la tierra.,
-TRAIT_HEEL_STEPS_2,"Se escucha *un tac, tac, tac de zapatos de mujer*.",
-TRAIT_HEEL_STEPS_3,"Alguien camina con *taconeo*, aunque no hay piso.",
-TRAIT_HEEL_STEPS_4,Oigo *pisadas de tacón* detrás de mí.,
-OBS_VIUDA_REQUEST_CROSS,Me pidió que la ayude a cruzar el estero.,
-OBS_VIUDA_REQUEST_NOTHING,"No me ha dicho nada. Está ahí parada, nomás.",
-OBS_VIUDA_FOOTPRINTS_NONE,No deja huellas en el barro.,
-OBS_VIUDA_FOOTPRINTS_NORMAL,Deja huellas como cualquier persona.,
-OBS_VIUDA_HEELS_SLOW,Sus tacos suenan lentos.,
-OBS_VIUDA_HEELS_FAST,Sus tacos suenan rápido.,
-PLACE_CLEARING,Estoy en un claro del bosque.,
-TRAIT_LITTLE_MAN,Hay un *hombrecito* de menos de un metro.,
-TRAIT_LITTLE_MAN_2,Hay *un enano* entre los árboles.,
-TRAIT_LITTLE_MAN_3,"Vi a *alguien chiquitito, como un niño viejo*.",
-TRAIT_LITTLE_MAN_4,"Hay *un hombre bajito*, no me llega ni a la cintura.",
-TRAIT_THREE_BLOWS,Se oyen *tres golpes secos* y un árbol que cae.,
-TRAIT_THREE_BLOWS_2,"Sonó *pum, pum, pum* y después cayó un árbol.",
-TRAIT_THREE_BLOWS_3,Escuché *tres hachazos* y algo grande que se vino abajo.,
-TRAIT_THREE_BLOWS_4,"Hay *tres golpes fuertes, uno tras otro*, como de hacha.",
-OBS_TRAUCO_SAW_FIRST_FRIEND,Lo vi antes de que me viera.,
-OBS_TRAUCO_SAW_FIRST_TRAUCO,Me vio primero. Me está mirando.,
-OBS_TRAUCO_IN_HAND_AXE,Lleva un hacha de piedra.,
-OBS_TRAUCO_IN_HAND_CANE,Se apoya en un bastón retorcido.,
-OBS_TRAUCO_GROUND_MUDDY,Sus pasos chapotean en el barro.,
-OBS_TRAUCO_GROUND_DRY,Sus pasos crujen en la tierra seca.,
-PLACE_ABANDONED_HOUSE,Estoy adentro de la casa abandonada.,
-PLACE_HENHOUSE,Estoy en el gallinero de la casa abandonada.,
-TRAIT_CROW_UNDERFLOOR,Se oye un *canto de gallo bajo el piso*.,
-TRAIT_CROW_UNDERFLOOR_2,Debajo de las tablas *canta un gallo*.,
-TRAIT_CROW_UNDERFLOOR_3,Se oye *un quiquiriquí que sale del suelo*.,
-TRAIT_CROW_UNDERFLOOR_4,"Hay *un gallo cantando ahí abajo*, bajo la casa.",
-TRAIT_SHED_SKIN,Hay una *piel de culebra mudada* junto a la pared.,
-TRAIT_SHED_SKIN_2,Hay *un pellejo de serpiente vacío* en el rincón.,
-TRAIT_SHED_SKIN_3,"Encontré *escamas secas, como una camisa de culebra*.",
-TRAIT_STALE_AIR,El aire está *viciado y pesado*.,
-TRAIT_STALE_AIR_2,Cuesta respirar: *el aire está encerrado*.,
-TRAIT_STALE_AIR_3,"Huele a *aire viejo, como de pieza cerrada*.",
-TRAIT_STALE_AIR_4,Hay *un aire espeso* que se pega en la garganta.,
-OBS_BASILISCO_EGG_SMALL,Hay un huevo chiquito y arrugado en un rincón.,
-OBS_BASILISCO_EGG_NONE,No veo ningún huevo.,
-OBS_BASILISCO_FLOOR_RAISED,Hay una tabla del piso levantada.,
-OBS_BASILISCO_FLOOR_INTACT,El piso está entero.,
-OBS_BASILISCO_CROWS_ONCE,El gallo cantó una vez.,
-OBS_BASILISCO_CROWS_TWICE,El gallo cantó dos veces.,
-PLACE_CAVE,Estoy en la entrada de la cueva.,
-PLACE_CAVE_TUNNEL,Estoy en un túnel angosto de la cueva.,
-PLACE_CAVE_LAGOON,Estoy en la laguna de adentro de la cueva.,
-PLACE_CAVE_HALL,Estoy en la sala grande de la cueva.,
-TRAIT_ONE_LEG_HOP,Algo *salta en una sola pierna*.,
-TRAIT_ONE_LEG_HOP_2,"Algo se mueve *a saltitos, como cojo*.",
-TRAIT_ONE_LEG_HOP_3,Vi algo que *brinca en un pie*.,
-TRAIT_ONE_LEG_HOP_4,Hay algo que *avanza dando saltos con una pierna*.,
-TRAIT_HOARSE_GRUNTS,Se oyen *gruñidos roncos*.,
-TRAIT_HOARSE_GRUNTS_2,"Algo *gruñe ronco*, como un chancho.",
-TRAIT_HOARSE_GRUNTS_3,Se escuchan *quejidos ásperos y graves*.,
-TRAIT_HOARSE_GRUNTS_4,"Hay *ruidos de garganta, como de animal*.",
-OBS_IMBUNCHE_BABY_CRY_YES,Entre los gruñidos se oye llorar una guagua.,
-OBS_IMBUNCHE_BABY_CRY_NO,"Solo gruñe, no se oye nada más.",
-OBS_IMBUNCHE_TORCHES_LIT,Al fondo hay antorchas encendidas.,
-OBS_IMBUNCHE_TORCHES_DARK,Adentro está todo oscuro.,
-OBS_IMBUNCHE_ENTRANCE_BLOCKED,La entrada está tapada con ramas.,
-OBS_IMBUNCHE_ENTRANCE_OPEN,La entrada está despejada.,
-DECOY_COLD_BREATH,"Hace frío, *se me ve el aliento*.",
-DECOY_DISTANT_DOG,*Un perro ladra a lo lejos*.,
-DECOY_FLICKERING_LIGHT,*La linterna parpadea*.,
-DECOY_WET_GRASS,*El pasto está mojado*.,
-DECOY_TRUNK_MOSS,Hay *musgo en los troncos*.,
-DECOY_CREAKING_BRANCHES,*Crujen las ramas* con el viento.,
-ANSWER_NOTHING_SIGHT,No veo nada raro.,
-ANSWER_NOTHING_SOUND,No se oye nada raro.,
-ANSWER_NOTHING_ENVIRONMENT,El ambiente está normal.,
-ANSWER_NOTHING_TRACES,No veo rastros.,
-FRIEND_DECIDED_ALONE,"No respondiste, Mati. Hice esto: {action}.",
-REACTION_CORRECT,Funcionó. Me dejó tranquilo.,
-REACTION_RISKY,¡Lo grabé todo! Estuvo cerquísima.,
-REACTION_WRONG,"Salió mal. Se puso agresivo, pero alcancé a escapar.",
-REACTION_RISKY_HURT,"¡ME ATACÓ! Pero lo grabé todo. Concéntrate, Mati.",
-REACTION_WRONG_HURT,"¡ME ATACÓ! CONCÉNTRATE, MATI.",
-REACTION_LETHAL,MATI ME ESTÁ ARRASTRANDO PA ADENTRO. MATI,
-FRIEND_VIDEO_SENT,"Te mandé un video, Mati. ¡Descárgalo antes de que se corte!",
-SCRIPT_SCARE_ASK,Todo bien hermano?? Se te quedó el micro prendido y te escuché gritar,
-SCRIPT_SCARE_REPLY,"Creo que me estoy volviendo loco, no sé si puedo seguir",
-SCRIPT_SCARE_PHONE,"Mati wn relájate, tú puedes. Usa tu celu pa despejarte un rato, te va a calmar",
-FIRST_CALL_1,"¡Mati, ayuda!!",
-FIRST_CALL_2,¿Estás ahí?,
-FIRST_CALL_3,"Mati, ¿me escuchas?",
-FIRST_CALL_4,"¡Mati! ¡Contesta, porfa!",
-FIRST_CALL_5,Mati… algo pasó.,
-FIRST_CALL_6,¿Mati? Te necesito.,
-PREDICAMENT_1,Me perdí. No sé cómo volver.,
-PREDICAMENT_2,Algo me viene siguiendo.,
-PREDICAMENT_3,Creo que escuché algo.,
-PREDICAMENT_4,Me separé de los demás y no veo nada.,
-PREDICAMENT_5,Hay algo cerca. Lo siento.,
-PREDICAMENT_6,Se me apagó la linterna.,
-PREDICAMENT_7,"No me puedo mover, tengo miedo.",
-PREDICAMENT_8,Algo se movió allá atrás.,
-DECOY_HANGING_LAUNDRY,*La ropa tendida* se mueve con el viento.,
-DECOY_BARBED_FENCE,Hay un *cerco de alambre de púas*.,
-DECOY_LAPPING_WATER,*El agua golpea las piedras*.,
-DECOY_CREAKING_DOOR,*Una puerta rechina* con el viento.,
-DECOY_DRIPPING_WATER,*Gotea agua* desde arriba.,
-DECOY_DOG_PRINTS,Hay *huellas de perro* en el barro.,
-DECOY_SMOKE_SMELL,Se siente *olor a humo de leña*.,
-DECOY_ECHO,*El eco* repite lo que digo.,
-DECOY_BATS,Hay *murciélagos* colgando del techo.,
-DECOY_WET_WALLS,*Las paredes están mojadas*.,
-INCIDENT_CUT,¡Auch! Me tropecé con una raíz y me corté la mano. Está sangrando harto.,
-INCIDENT_CUT_OK,Presiona la herida con algo limpio,
-INCIDENT_CUT_BAD_1,"Déjala sangrar, se limpia sola",
-INCIDENT_CUT_BAD_2,Échale tierra para que se seque,
-INCIDENT_ANKLE,Pisé mal y me doblé el tobillo. Me duele caleta.,
-INCIDENT_ANKLE_OK,Siéntate y véndalo firme,
-INCIDENT_ANKLE_BAD_1,"Sigue corriendo, se te pasa solo",
-INCIDENT_ANKLE_BAD_2,Sácate la zapatilla y camina descalzo,
-INCIDENT_SOAKED,Me caí al agua. Estoy empapado y tiritando.,
-INCIDENT_SOAKED_OK,Sácate lo mojado y abrígate,
-INCIDENT_SOAKED_BAD_1,Quédate quieto hasta que se seque,
-INCIDENT_SOAKED_BAD_2,Métete de nuevo para acostumbrarte,
-INCIDENT_BUMP,Me pegué con una rama en la cabeza. Estoy medio mareado.,
-INCIDENT_BUMP_OK,Siéntate y respira un rato,
-INCIDENT_BUMP_BAD_1,Corre para despertarte,
-INCIDENT_BUMP_BAD_2,Acuéstate a dormir ahí mismo,
-INCIDENT_THORN,Se me enterró una espina en la pierna.,
-INCIDENT_THORN_OK,Sácala con cuidado y límpiate,
-INCIDENT_THORN_BAD_1,"Déjala, ya saldrá sola",
-INCIDENT_THORN_BAD_2,Quiébrala para que no moleste,
-INCIDENT_GOOD,"Buena, Mati. Ya estoy mejor.",
-INCIDENT_BAD,¡Auch! Eso fue peor. Me duele todo.,
-INCIDENT_NO_ANSWER,¿Mati? No me contestaste y se puso peor.,
-TUTORIAL_PLACE,Estoy en la cabaña.,
-TUTORIAL_TRAIT_GLASSES,"Usa *lentes*, de los gruesos.",
-TUTORIAL_TRAIT_GLASSES_2,Anda con *anteojos de abuelo*.,
-TUTORIAL_TRAIT_GLASSES_3,Tiene *unos lentes* que se le resbalan.,
-TUTORIAL_TRAIT_SMELL,"*Huele mal*. Pero mal, mal.",
-TUTORIAL_TRAIT_SMELL_2,Hay *un olor a pata* terrible.,
-TUTORIAL_TRAIT_SMELL_3,*Algo apesta* acá adentro.,
-TUTORIAL_DECOY_HOODIE,Anda con *un polerón rojo*.,
-TUTORIAL_OBS_ANGRY_YES,"Está enojado, como siempre.",
-TUTORIAL_OBS_ANGRY_NO,Está de buen humor.,
-TUTORIAL_OBS_HUNGRY_YES,Le suenan las tripas.,
-TUTORIAL_OBS_HUNGRY_NO,Acaba de comer.,
-STORY_N1_INTRO_1,Holaaa a todos y bienvenidos a Acá Penan!!,
-STORY_N1_INTRO_2,"Hoy vamos a una cabaña en medio del campo, donde dicen que penan el Tue Tué y la Calchona",
-STORY_N1_INTRO_3,"Y desde la base nos ayuda nuestro experto, el Mati",
-STORY_N1_INTRO_4,"hola Mati sisi bacán ok. ya, grabemos rápido y nos vamos",
-STORY_N1_INTRO_5,Jajaja el Agus ya se quiere ir y todavía ni llegamos,
-STORY_N1_SCARE_1,???? qué fue eso,
-STORY_N1_SCARE_2,Un peo lol,
-STORY_N1_SCARE_3,"No imbécil, algo pasó volando arriba del techo",
-STORY_N1_SCARE_4,"Era un pájaro, Agustín",
-STORY_N1_SCARE_5,LOCO ESO NO ERA UN PÁJARO,
-STORY_N1_SCARE_6,Ah chao yo me voy a la cresta,
-STORY_N1_SCARE_7,Escóndanse!! Nos reunimos en la cabaña!!,
-STORY_N1_HIDE_GONZALO,Estoy adentro de la cabaña. Desde la ventana se ve todo el campo,
-STORY_N1_HIDE_LEON,"Me metí al establo. Huele a caballo, pero no hay ningún caballo",
-STORY_N1_HIDE_AGUSTIN,Corrí por el camino de tierra y llegué al bosque. Voy con la linterna del celu. Mati no me dejes solo,
-STORY_N1_CALM_LEON_1,"Ya, mientras tanto les muestro el establo. Hay monturas viejas, un libro, y un calendario de 1989",
-STORY_N1_CALM_LEON_2,"Random igual el libro, dejen un comentario si apoyan la alfabetización del ganado",
-STORY_N1_CALM_GONZALO,Grabé la cocina. Hay platos recién servidos pero nadie cerca,
-STORY_N1_CALM_GONZALO_PORCH,"Prendí la luz del pórtico pa que me encuentren. La ampolleta está parpadeando, pero funciona",
-STORY_N1_CALM_AGUSTIN,Estoy todo despersonalizado amigos es como que estoy viendo mi propia película de terror found footage,
-STORY_N1_CALM_LEON_SEED,"Mati, me hablaste? Escuché mi nombre",
-STORY_N1_BUILDUP_GONZALO,Algo está caminando en el techo,
-STORY_N1_BUILDUP_LEON,"Se apagó la ampolleta del establo, no encuentro la salida",
-STORY_N1_BUILDUP_AGUSTIN,"algo se mueve entre los árboles. Se mueve cuando yo me muevo. Voy a tener que correr más rápido. MATI, MANDA AYUDA POR FAVOR!!",
-STORY_N1_REUNION_1,"Ya, esto se está poniendo feo. Mati, asegúrate de que todos lleguen bien a la cabaña",
-STORY_N1_LEON_BLINK,La que parpadea,
-STORY_N1_LEON_BLINK_SAID,"Anda a la que parpadea, es la cabaña",
-STORY_N1_LEON_BLINK_REPLY,"Llegué a la cabaña. Estoy con el Gonza, gracias Mati",
-STORY_N1_LEON_WHITE,La blanca,
-STORY_N1_LEON_WHITE_SAID,"Anda a la blanca, es el Agus",
-STORY_N1_LEON_WHITE_REPLY,Llegué donde el Agus y lo ayudé a escapar. Vamos a la cabaña ahora,
-STORY_N1_LEON_YELLOW,La amarilla quieta,
-STORY_N1_LEON_YELLOW_SAID,"Anda a la amarilla quieta, debe ser la cabaña",
-STORY_N1_LEON_YELLOW_REPLY,"Fui a la amarilla quieta. No era una luz, Mati. Eran ojos",
-STORY_N1_LEON_NO_ANSWER,"No me contestaste y grité por ayuda. Algo me empezó a perseguir, estoy agotado",
-STORY_N1_LEON_ASK,"Salí del establo. Veo una luz que parpadea, una amarilla y una blanca que se mueve. A cuál voy??",
-STORY_N1_AGUSTIN_STILL,Quieto,
-STORY_N1_AGUSTIN_STILL_SAID,"Quédate quieto. Si te mueves, se mueve",
-STORY_N1_AGUSTIN_STILL_REPLY_1,Se quedó quieto y después se fue.,
-STORY_N1_AGUSTIN_STILL_REPLY_2,llegué!! llegué. gracias Mati,
-STORY_N1_AGUSTIN_HIDE,Escóndete,
-STORY_N1_AGUSTIN_HIDE_SAID,Escóndete detrás de un árbol,
-STORY_N1_AGUSTIN_HIDE_CAUGHT,"Me siguió, tuve que correr y me alcanzó. Estoy sangrando Mati, si me muero te voy a penar",
-STORY_N1_AGUSTIN_RUN,Corre,
-STORY_N1_AGUSTIN_RUN_SAID,Corre a la cabaña,
-STORY_N1_AGUSTIN_RUN_CAUGHT,"Era más rápido que yo, me atacó antes de llegar. Mati, si me muero te voy a penar",
-STORY_N1_AGUSTIN_NO_ANSWER,"No contestaste y corrí. Era más rápido que yo, me atacó antes de llegar",
-STORY_N1_AGUSTIN_ASK,"Mati, creo que esta cosa me va a alcanzar antes de que llegue a la cabaña. Qué hago?",
-STORY_N1_DUO_STILL,Quietos,
-STORY_N1_DUO_STILL_SAID,"Quédense quietos. Si se mueven, se mueve",
-STORY_N1_DUO_STILL_REPLY_1,Se quedó quieto también y se fue.,
-STORY_N1_DUO_STILL_REPLY_2,llegamos!! gracias Mati,
-STORY_N1_DUO_HIDE,Escóndanse,
-STORY_N1_DUO_HIDE_SAID,Escóndanse detrás de un árbol,
-STORY_N1_DUO_HIDE_CAUGHT,"Nos siguió, tuvimos que correr y nos alcanzó. Mati, si me muero te voy a penar",
-STORY_N1_DUO_RUN,Corran,
-STORY_N1_DUO_RUN_SAID,Corran a la cabaña,
-STORY_N1_DUO_RUN_CAUGHT,"Era más rápido que nosotros, nos atacó antes de llegar. Mati, si me muero te voy a penar",
-STORY_N1_DUO_NO_ANSWER,"No contestaste y corrimos. Era más rápido que nosotros, nos atacó antes de llegar. Mati, si me muero te voy a penar",
-STORY_N1_DUO_ASK,"Mati, creo que esta cosa nos va a alcanzar antes de que lleguemos a la cabaña. Qué hacemos?",
-STORY_N1_TOGETHER_1,Ya estamos todos. Nadie se separa más,
-STORY_N1_TOGETHER_2,Pensé que me estaban siguiendo...,
-STORY_N1_TOGETHER_3,Al bosque...? Jajaja,
-STORY_N1_FINALE_1,Mati… hay algo dando vueltas a la cabaña,
-STORY_N1_FINALE_2,Apaguen las linternas,
-STORY_N1_FINALE_3,está en todas las ventanas a la vez,
-STORY_N1_OUTRO_1,Y eso fue todo por hoy en Acá Penan!!,
-STORY_N1_OUTRO_2,"Sobrevivimos al Tue Tué y a la Calchona, apenas. No vayan a decirnos que es IA",
-STORY_N1_OUTRO_3,dale like si quieres que no volvamos nunca más,
-STORY_N1_OUTRO_4,Gracias Mati!! Nos vamos a la base,
-STORY_N2_WHERE_ASK,Volvimos al sendero y el Gonza no está. Dónde está??,
-STORY_N2_WHERE_DOCK,En el muelle,
-STORY_N2_WHERE_DOCK_SAID,En el muelle. Escuchó algo por allá,
-STORY_N2_WHERE_FOREST,En el bosque,
-STORY_N2_WHERE_FOREST_SAID,En el bosque. Debe andar buscándolos,
-STORY_N2_WHERE_FOREST_REPLY,Lo buscamos en el bosque y nada. Volvimos y su linterna estaba tirada en el muelle,
-STORY_N2_WHERE_AHEAD,Más adelante,
-STORY_N2_WHERE_AHEAD_SAID,Más adelante. Siguió sin ustedes,
-STORY_N2_WHERE_AHEAD_REPLY,Seguimos por el sendero y nada. Volvimos y su linterna estaba tirada en el muelle,
-STORY_N2_WHERE_NO_ANSWER,No me dijiste nada y lo buscamos por todos lados. Su linterna estaba tirada en el muelle,
-STORY_N2_INTRO_1,Bienvenidos a otro capítulo de Acá Penan!!,
-STORY_N2_INTRO_2,Hoy vamos a recorrer el sendero que bordea el lago. Dicen que por este camino han habido muchos encuentros paranormales,
-STORY_N2_INTRO_3,"Se les aparece a los que andan solos de noche, así que de seguro algo veremos",
-STORY_N2_INTRO_4,por qué siempre vamos a lugares donde dicen esas cosas,
-STORY_N2_INTRO_5,Porque eso es lo que la gente quiere ver,
-STORY_N2_INTRO_6,Especialmente con los gritos del Agus,
-STORY_N2_SCARE_1,algo se movió en el agua,
-STORY_N2_SCARE_2,qué mierda?? ES ENORME,
-STORY_N2_SCARE_3,Agustín no corras!!,
-STORY_N2_SCARE_4,"Ya se metió al bosque. León, tú anda a buscarlo. Yo me quedo en el sendero y los espero",
-STORY_N2_SCARE_5,Voy,
-STORY_N2_SPLIT_GONZALO,"Bueno chicos, me quedé solo en el sendero. Voy a pretender que no estoy cagado de susto",
-STORY_N2_SPLIT_LEON,"Mati, encontré al Agu. Está tirado en el suelo y no reacciona",
-STORY_N2_SPLIT_LEON_WOUND,"Tiene un corte en la frente, pero respira. Le amarré mi polerón en la cabeza",
-STORY_N2_WAKE_1,…Mati?,
-STORY_N2_WAKE_2,qué pasó. me duele la cabeza,
-STORY_N2_WAKE_3,estaba corriendo y de repente nada. no me acuerdo de nada,
-STORY_N2_WAKE_LEON,"Despertó!! Ya, volvamos al sendero con el Gonza, nos está esperando",
-STORY_N2_WAKE_SEED_AGUSTIN,"León, tú estabas conmigo cuando me caí?",
-STORY_N2_WAKE_SEED_LEON,"Te caíste solo, broder. Había alguien contigo?",
-STORY_N2_DOCK_1,Escucho algo en el muelle. Voy a ver,
-STORY_N2_DOCK_2,"Mati, hay alguien parado en el agua",
-STORY_N2_WHERE_DOCK_REPLY,su linterna está tirada en el muelle. Mati dónde está??,
-STORY_N2_FOUND_1,Mati!! Me caí al agua y el celu no prendía,
-STORY_N2_FOUND_2,"Estoy bien. Estoy debajo del muelle, diles que vengan",
-STORY_N2_FOUND_LEON,Lo vimos!! Ya vamos,
-STORY_N2_NO_SIGNAL_LEON,"Encontramos al Gonza, pero su celu no conecta. Sincronízalo, Mati",
-STORY_N2_TOGETHER_1,"Gracias, Mati. Pensé que me quedaba ahí abajo",
-STORY_N2_TOGETHER_2,Al fin le toca a alguien más hacer el ridículo,
-STORY_N2_TOGETHER_3,"Jajaja. Ya oye, terminemos el sendero antes de que el Gonza muera de hipotermia",
-STORY_N2_FINALE_1,Paren. Escuchen,
-STORY_N2_FINALE_2,viene algo por el sendero. de los dos lados,
-STORY_N2_FINALE_3,"Mati, prepárate",
-STORY_N2_OUTRO_1,Llegamos al final del sendero!!,
-STORY_N2_OUTRO_2,Por qué suenas sorprendido?,
-STORY_N2_OUTRO_3,Porque casi nos matan jeje,
-STORY_N2_OUTRO_4,Pero fue un buen capítulo para el canal,
-STORY_N2_OUTRO_5,Debimos hacer un canal de creepypastas de Bob Esponja o una wea así,
-STORY_N2_OUTRO_6,Muy tarde para arrepentirse!,
-STORY_N2_OUTRO_7,"Eso fue todo por hoy en Acá Penan, nos vemos en el próximo capítulo!",
-STORY_N2_OUTRO_8,"Gracias por tu ayuda Mati, nos vamos a la base",
-STORY_N3_INTRO_1,Holaaa y bienvenidos a un nuevo capítulo de Acá Penan!!,
-STORY_N3_INTRO_2,"Hoy es nuestra tercera noche en Chiloé. Nos meteremos al bosque, donde dicen que anda el Trauco",
-STORY_N3_INTRO_3,El Mati nos marcó un sendero en el mapa. Debiera tomar sus 5 horas,
-STORY_N3_INTRO_4,"Vamos a ignorar los letreros que dicen ""NO PASAR""?",
-STORY_N3_INTRO_5,"Tranquilo Agus, encontré un mejor camino",
-STORY_N3_SCARE_1,"León, por ahí no está el sendero",
-STORY_N3_SCARE_2,Confía hermano. Síganme,
-STORY_N3_SCARE_3,AAAAAAAH,
-STORY_N3_SCARE_4,Nos caímos a un hoyo con el Agus. Estaba tapado con hojas,
-STORY_N3_SCARE_5,"Cabros aguanten, voy a buscar una cuerda",
-STORY_N3_HOLE_GONZALO,Estamos bien por ahora. El hoyo es profundo y las paredes se desarman de a poco,
-STORY_N3_HOLE_AGUSTIN,Esto es una tumba. es mi tumba Mati. Y la tengo que compartir con este weón que te aseguro que no se baña desde que llegamos.,
-STORY_N3_HOLE_LEON_FAR,"Bajo por el cerro a buscar una cuerda, creo que vi una casa lejos",
-STORY_N3_HOLE_LEON,Vuelvo al tiro con la cuerda!! No se muevan Jajaja,
-STORY_N3_CALM_AGUSTIN,Mati. Cómo el león no se cayó? Él iba primero,
-STORY_N3_ABOVE_YES,Sí,
-STORY_N3_ABOVE_YES_SAID,"Es él, pídansela",
-STORY_N3_ABOVE_YES_REPLY,Le pedimos la cuerda. Se rió y se fue. No era el León,
-STORY_N3_ABOVE_NO,No,
-STORY_N3_ABOVE_NO_SAID,"No es él, no hagan ruido",
-STORY_N3_ABOVE_NO_REPLY,Nos quedamos callados. Se fue,
-STORY_N3_ABOVE_NO_ANSWER,No contestaste y el Agus le habló. Se rió y se fue,
-STORY_N3_ABOVE_ASK,"Mati, alguien está caminando arriba del hoyo. Debe ser el León. Le pido la cuerda?",
-STORY_N3_ASK_LEON,"León, los cabros están asustados. Eres tú el que está cerca del hoyo?",
-STORY_N3_CALM_LEON,No era yo. Todavía estoy lejos. Tengan cuidado,
-STORY_N3_BUILDUP_GONZALO,Se está poniendo muy oscuro acá abajo,
-STORY_N3_BUILDUP_LEON,"Mati, algo me sigue entre los árboles. Pero no me hace nada",
-STORY_N3_BUILDUP_AGUSTIN,algo se asoma por el borde del hoyo. MATI?? SÁLVANOS,
-STORY_N3_ROPE_FOUND,"Tengo una cuerda!! Estaba amarrada a un árbol, qué conveniente jeje",
-STORY_N3_LOST_1,"Pero ahora me perdí. Los árboles se ven gigantes, como si hubieran crecido de la nada, tengo miedo",
-STORY_N3_LOST_2,Alguien grita mi nombre entre los árboles. Esto es como la peor pálida de mi vida,
-STORY_N3_LOST_3,"...Ya. Se me pasó. Encontré el hoyo, los saco al tiro.",
-STORY_N3_ROPE_DONE,Listo!! Amarré la cuerda a un árbol y los saqué,
-STORY_N3_OUT_1,Ya. Estamos los tres afuera,
-STORY_N3_OUT_2,tengo tierra hasta en los calzones,
-STORY_N3_OUT_3,Jajaja lo bueno es que quedó todo grabado,
-STORY_N3_FINALE_1,Algo salió del hoyo detrás de nosotros,
-STORY_N3_FINALE_2,no miren para atrás. no miren para atrás,
-STORY_N3_FINALE_3,"Mati, dinos qué hacer!!",
-STORY_N3_OUTRO_1,Y eso fue todo por hoy en Acá Penan!!,
-STORY_N3_OUTRO_2,Nos caímos a un hoyo y sobrevivimos al Trauco. Comenten si quieren la segunda parte,
-STORY_N3_OUTRO_3,O comenten si les gustó mi idea de creepypastas! La oferta sigue en pie!!,
-STORY_N3_OUTRO_PAUSE_LEON,...,
-STORY_N3_OUTRO_PAUSE_GONZALO,...,
-STORY_N3_OUTRO_4,"Mañana vamos a una casa abandonada, estén atentos al próximo video!",
-STORY_N4_INTRO_1,"Holaaa, bienvenidos a Acá Penan!! Capítulo 4",
-STORY_N4_INTRO_2,"Estamos en una casa abandonada, donde dicen que penan el Basilisco y el Imbunche",
-STORY_N4_INTRO_3,La familia que vivía acá desapareció en 1989. Está abandonada desde entonces,
-STORY_N4_INTRO_4,1989 como el calendario del establo?? Curiosa coincidencia,
-STORY_N4_INTRO_5,Jajaja en Acá Penan no hay coincidencias. Entremos,
-STORY_N4_SPLIT_1,"Separémonos pa grabar más. León arriba, Agus a la cocina, yo el living",
-STORY_N4_SPLIT_2,Por qué no mejor vamos juntitos mejor?,
-STORY_N4_SPLIT_3,"Porque ahí está la comida, Agus!!",
-STORY_N4_ROOM_LEON,Subí. El segundo piso está lleno de velas derretidas,
-STORY_N4_ROOM_GONZALO,En el living hay fotos de la familia. Les tacharon la cara a todos,
-STORY_N4_ROOM_AGUSTIN,"Mati en la cocina hay un calendario actual, con los días tachados hasta hoy",
-STORY_N4_CALM_LEON,En las paredes de arriba hay dibujos. Una cueva y siete bichos alrededor,
-STORY_N4_CALM_GONZALO,Encontré la puerta del sótano. Tiene un candado nuevo,
-STORY_N4_CALM_AGUSTIN,Qué extraño que el candado sea tan nuevo...,
-STORY_N4_CALM_AGUSTIN_2,...,
-STORY_N4_CALM_AGUSTIN_3,Escucho alguien acercándose.,
-STORY_N4_BUILDUP_LEON,"Mati, alguien me llamó desde el sótano. Sabe mi nombre",
-STORY_N4_BUILDUP_GONZALO,Debajo de nosotros se mueve algo. Lo siento arrastrarse,
-STORY_N4_BUILDUP_AGUSTIN,vámonos ya. ahora. AHORA,
-STORY_N4_DOOR_1,"Estamos los tres en la puerta del sótano. Yo no bajaría, ese candado lo pusieron hace poco",
-STORY_N4_DOOR_2,Yo tampoco. voto que no,
-STORY_N4_DOOR_3,Dejen preguntarle al Mati,
-STORY_N4_LIE_NO,No bajen,
-STORY_N4_LIE_ASK,El Gonza dice que bajemos al sótano. Bajamos?,
-STORY_N4_LIE_1,El Mati dice que bajemos,
-STORY_N4_LIE_2,"En serio, Mati? ...Ya. Si tú lo dices. Más contenido para el canal",
-STORY_N4_LIE_3,Mati te odio,
-STORY_N4_LIE_4,Le corté el candado. Bajemos!!,
-STORY_N4_BASEMENT_1,Hay una mesa con una lámpara de aceite. Huele a carne,
-STORY_N4_BASEMENT_HAIR,hay un mechón de pelo arrancado de raíz. amarrado con hilo rojo,
-STORY_N4_BASEMENT_2,Y una lagartija seca con una aguja atravesada en los ojos,
-STORY_N4_BASEMENT_NAMES,"y un papel con una lista de nombres. Está un poco quemado, últimos no se alcanzan a leer",
-STORY_N4_BASEMENT_FAMILY,Debe ser de la familia que vivía acá,
-STORY_N4_BASEMENT_SHEET,"Hay una hoja escrita a mano. ""Quienes sigan el llamado, en él se perderán. Una llama a la mano trae breve claridad""",
-STORY_N4_BASEMENT_KEEP,Qué cuático jajaj me la llevo de colección,
-STORY_N4_BASEMENT_3,"Alguien está bajando la escalera, escóndanse",
-STORY_N4_OUTRO_1,Y eso fue todo por hoy en Acá Penan!!,
-STORY_N4_OUTRO_MANDAOS,"Los dibujos de arriba decían ""mandaos"". Los brujos mandan a las criaturas, Mati",
-STORY_N4_OUTRO_2,Y en la pared había un mapa. Marca una cueva en la costa,
-STORY_N4_OUTRO_3,"y había un papel con tu nombre, mati. por qué los brujos tienen tu nombre",
-STORY_N4_OUTRO_4,Mañana vamos a esa cueva. Ya sé cómo llegar,
-STORY_N4_OUTRO_5,"Gracias, Mati. Nos vamos a la base",
-STORY_N5_INTRO_1,Bienvenidos al último capítulo de la temporada de Acá Penan,
-STORY_N5_INTRO_2,Hoy entramos a la cueva del mapa. La cueva de los brujos,
-STORY_N5_INTRO_3,"Cuidada por el imbunche, según dicen",
-STORY_N5_INTRO_4,León deja de estar tan callado que me pones incómodo,
-STORY_N5_INTRO_5,"Sorry, no dormí muy bien. Hagamos esto rápido",
-STORY_N5_INTRO_SMOKE,A mí se me acabaron los puchos. Crees que los brujos tengan un oxxo?,
-STORY_N5_INTRO_ENTER,Entremos y veamos,
-STORY_N5_ENTRY_1,La entrada está al fondo de una quebrada. Bajen agarrándose de las raíces,
-STORY_N5_ENTRY_2,huele a carne podrida... y a humo,
-STORY_N5_ENTRY_3,Es aceite. Hay lámparas prendidas más allá,
-STORY_N5_ENTRY_4,Las paredes están forradas en madera. Construyeron esto hace mucho tiempo,
-STORY_N5_ENTRY_5,Hay ropa de guagua tirada en el suelo. no me gusta esto,
-STORY_N5_IMBUNCHE_1,Silencio. Escuchen,
-STORY_N5_IMBUNCHE_2,alguien está llorando allá adentro. es una guagua?,
-STORY_N5_IMBUNCHE_3,"No es una guagua, ya no. Los brujos crean al imbunche deformando un niño hasta transformarlo en bestia. Es kalkutún, magia negra",
-STORY_N5_IMBUNCHE_4,Se asomó... Es horrible... Tiene una pierna saliéndole de la espalda y salta en la otra... Cómo pudieron hacerle eso a un niño?,
-STORY_N5_IMBUNCHE_5,Se volvió a meter a la cueva.,
-STORY_N5_SPLIT_1,"Mati, yo creo que esa wea nos toca y cagamos. Mantennos lejos de eso",
-STORY_N5_CHANT_1,Escuchen. Alguien está cantando más adentro,
-STORY_N5_CHANT_2,no entiendo nada. qué idioma es ese,
-STORY_N5_CHANT_3,Es velichiche. El idioma de ellos,
-STORY_N5_CHANT_4,Están diciendo nuestros nombres,
-STORY_N5_CHANT_5,Me estoy mareando... Creo que me voy a-,
-STORY_N5_WAKE_GONZALO_1,"Mati? Qué pasó? Estoy solo, en un túnel.",
-STORY_N5_WAKE_GONZALO_2,Atrás hay un derrumbe. No se puede volver,
-STORY_N5_WAKE_AGUSTIN,Dónde estoy? Perdí la consciencia? No veo a nadie y atrás mío está todo tapado con rocas,
-STORY_N5_WAKE_LEON,Cómo llegué aquí? Voy a seguir avanzando a ver si hay salida,
-STORY_N5_WAKE_MAP,"Le saqué foto al mapa del sótano. Los 3 túneles llegan a una sala grande, y de ahí hay salida. Avísales a los otros, Mati",
-STORY_N5_RELAY_AGUSTIN,El Gonza dice que los 3 túneles llegan a una sala grande. De ahí hay salida,
-STORY_N5_RELAY_AGUSTIN_REPLY,Ya. Voy,
-STORY_N5_RELAY_LEON,El Gonza dice que los 3 túneles llegan a una sala grande. De ahí hay salida,
-STORY_N5_RELAY_LEON_REPLY,...,
-STORY_N5_TUNNEL_GONZALO,Mi túnel es angosto. Tengo que ir de lado,
-STORY_N5_TUNNEL_AGUSTIN,En mi túnel hay dibujos en las paredes... de tres... somos nosotros...?,
-STORY_N5_TUNNEL_LEON,Mi camino baja y baja. Está oscuro y silencioso,
-STORY_N5_CALM_AGUSTIN,Me quedó dando vueltas por qué el León no cayó al hoyo con nosotros. Será que sabía que estaba ahí y no nos dijo?,
-STORY_N5_TRUTH_ASK,"Mati, una pregunta. Tú dijiste que bajáramos al sótano anoche?",
-STORY_N5_TRUTH_NO,No. Les dije que no bajaran,
-STORY_N5_TRUTH_NO_REPLY,"Lo sabía, el León nos cagó. Por qué haría eso??",
-STORY_N5_BUILDUP_LEON,"Matías, me están llamando del fondo. Voy a ir",
-STORY_N5_BUILDUP_GONZALO,"Mati, no le hagas caso al León. Diga lo que diga",
-STORY_N5_BUILDUP_AGUSTIN,algo viene por mi túnel. viene muy rápido. MATI QUÉ HAGO?,
-STORY_N5_HALL_1,Llegamos a la sala grande. El León está acá,
-STORY_N5_HALL_2,León. Tú sabías del hoyo. Y le mentiste al Mati. Qué te pasa?,
-STORY_N5_HALL_3,Ellos me hablan desde que llegamos. Me pidieron que los trajera. Pronto lo entenderán.,
-STORY_N5_HALL_4,"Entender qué? León, tus ojos. Qué le pasó a tus ojos?",
-STORY_N5_STAY_SALT,Usen sal,
-STORY_N5_STAY_SALT_SAID,Usen sal. Los brujos le tienen miedo,
-STORY_N5_STAY_SALT_REPLY,Le tiramos sal y nada. Lo sacamos a la fuerza,
-STORY_N5_STAY_FIRE,Usen fuego,
-STORY_N5_STAY_FIRE_SAID,"Usen fuego. Quémenle la mano con el encendedor, rompe el embrujo un rato",
-STORY_N5_STAY_FIRE_REPLY,Le acerqué el encendedor a la mano. Gritó... Pero reaccionó. Ya viene,
-STORY_N5_STAY_CROSS,Usen un crucifijo,
-STORY_N5_STAY_CROSS_SAID,Usen un crucifijo,
-STORY_N5_STAY_CROSS_REPLY,Le pusimos el crucifijo en la cara y ni lo miró. Lo sacamos a la fuerza,
-STORY_N5_STAY_WATER,Usen agua,
-STORY_N5_STAY_WATER_SAID,Usen agua. Mójenle la cara,
-STORY_N5_STAY_WATER_REPLY,"Le tiramos agua y se puso furioso. Está muy fuera de sí. Nos rasguñó, pero lo sacamos a la fuerza",
-STORY_N5_STAY_NO_ANSWER,No contestaste. Nos lo llevamos a la fuerza,
-STORY_N5_STAY_ASK,El León se quiere quedar con ellos. No nos escucha. Qué hacemos?,
-STORY_N5_STAY_LEON_FIRE,...Cabros? Por qué me duele la mano?,
-STORY_N5_STAY_LEON,...Cabros? Por qué me tienen agarrado?,
-STORY_N5_FINALE_1,Están saliendo de todos los túneles. Ellos controlan a todas las criaturas que nos han atacado?,
-STORY_N5_FINALE_2,Son demasiados. QUÉ VAMOS A HACER?,
-STORY_N5_FINALE_3,"Mati, sácanos de aquí!!",
-STORY_N5_OUTRO_1,Salimos. Logramos escapar los tres,
-STORY_N5_OUTRO_2,"No me acuerdo de nada. Perdón, amigos",
-STORY_N5_OUTRO_OK,Lo importante es que estamos todos bien,
-STORY_N5_OUTRO_3,"Bueno, este fue el último capítulo de Acá Penan. Espero lo hayan disfrutado",
-STORY_N5_OUTRO_4,"Vamos a la base, Mati. Llegamos en una hora",
-STORY_N5_LAST,"Ellos te quieren a ti, Matías",
-REACTION_TUE_TUE_CORRECT,"Se fue volando pa otro lado. Uf, zafé.",
-REACTION_TUE_TUE_RISKY,Lo tengo grabado!! Me pasó rozando la cabeza.,
-REACTION_TUE_TUE_WRONG,Empezó a gritar encima de mí. Me fui corriendo.,
-REACTION_CALCHONA_CORRECT,Dejó de balar y se quedó quieta. Ya pasó.,
-REACTION_CALCHONA_RISKY,La tuve a nada y lo grabé todo. Qué asco ese pelo.,
-REACTION_CALCHONA_WRONG,Se puso a bufar y me corrió. Alcancé a arrancar.,
-REACTION_CUERO_CORRECT,Se hundió de vuelta en el agua. No lo veo más.,
-REACTION_CUERO_RISKY,Se me tiró encima y lo grabé!! Casi me arrastra al agua.,
-REACTION_CUERO_WRONG,"Se vino hacia mí, todo mojado. Arranqué de la orilla.",
-REACTION_VIUDA_CORRECT,Se dio vuelta y se perdió en la neblina. Todavía no respiro.,
-REACTION_VIUDA_RISKY,"La grabé de cerca. Mati, debajo del velo no había nada.",
-REACTION_VIUDA_WRONG,"Se me vino encima, altísima. Corrí sin mirar atrás.",
-REACTION_TRAUCO_CORRECT,Se metió entre los árboles y desapareció. Qué bajito era.,
-REACTION_TRAUCO_RISKY,Lo grabé!! Pero me miró fijo y siento el cuello raro.,
-REACTION_TRAUCO_WRONG,Se enojó y empezó a golpear los árboles. Salí corriendo.,
-REACTION_BASILISCO_CORRECT,Abajo del piso quedó todo en silencio. Creo que zafamos.,
-REACTION_BASILISCO_RISKY,Lo vi!! Una culebra con cresta de gallo. Está grabado.,
-REACTION_BASILISCO_WRONG,Se me cerró la garganta y empecé a toser. Salí como pude.,
-REACTION_IMBUNCHE_CORRECT,Dejó de gruñir. Me alejo despacito.,
-REACTION_IMBUNCHE_RISKY,Lo tengo grabado. Se vino saltando y corrí como nunca.,
-REACTION_IMBUNCHE_WRONG,"Se vino saltando y gruñendo. Me caí, pero me paré y corrí.",
+PLACE_FOREST,Estoy en el bosque.,I'm in the forest.
+PLACE_YARD,Estoy en el patio de la cabaña.,I'm in the cabin's yard.
+PLACE_WOODSHED,Estoy junto a la leñera.,I'm by the woodshed.
+TRAIT_BIRD_WITH_FACE,Hay un pájaro con *cara de persona*.,There's a bird with *a person's face*.
+TRAIT_BIRD_WITH_FACE_2,"Hay un pájaro raro, *tiene ojos de gente*.","There's a weird bird, *it has human eyes*."
+TRAIT_BIRD_WITH_FACE_3,"Ese pájaro me miró con *una cara humana*, te juro.","That bird looked at me with *a human face*, I swear."
+TRAIT_BIRD_WITH_FACE_4,Vi un ave con *facciones de persona*.,I saw a bird with *a person's features*.
+TRAIT_TWO_NOTE_CRY,"Hace rato se oyó un *grito de dos notas*, como de queltehue.","A while ago there was a *two-note cry*, like a lapwing's."
+TRAIT_TWO_NOTE_CRY_2,"Antes algo hizo *tue… tué*, como si gritara en dos partes.","Earlier something went *tue… tué*, like a cry in two parts."
+TRAIT_TWO_NOTE_CRY_3,"Se escuchó un *chillido que sube y baja*, siempre igual.","There was a *screech that goes up and down*, always the same."
+TRAIT_TWO_NOTE_CRY_4,"Hubo un *grito partido en dos*, uno alto y uno bajo.","There was a *cry split in two*, one high and one low."
+TRAIT_OINTMENT_SMELL,Hay un *olor dulzón a ungüento*.,There's a *sickly-sweet ointment smell*.
+TRAIT_OINTMENT_SMELL_2,"Huele a *remedio de abuela*, dulce y pegajoso.","It smells like *grandma's medicine*, sweet and sticky."
+TRAIT_OINTMENT_SMELL_3,Hay un *olor a pomada* que marea.,There's a *smell of salve* that makes me dizzy.
+TRAIT_OINTMENT_SMELL_4,"Siento un *aroma empalagoso, como de crema*.","I can smell *something cloying, like a cream*."
+OBS_TUE_TUE_CIRCLING_OVER_HOUSE,Está dando vueltas sobre la casa del vecino.,It's circling over the neighbor's house.
+OBS_TUE_TUE_CIRCLING_PASSING,Pasa volando de árbol en árbol.,It's flying past from tree to tree.
+OBS_TUE_TUE_CRIES_ONE,Gritó una vez y se calló.,It cried once and went quiet.
+OBS_TUE_TUE_CRIES_THREE,Gritó tres veces seguidas.,It cried three times in a row.
+OBS_TUE_TUE_CRIES_NONE,"Ahora está callado, no grita.","It's quiet now, not crying."
+PLACE_DIRT_ROAD,Voy por el camino de tierra.,I'm on the dirt road.
+PLACE_PASTURE,"Estoy en el potrero, cerca de la cabaña.","I'm in the pasture, near the cabin."
+TRAIT_LONE_BLEAT,"Hay una *oveja balando sola*, sin rebaño.","There's a *sheep bleating alone*, no flock."
+TRAIT_LONE_BLEAT_2,"Se oye *un balido solitario*, y no hay más ovejas.","I can hear *a lonely bleat*, and there are no other sheep."
+TRAIT_LONE_BLEAT_3,"Algo hace *beee, beee* y no hay ningún rebaño.","Something goes *baaa, baaa* and there's no flock at all."
+TRAIT_LONE_BLEAT_4,Hay *una oveja perdida* que no para de llamar.,There's *a lost sheep* that won't stop calling.
+TRAIT_LONG_TANGLED_HAIR,Tiene *pelo largo y enredado*.,"It has *long, tangled hair*."
+TRAIT_LONG_TANGLED_HAIR_2,Tiene *una mata de pelo hecha nudos*.,It has *a mop of hair full of knots*.
+TRAIT_LONG_TANGLED_HAIR_3,Le cuelgan *mechas largas y sucias*.,"*Long, dirty locks* hang off it."
+TRAIT_LONG_TANGLED_HAIR_4,Su pelo es *una maraña que le llega a la cintura*.,Its hair is *a mess that reaches its waist*.
+TRAIT_SNAGGED_THREADS,Hay *hebras enganchadas* en las ramas.,There are *snagged threads* on the branches.
+TRAIT_SNAGGED_THREADS_2,En las ramas quedaron *pelos o fibras colgando*.,The branches have *hairs or fibers hanging* off them.
+TRAIT_SNAGGED_THREADS_3,Hay *hilachas* prendidas de los arbustos.,There are *loose strands* caught on the bushes.
+OBS_CALCHONA_BLEAT_TONE_WEEPING,Bala como si estuviera llorando.,It bleats like it's crying.
+OBS_CALCHONA_BLEAT_TONE_SNORTING,"Bufa fuerte, como enojada.","It snorts loudly, like it's angry."
+OBS_CALCHONA_APPROACHING_YES,Viene hacia mí.,It's coming toward me.
+OBS_CALCHONA_APPROACHING_NO,Se queda quieta donde está.,It's staying still where it is.
+PLACE_LAKE_SHORE,Estoy en la orilla del lago.,I'm on the lakeshore.
+PLACE_DOCK,Estoy en el muelle viejo.,I'm on the old dock.
+TRAIT_FLOATING_HIDE,Hay algo como un *cuero de vaca estirado*.,There's something like a *stretched cowhide*.
+TRAIT_FLOATING_HIDE_2,"Hay algo *plano y peludo, como una alfombra*.","There's something *flat and hairy, like a rug*."
+TRAIT_FLOATING_HIDE_3,"Veo *una piel extendida*, con garras en los bordes.","I see *a spread-out hide*, with claws on the edges."
+TRAIT_FLOATING_HIDE_4,Hay *un cuero enorme* que se mueve solo.,There's *a huge hide* moving on its own.
+TRAIT_ICY_MIST,Se levanta una *neblina helada*.,An *icy mist* is rising.
+TRAIT_ICY_MIST_2,Hay *una niebla que te congela los huesos*.,There's *a fog that chills you to the bone*.
+TRAIT_ICY_MIST_3,Se viene *una bruma fría* que no deja ver.,*A cold haze* is rolling in and I can't see.
+TRAIT_ICY_MIST_4,Bajó *una neblina blanca y helada*.,"*A white, freezing mist* came down."
+TRAIT_DRAG_MARKS,Hay *marcas de arrastre* hacia el agua.,There are *drag marks* toward the water.
+TRAIT_DRAG_MARKS_2,"El barro tiene *surcos, como si arrastraran algo*.","The mud has *grooves, like something was dragged*."
+TRAIT_DRAG_MARKS_3,"Hay *huellas largas, de algo arrastrado*, que van al agua.","There are *long tracks, from something dragged*, going to the water."
+OBS_CUERO_POSITION_ON_SHORE,"Está en la orilla, estirado sobre una piedra.","It's on the shore, stretched over a rock."
+OBS_CUERO_POSITION_IN_WATER,Está flotando en el agua.,It's floating in the water.
+OBS_CUERO_WHISTLE_YES,"Se oye un silbido agudo, como si alguien me llamara.","There's a sharp whistle, like someone's calling me."
+OBS_CUERO_WHISTLE_NO,No se oye ningún silbido.,There's no whistle at all.
+PLACE_BRIDGE,Estoy en el puente del estero.,I'm on the bridge over the creek.
+TRAIT_BLACK_VEIL,Hay una mujer con un *velo negro* sobre la cara.,There's a woman with a *black veil* over her face.
+TRAIT_BLACK_VEIL_2,Hay una mujer con *la cara tapada con un manto oscuro*.,There's a woman with *her face covered by a dark shawl*.
+TRAIT_BLACK_VEIL_3,"Veo a una señora *de luto, con la cara cubierta*.","I see a lady *in mourning, with her face covered*."
+TRAIT_BLACK_VEIL_4,Hay una mujer y *no se le ve la cara bajo una tela negra*.,There's a woman and *you can't see her face under a black cloth*.
+TRAIT_HEEL_STEPS,Se oyen *pasos de tacos* en la tierra.,I can hear *clicking heels* on the dirt.
+TRAIT_HEEL_STEPS_2,"Se escucha *un tac, tac, tac de zapatos de mujer*.","There's *a click, click, click of women's shoes*."
+TRAIT_HEEL_STEPS_3,"Alguien camina con *taconeo*, aunque no hay piso.","Someone's walking in *clacking heels*, even though there's no floor."
+TRAIT_HEEL_STEPS_4,Oigo *pisadas de tacón* detrás de mí.,I hear *high-heeled footsteps* behind me.
+OBS_VIUDA_REQUEST_CROSS,Me pidió que la ayude a cruzar el estero.,She asked me to help her cross the creek.
+OBS_VIUDA_REQUEST_NOTHING,"No me ha dicho nada. Está ahí parada, nomás.",She hasn't said anything. She's just standing there.
+OBS_VIUDA_FOOTPRINTS_NONE,No deja huellas en el barro.,She leaves no footprints in the mud.
+OBS_VIUDA_FOOTPRINTS_NORMAL,Deja huellas como cualquier persona.,She leaves footprints like anyone else.
+OBS_VIUDA_HEELS_SLOW,Sus tacos suenan lentos.,Her heels sound slow.
+OBS_VIUDA_HEELS_FAST,Sus tacos suenan rápido.,Her heels sound fast.
+PLACE_CLEARING,Estoy en un claro del bosque.,I'm in a clearing in the forest.
+TRAIT_LITTLE_MAN,Hay un *hombrecito* de menos de un metro.,There's a *little man* under three feet tall.
+TRAIT_LITTLE_MAN_2,Hay *un enano* entre los árboles.,There's *a dwarf* among the trees.
+TRAIT_LITTLE_MAN_3,"Vi a *alguien chiquitito, como un niño viejo*.","I saw *someone tiny, like an old child*."
+TRAIT_LITTLE_MAN_4,"Hay *un hombre bajito*, no me llega ni a la cintura.","There's *a short man*, he doesn't even reach my waist."
+TRAIT_THREE_BLOWS,Se oyen *tres golpes secos* y un árbol que cae.,I can hear *three dull thuds* and a tree falling.
+TRAIT_THREE_BLOWS_2,"Sonó *pum, pum, pum* y después cayó un árbol.","It went *thud, thud, thud* and then a tree fell."
+TRAIT_THREE_BLOWS_3,Escuché *tres hachazos* y algo grande que se vino abajo.,I heard *three ax blows* and something big came crashing down.
+TRAIT_THREE_BLOWS_4,"Hay *tres golpes fuertes, uno tras otro*, como de hacha.","There are *three loud blows, one after another*, like an ax."
+OBS_TRAUCO_SAW_FIRST_FRIEND,Lo vi antes de que me viera.,I saw him before he saw me.
+OBS_TRAUCO_SAW_FIRST_TRAUCO,Me vio primero. Me está mirando.,He saw me first. He's staring at me.
+OBS_TRAUCO_IN_HAND_AXE,Lleva un hacha de piedra.,He's carrying a stone ax.
+OBS_TRAUCO_IN_HAND_CANE,Se apoya en un bastón retorcido.,He's leaning on a twisted cane.
+OBS_TRAUCO_GROUND_MUDDY,Sus pasos chapotean en el barro.,His steps squelch in the mud.
+OBS_TRAUCO_GROUND_DRY,Sus pasos crujen en la tierra seca.,His steps crunch on the dry dirt.
+PLACE_ABANDONED_HOUSE,Estoy adentro de la casa abandonada.,I'm inside the abandoned house.
+PLACE_HENHOUSE,Estoy en el gallinero de la casa abandonada.,I'm in the abandoned house's henhouse.
+TRAIT_CROW_UNDERFLOOR,Se oye un *canto de gallo bajo el piso*.,I can hear a *rooster crowing under the floor*.
+TRAIT_CROW_UNDERFLOOR_2,Debajo de las tablas *canta un gallo*.,Under the floorboards *a rooster is crowing*.
+TRAIT_CROW_UNDERFLOOR_3,Se oye *un quiquiriquí que sale del suelo*.,There's *a cock-a-doodle-doo coming from the ground*.
+TRAIT_CROW_UNDERFLOOR_4,"Hay *un gallo cantando ahí abajo*, bajo la casa.","There's *a rooster crowing down there*, under the house."
+TRAIT_SHED_SKIN,Hay una *piel de culebra mudada* junto a la pared.,There's a *shed snakeskin* by the wall.
+TRAIT_SHED_SKIN_2,Hay *un pellejo de serpiente vacío* en el rincón.,There's *an empty snake skin* in the corner.
+TRAIT_SHED_SKIN_3,"Encontré *escamas secas, como una camisa de culebra*.","I found *dry scales, like a snake's old skin*."
+TRAIT_STALE_AIR,El aire está *viciado y pesado*.,The air is *stale and heavy*.
+TRAIT_STALE_AIR_2,Cuesta respirar: *el aire está encerrado*.,It's hard to breathe: *the air is stuffy*.
+TRAIT_STALE_AIR_3,"Huele a *aire viejo, como de pieza cerrada*.","It smells like *old air, like a closed-up room*."
+TRAIT_STALE_AIR_4,Hay *un aire espeso* que se pega en la garganta.,There's *a thick air* that sticks in your throat.
+OBS_BASILISCO_EGG_SMALL,Hay un huevo chiquito y arrugado en un rincón.,There's a small wrinkled egg in a corner.
+OBS_BASILISCO_EGG_NONE,No veo ningún huevo.,I don't see any egg.
+OBS_BASILISCO_FLOOR_RAISED,Hay una tabla del piso levantada.,There's a floorboard pried up.
+OBS_BASILISCO_FLOOR_INTACT,El piso está entero.,The floor is intact.
+OBS_BASILISCO_CROWS_ONCE,El gallo cantó una vez.,The rooster crowed once.
+OBS_BASILISCO_CROWS_TWICE,El gallo cantó dos veces.,The rooster crowed twice.
+PLACE_CAVE,Estoy en la entrada de la cueva.,I'm at the cave entrance.
+PLACE_CAVE_TUNNEL,Estoy en un túnel angosto de la cueva.,I'm in a narrow tunnel in the cave.
+PLACE_CAVE_LAGOON,Estoy en la laguna de adentro de la cueva.,I'm at the lagoon inside the cave.
+PLACE_CAVE_HALL,Estoy en la sala grande de la cueva.,I'm in the cave's big chamber.
+TRAIT_ONE_LEG_HOP,Algo *salta en una sola pierna*.,Something is *hopping on one leg*.
+TRAIT_ONE_LEG_HOP_2,"Algo se mueve *a saltitos, como cojo*.","Something moves *in little hops, like it's lame*."
+TRAIT_ONE_LEG_HOP_3,Vi algo que *brinca en un pie*.,I saw something *jumping on one foot*.
+TRAIT_ONE_LEG_HOP_4,Hay algo que *avanza dando saltos con una pierna*.,There's something *moving forward hopping on one leg*.
+TRAIT_HOARSE_GRUNTS,Se oyen *gruñidos roncos*.,I can hear *hoarse grunts*.
+TRAIT_HOARSE_GRUNTS_2,"Algo *gruñe ronco*, como un chancho.","Something *grunts hoarsely*, like a pig."
+TRAIT_HOARSE_GRUNTS_3,Se escuchan *quejidos ásperos y graves*.,"I can hear *rough, deep groans*."
+TRAIT_HOARSE_GRUNTS_4,"Hay *ruidos de garganta, como de animal*.","There are *throaty noises, like an animal's*."
+OBS_IMBUNCHE_BABY_CRY_YES,Entre los gruñidos se oye llorar una guagua.,Between the grunts I can hear a baby crying.
+OBS_IMBUNCHE_BABY_CRY_NO,"Solo gruñe, no se oye nada más.","It just grunts, nothing else."
+OBS_IMBUNCHE_TORCHES_LIT,Al fondo hay antorchas encendidas.,There are lit torches deep inside.
+OBS_IMBUNCHE_TORCHES_DARK,Adentro está todo oscuro.,It's completely dark inside.
+OBS_IMBUNCHE_ENTRANCE_BLOCKED,La entrada está tapada con ramas.,The entrance is covered with branches.
+OBS_IMBUNCHE_ENTRANCE_OPEN,La entrada está despejada.,The entrance is clear.
+DECOY_COLD_BREATH,"Hace frío, *se me ve el aliento*.","It's cold, *I can see my breath*."
+DECOY_DISTANT_DOG,*Un perro ladra a lo lejos*.,*A dog is barking in the distance*.
+DECOY_FLICKERING_LIGHT,*La linterna parpadea*.,*The flashlight is flickering*.
+DECOY_WET_GRASS,*El pasto está mojado*.,*The grass is wet*.
+DECOY_TRUNK_MOSS,Hay *musgo en los troncos*.,There's *moss on the tree trunks*.
+DECOY_CREAKING_BRANCHES,*Crujen las ramas* con el viento.,*The branches creak* in the wind.
+ANSWER_NOTHING_SIGHT,No veo nada raro.,I don't see anything weird.
+ANSWER_NOTHING_SOUND,No se oye nada raro.,I don't hear anything weird.
+ANSWER_NOTHING_ENVIRONMENT,El ambiente está normal.,The atmosphere is normal.
+ANSWER_NOTHING_TRACES,No veo rastros.,I don't see any traces.
+FRIEND_DECIDED_ALONE,"No respondiste, Mati. Hice esto: {action}.","You didn't answer, Mati. I did this: {action}."
+REACTION_CORRECT,Funcionó. Me dejó tranquilo.,It worked. It left me alone.
+REACTION_RISKY,¡Lo grabé todo! Estuvo cerquísima.,I got it all on video! That was way too close.
+REACTION_WRONG,"Salió mal. Se puso agresivo, pero alcancé a escapar.","It went wrong. It got aggressive, but I managed to get away."
+REACTION_RISKY_HURT,"¡ME ATACÓ! Pero lo grabé todo. Concéntrate, Mati.","IT ATTACKED ME! But I got it all on video. Focus, Mati."
+REACTION_WRONG_HURT,"¡ME ATACÓ! CONCÉNTRATE, MATI.","IT ATTACKED ME! FOCUS, MATI."
+REACTION_LETHAL,MATI ME ESTÁ ARRASTRANDO PA ADENTRO. MATI,MATI IT'S DRAGGING ME INSIDE. MATI
+FRIEND_VIDEO_SENT,"Te mandé un video, Mati. ¡Descárgalo antes de que se corte!","I sent you a video, Mati. Download it before it cuts out!"
+SCRIPT_SCARE_ASK,Todo bien hermano?? Se te quedó el micro prendido y te escuché gritar,You good bro?? Your mic was on and I heard you scream
+SCRIPT_SCARE_REPLY,"Creo que me estoy volviendo loco, no sé si puedo seguir","I think I'm losing my mind, I don't know if I can keep going"
+SCRIPT_SCARE_PHONE,"Mati wn relájate, tú puedes. Usa tu celu pa despejarte un rato, te va a calmar","Mati dude relax, you got this. Use your phone to clear your head for a bit, it'll calm you down"
+FIRST_CALL_1,"¡Mati, ayuda!!","Mati, help!!"
+FIRST_CALL_2,¿Estás ahí?,You there?
+FIRST_CALL_3,"Mati, ¿me escuchas?","Mati, can you hear me?"
+FIRST_CALL_4,"¡Mati! ¡Contesta, porfa!","Mati! Answer, please!"
+FIRST_CALL_5,Mati… algo pasó.,Mati… something happened.
+FIRST_CALL_6,¿Mati? Te necesito.,Mati? I need you.
+PREDICAMENT_1,Me perdí. No sé cómo volver.,I'm lost. I don't know how to get back.
+PREDICAMENT_2,Algo me viene siguiendo.,Something's following me.
+PREDICAMENT_3,Creo que escuché algo.,I think I heard something.
+PREDICAMENT_4,Me separé de los demás y no veo nada.,I got separated from the others and I can't see anything.
+PREDICAMENT_5,Hay algo cerca. Lo siento.,There's something close. I can feel it.
+PREDICAMENT_6,Se me apagó la linterna.,My flashlight died.
+PREDICAMENT_7,"No me puedo mover, tengo miedo.","I can't move, I'm scared."
+PREDICAMENT_8,Algo se movió allá atrás.,Something moved back there.
+DECOY_HANGING_LAUNDRY,*La ropa tendida* se mueve con el viento.,*The laundry on the line* is moving in the wind.
+DECOY_BARBED_FENCE,Hay un *cerco de alambre de púas*.,There's a *barbed wire fence*.
+DECOY_LAPPING_WATER,*El agua golpea las piedras*.,*The water slaps against the rocks*.
+DECOY_CREAKING_DOOR,*Una puerta rechina* con el viento.,*A door creaks* in the wind.
+DECOY_DRIPPING_WATER,*Gotea agua* desde arriba.,*Water drips* from above.
+DECOY_DOG_PRINTS,Hay *huellas de perro* en el barro.,There are *dog prints* in the mud.
+DECOY_SMOKE_SMELL,Se siente *olor a humo de leña*.,I can smell *wood smoke*.
+DECOY_ECHO,*El eco* repite lo que digo.,*The echo* repeats what I say.
+DECOY_BATS,Hay *murciélagos* colgando del techo.,There are *bats* hanging from the ceiling.
+DECOY_WET_WALLS,*Las paredes están mojadas*.,*The walls are wet*.
+INCIDENT_CUT,¡Auch! Me tropecé con una raíz y me corté la mano. Está sangrando harto.,Ow! I tripped on a root and cut my hand. It's bleeding a lot.
+INCIDENT_CUT_OK,Presiona la herida con algo limpio,Press on the wound with something clean
+INCIDENT_CUT_BAD_1,"Déjala sangrar, se limpia sola","Let it bleed, it cleans itself"
+INCIDENT_CUT_BAD_2,Échale tierra para que se seque,Put dirt on it so it dries
+INCIDENT_ANKLE,Pisé mal y me doblé el tobillo. Me duele caleta.,I stepped wrong and twisted my ankle. It hurts like hell.
+INCIDENT_ANKLE_OK,Siéntate y véndalo firme,Sit down and wrap it tight
+INCIDENT_ANKLE_BAD_1,"Sigue corriendo, se te pasa solo","Keep running, it'll pass"
+INCIDENT_ANKLE_BAD_2,Sácate la zapatilla y camina descalzo,Take off your sneaker and walk barefoot
+INCIDENT_SOAKED,Me caí al agua. Estoy empapado y tiritando.,I fell in the water. I'm soaked and shivering.
+INCIDENT_SOAKED_OK,Sácate lo mojado y abrígate,Take off the wet clothes and bundle up
+INCIDENT_SOAKED_BAD_1,Quédate quieto hasta que se seque,Stay still until you dry off
+INCIDENT_SOAKED_BAD_2,Métete de nuevo para acostumbrarte,Get back in to get used to it
+INCIDENT_BUMP,Me pegué con una rama en la cabeza. Estoy medio mareado.,I hit my head on a branch. I'm kind of dizzy.
+INCIDENT_BUMP_OK,Siéntate y respira un rato,Sit down and breathe for a bit
+INCIDENT_BUMP_BAD_1,Corre para despertarte,Run to wake yourself up
+INCIDENT_BUMP_BAD_2,Acuéstate a dormir ahí mismo,Lie down and sleep right there
+INCIDENT_THORN,Se me enterró una espina en la pierna.,I got a thorn stuck in my leg.
+INCIDENT_THORN_OK,Sácala con cuidado y límpiate,Pull it out carefully and clean it
+INCIDENT_THORN_BAD_1,"Déjala, ya saldrá sola","Leave it, it'll come out on its own"
+INCIDENT_THORN_BAD_2,Quiébrala para que no moleste,Snap it off so it doesn't bother you
+INCIDENT_GOOD,"Buena, Mati. Ya estoy mejor.","Nice, Mati. I'm feeling better."
+INCIDENT_BAD,¡Auch! Eso fue peor. Me duele todo.,Ow! That made it worse. Everything hurts.
+INCIDENT_NO_ANSWER,¿Mati? No me contestaste y se puso peor.,Mati? You didn't answer and it got worse.
+TUTORIAL_PLACE,Estoy en la cabaña.,I'm in the cabin.
+TUTORIAL_TRAIT_GLASSES,"Usa *lentes*, de los gruesos.","He wears *glasses*, the thick kind."
+TUTORIAL_TRAIT_GLASSES_2,Anda con *anteojos de abuelo*.,He's got *grandpa glasses*.
+TUTORIAL_TRAIT_GLASSES_3,Tiene *unos lentes* que se le resbalan.,He's got *these glasses* that keep sliding down.
+TUTORIAL_TRAIT_SMELL,"*Huele mal*. Pero mal, mal.","He *smells bad*. Like, really bad."
+TUTORIAL_TRAIT_SMELL_2,Hay *un olor a pata* terrible.,There's *a foot stench* that's awful.
+TUTORIAL_TRAIT_SMELL_3,*Algo apesta* acá adentro.,*Something reeks* in here.
+TUTORIAL_DECOY_HOODIE,Anda con *un polerón rojo*.,He's wearing *a red hoodie*.
+TUTORIAL_OBS_ANGRY_YES,"Está enojado, como siempre.","He's angry, as always."
+TUTORIAL_OBS_ANGRY_NO,Está de buen humor.,He's in a good mood.
+TUTORIAL_OBS_HUNGRY_YES,Le suenan las tripas.,His stomach is growling.
+TUTORIAL_OBS_HUNGRY_NO,Acaba de comer.,He just ate.
+STORY_N1_INTRO_1,Holaaa a todos y bienvenidos a Acá Penan!!,Hellooo everyone and welcome to Dead Air!!
+STORY_N1_INTRO_2,"Hoy vamos a una cabaña en medio del campo, donde dicen que penan el Tue Tué y la Calchona","Today we're heading to a cabin in the middle of the countryside, where they say Tue Tué and Calchona haunt the place"
+STORY_N1_INTRO_3,"Y desde la base nos ayuda nuestro experto, el Mati","And helping us from base, our expert, Mati"
+STORY_N1_INTRO_4,"hola Mati sisi bacán ok. ya, grabemos rápido y nos vamos","hi Mati yeah yeah cool ok. alright, let's film fast and get out"
+STORY_N1_INTRO_5,Jajaja el Agus ya se quiere ir y todavía ni llegamos,Hahaha Agus already wants to leave and we're not even there yet
+STORY_N1_SCARE_1,???? qué fue eso,???? what was that
+STORY_N1_SCARE_2,Un peo lol,I farted hehe
+STORY_N1_SCARE_3,"No imbécil, algo pasó volando arriba del techo","No idiot, something flew over the roof"
+STORY_N1_SCARE_4,"Era un pájaro, Agustín","It was a bird, Agustín"
+STORY_N1_SCARE_5,LOCO ESO NO ERA UN PÁJARO,DUDE THAT WAS NOT A BIRD
+STORY_N1_SCARE_6,Ah chao yo me voy a la cresta,Nope. Bye. I'm getting the hell out of here
+STORY_N1_SCARE_7,Escóndanse!! Nos reunimos en la cabaña!!,Hide!! We'll meet up at the cabin!!
+STORY_N1_HIDE_GONZALO,Estoy adentro de la cabaña. Desde la ventana se ve todo el campo,I'm inside the cabin. You can see the whole field from the window
+STORY_N1_HIDE_LEON,"Me metí al establo. Huele a caballo, pero no hay ningún caballo","I got into the stable. It smells like horse, but there's no horse"
+STORY_N1_HIDE_AGUSTIN,Corrí por el camino de tierra y llegué al bosque. Voy con la linterna del celu. Mati no me dejes solo,I ran down the dirt road and ended up in the forest. I'm using my phone's flashlight. Mati don't leave me alone
+STORY_N1_CALM_LEON_1,"Ya, mientras tanto les muestro el establo. Hay monturas viejas, un libro, y un calendario de 1989","Ok, meanwhile I'll show you the stable. There are old saddles, a book, and a calendar from 1989"
+STORY_N1_CALM_LEON_2,"Random igual el libro, dejen un comentario si apoyan la alfabetización del ganado","Kinda random, the book. Leave a comment if you support livestock literacy"
+STORY_N1_CALM_GONZALO,Grabé la cocina. Hay platos recién servidos pero nadie cerca,I filmed the kitchen. There are freshly served plates but nobody around
+STORY_N1_CALM_GONZALO_PORCH,"Prendí la luz del pórtico pa que me encuentren. La ampolleta está parpadeando, pero funciona","I turned on the porch light so they can find me. The bulb is flickering, but it works"
+STORY_N1_CALM_AGUSTIN,Estoy todo despersonalizado amigos es como que estoy viendo mi propia película de terror found footage,I'm totally depersonalized guys it's like I'm watching my own found footage horror movie
+STORY_N1_CALM_LEON_SEED,"Mati, me hablaste? Escuché mi nombre","Mati, did you say something? I heard my name"
+STORY_N1_BUILDUP_GONZALO,Algo está caminando en el techo,Something is walking on the roof
+STORY_N1_BUILDUP_LEON,"Se apagó la ampolleta del establo, no encuentro la salida","The stable light went out, I can't find the way out"
+STORY_N1_BUILDUP_AGUSTIN,"algo se mueve entre los árboles. Se mueve cuando yo me muevo. Voy a tener que correr más rápido. MATI, MANDA AYUDA POR FAVOR!!","something's moving between the trees. It moves when I move. I'm gonna have to run faster. MATI, SEND HELP PLEASE!!"
+STORY_N1_REUNION_1,"Ya, esto se está poniendo feo. Mati, asegúrate de que todos lleguen bien a la cabaña","Ok, this is getting ugly. Mati, make sure everyone gets to the cabin safe"
+STORY_N1_LEON_BLINK,La que parpadea,The flickering one
+STORY_N1_LEON_BLINK_SAID,"Anda a la que parpadea, es la cabaña","Go to the flickering one, it's the cabin"
+STORY_N1_LEON_BLINK_REPLY,"Llegué a la cabaña. Estoy con el Gonza, gracias Mati","Made it to the cabin. I'm with Gonza, thanks Mati"
+STORY_N1_LEON_WHITE,La blanca,The white one
+STORY_N1_LEON_WHITE_SAID,"Anda a la blanca, es el Agus","Go to the white one, it's Agus"
+STORY_N1_LEON_WHITE_REPLY,Llegué donde el Agus y lo ayudé a escapar. Vamos a la cabaña ahora,I got to Agus and helped him escape. Heading to the cabin now
+STORY_N1_LEON_YELLOW,La amarilla quieta,The still yellow one
+STORY_N1_LEON_YELLOW_SAID,"Anda a la amarilla quieta, debe ser la cabaña","Go to the still yellow one, it must be the cabin"
+STORY_N1_LEON_YELLOW_REPLY,"Fui a la amarilla quieta. No era una luz, Mati. Eran ojos","I went to the still yellow one. It wasn't a light, Mati. They were eyes"
+STORY_N1_LEON_NO_ANSWER,"No me contestaste y grité por ayuda. Algo me empezó a perseguir, estoy agotado","You didn't answer and I shouted for help. Something started chasing me, I'm exhausted"
+STORY_N1_LEON_ASK,"Salí del establo. Veo una luz que parpadea, una amarilla y una blanca que se mueve. A cuál voy??","I got out of the stable. I see a flickering light, a yellow one and a white one that's moving. Which one do I go to??"
+STORY_N1_AGUSTIN_STILL,Quieto,Stay still
+STORY_N1_AGUSTIN_STILL_SAID,"Quédate quieto. Si te mueves, se mueve","Stay still. If you move, it moves"
+STORY_N1_AGUSTIN_STILL_REPLY_1,Se quedó quieto y después se fue.,It stood still and then left.
+STORY_N1_AGUSTIN_STILL_REPLY_2,llegué!! llegué. gracias Mati,made it!! made it. thanks Mati
+STORY_N1_AGUSTIN_HIDE,Escóndete,Hide
+STORY_N1_AGUSTIN_HIDE_SAID,Escóndete detrás de un árbol,Hide behind a tree
+STORY_N1_AGUSTIN_HIDE_CAUGHT,"Me siguió, tuve que correr y me alcanzó. Estoy sangrando Mati, si me muero te voy a penar","It followed me, I had to run and it caught me. I'm bleeding Mati, if I die I'm gonna haunt you"
+STORY_N1_AGUSTIN_RUN,Corre,Run
+STORY_N1_AGUSTIN_RUN_SAID,Corre a la cabaña,Run to the cabin
+STORY_N1_AGUSTIN_RUN_CAUGHT,"Era más rápido que yo, me atacó antes de llegar. Mati, si me muero te voy a penar","It was faster than me, it attacked me before I got there. Mati, if I die I'm gonna haunt you"
+STORY_N1_AGUSTIN_NO_ANSWER,"No contestaste y corrí. Era más rápido que yo, me atacó antes de llegar","You didn't answer so I ran. It was faster than me, it attacked me before I got there"
+STORY_N1_AGUSTIN_ASK,"Mati, creo que esta cosa me va a alcanzar antes de que llegue a la cabaña. Qué hago?","Mati, I think this thing is gonna catch me before I get to the cabin. What do I do?"
+STORY_N1_DUO_STILL,Quietos,Stay still
+STORY_N1_DUO_STILL_SAID,"Quédense quietos. Si se mueven, se mueve","Both of you stay still. If you move, it moves"
+STORY_N1_DUO_STILL_REPLY_1,Se quedó quieto también y se fue.,It stood still too and left.
+STORY_N1_DUO_STILL_REPLY_2,llegamos!! gracias Mati,we made it!! thanks Mati
+STORY_N1_DUO_HIDE,Escóndanse,Hide
+STORY_N1_DUO_HIDE_SAID,Escóndanse detrás de un árbol,Both of you hide behind a tree
+STORY_N1_DUO_HIDE_CAUGHT,"Nos siguió, tuvimos que correr y nos alcanzó. Mati, si me muero te voy a penar","It followed us, we had to run and it caught us. Mati, if I die I'm gonna haunt you"
+STORY_N1_DUO_RUN,Corran,Run
+STORY_N1_DUO_RUN_SAID,Corran a la cabaña,Both of you run to the cabin
+STORY_N1_DUO_RUN_CAUGHT,"Era más rápido que nosotros, nos atacó antes de llegar. Mati, si me muero te voy a penar","It was faster than us, it attacked us before we got there. Mati, if I die I'm gonna haunt you"
+STORY_N1_DUO_NO_ANSWER,"No contestaste y corrimos. Era más rápido que nosotros, nos atacó antes de llegar. Mati, si me muero te voy a penar","You didn't answer so we ran. It was faster than us, it attacked us before we got there. Mati, if I die I'm gonna haunt you"
+STORY_N1_DUO_ASK,"Mati, creo que esta cosa nos va a alcanzar antes de que lleguemos a la cabaña. Qué hacemos?","Mati, I think this thing is gonna catch us before we get to the cabin. What do we do?"
+STORY_N1_TOGETHER_1,Ya estamos todos. Nadie se separa más,We're all here. Nobody splits up again
+STORY_N1_TOGETHER_2,Pensé que me estaban siguiendo...,I thought I was being followed...
+STORY_N1_TOGETHER_3,Al bosque...? Jajaja,Into the forest...? Hahaha
+STORY_N1_FINALE_1,Mati… hay algo dando vueltas a la cabaña,Mati… something's circling the cabin
+STORY_N1_FINALE_2,Apaguen las linternas,Turn off the flashlights
+STORY_N1_FINALE_3,está en todas las ventanas a la vez,it's at every window at once
+STORY_N1_OUTRO_1,Y eso fue todo por hoy en Acá Penan!!,And that's all for today on Dead Air!!
+STORY_N1_OUTRO_2,"Sobrevivimos al Tue Tué y a la Calchona, apenas. No vayan a decirnos que es IA","We survived Tue Tué and Calchona, barely. Don't you dare say it's AI"
+STORY_N1_OUTRO_3,dale like si quieres que no volvamos nunca más,hit like if you want us to never come back
+STORY_N1_OUTRO_4,Gracias Mati!! Nos vamos a la base,Thanks Mati!! Heading back to base
+STORY_N2_WHERE_ASK,Volvimos al sendero y el Gonza no está. Dónde está??,We got back to the trail and Gonza's not here. Where is he??
+STORY_N2_WHERE_DOCK,En el muelle,At the dock
+STORY_N2_WHERE_DOCK_SAID,En el muelle. Escuchó algo por allá,At the dock. He heard something over there
+STORY_N2_WHERE_FOREST,En el bosque,In the forest
+STORY_N2_WHERE_FOREST_SAID,En el bosque. Debe andar buscándolos,In the forest. He must be out looking for you
+STORY_N2_WHERE_FOREST_REPLY,Lo buscamos en el bosque y nada. Volvimos y su linterna estaba tirada en el muelle,We looked for him in the forest and nothing. We came back and his flashlight was lying on the dock
+STORY_N2_WHERE_AHEAD,Más adelante,Further ahead
+STORY_N2_WHERE_AHEAD_SAID,Más adelante. Siguió sin ustedes,Further ahead. He went on without you
+STORY_N2_WHERE_AHEAD_REPLY,Seguimos por el sendero y nada. Volvimos y su linterna estaba tirada en el muelle,We kept going down the trail and nothing. We came back and his flashlight was lying on the dock
+STORY_N2_WHERE_NO_ANSWER,No me dijiste nada y lo buscamos por todos lados. Su linterna estaba tirada en el muelle,You didn't tell me anything and we looked everywhere. His flashlight was lying on the dock
+STORY_N2_INTRO_1,Bienvenidos a otro capítulo de Acá Penan!!,Welcome to another episode of Dead Air!!
+STORY_N2_INTRO_2,Hoy vamos a recorrer el sendero que bordea el lago. Dicen que por este camino han habido muchos encuentros paranormales,Today we're walking the trail around the lake. They say there have been tons of paranormal encounters on this path
+STORY_N2_INTRO_3,"Se les aparece a los que andan solos de noche, así que de seguro algo veremos","It shows up to people walking alone at night, so we'll definitely see something"
+STORY_N2_INTRO_4,por qué siempre vamos a lugares donde dicen esas cosas,why do we always go to places where people say that stuff
+STORY_N2_INTRO_5,Porque eso es lo que la gente quiere ver,Because that's what people want to see
+STORY_N2_INTRO_6,Especialmente con los gritos del Agus,Especially with Agus screaming
+STORY_N2_SCARE_1,algo se movió en el agua,something moved in the water
+STORY_N2_SCARE_2,qué mierda?? ES ENORME,what the hell?? IT'S HUGE
+STORY_N2_SCARE_3,Agustín no corras!!,Agustín don't run!!
+STORY_N2_SCARE_4,"Ya se metió al bosque. León, tú anda a buscarlo. Yo me quedo en el sendero y los espero","He already ran into the forest. León, go find him. I'll stay on the trail and wait for you"
+STORY_N2_SCARE_5,Voy,On it
+STORY_N2_SPLIT_GONZALO,"Bueno chicos, me quedé solo en el sendero. Voy a pretender que no estoy cagado de susto","Well guys, I'm alone on the trail. I'm gonna pretend I'm not scared shitless"
+STORY_N2_SPLIT_LEON,"Mati, encontré al Agu. Está tirado en el suelo y no reacciona","Mati, I found Agu. He's lying on the ground and not responding"
+STORY_N2_SPLIT_LEON_WOUND,"Tiene un corte en la frente, pero respira. Le amarré mi polerón en la cabeza","He has a cut on his forehead, but he's breathing. I tied my hoodie around his head"
+STORY_N2_WAKE_1,…Mati?,…Mati?
+STORY_N2_WAKE_2,qué pasó. me duele la cabeza,what happened. my head hurts
+STORY_N2_WAKE_3,estaba corriendo y de repente nada. no me acuerdo de nada,i was running and then nothing. i don't remember anything
+STORY_N2_WAKE_LEON,"Despertó!! Ya, volvamos al sendero con el Gonza, nos está esperando","He's awake!! Ok, let's get back to the trail with Gonza, he's waiting for us"
+STORY_N2_WAKE_SEED_AGUSTIN,"León, tú estabas conmigo cuando me caí?","León, were you with me when I fell?"
+STORY_N2_WAKE_SEED_LEON,"Te caíste solo, broder. Había alguien contigo?","You fell on your own, bro. Was someone with you?"
+STORY_N2_DOCK_1,Escucho algo en el muelle. Voy a ver,I hear something at the dock. Gonna go check
+STORY_N2_DOCK_2,"Mati, hay alguien parado en el agua","Mati, there's someone standing in the water"
+STORY_N2_WHERE_DOCK_REPLY,su linterna está tirada en el muelle. Mati dónde está??,his flashlight is lying on the dock. Mati where is he??
+STORY_N2_FOUND_1,Mati!! Me caí al agua y el celu no prendía,Mati!! I fell in the water and my phone wouldn't turn on
+STORY_N2_FOUND_2,"Estoy bien. Estoy debajo del muelle, diles que vengan","I'm ok. I'm under the dock, tell them to come"
+STORY_N2_FOUND_LEON,Lo vimos!! Ya vamos,We see him!! Coming
+STORY_N2_NO_SIGNAL_LEON,"Encontramos al Gonza, pero su celu no conecta. Sincronízalo, Mati","We found Gonza, but his phone won't connect. Sync him, Mati"
+STORY_N2_TOGETHER_1,"Gracias, Mati. Pensé que me quedaba ahí abajo","Thanks, Mati. I thought I was staying down there for good"
+STORY_N2_TOGETHER_2,Al fin le toca a alguien más hacer el ridículo,Finally someone else gets to make a fool of themselves
+STORY_N2_TOGETHER_3,"Jajaja. Ya oye, terminemos el sendero antes de que el Gonza muera de hipotermia","Hahaha. Ok listen, let's finish the trail before Gonza dies of hypothermia"
+STORY_N2_FINALE_1,Paren. Escuchen,Stop. Listen
+STORY_N2_FINALE_2,viene algo por el sendero. de los dos lados,something's coming down the trail. from both sides
+STORY_N2_FINALE_3,"Mati, prepárate","Mati, get ready"
+STORY_N2_OUTRO_1,Llegamos al final del sendero!!,We made it to the end of the trail!!
+STORY_N2_OUTRO_2,Por qué suenas sorprendido?,Why do you sound surprised?
+STORY_N2_OUTRO_3,Porque casi nos matan jeje,Because we almost died hehe
+STORY_N2_OUTRO_4,Pero fue un buen capítulo para el canal,But it was a good episode for the channel
+STORY_N2_OUTRO_5,Debimos hacer un canal de creepypastas de Bob Esponja o una wea así,We should've made a SpongeBob creepypasta channel or some shit like that
+STORY_N2_OUTRO_6,Muy tarde para arrepentirse!,Too late for regrets!
+STORY_N2_OUTRO_7,"Eso fue todo por hoy en Acá Penan, nos vemos en el próximo capítulo!","That's all for today on Dead Air, see you in the next episode!"
+STORY_N2_OUTRO_8,"Gracias por tu ayuda Mati, nos vamos a la base","Thanks for your help Mati, heading back to base"
+STORY_N3_INTRO_1,Holaaa y bienvenidos a un nuevo capítulo de Acá Penan!!,Hellooo and welcome to a new episode of Dead Air!!
+STORY_N3_INTRO_2,"Hoy es nuestra tercera noche en Chiloé. Nos meteremos al bosque, donde dicen que anda el Trauco","Today is our third night in Chiloé. We're going into the forest, where they say Trauco roams"
+STORY_N3_INTRO_3,El Mati nos marcó un sendero en el mapa. Debiera tomar sus 5 horas,Mati marked a trail for us on the map. It should take about 5 hours
+STORY_N3_INTRO_4,"Vamos a ignorar los letreros que dicen ""NO PASAR""?","Are we gonna ignore the signs that say ""NO TRESPASSING""?"
+STORY_N3_INTRO_5,"Tranquilo Agus, encontré un mejor camino","Relax Agus, I found a better way"
+STORY_N3_SCARE_1,"León, por ahí no está el sendero","León, the trail's not that way"
+STORY_N3_SCARE_2,Confía hermano. Síganme,Trust me bro. Follow me
+STORY_N3_SCARE_3,AAAAAAAH,AAAAAAAH
+STORY_N3_SCARE_4,Nos caímos a un hoyo con el Agus. Estaba tapado con hojas,Agus and I fell into a hole. It was covered with leaves
+STORY_N3_SCARE_5,"Cabros aguanten, voy a buscar una cuerda","Hang on guys, I'll go find a rope"
+STORY_N3_HOLE_GONZALO,Estamos bien por ahora. El hoyo es profundo y las paredes se desarman de a poco,We're ok for now. The hole is deep and the walls are slowly crumbling
+STORY_N3_HOLE_AGUSTIN,Esto es una tumba. es mi tumba Mati. Y la tengo que compartir con este weón que te aseguro que no se baña desde que llegamos.,This is a grave. it's my grave Mati. And I have to share it with this idiot who I swear hasn't showered since we got here.
+STORY_N3_HOLE_LEON_FAR,"Bajo por el cerro a buscar una cuerda, creo que vi una casa lejos","I'm heading down the hill to find a rope, I think I saw a house far off"
+STORY_N3_HOLE_LEON,Vuelvo al tiro con la cuerda!! No se muevan Jajaja,Be right back with the rope!! Don't move Hahaha
+STORY_N3_CALM_AGUSTIN,Mati. Cómo el león no se cayó? Él iba primero,Mati. How did león not fall? He was in front
+STORY_N3_ABOVE_YES,Sí,Yes
+STORY_N3_ABOVE_YES_SAID,"Es él, pídansela","It's him, ask him for it"
+STORY_N3_ABOVE_YES_REPLY,Le pedimos la cuerda. Se rió y se fue. No era el León,We asked for the rope. It laughed and left. It wasn't León
+STORY_N3_ABOVE_NO,No,No
+STORY_N3_ABOVE_NO_SAID,"No es él, no hagan ruido","It's not him, don't make a sound"
+STORY_N3_ABOVE_NO_REPLY,Nos quedamos callados. Se fue,We kept quiet. It left
+STORY_N3_ABOVE_NO_ANSWER,No contestaste y el Agus le habló. Se rió y se fue,You didn't answer and Agus talked to it. It laughed and left
+STORY_N3_ABOVE_ASK,"Mati, alguien está caminando arriba del hoyo. Debe ser el León. Le pido la cuerda?","Mati, someone's walking above the hole. Must be León. Should I ask him for the rope?"
+STORY_N3_ASK_LEON,"León, los cabros están asustados. Eres tú el que está cerca del hoyo?","León, the guys are scared. Is that you near the hole?"
+STORY_N3_CALM_LEON,No era yo. Todavía estoy lejos. Tengan cuidado,It wasn't me. I'm still far away. Be careful
+STORY_N3_BUILDUP_GONZALO,Se está poniendo muy oscuro acá abajo,It's getting really dark down here
+STORY_N3_BUILDUP_LEON,"Mati, algo me sigue entre los árboles. Pero no me hace nada","Mati, something's following me through the trees. But it's not doing anything to me"
+STORY_N3_BUILDUP_AGUSTIN,algo se asoma por el borde del hoyo. MATI?? SÁLVANOS,something's peeking over the edge of the hole. MATI?? SAVE US
+STORY_N3_ROPE_FOUND,"Tengo una cuerda!! Estaba amarrada a un árbol, qué conveniente jeje","I've got a rope!! It was tied to a tree, how convenient hehe"
+STORY_N3_LOST_1,"Pero ahora me perdí. Los árboles se ven gigantes, como si hubieran crecido de la nada, tengo miedo","But now I'm lost. The trees look gigantic, like they grew out of nowhere, I'm scared"
+STORY_N3_LOST_2,Alguien grita mi nombre entre los árboles. Esto es como la peor pálida de mi vida,Someone's shouting my name between the trees. This is like the worst bad trip of my life
+STORY_N3_LOST_3,"...Ya. Se me pasó. Encontré el hoyo, los saco al tiro.","...Ok. It passed. I found the hole, getting you out right now."
+STORY_N3_ROPE_DONE,Listo!! Amarré la cuerda a un árbol y los saqué,Done!! I tied the rope to a tree and pulled them out
+STORY_N3_OUT_1,Ya. Estamos los tres afuera,Ok. All three of us are out
+STORY_N3_OUT_2,tengo tierra hasta en los calzones,i've got dirt even in my underwear
+STORY_N3_OUT_3,Jajaja lo bueno es que quedó todo grabado,Hahaha the good thing is we got it all on video
+STORY_N3_FINALE_1,Algo salió del hoyo detrás de nosotros,Something came out of the hole behind us
+STORY_N3_FINALE_2,no miren para atrás. no miren para atrás,don't look back. don't look back
+STORY_N3_FINALE_3,"Mati, dinos qué hacer!!","Mati, tell us what to do!!"
+STORY_N3_OUTRO_1,Y eso fue todo por hoy en Acá Penan!!,And that's all for today on Dead Air!!
+STORY_N3_OUTRO_2,Nos caímos a un hoyo y sobrevivimos al Trauco. Comenten si quieren la segunda parte,We fell into a hole and survived Trauco. Comment if you want part two
+STORY_N3_OUTRO_3,O comenten si les gustó mi idea de creepypastas! La oferta sigue en pie!!,Or comment if you liked my creepypasta idea! The offer still stands!!
+STORY_N3_OUTRO_PAUSE_LEON,...,...
+STORY_N3_OUTRO_PAUSE_GONZALO,...,...
+STORY_N3_OUTRO_4,"Mañana vamos a una casa abandonada, estén atentos al próximo video!","Tomorrow we're going to an abandoned house, stay tuned for the next video!"
+STORY_N4_INTRO_1,"Holaaa, bienvenidos a Acá Penan!! Capítulo 4","Hellooo, welcome to Dead Air!! Episode 4"
+STORY_N4_INTRO_2,"Estamos en una casa abandonada, donde dicen que penan el Basilisco y el Imbunche","We're in an abandoned house, where they say the Basilisk and Imbunche haunt the place"
+STORY_N4_INTRO_3,La familia que vivía acá desapareció en 1989. Está abandonada desde entonces,The family that lived here disappeared in 1989. It's been abandoned ever since
+STORY_N4_INTRO_4,1989 como el calendario del establo?? Curiosa coincidencia,1989 like the calendar in the stable?? Funny coincidence
+STORY_N4_INTRO_5,Jajaja en Acá Penan no hay coincidencias. Entremos,Hahaha on Dead Air there are no coincidences. Let's go in
+STORY_N4_SPLIT_1,"Separémonos pa grabar más. León arriba, Agus a la cocina, yo el living","Let's split up to film more. León upstairs, Agus the kitchen, me the living room"
+STORY_N4_SPLIT_2,Por qué no mejor vamos juntitos mejor?,Why don't we stay nice and close together instead?
+STORY_N4_SPLIT_3,"Porque ahí está la comida, Agus!!","Because that's where the food is, Agus!!"
+STORY_N4_ROOM_LEON,Subí. El segundo piso está lleno de velas derretidas,I'm upstairs. The second floor is full of melted candles
+STORY_N4_ROOM_GONZALO,En el living hay fotos de la familia. Les tacharon la cara a todos,There are family photos in the living room. Everyone's face is crossed out
+STORY_N4_ROOM_AGUSTIN,"Mati en la cocina hay un calendario actual, con los días tachados hasta hoy","Mati there's a current calendar in the kitchen, with the days crossed out up to today"
+STORY_N4_CALM_LEON,En las paredes de arriba hay dibujos. Una cueva y siete bichos alrededor,There are drawings on the walls upstairs. A cave and seven creatures around it
+STORY_N4_CALM_GONZALO,Encontré la puerta del sótano. Tiene un candado nuevo,I found the basement door. It has a new padlock
+STORY_N4_CALM_AGUSTIN,Qué extraño que el candado sea tan nuevo...,Weird that the padlock is so new...
+STORY_N4_CALM_AGUSTIN_2,...,...
+STORY_N4_CALM_AGUSTIN_3,Escucho alguien acercándose.,I hear someone coming.
+STORY_N4_BUILDUP_LEON,"Mati, alguien me llamó desde el sótano. Sabe mi nombre","Mati, someone called me from the basement. They know my name"
+STORY_N4_BUILDUP_GONZALO,Debajo de nosotros se mueve algo. Lo siento arrastrarse,Something's moving under us. I can feel it crawling
+STORY_N4_BUILDUP_AGUSTIN,vámonos ya. ahora. AHORA,let's go now. now. NOW
+STORY_N4_DOOR_1,"Estamos los tres en la puerta del sótano. Yo no bajaría, ese candado lo pusieron hace poco","All three of us are at the basement door. I wouldn't go down, that padlock was put on recently"
+STORY_N4_DOOR_2,Yo tampoco. voto que no,Me neither. i vote no
+STORY_N4_DOOR_3,Dejen preguntarle al Mati,Let me ask Mati
+STORY_N4_LIE_NO,No bajen,Don't go down
+STORY_N4_LIE_ASK,El Gonza dice que bajemos al sótano. Bajamos?,Gonza says we should go down to the basement. Should we?
+STORY_N4_LIE_1,El Mati dice que bajemos,Mati says we should go down
+STORY_N4_LIE_2,"En serio, Mati? ...Ya. Si tú lo dices. Más contenido para el canal","Seriously, Mati? ...Ok. If you say so. More content for the channel"
+STORY_N4_LIE_3,Mati te odio,Mati i hate you
+STORY_N4_LIE_4,Le corté el candado. Bajemos!!,I cut the padlock. Let's go down!!
+STORY_N4_BASEMENT_1,Hay una mesa con una lámpara de aceite. Huele a carne,There's a table with an oil lamp. It smells like meat
+STORY_N4_BASEMENT_HAIR,hay un mechón de pelo arrancado de raíz. amarrado con hilo rojo,there's a lock of hair ripped out by the roots. tied with red thread
+STORY_N4_BASEMENT_2,Y una lagartija seca con una aguja atravesada en los ojos,And a dried lizard with a needle stuck through its eyes
+STORY_N4_BASEMENT_NAMES,"y un papel con una lista de nombres. Está un poco quemado, últimos no se alcanzan a leer","and a paper with a list of names. It's a bit burned, you can't read the last ones"
+STORY_N4_BASEMENT_FAMILY,Debe ser de la familia que vivía acá,Must be from the family that lived here
+STORY_N4_BASEMENT_SHEET,"Hay una hoja escrita a mano. ""Quienes sigan el llamado, en él se perderán. Una llama a la mano trae breve claridad""","There's a handwritten page. ""Those who follow the call will be lost in it. A flame to the hand brings brief clarity"""
+STORY_N4_BASEMENT_KEEP,Qué cuático jajaj me la llevo de colección,That's wild hahah I'm keeping it for my collection
+STORY_N4_BASEMENT_3,"Alguien está bajando la escalera, escóndanse","Someone's coming down the stairs, hide"
+STORY_N4_OUTRO_1,Y eso fue todo por hoy en Acá Penan!!,And that's all for today on Dead Air!!
+STORY_N4_OUTRO_MANDAOS,"Los dibujos de arriba decían ""mandaos"". Los brujos mandan a las criaturas, Mati","The drawings upstairs said ""mandaos"": the sent ones. The warlocks send the creatures, Mati"
+STORY_N4_OUTRO_2,Y en la pared había un mapa. Marca una cueva en la costa,And there was a map on the wall. It marks a cave on the coast
+STORY_N4_OUTRO_3,"y había un papel con tu nombre, mati. por qué los brujos tienen tu nombre","and there was a paper with your name, mati. why do the warlocks have your name"
+STORY_N4_OUTRO_4,Mañana vamos a esa cueva. Ya sé cómo llegar,Tomorrow we go to that cave. I know how to get there
+STORY_N4_OUTRO_5,"Gracias, Mati. Nos vamos a la base","Thanks, Mati. Heading back to base"
+STORY_N5_INTRO_1,Bienvenidos al último capítulo de la temporada de Acá Penan,Welcome to the season finale of Dead Air
+STORY_N5_INTRO_2,Hoy entramos a la cueva del mapa. La cueva de los brujos,Today we go into the cave from the map. The warlocks' cave
+STORY_N5_INTRO_3,"Cuidada por el imbunche, según dicen","Guarded by Imbunche, or so they say"
+STORY_N5_INTRO_4,León deja de estar tan callado que me pones incómodo,León stop being so quiet you're making me uncomfortable
+STORY_N5_INTRO_5,"Sorry, no dormí muy bien. Hagamos esto rápido","Sorry, I didn't sleep well. Let's do this fast"
+STORY_N5_INTRO_SMOKE,A mí se me acabaron los puchos. Crees que los brujos tengan un oxxo?,I ran out of smokes. Think the warlocks have a 7-Eleven?
+STORY_N5_INTRO_ENTER,Entremos y veamos,Let's go in and see
+STORY_N5_ENTRY_1,La entrada está al fondo de una quebrada. Bajen agarrándose de las raíces,The entrance is down a ravine. Climb down holding the roots
+STORY_N5_ENTRY_2,huele a carne podrida... y a humo,smells like rotten meat... and smoke
+STORY_N5_ENTRY_3,Es aceite. Hay lámparas prendidas más allá,It's oil. There are lamps lit further in
+STORY_N5_ENTRY_4,Las paredes están forradas en madera. Construyeron esto hace mucho tiempo,The walls are lined with wood. This was built long ago
+STORY_N5_ENTRY_5,Hay ropa de guagua tirada en el suelo. no me gusta esto,There are baby clothes on the floor. i don't like this
+STORY_N5_IMBUNCHE_1,Silencio. Escuchen,Quiet. Listen
+STORY_N5_IMBUNCHE_2,alguien está llorando allá adentro. es una guagua?,someone's crying in there. is that a baby?
+STORY_N5_IMBUNCHE_3,"No es una guagua, ya no. Los brujos crean al imbunche deformando un niño hasta transformarlo en bestia. Es kalkutún, magia negra","It's not a baby, not anymore. The warlocks make Imbunche by twisting a child into a beast. It's kalkutún, black magic"
+STORY_N5_IMBUNCHE_4,Se asomó... Es horrible... Tiene una pierna saliéndole de la espalda y salta en la otra... Cómo pudieron hacerle eso a un niño?,It peeked out... It's horrible... A leg sticks out of its back and it hops on the other... How could they do that to a kid?
+STORY_N5_IMBUNCHE_5,Se volvió a meter a la cueva.,It went back into the cave.
+STORY_N5_SPLIT_1,"Mati, yo creo que esa wea nos toca y cagamos. Mantennos lejos de eso","Mati, I think if that thing touches us we're screwed. Keep us away from it"
+STORY_N5_CHANT_1,Escuchen. Alguien está cantando más adentro,Listen. Someone's singing deeper inside
+STORY_N5_CHANT_2,no entiendo nada. qué idioma es ese,i can't understand anything. what language is that
+STORY_N5_CHANT_3,Es velichiche. El idioma de ellos,It's velichiche. Their language
+STORY_N5_CHANT_4,Están diciendo nuestros nombres,They're saying our names
+STORY_N5_CHANT_5,Me estoy mareando... Creo que me voy a-,I'm getting dizzy... I think I'm gonna-
+STORY_N5_WAKE_GONZALO_1,"Mati? Qué pasó? Estoy solo, en un túnel.","Mati? What happened? I'm alone, in a tunnel."
+STORY_N5_WAKE_GONZALO_2,Atrás hay un derrumbe. No se puede volver,There's a cave-in behind me. I can't go back
+STORY_N5_WAKE_AGUSTIN,Dónde estoy? Perdí la consciencia? No veo a nadie y atrás mío está todo tapado con rocas,Where am I? Did I pass out? I don't see anyone and behind me it's all blocked with rocks
+STORY_N5_WAKE_LEON,Cómo llegué aquí? Voy a seguir avanzando a ver si hay salida,"How did I get here? I'll keep going, maybe there's a way out"
+STORY_N5_WAKE_MAP,"Le saqué foto al mapa del sótano. Los 3 túneles llegan a una sala grande, y de ahí hay salida. Avísales a los otros, Mati","I took a pic of the basement map. The 3 tunnels lead to a big chamber, and there's a way out. Tell the others, Mati"
+STORY_N5_RELAY_AGUSTIN,El Gonza dice que los 3 túneles llegan a una sala grande. De ahí hay salida,Gonza says the 3 tunnels lead to a big chamber. There's a way out from there
+STORY_N5_RELAY_AGUSTIN_REPLY,Ya. Voy,Ok. Going
+STORY_N5_RELAY_LEON,El Gonza dice que los 3 túneles llegan a una sala grande. De ahí hay salida,Gonza says the 3 tunnels lead to a big chamber. There's a way out from there
+STORY_N5_RELAY_LEON_REPLY,...,...
+STORY_N5_TUNNEL_GONZALO,Mi túnel es angosto. Tengo que ir de lado,My tunnel is narrow. I have to go sideways
+STORY_N5_TUNNEL_AGUSTIN,En mi túnel hay dibujos en las paredes... de tres... somos nosotros...?,There are drawings on the walls of my tunnel... of three... is that us...?
+STORY_N5_TUNNEL_LEON,Mi camino baja y baja. Está oscuro y silencioso,My path goes down and down. It's dark and silent
+STORY_N5_CALM_AGUSTIN,Me quedó dando vueltas por qué el León no cayó al hoyo con nosotros. Será que sabía que estaba ahí y no nos dijo?,I keep wondering why León didn't fall in the hole with us. Did he know it was there and not tell us?
+STORY_N5_TRUTH_ASK,"Mati, una pregunta. Tú dijiste que bajáramos al sótano anoche?","Mati, question. Did you say to go in the basement last night?"
+STORY_N5_TRUTH_NO,No. Les dije que no bajaran,No. I told you not to go down
+STORY_N5_TRUTH_NO_REPLY,"Lo sabía, el León nos cagó. Por qué haría eso??","I knew it, León screwed us over. Why would he do that??"
+STORY_N5_BUILDUP_LEON,"Matías, me están llamando del fondo. Voy a ir","Matías, they're calling me from deep inside. I'm going"
+STORY_N5_BUILDUP_GONZALO,"Mati, no le hagas caso al León. Diga lo que diga","Mati, don't listen to León. Whatever he says"
+STORY_N5_BUILDUP_AGUSTIN,algo viene por mi túnel. viene muy rápido. MATI QUÉ HAGO?,something's in my tunnel. it's coming fast. MATI WHAT DO I DO?
+STORY_N5_HALL_1,Llegamos a la sala grande. El León está acá,We made it to the big chamber. León is here
+STORY_N5_HALL_2,León. Tú sabías del hoyo. Y le mentiste al Mati. Qué te pasa?,León. You knew about the hole. And you lied to Mati. What's wrong with you?
+STORY_N5_HALL_3,Ellos me hablan desde que llegamos. Me pidieron que los trajera. Pronto lo entenderán.,They've talked to me since we arrived. They asked me to bring you. Soon you'll understand.
+STORY_N5_HALL_4,"Entender qué? León, tus ojos. Qué le pasó a tus ojos?","Understand what? León, your eyes. What happened to your eyes?"
+STORY_N5_STAY_SALT,Usen sal,Use salt
+STORY_N5_STAY_SALT_SAID,Usen sal. Los brujos le tienen miedo,Use salt. Warlocks are afraid of it
+STORY_N5_STAY_SALT_REPLY,Le tiramos sal y nada. Lo sacamos a la fuerza,We threw salt at him. Nothing. We dragged him out
+STORY_N5_STAY_FIRE,Usen fuego,Use fire
+STORY_N5_STAY_FIRE_SAID,"Usen fuego. Quémenle la mano con el encendedor, rompe el embrujo un rato","Use fire. Burn his hand with the lighter, it breaks the spell for a while"
+STORY_N5_STAY_FIRE_REPLY,Le acerqué el encendedor a la mano. Gritó... Pero reaccionó. Ya viene,I put the lighter to his hand. He screamed... But he came to. He's coming
+STORY_N5_STAY_CROSS,Usen un crucifijo,Use a crucifix
+STORY_N5_STAY_CROSS_SAID,Usen un crucifijo,Use a crucifix
+STORY_N5_STAY_CROSS_REPLY,Le pusimos el crucifijo en la cara y ni lo miró. Lo sacamos a la fuerza,We put the crucifix in his face and he didn't even look. We dragged him out
+STORY_N5_STAY_WATER,Usen agua,Use water
+STORY_N5_STAY_WATER_SAID,Usen agua. Mójenle la cara,Use water. Splash his face
+STORY_N5_STAY_WATER_REPLY,"Le tiramos agua y se puso furioso. Está muy fuera de sí. Nos rasguñó, pero lo sacamos a la fuerza","We splashed him and he went berserk. He's out of his mind. He scratched us, but we dragged him out"
+STORY_N5_STAY_NO_ANSWER,No contestaste. Nos lo llevamos a la fuerza,You didn't answer. We dragged him out
+STORY_N5_STAY_ASK,El León se quiere quedar con ellos. No nos escucha. Qué hacemos?,León wants to stay with them. He won't listen to us. What do we do?
+STORY_N5_STAY_LEON_FIRE,...Cabros? Por qué me duele la mano?,...Guys? Why does my hand hurt?
+STORY_N5_STAY_LEON,...Cabros? Por qué me tienen agarrado?,...Guys? Why are you holding me?
+STORY_N5_FINALE_1,Están saliendo de todos los túneles. Ellos controlan a todas las criaturas que nos han atacado?,They're coming out of every tunnel. Do they control every creature that's attacked us?
+STORY_N5_FINALE_2,Son demasiados. QUÉ VAMOS A HACER?,There's too many. WHAT ARE WE GONNA DO?
+STORY_N5_FINALE_3,"Mati, sácanos de aquí!!","Mati, get us out of here!!"
+STORY_N5_OUTRO_1,Salimos. Logramos escapar los tres,We're out. All three of us escaped
+STORY_N5_OUTRO_2,"No me acuerdo de nada. Perdón, amigos","I don't remember anything. Sorry, guys"
+STORY_N5_OUTRO_OK,Lo importante es que estamos todos bien,What matters is we're all ok
+STORY_N5_OUTRO_3,"Bueno, este fue el último capítulo de Acá Penan. Espero lo hayan disfrutado","Well, this was the last episode of Dead Air. Hope you enjoyed it"
+STORY_N5_OUTRO_4,"Vamos a la base, Mati. Llegamos en una hora","Heading to base, Mati. We'll be there in an hour"
+STORY_N5_LAST,"Ellos te quieren a ti, Matías","They want you, Matías"
+REACTION_TUE_TUE_CORRECT,"Se fue volando pa otro lado. Uf, zafé.","It flew off the other way. Phew, dodged that one."
+REACTION_TUE_TUE_RISKY,Lo tengo grabado!! Me pasó rozando la cabeza.,Got it on video!! It skimmed right past my head.
+REACTION_TUE_TUE_WRONG,Empezó a gritar encima de mí. Me fui corriendo.,It started screaming right above me. I ran.
+REACTION_CALCHONA_CORRECT,Dejó de balar y se quedó quieta. Ya pasó.,It stopped bleating and stood still. It's over.
+REACTION_CALCHONA_RISKY,La tuve a nada y lo grabé todo. Qué asco ese pelo.,It was right in front of me and I filmed it all. That hair is so gross.
+REACTION_CALCHONA_WRONG,Se puso a bufar y me corrió. Alcancé a arrancar.,It started snorting and chased me. I managed to get away.
+REACTION_CUERO_CORRECT,Se hundió de vuelta en el agua. No lo veo más.,It sank back into the water. I can't see it anymore.
+REACTION_CUERO_RISKY,Se me tiró encima y lo grabé!! Casi me arrastra al agua.,It lunged at me and I got it on video!! It almost dragged me into the water.
+REACTION_CUERO_WRONG,"Se vino hacia mí, todo mojado. Arranqué de la orilla.","It came at me, all wet. I ran from the shore."
+REACTION_VIUDA_CORRECT,Se dio vuelta y se perdió en la neblina. Todavía no respiro.,She turned around and vanished into the fog. I still can't breathe.
+REACTION_VIUDA_RISKY,"La grabé de cerca. Mati, debajo del velo no había nada.","I filmed her up close. Mati, there was nothing under the veil."
+REACTION_VIUDA_WRONG,"Se me vino encima, altísima. Corrí sin mirar atrás.","She loomed over me, super tall. I ran without looking back."
+REACTION_TRAUCO_CORRECT,Se metió entre los árboles y desapareció. Qué bajito era.,He slipped between the trees and vanished. He was so short.
+REACTION_TRAUCO_RISKY,Lo grabé!! Pero me miró fijo y siento el cuello raro.,I got him on video!! But he stared right at me and my neck feels weird.
+REACTION_TRAUCO_WRONG,Se enojó y empezó a golpear los árboles. Salí corriendo.,He got angry and started hitting the trees. I ran.
+REACTION_BASILISCO_CORRECT,Abajo del piso quedó todo en silencio. Creo que zafamos.,Everything went quiet under the floor. I think we're safe.
+REACTION_BASILISCO_RISKY,Lo vi!! Una culebra con cresta de gallo. Está grabado.,I saw it!! A snake with a rooster's comb. It's on video.
+REACTION_BASILISCO_WRONG,Se me cerró la garganta y empecé a toser. Salí como pude.,My throat closed up and I started coughing. I got out however I could.
+REACTION_IMBUNCHE_CORRECT,Dejó de gruñir. Me alejo despacito.,It stopped grunting. I'm backing away slowly.
+REACTION_IMBUNCHE_RISKY,Lo tengo grabado. Se vino saltando y corrí como nunca.,I got it on video. It came hopping at me and I ran like never before.
+REACTION_IMBUNCHE_WRONG,"Se vino saltando y gruñendo. Me caí, pero me paré y corrí.","It came hopping and grunting. I fell, but I got up and ran."

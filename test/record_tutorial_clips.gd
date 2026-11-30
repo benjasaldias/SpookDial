@@ -1,7 +1,8 @@
 extends SceneTree
 ## Graba los videos de las tarjetas del tutorial (Plan 9.2) con el Movie Maker de Godot. No es una prueba: lo corre
 ## tools/make_tutorial_videos.sh, que después los recorta y los convierte a Theora.
-## Uso: ~/tools/godot-wsl.sh --path "$PWD" --write-movie <archivo.avi> --fixed-fps 30 -s res://test/record_tutorial_clips.gd -- <clip>
+## Uso: ~/tools/godot-wsl.sh --path "$PWD" --write-movie <archivo.avi> --fixed-fps 30 -s res://test/record_tutorial_clips.gd -- <clip> [idioma]
+## Con el idioma ("en"; desde F6), el escritorio se graba en ese idioma, para las tarjetas en inglés (video/tutorial/en/).
 ## Los clips: meters (los 3 medidores bajan), phone (el celular sube Sanity), window (la criatura, su sombra y la
 ## cortina) y hand (la Mano, el celular y un cursor que aprieta FLASH).
 
@@ -41,6 +42,9 @@ func _initialize() -> void:
 
 
 func _record() -> void:
+	var args := OS.get_cmdline_user_args()
+	if args.size() > 1:
+		TranslationServer.set_locale(args[1])
 	var desk := DESK.instantiate()
 	desk.get_node("RequestManager").night_number = 3
 	desk.get_node("RequestManager").requests_arrive = false

@@ -34,6 +34,19 @@ layout_mode = 2
 theme_override_font_sizes/font_size = 33
 horizontal_alignment = 1
 
+[node name="Language" type="HBoxContainer" parent="Center/Box"]
+layout_mode = 2
+theme_override_constants/separation = 22
+
+[node name="Label" type="Label" parent="Center/Box/Language"]
+custom_minimum_size = Vector2(220, 0)
+layout_mode = 2
+theme_override_font_sizes/font_size = 22
+
+[node name="Buttons" type="HBoxContainer" parent="Center/Box/Language"]
+layout_mode = 2
+theme_override_constants/separation = 11
+
 [node name="Master" type="HBoxContainer" parent="Center/Box"]
 layout_mode = 2
 theme_override_constants/separation = 22

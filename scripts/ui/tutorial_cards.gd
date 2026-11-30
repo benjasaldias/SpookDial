@@ -88,5 +88,5 @@ func _show_card() -> void:
 	_text.text = card_bbcode(card)
 	_page.text = tr(PAGE_KEY).format({"page": index + 1, "total": _cards.size()})
 	_next.text = tr(START_KEY if index == _cards.size() - 1 else NEXT_KEY)
-	_video.stream = card.video
+	_video.stream = card.video_for(TranslationServer.get_locale())
 	_video.play()

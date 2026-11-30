@@ -123,7 +123,7 @@ func test_el_marcador() -> bool:
 	_advance_to(sync_round, sync_round.call_start() - 0.5 * step)
 	check(is_equal_approx(sync_round.marker(), -0.5), "entra antes del amigo")
 	_advance_to(sync_round, sync_round.call_start() + 3.0 * step)
-	check(is_equal_approx(sync_round.marker(), 3.0), "en el borde de la luz 3 cuando suena la corchea 3 del amigo")
+	check(is_equal_approx(sync_round.marker(), 3.0), "en la luz 3 cuando suena la corchea 3 del amigo")
 	_advance_to(sync_round, sync_round.countdown_start() + 1.0 * step)
 	check(is_inf(sync_round.marker()), "en la cuenta regresiva se va")
 	_advance_to(sync_round, sync_round.response_start() - 0.5 * step)

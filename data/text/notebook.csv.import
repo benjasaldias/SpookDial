@@ -6,10 +6,10 @@ uid="uid://cw4y6p64edaen"
 
 [deps]
 
-files=["res://data/text/notebook.es.translation"]
+files=["res://data/text/notebook.es.translation", "res://data/text/notebook.en.translation"]
 
 source_file="res://data/text/notebook.csv"
-dest_files=["res://data/text/notebook.es.translation"]
+dest_files=["res://data/text/notebook.es.translation", "res://data/text/notebook.en.translation"]
 
 [params]
 

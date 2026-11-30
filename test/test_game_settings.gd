@@ -90,3 +90,43 @@ func test_cada_sonido_en_su_canal() -> bool:
 	check_eq(AudioServer.get_bus_send(wind), &"Ambience", "Wind pasa por Ambience: lo regula el volumen del ambiente")
 	check(AudioServer.get_bus_effect(wind, 0) is AudioEffectLowPassFilter, "con un pasa bajos para apagarlo")
 	return true
+
+
+## El idioma (F6): sin elegir, se ve el español y la primera vez se pregunta; el elegido se guarda, y uno que no es del
+## juego se ignora.
+func test_el_idioma_se_guarda() -> bool:
+	_remove_test_file()
+	var settings := GameSettings.new()
+	check(not settings.has_language(), "sin elegir")
+	check_eq(settings.current_language(), "es", "se ve en español")
+	settings.write(TEST_PATH)
+	var read := GameSettings.new()
+	read.read(TEST_PATH)
+	check(not read.has_language(), "sin elegir no se guarda nada")
+	settings.language = "en"
+	settings.write(TEST_PATH)
+	read.read(TEST_PATH)
+	check_eq(read.language, "en", "se lee el inglés")
+	check_eq(read.current_language(), "en", "y se ve en inglés")
+	var file := ConfigFile.new()
+	file.set_value(GameSettings.SECTION, "language", "klingon")
+	file.save(TEST_PATH)
+	read.read(TEST_PATH)
+	check(not read.has_language(), "un idioma que no es del juego no cuenta")
+	_remove_test_file()
+	return true
+
+
+## apply_language() pasa el idioma al TranslationServer.
+func test_el_idioma_se_aplica() -> bool:
+	var previous := TranslationServer.get_locale()
+	var settings := GameSettings.new()
+	settings.language = "en"
+	settings.apply_language()
+	check_eq(TranslationServer.get_locale(), "en", "inglés")
+	check_eq(String(TranslationServer.translate("MENU_NEW_GAME")), "New game", "los textos en inglés")
+	settings.language = ""
+	settings.apply_language()
+	check_eq(TranslationServer.get_locale(), "es", "sin elegir, español")
+	TranslationServer.set_locale(previous)
+	return true

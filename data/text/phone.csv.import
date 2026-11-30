@@ -6,10 +6,10 @@ uid="uid://begrh23s7slsr"
 
 [deps]
 
-files=["res://data/text/phone.es.translation"]
+files=["res://data/text/phone.es.translation", "res://data/text/phone.en.translation"]
 
 source_file="res://data/text/phone.csv"
-dest_files=["res://data/text/phone.es.translation"]
+dest_files=["res://data/text/phone.es.translation", "res://data/text/phone.en.translation"]
 
 [params]
 

@@ -15,8 +15,11 @@ func test_texturas_nearest_y_snap_a_pixel() -> bool:
 	return true
 
 
-## Desde el Plan 8, el juego empieza en el menú principal, y GameState lo lleva de noche en noche.
+## Desde el Plan 8, el juego empieza en el menú principal, y GameState lo lleva de noche en noche. Desde F6, antes pasa
+## por la elección de idioma, que la primera vez pregunta y después abre el menú al tiro.
 func test_escena_principal_es_el_menu() -> bool:
-	check_eq(ProjectSettings.get_setting("application/run/main_scene"), "res://scenes/menu/main_menu.tscn", "escena principal")
+	check_eq(ProjectSettings.get_setting("application/run/main_scene"), "res://scenes/menu/language_select.tscn",
+			"escena principal: la elección de idioma")
+	check(ResourceLoader.exists("res://scenes/menu/main_menu.tscn"), "el menú")
 	check_eq(ProjectSettings.get_setting("autoload/GameState"), "*res://scripts/autoload/game_state.gd", "autoload")
 	return true

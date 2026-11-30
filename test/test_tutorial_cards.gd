@@ -105,3 +105,17 @@ func test_los_medidores_van_con_su_color() -> bool:
 		check(_tr(data.text_key).begins_with("•"), "%s en viñetas" % data.text_key)
 	cards.free()
 	return true
+
+
+## Los videos muestran textos del escritorio: cada tarjeta tiene su video grabado en inglés (F6), y sin uno se usa el
+## de siempre.
+func test_cada_video_en_su_idioma() -> bool:
+	for card: TutorialCardData in _cards_data():
+		check_eq(card.video_for("es"), card.video, "%s en español" % card.title_key)
+		var english := card.video_for("en")
+		check(english != null and english != card.video, "%s grabado en inglés" % card.title_key)
+		check(english.resource_path.begins_with("res://video/tutorial/en/"), "%s: en video/tutorial/en/" % card.title_key)
+	var bare := TutorialCardData.new()
+	bare.video = _cards_data()[0].video
+	check_eq(bare.video_for("en"), bare.video, "sin video en inglés, el de siempre")
+	return true

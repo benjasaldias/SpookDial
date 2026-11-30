@@ -12,6 +12,7 @@ extends Control
 ## Desde el 30-nov (pedido de Benja, S22), el fondo es el arte del título (scenes/menu/title_art.tscn, que trae el viento
 ## de siempre), con el logo de Benja a ×3 arriba y los botones flotando sin marco, en ámbar, entre el logo y el PC.
 ## Continuar dice solo "Continuar": la noche y la dificultad aparecen a su derecha al pasar el mouse o al tener el foco.
+## Desde F6 (30-nov), las Opciones del menú traen el idioma: al cambiarlo, el menú vuelve a escribir sus textos al tiro.
 
 signal continue_pressed
 ## Se eligió empezar una partida nueva en `difficulty`.
@@ -82,6 +83,11 @@ var _tutorial_done := false
 var _chosen: DifficultyData
 ## El mouse está sobre Continuar.
 var _continue_hovered := false
+## Lo que recibió setup(), para volver a escribir la noche guardada y la lista al cambiar el idioma.
+var _saved_difficulty: DifficultyData
+var _all_difficulties: Array[DifficultyData] = []
+var _locked: Array[DifficultyData] = []
+var _with_tutorial := false
 
 
 func _ready() -> void:
@@ -89,30 +95,21 @@ func _ready() -> void:
 	# movería la carpeta user:// (el guardado y las opciones).
 	get_window().title = "KALKU"
 	_vhs.setup()
-	_new_game.text = tr(TEXT_KEYS["NewGame"])
-	_options_button.text = tr(TEXT_KEYS["Options"])
-	_quit.text = tr(TEXT_KEYS["Quit"])
 	_quit.visible = _can_quit()
-	(_confirm.get_node("Question") as Label).text = tr(TEXT_KEYS["Question"])
 	var yes := _confirm.get_node("Buttons/Yes") as Button
 	var no := _confirm.get_node("Buttons/No") as Button
-	yes.text = tr(TEXT_KEYS["Yes"])
-	no.text = tr(TEXT_KEYS["No"])
-	(_choice.get_node("Title") as Label).text = tr(TEXT_KEYS["DifficultyTitle"])
 	var start := _choice.get_node("Buttons/Start") as Button
 	var back := _choice.get_node("Buttons/Back") as Button
-	start.text = tr(TEXT_KEYS["Start"])
-	back.text = tr(TEXT_KEYS["Back"])
+	_apply_texts()
 	_confirm.hide()
 	_choice.hide()
-	_continue.text = tr(TEXT_KEYS["Continue"])
 	_continue.pressed.connect(continue_pressed.emit)
 	_continue.mouse_entered.connect(_set_continue_hovered.bind(true))
 	_continue.mouse_exited.connect(_set_continue_hovered.bind(false))
 	_continue.focus_entered.connect(_update_continue_info)
 	_continue.focus_exited.connect(_update_continue_info)
 	_new_game.pressed.connect(_show_choice)
-	_options_button.pressed.connect(func() -> void: _options.open(_settings))
+	_options_button.pressed.connect(func() -> void: _options.open(_settings, true))
 	_quit.pressed.connect(quit_pressed.emit)
 	start.pressed.connect(_on_start_pressed)
 	back.pressed.connect(_show_main)
@@ -137,6 +134,28 @@ func _ready() -> void:
 		setup(-1, _settings)
 
 
+## Al cambiar el idioma en las Opciones, el menú vuelve a escribir sus textos, la noche guardada y la lista de
+## dificultades.
+func _notification(what: int) -> void:
+	if what == NOTIFICATION_TRANSLATION_CHANGED and is_node_ready():
+		_apply_texts()
+		_refresh_saved()
+
+
+## Los textos fijos del menú, en el idioma de ahora.
+func _apply_texts() -> void:
+	_continue.text = tr(TEXT_KEYS["Continue"])
+	_new_game.text = tr(TEXT_KEYS["NewGame"])
+	_options_button.text = tr(TEXT_KEYS["Options"])
+	_quit.text = tr(TEXT_KEYS["Quit"])
+	(_confirm.get_node("Question") as Label).text = tr(TEXT_KEYS["Question"])
+	(_confirm.get_node("Buttons/Yes") as Button).text = tr(TEXT_KEYS["Yes"])
+	(_confirm.get_node("Buttons/No") as Button).text = tr(TEXT_KEYS["No"])
+	(_choice.get_node("Title") as Label).text = tr(TEXT_KEYS["DifficultyTitle"])
+	(_choice.get_node("Buttons/Start") as Button).text = tr(TEXT_KEYS["Start"])
+	(_choice.get_node("Buttons/Back") as Button).text = tr(TEXT_KEYS["Back"])
+
+
 ## La cinta VHS. El viento lo lleva el arte del título (TitleArt), como antes el menú: las cortinas siempre abiertas y nada
 ## que escuchar encima.
 func _process(delta: float) -> void:
@@ -154,11 +173,37 @@ func setup(saved_night: int, settings: GameSettings, saved_difficulty: Difficult
 	_vhs.reduce_flashes = settings.reduce_flashes
 	_tutorial_done = tutorial_done
 	_continue.visible = saved_night >= 0
-	_continue_info.text = tr(TEXT_KEYS["ContinueInfo"]).format({"night": saved_night})
-	if saved_difficulty != null:
-		_continue_info.text += DIFFICULTY_SEPARATOR + tr(saved_difficulty.name_key)
-	_build_choice(difficulties, locked, with_tutorial)
+	_saved_difficulty = saved_difficulty
+	_all_difficulties = difficulties.duplicate()
+	_locked = locked.duplicate()
+	_with_tutorial = with_tutorial
+	_refresh_saved()
+
+
+## La noche guardada junto a Continuar y la lista de dificultades, en el idioma de ahora. La opción marcada se conserva.
+func _refresh_saved() -> void:
+	_continue_info.text = tr(TEXT_KEYS["ContinueInfo"]).format({"night": _saved_night})
+	if _saved_difficulty != null:
+		_continue_info.text += DIFFICULTY_SEPARATOR + tr(_saved_difficulty.name_key)
+	var marked := -1
+	var options: Array[Button] = _option_buttons()
+	for index in options.size():
+		if options[index].button_pressed:
+			marked = index
+	_build_choice(_all_difficulties, _locked, _with_tutorial)
+	options = _option_buttons()
+	if marked >= 0 and marked < options.size() and not options[marked].disabled:
+		options[marked].button_pressed = true
 	_update_continue_info()
+
+
+## Las opciones de la lista, en orden: el tutorial (si va) y las dificultades.
+func _option_buttons() -> Array[Button]:
+	var options: Array[Button] = []
+	if _tutorial_button != null:
+		options.append(_tutorial_button)
+	options.append_array(_difficulty_buttons)
+	return options
 
 
 ## La noche guardada se ve a la derecha de Continuar mientras el mouse está encima o tiene el foco (pedido de Benja,

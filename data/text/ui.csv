@@ -1,188 +1,195 @@
 keys,es,en
-FRIEND_LEON_NAME,León,
-FRIEND_GONZALO_NAME,Gonzalo,
-FRIEND_AGUSTIN_NAME,Agustín,
-NIGHT_1_PLACE,Alrededores de la cabaña,
-NIGHT_2_PLACE,Camino y lago,
-NIGHT_3_PLACE,Bosque,
-NIGHT_4_PLACE,Casa abandonada,
-NIGHT_5_PLACE,La cueva de los brujos,
-QUESTION_SIGHT,¿Qué ves?,
-QUESTION_SOUND,¿Qué oyes?,
-QUESTION_ENVIRONMENT,¿Cómo está el ambiente?,
-QUESTION_TRACES,¿Hay rastros?,
-QUESTION_SIGHT_SHORT,¿Qué ves?,
-QUESTION_SOUND_SHORT,¿Qué oyes?,
-QUESTION_ENVIRONMENT_SHORT,¿Ambiente?,
-QUESTION_TRACES_SHORT,¿Rastros?,
-CHAT_QUESTION_COST,−{seconds} s,
-CHAT_OPEN_NOTEBOOK,Abre el cuaderno,
-CHAT_ASK_TITLE,Preguntar,
-CHAT_ANSWER_TITLE,Responder,
-CHAT_NO_TIME,Sin tiempo,
-CHAT_NO_SIGNAL,Sin señal,
-IDENTIFY_PROGRESS,Características: {marked} de {total},
-IDENTIFY_THINKING,Matías piensa…,
-NOTEBOOK_PICK_ENTITY,Elige una entidad en el índice,
-NOTEBOOK_FOR_FRIEND,Ayudando a {friend},
-CHAT_PLAYER_NAME,Matías,
-CHAT_DAMAGE,{friend} recibió daño: {health}/{max},
-PC_VIDEOS,Videos: {received} de {quota},
-PC_VIDEOS_SHORT,Videos: {received} de {quota} (faltan),
-ENTRY_STUNNED,Aturdido {seconds},
-ENTRY_UNCONSCIOUS,Inconsciente,
-END_WON_TITLE,Llegaste a las {time},
-END_LOST_TITLE,Perdiste la noche,
-END_WON,Tus amigos sobrevivieron la noche y consiguieron {received} de {quota} videos.,
-END_FRIEND_DIED,{friend} murió.,
-END_SANITY,Matías entró en pánico: su Sanity llegó a 0.,
-END_TRUST,Tus amigos dejaron de confiar en ti: Trust llegó a 0.,
-END_CONNECTION,Se perdió la conexión con los tres amigos.,
-END_QUOTA,Llegaron las {time} con {received} de {quota} videos: faltó contenido.,
-END_ENTITY,Era {entity}.,
-END_SITUATION,Lo que observaba:,
-END_RULE,Se aplicaba la regla {number}: {rule}.,
-END_CORRECT,La acción correcta era: {action}.,
-END_CHOSEN_BY_PLAYER,Respondiste: {action}.,
-END_CHOSEN_ALONE,"Nadie respondió a tiempo, y {friend} eligió: {action}.",
-END_RETRY,Reintentar,
-END_CHOSEN_OFFLINE,{friend} estaba sin señal y eligió: {action}.,
-END_LETHAL,Esa acción siempre mata: es la lápida del cuaderno.,
-CHAT_VIDEO_RECEIVED,Video de {friend} recibido: {received} de {quota},
-CHAT_VIDEO_LOST,Se perdió el video de {friend},
-CHAT_VIDEOS_SHORT,"Ya no alcanzan los videos ({received} de {quota}): alguien tiene que arriesgarse. La acción de mayor riesgo da un video extra.",
-CHAT_SIGNAL_LOST,{friend} se quedó sin señal,
-CHAT_SIGNAL_BACK,{friend} volvió a conectarse,
-ENTRY_VIDEO,Video {seconds},
-ENTRY_OFFLINE,Sin señal,
-DOWNLOAD_START,Mantén presionado para descargar · {seconds},
-DOWNLOAD_ACTIVE,Descargando {percent} % · {seconds},
-DOWNLOAD_SLOW,Señal débil: descarga lenta {percent} % · {seconds},
-DOWNLOAD_PAUSED,En pausa {percent} %: mantén presionado · {seconds},
-DOWNLOAD_OFFLINE,Sin señal: la descarga no avanza · {seconds},
-CHAT_OFFLINE,Sin señal: sincronízalo,
-MIXER_TITLE,Audio Sync,
-MIXER_YOU,Tú,
-MIXER_COUNT_IN,Prepárate…,
-MIXER_LISTEN,Escucha a {friend},
-MIXER_YOUR_TURN,¡Repite el ritmo!,
-MIXER_SUCCESS,¡{friend} sincronizado! Señal al 100 %,
-MIXER_FAIL,Fuera de ritmo: espacio para reintentar,
-MIXER_NO_SYNC,La señal está estable: esta noche no hace falta sincronizar,
-CHAT_SYNC,Sincronizar,
-NIGHT_0_PLACE,Alrededores de la cabaña,
-END_TUTORIAL_TITLE,Práctica terminada,
-END_TUTORIAL,"Ya sabes cómo ayudar a tus amigos. Desde ahora, cada error puede costarles caro.",
-END_VICTORY_TITLE,Sobreviviste las 5 noches,
-END_VICTORY,"Tus amigos volvieron a la cabaña con todo el material. Esta vez, nadie se quedó atrás.",
-END_NEW_PAGES,"Para la noche {night}, el cuaderno suma: {pages}.",
-END_NO_NEW_PAGES,"Para la noche {night}, el cuaderno no suma páginas.",
-END_NEXT,Empezar la noche {night},
-END_MENU,Volver al menú,
-END_GRADE,Nota {grade},
-END_NIGHT_LABEL,NOCHE {night},
-END_STAT_TIME,TIEMPO,
-END_STAT_WAIT,ESPERA,
-END_STAT_WAIT_VALUE,{seconds} s / {goal} s,
-END_STAT_LIVES,VIDAS,
-END_STAT_CONTENT,CONTENIDO,
-OPTIONS_TITLE,Opciones,
-OPTIONS_VOLUME_MASTER,Volumen general,
-OPTIONS_VOLUME_AMBIENCE,Ambiente,
-OPTIONS_VOLUME_EFFECTS,Efectos,
-OPTIONS_REDUCE_FLASHES,Reducir destellos,
-OPTIONS_STILL_CAMERA,Cámara fija (sin parallax),
-OPTIONS_SLOW_TIMERS,"Temporizadores ×1,5 (más tiempo para responder)",
-OPTIONS_BACK,Volver,
-MENU_CONTINUE,Continuar,
-MENU_CONTINUE_INFO,Noche {night},
-MENU_NEW_GAME,Nueva partida,
-MENU_OPTIONS,Opciones,
-MENU_QUIT,Salir,
-MENU_CONFIRM_NEW,Se va a borrar la partida guardada. ¿Empezar de nuevo?,
-MENU_YES,"Sí, empezar",
-MENU_NO,Cancelar,
-DIFFICULTY_NORMAL,Normal,
-DIFFICULTY_HARD,Difícil,
-DIFFICULTY_NORMAL_INFO,"Lo que importa se destaca en colores, y Matías te dice qué criatura es.",
-DIFFICULTY_HARD_INFO,"Nada se destaca: lees lo que te cuentan y buscas la página tú mismo.",
-DIFFICULTY_EXTREME,Extremo,
-DIFFICULTY_EXTREME_INFO,"Las olas no dan respiro, todo estorba más, cada error cuesta más Trust y un amigo empieza herido.",
-MENU_DIFFICULTY_TITLE,Elige la dificultad,
-MENU_LOCKED,Termina {difficulty} para desbloquearla.,
-MENU_START,Empezar,
-MENU_BACK,Volver,
-MENU_TUTORIAL,Tutorial,
-CHAT_WOUNDED_START,{friend} empieza herido: {health}/{max}. No te equivoques con él.,
-END_UNLOCKED,Desbloqueaste el modo {difficulty}: elígelo en «Nueva partida».,
-PAUSE_TITLE,Pausa,
-PAUSE_RESUME,Continuar,
-PAUSE_OPTIONS,Opciones,
-PAUSE_MENU,Volver al menú,
-MIXER_ROUND,Ronda {round} de {total},
-MIXER_FAIL_RESTART,Fuera de ritmo: vuelves a la ronda 1. Espacio para reintentar,
-MIXER_ROUNDS,Rondas,
-MIXER_GO,Ya,
-HUD_CONNECTION,Connection,
-HUD_SANITY,Sanity,
-HUD_TRUST,Trust,
-CHAT_AUDIO,▶ Escuchar audio,
-OPTIONS_AUDIO_CAPTIONS,Subtítulos de los audios,
-OPTIONS_TEXT_SIZE,Tamaño del texto,
-CHAT_INCIDENT_HINT,¿Qué le dices?,
-TUTORIAL_LEON_HELLO,"¡Mati! Antes de que empiece lo heavy, practiquemos con algo fácil.",
-TUTORIAL_LEON_INTRO,"Cada noche nos debes mantener seguros, dándonos instrucciones que descifrarás a partir de la situación en que estemos.",
-TUTORIAL_LEON_ASK_INTRO,"Para ello, tienes que hacernos preguntas. Probemos:",
-TUTORIAL_LEON_GUESS,Estoy con alguien. A ver si adivinas quién es: pregúntame qué veo.,
-TUTORIAL_LEON_COST,"Ojo: cada pregunta te cuesta 5 segundos. Haz solo las que necesites.",
-TUTORIAL_LEON_MARK,Haz clic en las *CARACTERÍSTICAS*. Las más específicas son las que te ayudan a identificarlo.,
-TUTORIAL_LEON_DECOY,"Jaja no, todos andamos con polerón. Eso no te dice nada.",
-TUTORIAL_LEON_BLUE,"El texto azul indica su ~STATUS~: Con ello debes descifrar cómo debo reaccionar.",
-TUTORIAL_LEON_ASK_SOUND,Ahora pregúntame qué oigo.,
-TUTORIAL_LEON_LISTEN,Te mandé un audio. Haz clic para escucharlo.,
-TUTORIAL_LEON_HEARD,"Son sus tripas: tiene hambre. Los audios son parte del estado.",
-TUTORIAL_LEON_AMBIENT,Te falta una. Pregúntame cómo está el ambiente.,
-TUTORIAL_LEON_NAME,Ese! Haz clic en su nombre y se abre su página en tu cuaderno.,
-TUTORIAL_LEON_DECIDE,"~Está enojado y con hambre~. En la tabla vale la primera fila que se cumpla. En este caso, es la primera fila",
-TUTORIAL_LEON_BEST,¿Qué hago para que se le pase? Elige la opción correcta de la tabla.,
-TUTORIAL_LEON_RETRY,"Mmm, no. Mira bien la tabla y prueba otra.",
-TUTORIAL_LEON_BEST_OK,Jajaja se está riendo. Eso era.,
-TUTORIAL_LEON_WORST,"Ahora, prueba equivocarte: elige la de la calavera. Es la más arriesgada, pero nos da contenido extra. Útil si aún no alcanzamos la cuota para el canal.",
-TUTORIAL_LEON_WORST_RETRY,Esa no es la de la calavera. Prueba otra.,
-TUTORIAL_LEON_WORST_OK,"¡AY! Me pegó un combo. Pero lo grabé todo, te lo mando.",
-TUTORIAL_LEON_DOWNLOAD,Mantén apretada la barra del video hasta que se descargue.,
-TUTORIAL_LEON_VIDEO_OK,Con esos videos llegaremos al millón de suscriptores.,
-TUTORIAL_LEON_GONZALO,"¡Gonzalo te habló! Abre su entrada y ve qué pasa si no contestas.",
-TUTORIAL_GONZALO_HELP,"¡Mati! León me escondió los lentes y no veo nada. ¿Qué hago?",
-TUTORIAL_GONZALO_WATCH,Mira qué pasa si no contestas,
-TUTORIAL_GONZALO_ALONE,"No me contestaste, así que fui a buscarlos a ciegas.",
-TUTORIAL_GONZALO_HURT,"¡Me pegué con la puerta! Concéntrate, Mati.",
-TUTORIAL_LEON_NO_ANSWER,"Viste? Si no contestas a tiempo, decidiremos solos, casi siempre sale mal.",
-TUTORIAL_LEON_STATIC,"Me metí al baño y acá casi no tengo señal. ¿Me lees bien o no?",
-TUTORIAL_LEON_STATIC_EXPLAIN,"Con poca señal, se corta la llamada. Si se tapa algo importante, puedes sincronizar nuestro audio y preguntar de nuevo, o solo preguntar de nuevo si no te queda mucho tiempo, aunque puede volver a cortarse el mensaje.",
-TUTORIAL_LEON_SIGNAL_CUT,"Mati, se me está cort…",
-TUTORIAL_LEON_BACK,¡Volví! Así se arregla.,
-TUTORIAL_LEON_READY,"Ya estás listo, Mati. Nos vemos en la noche.",
-TUTORIAL_CARD_METERS_TITLE,Los medidores,
+FRIEND_LEON_NAME,León,León
+FRIEND_GONZALO_NAME,Gonzalo,Gonzalo
+FRIEND_AGUSTIN_NAME,Agustín,Agustín
+NIGHT_1_PLACE,Alrededores de la cabaña,Around the cabin
+NIGHT_2_PLACE,Camino y lago,The road and the lake
+NIGHT_3_PLACE,Bosque,The forest
+NIGHT_4_PLACE,Casa abandonada,The abandoned house
+NIGHT_5_PLACE,La cueva de los brujos,The warlocks' cave
+QUESTION_SIGHT,¿Qué ves?,What do you see?
+QUESTION_SOUND,¿Qué oyes?,What do you hear?
+QUESTION_ENVIRONMENT,¿Cómo está el ambiente?,How's the atmosphere?
+QUESTION_TRACES,¿Hay rastros?,Are there any traces?
+QUESTION_SIGHT_SHORT,¿Qué ves?,Sights?
+QUESTION_SOUND_SHORT,¿Qué oyes?,Sounds?
+QUESTION_ENVIRONMENT_SHORT,¿Ambiente?,Atmosphere?
+QUESTION_TRACES_SHORT,¿Rastros?,Traces?
+CHAT_QUESTION_COST,−{seconds} s,−{seconds}s
+CHAT_OPEN_NOTEBOOK,Abre el cuaderno,Open the notebook
+CHAT_ASK_TITLE,Preguntar,Ask
+CHAT_ANSWER_TITLE,Responder,Answer
+CHAT_NO_TIME,Sin tiempo,No time
+CHAT_NO_SIGNAL,Sin señal,No signal
+IDENTIFY_PROGRESS,Características: {marked} de {total},Traits: {marked} of {total}
+IDENTIFY_THINKING,Matías piensa…,Matías is thinking…
+NOTEBOOK_PICK_ENTITY,Elige una entidad en el índice,Pick an entity in the index
+NOTEBOOK_FOR_FRIEND,Ayudando a {friend},Helping {friend}
+CHAT_PLAYER_NAME,Matías,Matías
+CHAT_DAMAGE,{friend} recibió daño: {health}/{max},{friend} took damage: {health}/{max}
+PC_VIDEOS,Videos: {received} de {quota},Videos: {received} of {quota}
+PC_VIDEOS_SHORT,Videos: {received} de {quota} (faltan),Videos: {received} of {quota} (short)
+ENTRY_STUNNED,Aturdido {seconds},Stunned {seconds}
+ENTRY_UNCONSCIOUS,Inconsciente,Unconscious
+END_WON_TITLE,Llegaste a las {time},You made it to {time}
+END_LOST_TITLE,Perdiste la noche,You lost the night
+END_WON,Tus amigos sobrevivieron la noche y consiguieron {received} de {quota} videos.,Your friends survived the night and got {received} of {quota} videos.
+END_FRIEND_DIED,{friend} murió.,{friend} died.
+END_SANITY,Matías entró en pánico: su Sanity llegó a 0.,Matías panicked: his Sanity hit 0.
+END_TRUST,Tus amigos dejaron de confiar en ti: Trust llegó a 0.,Your friends stopped trusting you: Trust hit 0.
+END_CONNECTION,Se perdió la conexión con los tres amigos.,You lost the connection with all three friends.
+END_QUOTA,Llegaron las {time} con {received} de {quota} videos: faltó contenido.,It's {time} and you have {received} of {quota} videos: not enough content.
+END_ENTITY,Era {entity}.,It was {entity}.
+END_SITUATION,Lo que observaba:,What he saw:
+END_RULE,Se aplicaba la regla {number}: {rule}.,Rule {number} applied: {rule}.
+END_CORRECT,La acción correcta era: {action}.,The right action was: {action}.
+END_CHOSEN_BY_PLAYER,Respondiste: {action}.,You answered: {action}.
+END_CHOSEN_ALONE,"Nadie respondió a tiempo, y {friend} eligió: {action}.","Nobody answered in time, and {friend} chose: {action}."
+END_RETRY,Reintentar,Retry
+END_CHOSEN_OFFLINE,{friend} estaba sin señal y eligió: {action}.,{friend} had no signal and chose: {action}.
+END_LETHAL,Esa acción siempre mata: es la lápida del cuaderno.,That action always kills: it's the tombstone in the notebook.
+CHAT_VIDEO_RECEIVED,Video de {friend} recibido: {received} de {quota},{friend}'s video received: {received} of {quota}
+CHAT_VIDEO_LOST,Se perdió el video de {friend},{friend}'s video was lost
+CHAT_VIDEOS_SHORT,Ya no alcanzan los videos ({received} de {quota}): alguien tiene que arriesgarse. La acción de mayor riesgo da un video extra.,Not enough videos left ({received} of {quota}): someone has to take a risk. The riskiest action gives an extra video.
+CHAT_SIGNAL_LOST,{friend} se quedó sin señal,{friend} lost signal
+CHAT_SIGNAL_BACK,{friend} volvió a conectarse,{friend} is back online
+ENTRY_VIDEO,Video {seconds},Video {seconds}
+ENTRY_OFFLINE,Sin señal,No signal
+DOWNLOAD_START,Mantén presionado para descargar · {seconds},Hold to download · {seconds}
+DOWNLOAD_ACTIVE,Descargando {percent} % · {seconds},Downloading {percent}% · {seconds}
+DOWNLOAD_SLOW,Señal débil: descarga lenta {percent} % · {seconds},Weak signal: slow download {percent}% · {seconds}
+DOWNLOAD_PAUSED,En pausa {percent} %: mantén presionado · {seconds},Paused {percent}%: hold to resume · {seconds}
+DOWNLOAD_OFFLINE,Sin señal: la descarga no avanza · {seconds},No signal: download stalled · {seconds}
+CHAT_OFFLINE,Sin señal: sincronízalo,No signal: sync him
+MIXER_TITLE,Audio Sync,Audio Sync
+MIXER_YOU,Tú,You
+MIXER_COUNT_IN,Prepárate…,Get ready…
+MIXER_LISTEN,Escucha a {friend},Listen to {friend}
+MIXER_YOUR_TURN,¡Repite el ritmo!,Repeat the rhythm!
+MIXER_SUCCESS,¡{friend} sincronizado! Señal al 100 %,{friend} synced! Signal at 100%
+MIXER_FAIL,Fuera de ritmo: espacio para reintentar,Off beat: space to retry
+MIXER_NO_SYNC,La señal está estable: esta noche no hace falta sincronizar,The signal is stable: no need to sync tonight
+CHAT_SYNC,Sincronizar,Sync
+NIGHT_0_PLACE,Alrededores de la cabaña,Around the cabin
+END_TUTORIAL_TITLE,Práctica terminada,Practice complete
+END_TUTORIAL,"Ya sabes cómo ayudar a tus amigos. Desde ahora, cada error puede costarles caro.","Now you know how to help your friends. From here on, every mistake can cost them dearly."
+END_VICTORY_TITLE,Sobreviviste las 5 noches,You survived the 5 nights
+END_VICTORY,"Tus amigos volvieron a la cabaña con todo el material. Esta vez, nadie se quedó atrás.","Your friends made it back to the cabin with all the footage. This time, nobody was left behind."
+END_NEW_PAGES,"Para la noche {night}, el cuaderno suma: {pages}.","For night {night}, the notebook adds: {pages}."
+END_NO_NEW_PAGES,"Para la noche {night}, el cuaderno no suma páginas.","For night {night}, the notebook adds no pages."
+END_NEXT,Empezar la noche {night},Start night {night}
+END_MENU,Volver al menú,Back to menu
+END_GRADE,Nota {grade},Grade {grade}
+END_NIGHT_LABEL,NOCHE {night},NIGHT {night}
+END_STAT_TIME,TIEMPO,TIME
+END_STAT_WAIT,ESPERA,WAIT
+END_STAT_WAIT_VALUE,{seconds} s / {goal} s,{seconds}s / {goal}s
+END_STAT_LIVES,VIDAS,LIVES
+END_STAT_CONTENT,CONTENIDO,CONTENT
+OPTIONS_TITLE,Opciones,Options
+OPTIONS_VOLUME_MASTER,Volumen general,Master volume
+OPTIONS_VOLUME_AMBIENCE,Ambiente,Ambience
+OPTIONS_VOLUME_EFFECTS,Efectos,Effects
+OPTIONS_REDUCE_FLASHES,Reducir destellos,Reduce flashes
+OPTIONS_STILL_CAMERA,Cámara fija (sin parallax),Still camera (no parallax)
+OPTIONS_SLOW_TIMERS,"Temporizadores ×1,5 (más tiempo para responder)",Timers ×1.5 (more time to answer)
+OPTIONS_BACK,Volver,Back
+MENU_CONTINUE,Continuar,Continue
+MENU_CONTINUE_INFO,Noche {night},Night {night}
+MENU_NEW_GAME,Nueva partida,New game
+MENU_OPTIONS,Opciones,Options
+MENU_QUIT,Salir,Quit
+MENU_CONFIRM_NEW,Se va a borrar la partida guardada. ¿Empezar de nuevo?,Your saved game will be deleted. Start over?
+MENU_YES,"Sí, empezar","Yes, start"
+MENU_NO,Cancelar,Cancel
+DIFFICULTY_NORMAL,Normal,Normal
+DIFFICULTY_HARD,Difícil,Hard
+DIFFICULTY_NORMAL_INFO,"Lo que importa se destaca en colores, y Matías te dice qué criatura es.","What matters is highlighted in color, and Matías tells you which creature it is."
+DIFFICULTY_HARD_INFO,Nada se destaca: lees lo que te cuentan y buscas la página tú mismo.,Nothing is highlighted: you read what they tell you and find the page yourself.
+DIFFICULTY_EXTREME,Extremo,Extreme
+DIFFICULTY_EXTREME_INFO,"Las olas no dan respiro, todo estorba más, cada error cuesta más Trust y un amigo empieza herido.","The waves give you no break, everything gets in the way more, each mistake costs more Trust and one friend starts wounded."
+MENU_DIFFICULTY_TITLE,Elige la dificultad,Choose the difficulty
+MENU_LOCKED,Termina {difficulty} para desbloquearla.,Finish {difficulty} to unlock it.
+MENU_START,Empezar,Start
+MENU_BACK,Volver,Back
+MENU_TUTORIAL,Tutorial,Tutorial
+CHAT_WOUNDED_START,{friend} empieza herido: {health}/{max}. No te equivoques con él.,{friend} starts wounded: {health}/{max}. Don't make mistakes with him.
+END_UNLOCKED,Desbloqueaste el modo {difficulty}: elígelo en «Nueva partida».,"You unlocked {difficulty} mode: choose it in ""New game""."
+PAUSE_TITLE,Pausa,Paused
+PAUSE_RESUME,Continuar,Resume
+PAUSE_OPTIONS,Opciones,Options
+PAUSE_MENU,Volver al menú,Back to menu
+MIXER_ROUND,Ronda {round} de {total},Round {round} of {total}
+MIXER_FAIL_RESTART,Fuera de ritmo: vuelves a la ronda 1. Espacio para reintentar,Off beat: back to round 1. Space to retry
+MIXER_ROUNDS,Rondas,Rounds
+MIXER_GO,Ya,Go
+HUD_CONNECTION,Connection,Connection
+HUD_SANITY,Sanity,Sanity
+HUD_TRUST,Trust,Trust
+CHAT_AUDIO,▶ Escuchar audio,▶ Play audio
+OPTIONS_AUDIO_CAPTIONS,Subtítulos de los audios,Audio captions
+OPTIONS_TEXT_SIZE,Tamaño del texto,Text size
+CHAT_INCIDENT_HINT,¿Qué le dices?,What do you tell him?
+TUTORIAL_LEON_HELLO,"¡Mati! Antes de que empiece lo heavy, practiquemos con algo fácil.","Mati! Before the heavy stuff starts, let's practice with something easy."
+TUTORIAL_LEON_INTRO,"Cada noche nos debes mantener seguros, dándonos instrucciones que descifrarás a partir de la situación en que estemos.","Every night you have to keep us safe, giving us instructions you'll figure out from the situation we're in."
+TUTORIAL_LEON_ASK_INTRO,"Para ello, tienes que hacernos preguntas. Probemos:","To do that, you have to ask us questions. Let's try:"
+TUTORIAL_LEON_GUESS,Estoy con alguien. A ver si adivinas quién es: pregúntame qué veo.,I'm with someone. Let's see if you can guess who: ask me what I see.
+TUTORIAL_LEON_COST,Ojo: cada pregunta te cuesta 5 segundos. Haz solo las que necesites.,Careful: each question costs you 5 seconds. Only ask the ones you need.
+TUTORIAL_LEON_MARK,Haz clic en las *CARACTERÍSTICAS*. Las más específicas son las que te ayudan a identificarlo.,Click the *TRAITS*. The most specific ones are the ones that help you identify him.
+TUTORIAL_LEON_DECOY,"Jaja no, todos andamos con polerón. Eso no te dice nada.","Haha no, we all wear hoodies. That tells you nothing."
+TUTORIAL_LEON_BLUE,El texto azul indica su ~STATUS~: Con ello debes descifrar cómo debo reaccionar.,Blue text shows his ~STATUS~: use it to figure out how I should react.
+TUTORIAL_LEON_ASK_SOUND,Ahora pregúntame qué oigo.,Now ask me what I hear.
+TUTORIAL_LEON_LISTEN,Te mandé un audio. Haz clic para escucharlo.,I sent you an audio clip. Click to play it.
+TUTORIAL_LEON_HEARD,Son sus tripas: tiene hambre. Los audios son parte del estado.,That's his stomach: he's hungry. Audio clips are part of the status.
+TUTORIAL_LEON_AMBIENT,Te falta una. Pregúntame cómo está el ambiente.,You're missing one. Ask me how the atmosphere is.
+TUTORIAL_LEON_NAME,Ese! Haz clic en su nombre y se abre su página en tu cuaderno.,That's him! Click his name and his page opens in your notebook.
+TUTORIAL_LEON_DECIDE,"~Está enojado y con hambre~. En la tabla vale la primera fila que se cumpla. En este caso, es la primera fila","~He's angry and hungry~. In the table, the first row that applies wins. In this case, it's the first row"
+TUTORIAL_LEON_BEST,¿Qué hago para que se le pase? Elige la opción correcta de la tabla.,What do I do to calm him down? Pick the right option from the table.
+TUTORIAL_LEON_RETRY,"Mmm, no. Mira bien la tabla y prueba otra.","Hmm, no. Look at the table carefully and try another one."
+TUTORIAL_LEON_BEST_OK,Jajaja se está riendo. Eso era.,Hahaha he's laughing. That was it.
+TUTORIAL_LEON_WORST,"Ahora, prueba equivocarte: elige la de la calavera. Es la más arriesgada, pero nos da contenido extra. Útil si aún no alcanzamos la cuota para el canal.","Now try getting it wrong: pick the one with the skull. It's the riskiest, but it gets us extra content. Handy if we still haven't hit the quota for the channel."
+TUTORIAL_LEON_WORST_RETRY,Esa no es la de la calavera. Prueba otra.,That's not the skull one. Try another one.
+TUTORIAL_LEON_WORST_OK,"¡AY! Me pegó un combo. Pero lo grabé todo, te lo mando.","OW! He punched me. But I got it all on video, sending it to you."
+TUTORIAL_LEON_DOWNLOAD,Mantén apretada la barra del video hasta que se descargue.,Hold down the video bar until it downloads.
+TUTORIAL_LEON_VIDEO_OK,Con esos videos llegaremos al millón de suscriptores.,With videos like that we'll hit a million subscribers.
+TUTORIAL_LEON_GONZALO,¡Gonzalo te habló! Abre su entrada y ve qué pasa si no contestas.,Gonzalo messaged you! Open his entry and see what happens if you don't answer.
+TUTORIAL_GONZALO_HELP,¡Mati! León me escondió los lentes y no veo nada. ¿Qué hago?,Mati! León hid my glasses and I can't see anything. What do I do?
+TUTORIAL_GONZALO_WATCH,Mira qué pasa si no contestas,Watch what happens if you don't answer
+TUTORIAL_GONZALO_ALONE,"No me contestaste, así que fui a buscarlos a ciegas.","You didn't answer, so I went looking for them blind."
+TUTORIAL_GONZALO_HURT,"¡Me pegué con la puerta! Concéntrate, Mati.","I walked into the door! Focus, Mati."
+TUTORIAL_LEON_NO_ANSWER,"Viste? Si no contestas a tiempo, decidiremos solos, casi siempre sale mal.","See? If you don't answer in time, we decide on our own, and it almost always goes wrong."
+TUTORIAL_LEON_STATIC,Me metí al baño y acá casi no tengo señal. ¿Me lees bien o no?,I went into the bathroom and there's barely any signal here. Can you read me or not?
+TUTORIAL_LEON_STATIC_EXPLAIN,"Con poca señal, se corta la llamada. Si se tapa algo importante, puedes sincronizar nuestro audio y preguntar de nuevo, o solo preguntar de nuevo si no te queda mucho tiempo, aunque puede volver a cortarse el mensaje.","With low signal, the call cuts out. If something important gets covered, you can sync our audio and ask again, or just ask again if you're short on time, though the message can get cut again."
+TUTORIAL_LEON_SIGNAL_CUT,"Mati, se me está cort…","Mati, I'm breaking u…"
+TUTORIAL_LEON_BACK,¡Volví! Así se arregla.,I'm back! That's how you fix it.
+TUTORIAL_LEON_READY,"Ya estás listo, Mati. Nos vemos en la noche.","You're ready, Mati. See you tonight."
+TUTORIAL_CARD_METERS_TITLE,Los medidores,The meters
 TUTORIAL_CARD_METERS_TEXT,"• {connection} baja con el tiempo y con las interferencias: [b]sincroniza a tus amigos[/b].
 • {sanity} baja con el tiempo y con los sustos.
 • {trust} baja si respondes mal, tardas o pierdes un video, y [b]no se recupera[/b].
-• [b]Si uno llega a 0, pierdes la noche.[/b]",
-TUTORIAL_CARD_PHONE_TITLE,El celular,
+• [b]Si uno llega a 0, pierdes la noche.[/b]","• {connection} drops over time and with interference: [b]sync your friends[/b].
+• {sanity} drops over time and with scares.
+• {trust} drops if you answer wrong, take too long or lose a video, and [b]it doesn't recover[/b].
+• [b]If one hits 0, you lose the night.[/b]"
+TUTORIAL_CARD_PHONE_TITLE,El celular,The phone
 TUTORIAL_CARD_PHONE_TEXT,"• [b]Scrollear sube {sanity}[/b].
-• La batería no se recarga en toda la noche.",
-TUTORIAL_CARD_WINDOW_TITLE,La ventana,
+• La batería no se recarga en toda la noche.","• [b]Scrolling raises {sanity}[/b].
+• The battery doesn't recharge all night."
+TUTORIAL_CARD_WINDOW_TITLE,La ventana,The window
 TUTORIAL_CARD_WINDOW_TEXT,"• Si cae una sombra en el escritorio, hay algo en la ventana y {sanity} baja rápido: [b]cierra la cortina[/b].
-• Cerrada no se oye nada: ábrela de vez en cuando para ver si sigue ahí.",
-TUTORIAL_CARD_HAND_TITLE,La Mano,
+• Cerrada no se oye nada: ábrela de vez en cuando para ver si sigue ahí.","• If a shadow falls on the desk, something is at the window and {sanity} drops fast: [b]close the curtain[/b].
+• When it's closed you can't hear anything: open it now and then to check if it's still there."
+TUTORIAL_CARD_HAND_TITLE,La Mano,The Hand
 TUTORIAL_CARD_HAND_TEXT,"• Si una mano va hacia un dial, abre el celular y aprieta [b]FLASH[/b]: el flash la espanta.
-• Cada flash gasta batería.",
-TUTORIAL_CARDS_NEXT,Siguiente,
-TUTORIAL_CARDS_START,Empezar la noche 1,
-TUTORIAL_CARDS_SKIP,Saltar,
-TUTORIAL_CARDS_PAGE,{page} de {total},
-CHAT_CALL_TITLE,Llamada grupal,
-CHAT_CALL_SYNC,Sincronizar a {friend},
-CHAT_VLOG_REC,{friend} está grabando,
-CHAT_UNCONSCIOUS,{friend} está inconsciente,
-CHAT_UNREAD_DIVIDER,Nuevos,
+• Cada flash gasta batería.","• If a hand reaches for a dial, open the phone and press [b]FLASH[/b]: the flash scares it off.
+• Each flash uses battery."
+TUTORIAL_CARDS_NEXT,Siguiente,Next
+TUTORIAL_CARDS_START,Empezar la noche 1,Start night 1
+TUTORIAL_CARDS_SKIP,Saltar,Skip
+TUTORIAL_CARDS_PAGE,{page} de {total},{page} of {total}
+CHAT_CALL_TITLE,Llamada grupal,Group call
+CHAT_CALL_SYNC,Sincronizar a {friend},Sync {friend}
+CHAT_VLOG_REC,{friend} está grabando,{friend} is recording
+CHAT_UNCONSCIOUS,{friend} está inconsciente,{friend} is unconscious
+CHAT_UNREAD_DIVIDER,Nuevos,New
+OPTIONS_LANGUAGE,Idioma,Language

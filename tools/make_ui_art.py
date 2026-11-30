@@ -10,7 +10,9 @@ Reemplaza a los dibujos provisionales hechos con rectángulos en Godot (sesión 
   la señal del botón de sincronizar y las hojas de las respuestas;
 - desde S21aa, los rombos de los puntos de la nota, en la pantalla de victoria;
 - desde S22 (30-nov), la paleta con que se iluminan la portada y el título (title_palette.png: una fila por luz, de lo
-  más oscuro a lo más claro). La silueta de Matías es de Benja (art/sprites/mati_title_sprite.aseprite).
+  más oscuro a lo más claro). La silueta de Matías es de Benja (art/sprites/mati_title_sprite.aseprite);
+- desde F6 (30-nov), las banderas de la elección de idioma: la de EE. UU. para el inglés y la de Chile para el español
+  (pedido de Benja).
 
 Usa la paleta de los sprites de Benja (el mixer y el cuaderno del escritorio): colores planos, contorno negro de
 1 px y sombreado simple. El arte de Benja no se toca. Benja puede retocar estos PNG en Aseprite, pero se pisan si se
@@ -19,6 +21,7 @@ vuelve a correr este script.
 Uso, desde la carpeta del proyecto: /usr/bin/python3 tools/make_ui_art.py   (necesita Pillow y numpy)
      Solo el arte de la pantalla de victoria (S21aa): /usr/bin/python3 tools/make_ui_art.py end
      Solo el arte del título (S22): /usr/bin/python3 tools/make_ui_art.py title
+     Solo las banderas de los idiomas (F6): /usr/bin/python3 tools/make_ui_art.py flags
 """
 import math
 import random
@@ -1054,6 +1057,71 @@ def title_art():
     return {"title_palette": title_palette()}
 
 
+
+# --- Las banderas de los idiomas (F6) --------------------------------------------------------------------------------
+# Las 2 del mismo tamaño (39×26, en proporción 3:2, más el contorno negro de 1 px), para que los nombres queden alineados
+# en la lista. Colores de las banderas, apenas apagados para el cuarto a oscuras.
+FLAG_W, FLAG_H = 39, 26
+FLAG_WHITE = rgb("#ecebe6")
+US_RED = rgb("#b8343f")
+US_BLUE = rgb("#2f3170")
+CL_BLUE = rgb("#1f3fa0")
+CL_RED = rgb("#cd3c3c")
+# La estrella de Chile, de 7×7.
+CL_STAR = [
+    "...#...",
+    "..###..",
+    "#######",
+    ".#####.",
+    "..###..",
+    ".##.##.",
+    ".#...#.",
+]
+
+
+def framed_flag(paint):
+    """Una bandera de FLAG_W×FLAG_H con su contorno negro: `paint(image, x0, y0)` la pinta desde la esquina (x0, y0)."""
+    image = Image.new("RGBA", (FLAG_W + 2, FLAG_H + 2), BLACK)
+    paint(image, 1, 1)
+    return image
+
+
+def paint_us(image, x0, y0):
+    """13 franjas de 2 px, roja la primera, y el cantón azul sobre las 7 de arriba con las estrellas en tresbolillo."""
+    for y in range(FLAG_H):
+        color = US_RED if (y // 2) % 2 == 0 else FLAG_WHITE
+        for x in range(FLAG_W):
+            image.putpixel((x0 + x, y0 + y), color)
+    canton_w, canton_h = 17, 14
+    for y in range(canton_h):
+        for x in range(canton_w):
+            image.putpixel((x0 + x, y0 + y), US_BLUE)
+    for row, y in enumerate(range(1, canton_h - 1, 2)):
+        for x in range(2 if row % 2 == 0 else 4, canton_w - 1, 4):
+            image.putpixel((x0 + x, y0 + y), FLAG_WHITE)
+
+
+def paint_cl(image, x0, y0):
+    """Blanca arriba y roja abajo, con el cuadro azul arriba a la izquierda y la estrella blanca en su centro."""
+    half = FLAG_H // 2
+    for y in range(FLAG_H):
+        for x in range(FLAG_W):
+            image.putpixel((x0 + x, y0 + y), FLAG_WHITE if y < half else CL_RED)
+    for y in range(half):
+        for x in range(half):
+            image.putpixel((x0 + x, y0 + y), CL_BLUE)
+    star_x = x0 + (half - len(CL_STAR[0])) // 2
+    star_y = y0 + (half - len(CL_STAR)) // 2
+    for dy, row in enumerate(CL_STAR):
+        for dx, cell in enumerate(row):
+            if cell == "#":
+                image.putpixel((star_x + dx, star_y + dy), FLAG_WHITE)
+
+
+def flag_art():
+    return {"flag_us": framed_flag(paint_us), "flag_cl": framed_flag(paint_cl)}
+
+
 def main(groups):
     """Sin argumentos, todo. Con `end`, solo el arte de la pantalla de victoria (S21aa): así no se pisan los PNG que
     Benja haya retocado."""
@@ -1064,6 +1132,9 @@ def main(groups):
                 image.save(OUT / f"{name}.png")
         if "title" in groups:
             for name, image in title_art().items():
+                image.save(OUT / f"{name}.png")
+        if "flags" in groups:
+            for name, image in flag_art().items():
                 image.save(OUT / f"{name}.png")
         print("Arte de interfaz en", OUT, "(" + ", ".join(groups) + ")")
         return
@@ -1091,6 +1162,8 @@ def main(groups):
     for name, image in end_art().items():
         image.save(OUT / f"{name}.png")
     for name, image in title_art().items():
+        image.save(OUT / f"{name}.png")
+    for name, image in flag_art().items():
         image.save(OUT / f"{name}.png")
     print("Arte de interfaz en", OUT)
 

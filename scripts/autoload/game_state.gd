@@ -42,6 +42,7 @@ var menu_opens_choice := false
 
 func _ready() -> void:
 	settings.read(SETTINGS_PATH)
+	settings.apply_language()
 	settings.apply_audio()
 	settings.apply_text()
 

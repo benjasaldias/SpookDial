@@ -283,6 +283,27 @@ func test_jugando_bien_trust_queda_sobre_75() -> bool:
 	return true
 
 
+## En inglés (F6), las líneas de la historia tienen otro largo, y la noche dura otra cosa: jugando bien, igual nada vence,
+## llegan todas las consultas, Trust queda sobre 75 y la batería alcanza.
+func test_en_ingles_tambien_se_gana() -> bool:
+	var catalog: ContentCatalog = load("res://data/catalog.tres")
+	BalanceModel.text_locale = "en"
+	for difficulty: DifficultyData in catalog.difficulties:
+		var attention := BalanceModel.attention_for(difficulty)
+		for night: NightData in difficulty.nights:
+			for seed_value in SEEDS:
+				var who := "en inglés, %s, noche %d, semilla %d" % [difficulty.id, night.number, seed_value + 1]
+				var result := BalanceModel.simulate(night, catalog.balance, seed_value + 1, attention)
+				check_eq(result["missed"], 0, who + ": tareas vencidas")
+				check_eq(result["requests"], night.total_requests(), who + ": llegan todas")
+				check(result["trust"] >= 75.0, who + ": Trust %.1f" % result["trust"])
+			var length := BalanceModel.night_length(night, catalog.balance, attention)
+			check(BalanceModel.battery_needed(night, catalog.balance, length) <= 100.0,
+					"en inglés, %s, noche %d: la batería" % [difficulty.id, night.number])
+	BalanceModel.text_locale = "es"
+	return true
+
+
 ## Trust amenaza de verdad en Difícil: como ya no se recupera, 7 respuestas incorrectas bastan para perder cualquier
 ## noche, y cada noche tiene al menos esas solicitudes.
 func test_trust_amenaza() -> bool:

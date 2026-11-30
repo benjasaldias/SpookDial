@@ -4,6 +4,78 @@ La entrada más reciente va arriba, y sus listas de pendientes son la lista vige
 
 ---
 
+## Sesión 22 (quinta parte) — 30 de noviembre de 2026 — La portada con el logo y la flecha en el centro
+
+Benja pidió una portada más simple, que se vea bien en la pestaña del navegador (solo su logo sobre negro), y que en Audio Sync la flecha calce con el centro del cuadrito en cada pulso: en el borde izquierdo se sentía atrasada y confundía.
+
+### Realizado
+
+- **La portada con el logo** (`C:\dev\capturas\titulo_final\`): `portada_logo.png` (630×500, el logo de `kalku_title_logo_sprite` a ×4, centrado por su parte visible, sobre `#000000`), `portada_logo_x4.png` (2520×2000) y `portada_logo_lista.png` (315×250). Hecha con Aseprite y Pillow, fuera del proyecto.
+- **La flecha llega al centro de cada cuadrito en su pulso** (`scripts/ui/mixer_view.gd`): `marker_x()` suma medio cuadrito y `_marker_offset()` cuenta desde el centro de la primera luz. El triángulo pasó a filas de ancho par (10, 8, 6, 4 y 2), como las luces de 10 px, para que su punta quede justo en el centro, en píxeles enteros. **El destello sigue al sonido:** un cuadrito destella desde su pulso (la punta en su centro) hasta el pulso siguiente (la punta en el centro del otro), y sale del mismo píxel que la flecha (`playhead()`). Ya no hay un tramo sin destello entre 2 cuadritos.
+- **El video nuevo** (`test/record_s22_sync.gd`, sin cambios): `C:\dev\capturas\s22b\sync_flecha.mp4` y `sync_flecha_lento.mp4`, la fila sin la base a 60, 90 y 145 golpes por minuto.
+- Pruebas: la del fantasma y `test_el_destello_va_con_la_flecha` esperan la punta en el centro. **1007 pruebas OK.**
+- Documentos: `CLAUDE.md` (la decisión del 29-nov y lo técnico), el diseño v2 (§5) y `docs/04` (AL).
+
+### Errores encontrados
+
+- Ninguno.
+
+### Pendientes Código
+
+- [ ] **Commit de esta parte** (preguntarle a Benja; hay cambios de F6 sin commit en el mismo árbol).
+- Siguen abiertos los pendientes de código de la cuarta parte de S22.
+
+### Pendientes Externos
+
+- [ ] **Ver `C:\dev\capturas\s22b\sync_flecha_lento.mp4`** y probar el ritmo en el juego (`docs/04`, AL).
+- [ ] **Elegir la portada de itch.io** (la del logo o la A) y subirla.
+- Siguen abiertos los pendientes externos de la cuarta parte de S22.
+
+---
+
+## Sesión F6 — 30 de noviembre de 2026 — El juego en inglés
+
+Benja pidió traducir todo lo que hace falta para jugar (la interfaz, el guion, el chat y el cuaderno), con los chilenismos reemplazados por su equivalente natural en inglés y sin líneas nuevas, una opción de idioma en Opciones y, la primera vez que se abre el juego, un menú negro con "Language" en ámbar y la lista de idiomas con sus banderas (EE. UU. para el inglés y Chile para el español). También, una copia en inglés del documento compartido del guion. Es la sesión F6 de `docs/35`, hecha antes de tiempo y en Opus 5.5. Contestó 5 preguntas: los nombres de las criaturas, el canal (pidió 4 nombres nuevos y eligió **Dead Air**), el idioma solo en el menú principal y "Español" en su propio nombre.
+
+### Realizado
+
+- **Los 802 textos en inglés** (columna `en` de `data/text/ui.csv`, `phone.csv`, `notebook.csv` y `messages.csv`): la interfaz, el tutorial, el cuaderno con el lore, las reglas y las acciones de las 7 criaturas, las consultas con sus variantes, señuelos, observaciones y reacciones, y la historia de las 5 noches. La columna `es` no cambió. Tue Tué, Calchona, Trauco e Imbunche conservan su nombre; El Cuero, La Viuda y El Basilisco son the Hide, the Widow y the Basilisk; los brujos, the warlocks. El glosario, en `docs/40_glosario_ingles.md`.
+- **Las traducciones registradas:** Godot genera `*.en.translation` y los 8 están en `project.godot`.
+- **La elección de idioma de la primera vez** (`scenes/menu/language_select.tscn`, `scripts/ui/language_select.gd`, la escena principal nueva): negra, "Language" en ámbar a 33 px y English y Español uno bajo otro con su bandera, con el mouse o el teclado. Al elegir, se guarda y se abre el menú; las veces siguientes abre el menú directo.
+- **El idioma en las Opciones del menú principal** (`OptionsPanel`, fila `Language` con un botón por idioma): cambia al tiro y el menú y el panel vuelven a escribir sus textos (`NOTIFICATION_TRANSLATION_CHANGED`), con la dificultad marcada como estaba. En la pausa no aparece. Se guarda en `user://settings.cfg` (`GameSettings.language`, `LANGUAGES` y `apply_language()`); sin elegir, español.
+- **Las banderas** (`art/ui/flag_us.png` y `flag_cl.png`, 41×28, pixel art de Claude con contorno negro; `make_ui_art.py flags`).
+- **Los videos del tutorial en inglés** (`video/tutorial/en/`, `VIDEO_LANG=en tools/make_tutorial_videos.sh`): la Mano mostraba "Videos: 0 de 3". Cada tarjeta elige el suyo (`TutorialCardData.localized_videos` y `video_for()`).
+- **Lo que no cabía, acortado** (capturas a 1280×720 en `C:\dev\capturas\f6\`): los botones de preguntar ("WHAT DO YOU SEE?" se montaba sobre su costo: ahora SIGHTS? y SOUNDS?), el título de las reglas del cuaderno y 3 acciones que ocupaban 2 líneas en el chat.
+- **La noche 5, a la medida:** en inglés las líneas tienen más palabras y la noche 5 de Extremo pedía 100,7 % de batería (99,9 % en español). 16 líneas de la noche 5 se acortaron a las palabras del español, con el mismo sentido: ahora pide 99,9 %, igual.
+- **El guion en inglés** en un documento compartido nuevo, "Spook Dial — Scripts of the 5 nights (English)" (<https://claude.ai/artifact/1YPC9gHCT6swLF35xyB5Hw>): las mismas secciones y tablas que el español, con cada línea igual a la del juego (revisado con un script), más el glosario.
+- **Pruebas:** `test_translations.gd` reescrita (cada texto con inglés, los mismos {valores}, `*frases*`, `~azul~`, BBCode, líneas y viñetas que el español, y el validador en los 2 idiomas), `test_language_select.gd` nueva, y pruebas nuevas en `test_game_settings`, `test_options_panel`, `test_main_menu`, `test_tutorial_cards`, `test_project_settings` y `test_balance` (las 15 noches también en inglés, `BalanceModel.text_locale`). La prueba al azar acepta `lang=en`, `capture_plan95.gd` acepta el idioma y `test/capture_f6.gd` captura las pantallas.
+- **1007 pruebas OK** (994 de antes, con 2 reescritas, y 13 nuevas) y **1200 noches al azar sin fallas**: 400 en español (`tools/play_random.sh 400 12 1`, 56 ganadas) y 800 en inglés (`lang=en`, 59 y 55 ganadas, antes y después de los últimos ajustes). Sin commits todavía: se le pregunta a Benja (regla 11).
+- **Los 2 arreglos de Benja al guion en inglés:** la línea de León en el susto de la noche 1 pasó de "A fart lol" a "I farted hehe" (`STORY_N1_SCARE_2`), y la de Agustín, a "Nope. Bye. I'm getting the hell out of here" (`STORY_N1_SCARE_6`).
+- Documentos: `docs/40` (nuevo), `CLAUDE.md` (la decisión, el documento y lo técnico), el diseño v2 (§1, §5, §19 y los cambios), `docs/04` (AN), `docs/05` (el punto 11) y `docs/00_log.md` (F6 hecha).
+
+### Errores encontrados
+
+- **Godot no genera el `.translation` de una columna vacía:** el `messages.en.translation` que había era del 3-nov. Con la columna llena, se generan los 4.
+- **Las líneas de la historia duran según su idioma** (por sus palabras): una traducción más larga alarga la noche. Por eso la prueba de equilibrio corre también en inglés.
+- Mi primer script de capturas dejaba el juego en pausa después de capturar la pausa, y la pantalla de la noche perdida no aparecía (su fundido no corría). Era del script, no del juego.
+
+### Pendientes Código
+
+- [ ] **Commit de esta sesión** (preguntarle a Benja).
+- [ ] Si Benja corrige el guion en el documento compartido en inglés, copiar sus cambios a `messages.csv` (columna `en`), reimportar y volver a correr `test_balance.gd` (la noche 5 de Extremo está justo en 99,9 %).
+- [ ] Si un texto en español cambia, cambiar también su inglés (`test_translations.gd` avisa si falta, pero no si quedó desactualizado).
+- [ ] Si cambia el arte que se ve en los videos del tutorial, grabarlos en los 2 idiomas.
+- Siguen abiertos los pendientes de código de S22 (cuarta parte y anteriores).
+
+### Pendientes Externos
+
+- [ ] **Probar el inglés y la elección de idioma** (`docs/04`, AN).
+- [ ] **Revisar el inglés** (`docs/40`, "Lo que revisa Benja"): el guion en su documento compartido y los textos de los CSV.
+- [ ] Si quieres, redibujar las banderas (`art/ui/flag_us.png` y `flag_cl.png`, 41×28).
+- Siguen abiertos los pendientes externos de S22 (cuarta parte y anteriores).
+
+---
+
 ## Sesión 22 (cuarta parte) — 30 de noviembre de 2026 — El arte del título: la portada de itch.io y el menú
 
 Benja quería una portada para itch.io que no fuera solo el título sobre negro. Eligió la idea de Claude: el cuarto a oscuras, Matías de espaldas frente al PC y la criatura en la ventana, que también fuera la pantalla de título. Pidió que fuera bien oscura, con pocos colores y solo 2 luces (la pantalla, azul y potente, y la ventana, tenue y blanca azulina), siluetas casi negras, el foco en el título, una máscara de oscuridad gradual y realista, el viento de las cortinas y un color cohesivo. Después hizo la silueta de Matías en su silla alta y el logo, y pidió exportar a la mayor resolución práctica, el GIF y el menú con el arte nuevo, conservando la cinta VHS y todos sus sonidos.

@@ -38,7 +38,7 @@ Tras probar el juego, Benja notó que es poco dinámico. El detalle y las decisi
 
 | # | Qué |
 | --- | --- |
-| 11 | Traducción al inglés. Los textos están en CSV desde el primer día. |
+| 11 | ✅ Traducción al inglés. Los textos están en CSV desde el primer día. Hecha en F6 (30-nov, `docs/40`). |
 | 12 | Cinemáticas opcionales (introducción y final; lo de entre noches lo cuenta el chat desde S21b), como texto con una ilustración y la opción de saltarlas. |
 
 ### Después de la v1, en este orden

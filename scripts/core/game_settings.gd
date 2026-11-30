@@ -4,6 +4,8 @@ extends RefCounted
 ## Se guardan en su propio archivo, aparte de la partida. Lógica pura, salvo apply_audio(), que toca el
 ## AudioServer, y apply_text(), que cambia el tamaño de la letra.
 ## Desde el 25-nov, también el tamaño del texto (decisión de Benja): de 100 a 145 %, 125 % por defecto.
+## Desde el 30-nov (F6), el idioma (pedido de Benja): inglés o español. Sin elegir, la primera vez que se abre el juego
+## se pregunta (scenes/menu/language_select.tscn), y apply_language() lo pasa al TranslationServer.
 
 const PixelText := preload("res://scripts/ui/pixel_text.gd")
 
@@ -12,6 +14,15 @@ const BUSES: Array[StringName] = [&"Master", &"Ambience", &"Effects"]
 ## Cuánto alarga el tiempo para responder la opción "Temporizadores ×1,5".
 const SLOW_TIMER_SCALE := 1.5
 const SECTION := "options"
+## Los idiomas del juego, en el orden de la lista: el código (una columna de los CSV de data/text/), el nombre en su
+## propio idioma y su bandera (art/ui/, pixel art de Claude). El inglés va con la bandera de EE. UU. y el español, con
+## la chilena (pedido de Benja).
+const LANGUAGES: Array[Dictionary] = [
+	{"code": "en", "name": "English", "flag": "res://art/ui/flag_us.png"},
+	{"code": "es", "name": "Español", "flag": "res://art/ui/flag_cl.png"},
+]
+## El idioma en que está escrito el juego: el que se usa mientras no se elija otro.
+const DEFAULT_LANGUAGE := "es"
 
 ## El volumen de cada canal, de 0 (silencio) a 1.
 var volumes := {&"Master": 1.0, &"Ambience": 1.0, &"Effects": 1.0}
@@ -25,10 +36,30 @@ var slow_timers := false
 var audio_captions := false
 ## El tamaño de la letra común: 1 es el tamaño del juego a 1280×720.
 var text_scale := PixelText.DEFAULT_TEXT_SCALE
+## El código del idioma elegido ("en" o "es"), o vacío si todavía no se eligió.
+var language := ""
 
 
 func timer_scale() -> float:
 	return SLOW_TIMER_SCALE if slow_timers else 1.0
+
+
+## Ya se eligió el idioma (la primera vez que se abre el juego, todavía no).
+func has_language() -> bool:
+	return is_language(language)
+
+
+## `code` es uno de los idiomas del juego.
+static func is_language(code: String) -> bool:
+	for each: Dictionary in LANGUAGES:
+		if each["code"] == code:
+			return true
+	return false
+
+
+## El idioma que se ve: el elegido o, sin elegir, el del juego.
+func current_language() -> String:
+	return language if has_language() else DEFAULT_LANGUAGE
 
 
 ## Lee las opciones de `path`. Lo que falte (o si el archivo no existe) queda con su valor por defecto.
@@ -44,6 +75,8 @@ func read(path: String) -> void:
 	audio_captions = bool(file.get_value(SECTION, "audio_captions", false))
 	text_scale = clampf(float(file.get_value(SECTION, "text_scale", PixelText.DEFAULT_TEXT_SCALE)),
 			PixelText.TEXT_SCALE_MIN, PixelText.TEXT_SCALE_MAX)
+	var stored_language := String(file.get_value(SECTION, "language", ""))
+	language = stored_language if is_language(stored_language) else ""
 
 
 func write(path: String) -> Error:
@@ -55,7 +88,16 @@ func write(path: String) -> Error:
 	file.set_value(SECTION, "slow_timers", slow_timers)
 	file.set_value(SECTION, "audio_captions", audio_captions)
 	file.set_value(SECTION, "text_scale", text_scale)
+	if has_language():
+		file.set_value(SECTION, "language", language)
 	return file.save(path)
+
+
+## Pasa el idioma al TranslationServer. Los nodos reciben NOTIFICATION_TRANSLATION_CHANGED y el menú y las opciones
+## vuelven a escribir sus textos.
+func apply_language() -> void:
+	if TranslationServer.get_locale() != current_language():
+		TranslationServer.set_locale(current_language())
 
 
 ## Aplica el tamaño del texto: lo deja en PixelText (lo lee el texto que se dibuja por código y el autoload, si todavía no

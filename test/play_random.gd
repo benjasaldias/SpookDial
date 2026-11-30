@@ -11,6 +11,7 @@ extends SceneTree
 ##   style=ideal          solo ese estilo (ideal, torpe, caotico, ausente, saboteador); sin él, los 5
 ##   quiet=1              no imprime las noches que salieron bien
 ##   coverage=1           al final, cuántas veces pasó cada cosa que interesa (accidentes, decisiones, videos perdidos...)
+##   lang=en              juega en ese idioma (desde F6); sin él, en español
 ## Cada semilla elige una combinación de noche, dificultad y estilo, repartidas parejo; la misma semilla repite la misma
 ## partida. Sale con código 1 si alguna noche falla (no termina, error de script, medidor fuera de rango, la regla 9).
 
@@ -25,6 +26,7 @@ func _initialize() -> void:
 
 func _run() -> void:
 	var options := RandomPlayer.parse_options(OS.get_cmdline_user_args())
+	TranslationServer.set_locale(String(options.get("lang", "es")))
 	var catalog: ContentCatalog = load("res://data/catalog.tres")
 	var tap := ErrorTap.new()
 	OS.add_logger(tap)

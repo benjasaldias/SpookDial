@@ -162,6 +162,11 @@ static func clock(seconds: float, balance: BalanceData) -> String:
 ## "finished", "skipped" y "cut"), "story_hold" (lo más que esperó una ola a la historia, en segundos) y "end" (a qué hora
 ## terminó la noche: end_pause s después de completarse).
 ## `friends`: los amigos del catálogo, para la historia (sin ellos, los de data/catalog.tres).
+## En qué idioma se leen las líneas de la historia, que duran según su largo (desde F6, la prueba también corre en
+## inglés).
+static var text_locale := "es"
+
+
 static func simulate(night: NightData, balance: BalanceData, seed_value: int,
 		attention := REQUEST_ATTENTION, friends: Array[FriendData] = []) -> Dictionary:
 	var rng := RandomNumberGenerator.new()
@@ -169,8 +174,8 @@ static func simulate(night: NightData, balance: BalanceData, seed_value: int,
 	var previous_locale := TranslationServer.get_locale()
 	var story_needs := {}
 	if night.story != null:
-		# Las líneas duran lo que se tarda en leer su texto en español.
-		TranslationServer.set_locale("es")
+		# Las líneas duran lo que se tarda en leer su texto: en español, salvo que se pida otro idioma (text_locale).
+		TranslationServer.set_locale(text_locale)
 		story_needs = StoryRunner.story_needs(night.story, Callable(TranslationServer, "translate"), balance.incident_seconds)
 	var director := PacingDirector.new(night, balance, rng, story_needs)
 	var result := {"missed": 0, "trust": 100.0, "requests": 0, "tasks": [], "waves": [], "calms": [],

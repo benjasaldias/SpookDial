@@ -56,9 +56,10 @@ const LIGHT_OFF := Color(0.2, 0.22, 0.34)
 const CLAP_LIGHT := Color(0.38, 0.62, 1.0)
 ## El fantasma del ritmo del amigo en el turno de Matías: el azul de su aplauso, apagado a medias.
 const GHOST_LIGHT := Color(0.29, 0.42, 0.68)
-## El marcador de la posición, sobre la fila: un triángulo que apunta a la luz (filas de su ancho, de arriba abajo).
+## El marcador de la posición, sobre la fila: un triángulo que apunta a la luz (filas de su ancho, de arriba abajo). Sus
+## anchos son pares, como el de las luces, para que su punta quede justo en el centro de una (Benja, 30 de noviembre).
 const MARKER_COLOR := Color(0.85, 0.97, 1.0)
-const MARKER_ROWS: Array[int] = [9, 7, 5, 3, 1]
+const MARKER_ROWS: Array[int] = [10, 8, 6, 4, 2]
 const MARKER_TOP := 130.0
 ## La latencia de audio más grande que se compensa: más que esto sería un sistema mal configurado.
 const MAX_SOUND_LEAD := 0.1
@@ -467,28 +468,26 @@ func _draw_steps() -> void:
 			draw_rect(Rect2(rect.position + Vector2(4, 14), Vector2(2, 2)), DIM_COLOR)
 
 
-## La x de la punta del marcador, en píxeles enteros del mixer (regla 10), o NAN si no se ve. En la corchea `k` llega al
-## borde izquierdo de la luz `k`.
+## La x de la punta del marcador, en píxeles enteros del mixer (regla 10), o NAN si no se ve: el borde entre sus 2 píxeles
+## del medio. En la corchea `k` llega al centro de la luz `k` (Benja, 30 de noviembre: en el borde izquierdo se sentía
+## atrasada).
 func marker_x() -> float:
 	var offset := _marker_offset()
-	return NAN if is_nan(offset) else _steps_left() + offset
+	return NAN if is_nan(offset) else _steps_left() + STEP_SIZE / 2.0 + offset
 
 
-## La luz que destella ahora: la que tiene la punta del marcador encima, desde su borde izquierdo (su corchea) hasta su
-## borde derecho; entre dos luces, antes y después de la fila, -1. Sale del mismo píxel que el marcador, así que nunca se
-## desfasan (antes destellaba en su corchea, con el marcador ya en su centro, y parecía ir detrás; feedback de Benja,
-## 29 de noviembre).
+## La luz que destella ahora: la de la corchea que suena, desde que la punta del marcador llega a su centro hasta que llega
+## al centro de la siguiente; antes y después de la fila, -1. Sale del mismo píxel que el marcador, así que nunca se
+## desfasan, y cambia justo con el sonido.
 func playhead() -> int:
 	var offset := _marker_offset()
 	if is_nan(offset) or offset < 0.0:
 		return -1
 	var index := floori(offset / (STEP_SIZE + STEP_GAP))
-	if index >= step_count() or offset - index * (STEP_SIZE + STEP_GAP) >= STEP_SIZE:
-		return -1
-	return index
+	return index if index < step_count() else -1
 
 
-## Cuántos píxeles lleva la punta del marcador desde el borde izquierdo de la fila (entero), o NAN si no se ve.
+## Cuántos píxeles lleva la punta del marcador desde el centro de la primera luz (entero), o NAN si no se ve.
 func _marker_offset() -> float:
 	if not is_playing() or step_count() <= 0:
 		return NAN
@@ -505,8 +504,8 @@ func _nearest_step() -> int:
 	return clampi(roundi(at), 0, step_count() - 1)
 
 
-## El marcador de la posición: un triángulo claro sobre la fila que la recorre de forma continua y llega al borde izquierdo
-## de cada luz en su corchea.
+## El marcador de la posición: un triángulo claro sobre la fila que la recorre de forma continua y llega al centro de cada
+## luz en su corchea.
 func _draw_marker() -> void:
 	var center := marker_x()
 	if is_nan(center):
@@ -514,10 +513,10 @@ func _draw_marker() -> void:
 	for row in MARKER_ROWS.size():
 		var width: int = MARKER_ROWS[row]
 		var top := MARKER_TOP + row
-		draw_rect(Rect2(center - floorf(width / 2.0) - 1.0, top - 1.0, width + 2, 2), SHADOW_COLOR)
+		draw_rect(Rect2(center - width / 2.0 - 1.0, top - 1.0, width + 2, 2), SHADOW_COLOR)
 	for row in MARKER_ROWS.size():
 		var width: int = MARKER_ROWS[row]
-		draw_rect(Rect2(center - floorf(width / 2.0), MARKER_TOP + row, width, 1), MARKER_COLOR)
+		draw_rect(Rect2(center - width / 2.0, MARKER_TOP + row, width, 1), MARKER_COLOR)
 
 
 ## Dónde empieza la fila de luces, centrada en el mixer.

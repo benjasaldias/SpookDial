@@ -11,7 +11,7 @@ config_version=5
 [application]
 
 config/name="Spook Dial"
-run/main_scene="res://scenes/menu/main_menu.tscn"
+run/main_scene="res://scenes/menu/language_select.tscn"
 config/features=PackedStringArray("4.7", "GL Compatibility")
 config/icon="res://icon.svg"
 
@@ -36,7 +36,7 @@ enabled=PackedStringArray("res://addons/AsepriteWizard/plugin.cfg")
 
 [internationalization]
 
-locale/translations=PackedStringArray("res://data/text/messages.es.translation", "res://data/text/notebook.es.translation", "res://data/text/phone.es.translation", "res://data/text/ui.es.translation")
+locale/translations=PackedStringArray("res://data/text/messages.es.translation", "res://data/text/notebook.es.translation", "res://data/text/phone.es.translation", "res://data/text/ui.es.translation", "res://data/text/messages.en.translation", "res://data/text/notebook.en.translation", "res://data/text/phone.en.translation", "res://data/text/ui.en.translation")
 locale/fallback="es"
 
 [physics]

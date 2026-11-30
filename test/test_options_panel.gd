@@ -67,3 +67,48 @@ func test_sus_textos_existen() -> bool:
 		check(String(TranslationServer.translate(key)) != key, "falta %s en ui.csv" % key)
 	panel.free()
 	return true
+
+
+## El idioma (F6): solo en las opciones del menú principal (decisión de Benja); en la pausa no se ve.
+func test_el_idioma_solo_en_el_menu() -> bool:
+	var panel := _make_panel()
+	var row := panel.get_node("Center/Box/Language") as Control
+	panel.open(GameSettings.new())
+	check(not row.visible, "en la pausa no")
+	panel.close()
+	panel.open(GameSettings.new(), true)
+	check(row.visible, "en el menú sí")
+	var names: Array[String] = []
+	for button: Button in panel.language_buttons():
+		names.append(button.text)
+		check(button.icon != null, "%s con su bandera" % button.text)
+	check_eq(names, ["English", "Español"], "cada idioma en su propio nombre")
+	panel.free()
+	return true
+
+
+## Elegir un idioma lo cambia al tiro, avisa para guardarlo y el panel vuelve a escribir sus textos en el idioma nuevo.
+func test_cambiar_el_idioma() -> bool:
+	var previous := TranslationServer.get_locale()
+	TranslationServer.set_locale("es")
+	var panel := _make_panel()
+	var settings := GameSettings.new()
+	settings.language = "es"
+	panel.open(settings, true)
+	var buttons: Array[Button] = panel.language_buttons()
+	check(buttons[1].button_pressed and not buttons[0].button_pressed, "marcado el español")
+	var title := panel.get_node("Center/Box/Title") as Label
+	check_eq(title.text, "Opciones", "en español")
+	var changes := []
+	panel.changed.connect(func(changed: GameSettings) -> void: changes.append(changed.language))
+	buttons[0].button_pressed = true
+	buttons[0].pressed.emit()
+	check_eq(settings.language, "en", "se elige el inglés")
+	check_eq(TranslationServer.get_locale(), "en", "y se aplica")
+	check_eq(changes, ["en"], "avisa para guardarlo")
+	check_eq(title.text, "Options", "el título en inglés")
+	check_eq((panel.get_node("Center/Box/Language/Label") as Label).text, "Language", "la fila del idioma")
+	check_eq((panel.get_node("Center/Box/Back") as Button).text, "Back", "volver")
+	panel.free()
+	TranslationServer.set_locale(previous)
+	return true

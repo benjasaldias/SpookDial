@@ -161,8 +161,8 @@ func countdown_beats() -> float:
 	return (elapsed - countdown_start()) / step_seconds - index
 
 
-## Dónde va el marcador de la fila, en corcheas desde el comienzo de la parte del amigo o de la de Matías: llega al borde
-## izquierdo de la luz `k` justo en la corchea `k`, que es cuando aplaude el amigo o cuando tiene que golpear Matías. Así
+## Dónde va el marcador de la fila, en corcheas desde el comienzo de la parte del amigo o de la de Matías: llega al centro
+## de la luz `k` justo en la corchea `k`, que es cuando aplaude el amigo o cuando tiene que golpear Matías. Así
 ## Matías puede seguirlo en vez de recordar el ritmo (feedback de los testers, 29 de noviembre). Entra MARKER_LEAD
 ## corcheas antes de cada parte, desde la izquierda; INF si no se ve (en la cuenta, entre las partes y al terminar).
 func marker() -> float:

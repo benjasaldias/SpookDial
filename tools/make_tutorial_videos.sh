@@ -7,6 +7,9 @@
 # Uso, desde la carpeta del proyecto y con el editor de Godot cerrado:
 #     tools/make_tutorial_videos.sh            # todos
 #     tools/make_tutorial_videos.sh hand       # solo los que se nombran
+# Desde F6, en otro idioma (se ven textos del escritorio, como "Videos: 0 de 3"): con VIDEO_LANG, el escritorio se graba
+# en ese idioma y los clips quedan en video/tutorial/<idioma>/:
+#     VIDEO_LANG=en tools/make_tutorial_videos.sh
 set -euo pipefail
 cd "$(dirname "$0")/.."
 
@@ -23,13 +26,19 @@ clips=("$@")
 if [ ${#clips[@]} -eq 0 ]; then
 	clips=(meters phone window hand)
 fi
-mkdir -p video/tutorial
+out="video/tutorial"
+lang_args=()
+if [ -n "${VIDEO_LANG:-}" ]; then
+	out="video/tutorial/$VIDEO_LANG"
+	lang_args=("$VIDEO_LANG")
+fi
+mkdir -p "$out"
 for clip in "${clips[@]}"; do
 	# El Godot de Windows escribe en una ruta de Windows: el archivo temporal va en la carpeta del proyecto.
 	raw="video/tutorial/_${clip}.avi"
 	~/tools/godot-wsl.sh --path "$PWD" --write-movie "$raw" --fixed-fps 30 -s res://test/record_tutorial_clips.gd -- "$clip" \
-		> "$TMP/$clip.log" 2>&1
-	ffmpeg -v error -y -i "$raw" -vf "crop=${CROPS[$clip]}" -c:v libtheora -q:v 8 -an "video/tutorial/$clip.ogv"
+		"${lang_args[@]}" > "$TMP/$clip.log" 2>&1
+	ffmpeg -v error -y -i "$raw" -vf "crop=${CROPS[$clip]}" -c:v libtheora -q:v 8 -an "$out/$clip.ogv"
 	rm -f "$raw"
-	echo "video/tutorial/$clip.ogv"
+	echo "$out/$clip.ogv"
 done

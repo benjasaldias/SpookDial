@@ -457,7 +457,7 @@ func test_el_primer_golpe_un_poco_antes_queda_encendido() -> bool:
 	return true
 
 
-## En el turno de Matías, el ritmo del amigo queda como fantasma en las luces y el marcador llega al borde izquierdo de cada
+## En el turno de Matías, el ritmo del amigo queda como fantasma en las luces y el marcador llega al centro de cada
 ## luz cuando hay que golpear: siguiéndolo sale bien, sin recordar el ritmo (feedback de los testers, 29 de noviembre).
 func test_el_ritmo_queda_como_fantasma_y_el_marcador_lo_recorre() -> bool:
 	var mixer := _make_mixer()
@@ -473,8 +473,8 @@ func test_el_ritmo_queda_como_fantasma_y_el_marcador_lo_recorre() -> bool:
 	var left: float = mixer._steps_left()
 	for call_step: int in sync_round.pattern.duplicate():
 		_advance_to(mixer, sync_round.response_start() + call_step * sync_round.step_seconds)
-		var edge: float = left + call_step * (mixer.STEP_SIZE + mixer.STEP_GAP)
-		check_eq(mixer.marker_x(), edge, "el marcador en el borde izquierdo de la luz %d" % call_step)
+		var center: float = left + call_step * (mixer.STEP_SIZE + mixer.STEP_GAP) + mixer.STEP_SIZE / 2.0
+		check_eq(mixer.marker_x(), center, "el marcador en el centro de la luz %d" % call_step)
 		check_eq(mixer.marker_x(), roundf(mixer.marker_x()), "en píxeles enteros")
 		check_eq(mixer.playhead(), call_step, "y esa luz destella (%d)" % call_step)
 		mixer.tap()
@@ -500,9 +500,9 @@ func test_el_primer_golpe_en_el_mismo_cuadro_queda_encendido() -> bool:
 	return true
 
 
-## El destello va con la flecha: una luz destella desde que la punta del marcador llega a su borde izquierdo (su corchea)
-## hasta que pasa su borde derecho, y entre dos luces no destella ninguna. Antes destellaba en su corchea, con la flecha
-## ya en su centro, y parecía ir detrás (feedback de Benja, 29 de noviembre).
+## El destello va con la flecha y con el sonido: una luz destella desde que la punta del marcador llega a su centro (su
+## corchea) hasta que llega al centro de la siguiente (Benja, 30 de noviembre: con la flecha en el borde izquierdo, se
+## sentía atrasada).
 func test_el_destello_va_con_la_flecha() -> bool:
 	var mixer := _make_mixer()
 	mixer.open()
@@ -514,9 +514,9 @@ func test_el_destello_va_con_la_flecha() -> bool:
 	var time := sync_round.call_start() - sync_round.step_seconds
 	while time < sync_round.countdown_start():
 		_advance_to(mixer, time)
-		var tip: float = mixer.marker_x() - left
+		var tip: float = mixer.marker_x() - left - mixer.STEP_SIZE / 2.0
 		var expected := -1
-		if tip >= 0.0 and fmod(tip, pitch) < mixer.STEP_SIZE:
+		if tip >= 0.0 and tip < mixer.step_count() * pitch:
 			expected = floori(tip / pitch)
 		if mixer.playhead() != expected:
 			mismatches += 1
@@ -527,7 +527,7 @@ func test_el_destello_va_con_la_flecha() -> bool:
 		check(mixer.playhead() != step, "un instante antes de la corchea %d, su luz no destella" % step)
 		_advance_to(mixer, sync_round.call_start() + step * sync_round.step_seconds)
 		check_eq(mixer.playhead(), step, "en la corchea %d destella su luz" % step)
-		check_eq(mixer.marker_x(), left + step * pitch, "con la flecha en su borde izquierdo (%d)" % step)
+		check_eq(mixer.marker_x(), left + step * pitch + mixer.STEP_SIZE / 2.0, "con la flecha en su centro (%d)" % step)
 	_free(mixer)
 	return true
 
