@@ -121,8 +121,12 @@ static func add_hard(catalog: ContentCatalog) -> DifficultyData:
 	return hard
 
 
-## La noche 0 del catálogo de prueba: una solicitud de "beast" para León (o1 = yes, sin pista), como la de León en el
-## tutorial, con un video de cuota, y la demostración de Gonzalo (15 s, Plan 9.5).
+## La noche 0 del catálogo de prueba, como la de verdad (Plan 9.13): 3 rondas de "beast" y la demostración de Gonzalo
+## (10 s, Plan 9.5), con un video de cuota.
+##   1. León, o1 = yes y o2 = yes: vale la regla 1 (correcta a1).
+##   2. Agustín, ya identificada, o1 = no y o2 = no: vale la regla 3 (correcta a2).
+##   3. León, ya identificada, o1 = no y o2 = yes: vale la regla 2 (correcta a3, calavera a4), y pide la calavera.
+## Cada ronda tiene una corrección por acción ("K_TUT_R<ronda>_<acción>") y sus líneas ("K_TUT_R<ronda>_DONE", …).
 static func make_tutorial(catalog: ContentCatalog) -> NightData:
 	var tutorial := NightData.new()
 	tutorial.number = 0
@@ -132,11 +136,36 @@ static func make_tutorial(catalog: ContentCatalog) -> NightData:
 	# Como la noche 0 de verdad: la señal no baja sola.
 	tutorial.signal_decays = false
 	var beast: EntityData = catalog.nights()[0].new_entities[0]
-	tutorial.tutorial_requests.append(make_tutorial_request(catalog.friends[0], beast, {&"o1": &"yes"}, false))
+	var first := make_tutorial_request(catalog.friends[0], beast, {&"o1": &"yes", &"o2": &"yes"}, false)
+	_add_round_lines(first, 1, [&"a2", &"a3", &"a4"])
+	tutorial.tutorial_requests.append(first)
+	var second := make_tutorial_request(catalog.friends[2], beast, {&"o1": &"no", &"o2": &"no"}, false)
+	_add_round_lines(second, 2, [&"a1", &"a3", &"a4"])
+	tutorial.tutorial_requests.append(second)
+	var third := make_tutorial_request(catalog.friends[0], beast, {&"o1": &"no", &"o2": &"yes"}, false)
+	_add_round_lines(third, 3, [&"a1", &"a2", &"a4"])
+	third.asks_risky = true
+	for action_id: StringName in [&"a1", &"a2", &"a3"]:
+		third.risky_corrections[action_id] = "K_TUT_RISKY_%s" % action_id
+	tutorial.tutorial_requests.append(third)
 	var demo := make_tutorial_request(catalog.friends[1], beast, {}, false)
 	demo.demo_seconds = 10.0
 	tutorial.tutorial_requests.append(demo)
 	return tutorial
+
+
+## Las líneas de la ronda `number` y sus correcciones para `wrong` (las acciones que no son la correcta). Desde la
+## segunda, llega ya identificada.
+static func _add_round_lines(data: TutorialRequestData, number: int, wrong: Array[StringName]) -> void:
+	data.done_key = "K_TUT_R%d_DONE" % number
+	for action_id: StringName in wrong:
+		data.corrections[action_id] = "K_TUT_R%d_%s" % [number, action_id]
+	if number == 1:
+		return
+	data.identified = true
+	data.call_key = "K_TUT_R%d_CALL" % number
+	data.intro_keys.assign(["K_TUT_R%d_HELLO" % number])
+	data.page_key = "K_TUT_R%d_PAGE" % number
 
 
 static func make_tutorial_request(friend: FriendData, entity: EntityData, situation: Dictionary,

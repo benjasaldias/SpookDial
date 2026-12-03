@@ -986,8 +986,12 @@ func _click_random_clue(friend: int) -> void:
 
 func _click_audio(friend: int) -> void:
 	_open_chat(friend)
-	for view: Node in _chat.message_views(friend):
-		if view.message.audio != null and view.audio_enabled:
+	# Como en el chat: solo el audio de una consulta abierta se puede apretar (el último, el de la ronda en curso).
+	var views: Array = _chat.message_views(friend)
+	views.reverse()
+	for view: Node in views:
+		var request = view.message.request
+		if view.message.audio != null and view.audio_enabled and (request == null or not request.finished):
 			_chat._on_audio_clicked(view)
 			return
 
@@ -1137,31 +1141,35 @@ func _act_tutorial() -> void:
 		return
 	var guide: int = _requests.tutorial_guide()
 	var demo: int = _requests.tutorial_demo_friend()
+	# Lo que se pregunta, marca, escucha y responde es del amigo de la ronda: León o Agustín (Plan 9.13).
+	var asker: int = _requests.tutorial_round_friend()
 	match focus:
 		TutorialChat.Focus.ASK_SIGHT:
-			_ask(guide, ClueCategory.Kind.SIGHT)
+			_ask(asker, ClueCategory.Kind.SIGHT)
 		TutorialChat.Focus.ASK_SOUND:
-			_ask(guide, ClueCategory.Kind.SOUND)
+			_ask(asker, ClueCategory.Kind.SOUND)
 		TutorialChat.Focus.ASK_ENVIRONMENT:
-			_ask(guide, ClueCategory.Kind.ENVIRONMENT)
+			_ask(asker, ClueCategory.Kind.ENVIRONMENT)
 		TutorialChat.Focus.CLUES:
-			_tutorial_clues(guide)
+			_tutorial_clues(asker)
 		TutorialChat.Focus.AUDIO:
-			_click_audio(guide)
+			_click_audio(asker)
 		TutorialChat.Focus.ENTITY_NAME:
-			_open_chat(guide)
+			_open_chat(asker)
 			_chat._update_status()
 			var button: Button = _chat._entity_button
 			if button.visible and not button.disabled:
 				button.pressed.emit()
 		TutorialChat.Focus.ANSWERS:
-			_tutorial_answer(guide)
+			_tutorial_answer(asker)
 		TutorialChat.Focus.DOWNLOAD:
-			_start_holding(guide)
+			_start_holding(asker)
 		TutorialChat.Focus.DEMO_ENTRY:
 			_press_entry(demo)
 		TutorialChat.Focus.GUIDE_ENTRY:
 			_press_entry(guide)
+		TutorialChat.Focus.HELPER_ENTRY:
+			_press_entry(_requests.tutorial_helper())
 		TutorialChat.Focus.SYNC:
 			_sync(guide)
 

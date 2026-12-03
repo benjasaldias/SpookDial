@@ -111,7 +111,7 @@ var state: NightState
 var director: PacingDirector
 ## El chat guionado en curso, o null (Plan 7).
 var chat_script: ChatScript
-## En el tutorial, las solicitudes fijas que todavía no llegan, en orden. Solo se usa la primera: la de León.
+## En el tutorial, las solicitudes fijas que todavía no llegan, en orden: las rondas (Plan 9.13) y la demostración.
 var tutorial_queue: Array[TutorialRequestData] = []
 ## La conversación de León en el tutorial, o null en las demás noches.
 var tutorial_chat: TutorialChat
@@ -131,6 +131,11 @@ var _next_tutorial_at := 0.0
 var _tutorial_friend := -1
 ## El amigo de la demostración del tutorial (Gonzalo), o -1 hasta que llega su solicitud.
 var _demo_friend := -1
+## El amigo de la ronda del tutorial en curso (León o Agustín, Plan 9.13), o -1: lo que pregunta, marca, escucha y
+## responde Matías cuenta para el tutorial solo en su chat, y él escribe las líneas de la ronda.
+var _round_friend := -1
+## La marca del intento fallido en curso (TutorialChat.retry_slot()): la llevan la respuesta equivocada y la corrección.
+var _retry_slot := &""
 ## Lo que falta que haga el tutorial, en orden (TutorialChat.Item).
 var _tutorial_items: Array[TutorialChat.Item] = []
 ## Segundos hasta lo próximo del tutorial.
@@ -173,7 +178,9 @@ func _ready() -> void:
 	tutorial_queue.assign(night().tutorial_requests)
 	_next_tutorial_at = catalog.balance.first_request_delay
 	if night().is_tutorial():
-		tutorial_chat = TutorialChat.new()
+		var rounds: Array[TutorialRequestData] = []
+		rounds.assign(night().tutorial_requests.filter(func(data: TutorialRequestData) -> bool: return data.is_round()))
+		tutorial_chat = TutorialChat.new(rounds)
 	for index in catalog.friends.size():
 		requests.append(null)
 		incidents.append(null)
@@ -263,7 +270,7 @@ func advance(delta: float) -> void:
 			continue
 		if request.advance(delta):
 			request_changed.emit(index, request)
-			if index == _tutorial_friend:
+			if index == _round_friend:
 				_tutorial(tutorial_chat.identified())
 		if request.is_out_of_time():
 			if index == _demo_friend:
@@ -351,14 +358,14 @@ func answer_incident(friend_index: int, option: int) -> bool:
 func ask(friend_index: int, category: ClueCategory.Kind) -> bool:
 	var request := requests[friend_index]
 	if request == null or friend_index == _demo_friend or not state.friends[friend_index].is_online() \
-			or not request.can_ask_about(category) or not request.pay_question():
+			or not request.can_ask_about(category) or not request.pay_question(category):
 		return false
 	message_added.emit(friend_index, MessageBuilder.question(request, category, tr))
 	var answer := MessageBuilder.answer(request, category, tr)
 	_add_friend_message(friend_index, answer)
 	request.record_answer(category, answer.lost_information())
 	request_changed.emit(friend_index, request)
-	if friend_index == _tutorial_friend:
+	if friend_index == _round_friend:
 		_tutorial(tutorial_chat.question_asked(category))
 	return true
 
@@ -370,7 +377,7 @@ func click_clue(message: ChatMessage, clue_id: StringName) -> FriendRequest.Clue
 		return FriendRequest.ClueState.UNMARKED
 	var clue_state := request.click_clue(clue_id)
 	request_changed.emit(request.friend_index, request)
-	if request.friend_index == _tutorial_friend:
+	if request.friend_index == _round_friend:
 		_tutorial(tutorial_chat.clue_marked(clue_state == FriendRequest.ClueState.DECOY, request.marked_count()))
 	return clue_state
 
@@ -382,7 +389,7 @@ func answer(friend_index: int, action: ActionData) -> bool:
 	var request := requests[friend_index]
 	if request == null or action == null or friend_index == _demo_friend or not state.friends[friend_index].is_online():
 		return false
-	if friend_index == _tutorial_friend:
+	if friend_index == _round_friend:
 		return _answer_tutorial(request, action)
 	request.finish(action, true)
 	_resolve(request)
@@ -437,7 +444,7 @@ func report(events: NightState.Events) -> void:
 			_add_friend_message(friend_index, MessageBuilder.video_sent(tr))
 	for friend_index: int in events.videos.received:
 		_add_notice(friend_index, MessageBuilder.VIDEO_RECEIVED_KEY, ChatMessage.Tone.GOOD)
-		if friend_index == _tutorial_friend:
+		if friend_index == _round_friend:
 			_tutorial(tutorial_chat.video_received())
 	for friend_index: int in events.videos.lost:
 		_add_notice(friend_index, MessageBuilder.VIDEO_LOST_KEY, ChatMessage.Tone.DANGER)
@@ -831,17 +838,42 @@ func _maybe_start_incident() -> void:
 func _maybe_start_tutorial_request() -> void:
 	if tutorial_queue.is_empty() or _tutorial_friend >= 0 or _elapsed < _next_tutorial_at:
 		return
-	var data: TutorialRequestData = tutorial_queue.pop_front()
-	var request := RequestGenerator.generate_tutorial(catalog, night(), data, rng)
-	requests[request.friend_index] = request
+	var request := _start_tutorial_request(_pop_tutorial(false))
 	_tutorial_friend = request.friend_index
-	request_started.emit(request.friend_index, request)
 	_tutorial(tutorial_chat.start())
 
 
-## En el tutorial, se abrió la página de la entidad de León en el cuaderno: lo avisa el escritorio.
-func tutorial_page_opened() -> void:
-	if tutorial_chat != null and _tutorial_friend >= 0:
+## Llega la solicitud de la ronda siguiente del tutorial (Plan 9.13), sin mensaje inicial: su amigo escribe por su
+## cuenta cuando Matías abre su chat.
+func _start_round() -> void:
+	var data := _pop_tutorial(false)
+	if data != null:
+		_start_tutorial_request(data)
+
+
+## La solicitud fija `data` llega, y su amigo pasa a ser el de la ronda en curso.
+func _start_tutorial_request(data: TutorialRequestData) -> FriendRequest:
+	var request := RequestGenerator.generate_tutorial(catalog, night(), data, rng)
+	requests[request.friend_index] = request
+	_round_friend = request.friend_index
+	request_started.emit(request.friend_index, request)
+	return request
+
+
+## Saca de la cola la próxima solicitud fija que es una ronda (`demo` false) o la demostración (`demo` true), o null.
+func _pop_tutorial(demo: bool) -> TutorialRequestData:
+	for index in tutorial_queue.size():
+		if tutorial_queue[index].is_round() != demo:
+			var data := tutorial_queue[index]
+			tutorial_queue.remove_at(index)
+			return data
+	return null
+
+
+## En el tutorial, se abrió la página de la entidad de la ronda en el cuaderno del amigo `friend_index`: lo avisa el
+## escritorio. Solo cuenta en el del amigo de la ronda en curso.
+func tutorial_page_opened(friend_index: int) -> void:
+	if tutorial_chat != null and friend_index >= 0 and friend_index == _round_friend:
 		_tutorial(tutorial_chat.page_opened())
 
 
@@ -852,15 +884,17 @@ func tutorial_view(friend_index: int) -> void:
 	if tutorial_chat == null or friend_index < 0 or tutorial_busy():
 		return
 	if friend_index == _demo_friend:
-		_tutorial(tutorial_chat.chat_opened(true))
+		_tutorial(tutorial_chat.chat_opened(TutorialChat.Role.DEMO))
 	elif friend_index == _tutorial_friend:
-		_tutorial(tutorial_chat.chat_opened(false))
+		_tutorial(tutorial_chat.chat_opened(TutorialChat.Role.GUIDE))
+	elif friend_index == _helper_index():
+		_tutorial(tutorial_chat.chat_opened(TutorialChat.Role.HELPER))
 
 
 ## En el tutorial, se escuchó el audio `stream` que mandó el amigo `friend_index`: León espera a que termine antes de
 ## comentarlo.
 func tutorial_audio_played(friend_index: int, stream: AudioStream) -> void:
-	if tutorial_chat == null or friend_index != _tutorial_friend:
+	if tutorial_chat == null or friend_index != _round_friend:
 		return
 	var reply := tutorial_chat.audio_played()
 	if not reply.items.is_empty() and stream != null:
@@ -897,11 +931,23 @@ func tutorial_demo_friend() -> int:
 	return _demo_friend
 
 
+## El amigo de la ronda del tutorial en curso (Plan 9.13), o -1.
+func tutorial_round_friend() -> int:
+	return _round_friend
+
+
+## El ayudante del tutorial (Agustín, el amigo de una ronda que no es el guía; Plan 9.13), o -1.
+func tutorial_helper() -> int:
+	return _helper_index() if tutorial_chat != null else -1
+
+
 ## En el tutorial, el amigo de la demostración ya puede usarse: su entrada y su pestaña.
 func is_friend_unlocked(friend_index: int) -> bool:
 	if tutorial_chat == null:
 		return true
 	if friend_index == _tutorial_friend or (_tutorial_friend < 0 and friend_index == _guide_index()):
+		return true
+	if friend_index == _helper_index() and is_unlocked(TutorialChat.Unlock.HELPER_FRIEND):
 		return true
 	return friend_index == _demo_index() and is_unlocked(TutorialChat.Unlock.DEMO_FRIEND)
 
@@ -912,6 +958,16 @@ func _guide_index() -> int:
 	return catalog.friends.find(data[0].friend) if not data.is_empty() else -1
 
 
+## El amigo de la primera ronda que no es el guía, o -1.
+func _helper_index() -> int:
+	var guide := _guide_index()
+	for data: TutorialRequestData in night().tutorial_requests:
+		var index := catalog.friends.find(data.friend)
+		if data.is_round() and index != guide:
+			return index
+	return -1
+
+
 func _demo_index() -> int:
 	for data: TutorialRequestData in night().tutorial_requests:
 		if data.demo_seconds > 0.0:
@@ -919,12 +975,17 @@ func _demo_index() -> int:
 	return -1
 
 
-## Matías le responde a León en el tutorial: se ve su respuesta, y León dice si cuenta. Solo cuando cuenta (la peor
-## decisión), la solicitud termina, sin consecuencias.
+## Matías le responde al amigo de la ronda en el tutorial: se ve su respuesta, y el amigo dice si cuenta. Solo cuando
+## termina la ronda, la solicitud termina, sin consecuencias. Si no cuenta, la respuesta y la corrección llevan la marca del
+## intento, y reemplazan al intento anterior de la ronda (decisión de Benja, 3 de diciembre).
 func _answer_tutorial(request: FriendRequest, action: ActionData) -> bool:
 	var friend_index := request.friend_index
-	message_added.emit(friend_index, MessageBuilder.line(ChatMessage.Sender.PLAYER, action.label_key, tr))
-	var reply := tutorial_chat.answered(RuleEvaluator.outcome(request.entity, request.situation, action))
+	var reply := tutorial_chat.answered(RuleEvaluator.outcome(request.entity, request.situation, action), action.id)
+	var said := MessageBuilder.line(ChatMessage.Sender.PLAYER, action.label_key, tr)
+	if reply.rejected:
+		_retry_slot = tutorial_chat.retry_slot()
+		said.slot = StringName("%s/matias" % _retry_slot)
+	message_added.emit(friend_index, said)
 	if reply.accept_answer:
 		request.finish(action, true)
 		_resolve(request)
@@ -962,8 +1023,14 @@ func _do_tutorial(item: TutorialChat.Item) -> void:
 		TutorialChat.Command.UNLOCK:
 			if not _unlocked.has(item.value):
 				_unlocked.append(item.value)
+		TutorialChat.Command.ROUND_LINE:
+			_tutorial_line(_round_friend, item.value, false)
+		TutorialChat.Command.CORRECTION:
+			_tutorial_line(_round_friend, item.value, false, StringName("%s/friend" % _retry_slot))
+		TutorialChat.Command.START_ROUND:
+			_start_round()
 		TutorialChat.Command.SEND_VIDEO:
-			state.videos.add_extra(_tutorial_friend, _elapsed)
+			state.videos.add_extra(_round_friend, _elapsed)
 		TutorialChat.Command.START_DEMO:
 			_start_demo()
 		TutorialChat.Command.DEMO_HURT:
@@ -985,9 +1052,10 @@ func _do_tutorial(item: TutorialChat.Item) -> void:
 
 
 ## Una línea del tutorial en el chat de `friend_index`. Sin estática al azar, para que se lea; la de `fixed_static`, con
-## una de cada 3 palabras tapadas, siempre igual (docs/26 §4.3).
-func _tutorial_line(friend_index: int, key: String, fixed_static: bool) -> void:
+## una de cada 3 palabras tapadas, siempre igual (docs/26 §4.3). Con `slot`, reemplaza a la línea con esa marca.
+func _tutorial_line(friend_index: int, key: String, fixed_static: bool, slot := &"") -> void:
 	var message := MessageBuilder.line(ChatMessage.Sender.FRIEND, key, tr, true)
+	message.slot = slot
 	# La pausa para leer va solo entre líneas del guion: si después de esta no viene otra, lo que León pide se puede usar
 	# apenas termina de escribirla (pedido de Benja, 27-nov).
 	var text := message.plain_text()
@@ -1000,7 +1068,8 @@ func _tutorial_line(friend_index: int, key: String, fixed_static: bool) -> void:
 ## Al tutorial todavía le queda otra línea por escribir en lo que tiene pendiente.
 func _line_pending() -> bool:
 	return _tutorial_items.any(func(item: TutorialChat.Item) -> bool:
-		return item.command in [TutorialChat.Command.LINE, TutorialChat.Command.STATIC_LINE, TutorialChat.Command.DEMO_LINE])
+		return item.command in [TutorialChat.Command.LINE, TutorialChat.Command.STATIC_LINE, TutorialChat.Command.DEMO_LINE,
+				TutorialChat.Command.ROUND_LINE, TutorialChat.Command.CORRECTION])
 
 
 ## Lo que espera el tutorial después de una línea con `text`, cuando viene otra: escribirla, leerla y una pausa.
@@ -1012,9 +1081,9 @@ static func tutorial_line_seconds(text: String) -> float:
 ## Llega la solicitud de la demostración (la siguiente fija), con su tiempo en espera hasta que se abra su chat. El
 ## amigo pide ayuda con su línea, sin el mensaje inicial de siempre.
 func _start_demo() -> void:
-	if tutorial_queue.is_empty():
+	var data := _pop_tutorial(true)
+	if data == null:
 		return
-	var data: TutorialRequestData = tutorial_queue.pop_front()
 	var request := RequestGenerator.generate_tutorial(catalog, night(), data, rng)
 	request.time_left = data.demo_seconds
 	requests[request.friend_index] = request

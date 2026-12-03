@@ -173,6 +173,33 @@ func test_tutorial() -> bool:
 	return true
 
 
+## Las rondas del tutorial (Plan 9.13): cada acción que no es la correcta tiene su corrección, también pidiendo la
+## calavera; desde la segunda, el amigo cuenta algo y pide la página, y solo la última pide la calavera.
+func test_las_rondas_del_tutorial() -> bool:
+	var catalog := Fixtures.make_catalog()
+	check(ContentValidator.validate_catalog(catalog).is_empty(), "el catálogo de prueba es válido")
+	catalog.tutorial.tutorial_requests[0].corrections.erase(&"a3")
+	check_contains(ContentValidator.validate_catalog(catalog), "Tutorial, ronda 1: falta la corrección de 'a3' en 'corrections'")
+	catalog = Fixtures.make_catalog()
+	catalog.tutorial.tutorial_requests[0].corrections[&"a1"] = "K_EXTRA"
+	check_contains(ContentValidator.validate_catalog(catalog), "Tutorial, ronda 1: 'a1' sobra en 'corrections'")
+	catalog = Fixtures.make_catalog()
+	catalog.tutorial.tutorial_requests[2].risky_corrections.erase(&"a2")
+	check_contains(ContentValidator.validate_catalog(catalog),
+			"Tutorial, ronda 3: falta la corrección de 'a2' en 'risky_corrections'")
+	catalog = Fixtures.make_catalog()
+	catalog.tutorial.tutorial_requests[1].page_key = ""
+	check_contains(ContentValidator.validate_catalog(catalog),
+			"Tutorial, ronda 2: falta lo que cuenta su amigo ('intro_keys') o cómo pide la página ('page_key')")
+	catalog = Fixtures.make_catalog()
+	catalog.tutorial.tutorial_requests[1].asks_risky = true
+	check_contains(ContentValidator.validate_catalog(catalog), "Tutorial, ronda 2: solo la última ronda pide la calavera")
+	catalog = Fixtures.make_catalog()
+	catalog.tutorial.tutorial_requests[1].situation.erase(&"o2")
+	check_contains(ContentValidator.validate_catalog(catalog), "Tutorial, ronda 2: su situación no dice todas las observaciones")
+	return true
+
+
 func test_sin_tutorial_tambien_es_valido() -> bool:
 	var catalog := Fixtures.make_catalog()
 	catalog.tutorial = null

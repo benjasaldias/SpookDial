@@ -36,6 +36,8 @@ static func generate_tutorial(catalog: ContentCatalog, night: NightData, data: T
 		request.decoys.assign(data.decoys)
 		request.clues.assign(request.traits + request.decoys)
 	request.timer_paused = true
+	if data.identified:
+		request.reveal()
 	return request
 
 
@@ -76,6 +78,7 @@ static func build(catalog: ContentCatalog, night: NightData, friend_index: int, 
 	if not predicaments.is_empty():
 		request.predicament_key = predicaments[rng.randi_range(0, predicaments.size() - 1)]
 	request.question_cost = catalog.balance.question_cost
+	request.reask_cost = catalog.balance.reask_cost
 	request.thinking_seconds = catalog.balance.thinking_seconds
 	request.time_left = decision_time(night, trust)
 	return request

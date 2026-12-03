@@ -439,6 +439,45 @@ static func _check_tutorial(errors: Array[String], catalog: ContentCatalog) -> v
 				errors.append("%s: la observación '%s' no existe" % [where, observation_id])
 			elif not observation.has_value(value):
 				errors.append("%s: '%s' no es un valor de '%s'" % [where, value, observation_id])
+	_check_tutorial_rounds(errors, tutorial)
+
+
+## Las rondas del tutorial (Plan 9.13): con su situación completa, cada acción que no es la correcta tiene su corrección
+## (y, en la que pide la calavera, cada una que no es la calavera); desde la segunda, el amigo cuenta algo y pide la
+## página; y solo la última pide la calavera.
+static func _check_tutorial_rounds(errors: Array[String], tutorial: NightData) -> void:
+	var rounds := tutorial.tutorial_requests.filter(func(data: TutorialRequestData) -> bool:
+		return data.entity != null and data.is_round())
+	for index in rounds.size():
+		var data: TutorialRequestData = rounds[index]
+		var where := "Tutorial, ronda %d" % (index + 1)
+		if data.done_key.is_empty():
+			errors.append(where + ": falta lo que dice al acertar ('done_key')")
+		if index > 0 and (data.intro_keys.is_empty() or data.page_key.is_empty()):
+			errors.append(where + ": falta lo que cuenta su amigo ('intro_keys') o cómo pide la página ('page_key')")
+		if data.asks_risky and index != rounds.size() - 1:
+			errors.append(where + ": solo la última ronda pide la calavera")
+		var complete := data.entity.observations.all(func(observation: ObservationData) -> bool:
+			return data.situation.has(observation.id))
+		var rule := RuleEvaluator.applicable_rule(data.entity, data.situation) if complete else null
+		if rule == null:
+			errors.append(where + ": su situación no dice todas las observaciones")
+			continue
+		_check_corrections(errors, where, data.entity, data.corrections, rule.correct_action_id, "corrections")
+		if data.asks_risky:
+			_check_corrections(errors, where, data.entity, data.risky_corrections, rule.risky_action_id,
+					"risky_corrections")
+
+
+## Cada acción de `entity` salvo `wanted` tiene su corrección en `corrections`, y no sobra ninguna.
+static func _check_corrections(errors: Array[String], where: String, entity: EntityData,
+		corrections: Dictionary[StringName, String], wanted: StringName, field: String) -> void:
+	for action: ActionData in entity.actions:
+		if action.id != wanted and not corrections.has(action.id):
+			errors.append("%s: falta la corrección de '%s' en '%s'" % [where, action.id, field])
+	for action_id: StringName in corrections:
+		if action_id == wanted or entity.find_action(action_id) == null:
+			errors.append("%s: '%s' sobra en '%s'" % [where, action_id, field])
 
 
 ## El chat guionado de una noche, si tiene: de un amigo del catálogo y con líneas.

@@ -501,9 +501,12 @@ func test_el_boton_sincronizar() -> bool:
 	check(sync.visible, "con Audio Sync, se ve")
 	check_eq(sync.text, "", "sin texto: el ícono de la señal")
 	check_eq((sync.icon as AtlasTexture).region, Rect2(60, 0, 15, 12), "la señal llena: 4 barritas verdes")
+	_manager.state.friends[1].signal_level = 60.0
+	panel._process(0.0)
+	check_eq((sync.icon as AtlasTexture).region, Rect2(45, 12, 15, 12), "con 60: 3 barritas ámbar")
 	_manager.state.friends[1].signal_level = 40.0
 	panel._process(0.0)
-	check_eq((sync.icon as AtlasTexture).region, Rect2(30, 12, 15, 12), "con 40: 2 barritas ámbar")
+	check_eq((sync.icon as AtlasTexture).region, Rect2(30, 24, 15, 12), "con 40: 2 barritas rojas")
 	check_eq(sync.tooltip_text, tr("CHAT_SYNC"), "la ayuda dice qué hace")
 	check(sync.tooltip_text != "CHAT_SYNC", "el texto está en ui.csv")
 	var requested := []
@@ -840,11 +843,11 @@ func test_las_respuestas_son_hojas_numeradas() -> bool:
 	return true
 
 
-## Una barrita por cada 25 de señal; verdes con 70 o más (sin estática), ámbar desde 30 y rojas bajo 30, como los tramos
-## de la estática.
+## Una barrita por cada 25 de señal; verdes con 70 o más (sin estática), ámbar desde 50 (el aviso) y rojas bajo 50, como
+## los tramos de la estática (Plan 9.13).
 func test_la_senal_en_barritas() -> bool:
-	var frames := {0.0: Vector2i(0, 2), 10.0: Vector2i(1, 2), 30.0: Vector2i(2, 1), 69.0: Vector2i(3, 1),
-			70.0: Vector2i(3, 0), 100.0: Vector2i(4, 0)}
+	var frames := {0.0: Vector2i(0, 2), 10.0: Vector2i(1, 2), 30.0: Vector2i(2, 2), 49.0: Vector2i(2, 2),
+			50.0: Vector2i(2, 1), 69.0: Vector2i(3, 1), 70.0: Vector2i(3, 0), 100.0: Vector2i(4, 0)}
 	for level: float in frames:
 		check_eq(ChatPanelScript.signal_frame(level), frames[level], "señal %d" % level)
 	return true

@@ -1203,3 +1203,24 @@ Los videos de las tarjetas del tutorial no cambian: no muestran el chat, el cuad
 - **Un texto en inglés:** la columna `en` de `data/text/*.csv` (el guion, mejor en el documento compartido en inglés, y Claude lo copia). Después, Godot lo reimporta solo al volver al editor.
 - **Las banderas:** `art/ui/flag_us.png` y `art/ui/flag_cl.png` (41×28, con el contorno negro). Se redibujan en Aseprite y se exportan como PNG con el mismo nombre, sin escalar.
 - **La palabra "Language":** está fija en `scripts/ui/language_select.gd` (`TITLE_TEXT`), porque se ve antes de elegir idioma.
+
+## AO. Probar el tutorial en 3 rondas y la señal nueva (S22, 3-dic)
+
+**Estado: pendiente.** Unos 15 minutos. No hay nada que hacer en la interfaz de Godot: Claude ya cambió los datos de la noche 0 y de las 15 noches, y reimportó los textos con el editor cerrado. **Abre el editor de nuevo** para que tome los cambios.
+
+1. **Mira las capturas** en `C:\dev\capturas\s22c\`: la ronda 2 en el chat de Agustín, un error corregido, la ronda 3 y la estática de aviso.
+2. **Juega el tutorial.** **Nueva partida** > **Tutorial**. Hasta abrir la página de Gonzalo es como antes; **verifica** que en «vale la primera fila que se cumpla», **"primera" va en rojo**.
+3. **Equivócate en la ronda 1.** Elige **Pedirle una pizza**. **Verifica:** León explica que también está enojado y esa fila va más arriba. Elige después **Ofrecerle desodorante**. **Verifica:** la respuesta y la corrección anteriores **desaparecen**, y quedan a la vista solo las nuevas. Elige **Contarle un chiste**.
+4. **La ronda 2.** **Verifica:** León dice que el Agus te escribió, y la entrada de Agustín **se desbloquea y parpadea**. Ábrela. **Verifica:** Agustín cuenta que le toca molestar al Gonza y pide hacer clic en el nombre (en su chat no hay página abierta). Haz clic, pregúntale qué ve y qué oye y escucha el audio. La correcta es **Ofrecerle desodorante** («En cualquier otro caso»); prueba antes otra para ver su corrección.
+5. **La ronda 3.** **Verifica:** Agustín te manda de vuelta con León y su entrada parpadea. León cuenta que lo hicieron correr y que el cuaderno volvió al índice. La correcta es **Pedirle una pizza** («Si tiene hambre»), y después León pide **la calavera**: **Ofrecerle desodorante**. Sigue como antes: el video, Gonzalo, la estática y la sincronización.
+6. **La señal nueva.** Juega la **noche 2** en Normal. **Verifica:**
+   - la señal de cada amigo baja más lento que antes (las barritas del botón de sincronizar tardan unos 3 minutos en ponerse ámbar si no hay interferencias);
+   - con las barritas en **ámbar** (50 a 70), la estática solo tapa palabras de relleno: nunca lo amarillo, lo azul, el audio ni el lugar, y la pregunta **no** queda con el ícono de estática;
+   - con las barritas en **rojo** (bajo 50), tapa cualquier cosa, como antes, y si tapa algo que sirve, el botón de esa pregunta muestra **"−2 s"**: volver a preguntar cuesta 2 s.
+
+**Si quieres cambiar algo:**
+
+- **Los textos de las rondas:** `data/text/ui.csv`, las claves `TUTORIAL_LEON_CALL_AGUSTIN`, `TUTORIAL_AGUSTIN_*`, `TUTORIAL_ROUND_*`, `TUTORIAL_LEON_ROUND_3*`, `TUTORIAL_LEON_PAGE_AGAIN`, las correcciones (`TUTORIAL_FIRST_WINS`, `TUTORIAL_OTHERWISE_*`, `TUTORIAL_SKULL`, `TUTORIAL_NOT_*`, `TUTORIAL_CROSS` y `TUTORIAL_RISKY_*`) y `TUTORIAL_LEON_STATIC_EXPLAIN`. La palabra en rojo va entre `^` (`^primera^`).
+- **Qué dice cada ronda, su situación y sus correcciones:** en el **FileSystem**, abre `data/nights/night_0.tres` con doble clic. En el **Inspector**, despliega **Tutorial Requests**: las 3 primeras son las rondas (León, Agustín y León) y la cuarta es Gonzalo. En cada ronda, el grupo **Ronda** tiene **Corrections** (la acción → la clave de su corrección), **Done Key**, **Intro Keys**, **Page Key**, **Call Key**, **Asks Risky** y **Risky Corrections**. Al guardar (**Ctrl+S**), corre las pruebas: el validador avisa si a una acción le falta su corrección.
+- **Lo que cuesta volver a preguntar:** `data/balance.tres`, grupo **Identificación**, **Reask Cost** (2).
+- **Lo rápido que baja la señal:** cada noche en `data/nights/<modo>/night_N.tres`, grupo **Señal**, **Signal Decay Interval** (segundos por punto, mínimo y máximo).

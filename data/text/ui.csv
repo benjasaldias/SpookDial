@@ -143,12 +143,32 @@ TUTORIAL_LEON_LISTEN,Te mandé un audio. Haz clic para escucharlo.,I sent you an
 TUTORIAL_LEON_HEARD,Son sus tripas: tiene hambre. Los audios son parte del estado.,That's his stomach: he's hungry. Audio clips are part of the status.
 TUTORIAL_LEON_AMBIENT,Te falta una. Pregúntame cómo está el ambiente.,You're missing one. Ask me how the atmosphere is.
 TUTORIAL_LEON_NAME,Ese! Haz clic en su nombre y se abre su página en tu cuaderno.,That's him! Click his name and his page opens in your notebook.
-TUTORIAL_LEON_DECIDE,"~Está enojado y con hambre~. En la tabla vale la primera fila que se cumpla. En este caso, es la primera fila","~He's angry and hungry~. In the table, the first row that applies wins. In this case, it's the first row"
+TUTORIAL_LEON_DECIDE,"~Está enojado y con hambre~. En la tabla vale la ^primera^ fila que se cumpla. En este caso, es la primera fila","~He's angry and hungry~. In the table, the ^first^ row that applies wins. In this case, it's the first row"
 TUTORIAL_LEON_BEST,¿Qué hago para que se le pase? Elige la opción correcta de la tabla.,What do I do to calm him down? Pick the right option from the table.
 TUTORIAL_LEON_RETRY,"Mmm, no. Mira bien la tabla y prueba otra.","Hmm, no. Look at the table carefully and try another one."
 TUTORIAL_LEON_BEST_OK,Jajaja se está riendo. Eso era.,Hahaha he's laughing. That was it.
+TUTORIAL_FIRST_WINS,"Sí tiene hambre, pero también ~está enojado~, y esa fila va más arriba: vale la ^primera^ que se cumpla.","Sure he's hungry, but he's also ~angry~, and that row is higher up: the ^first^ one that applies wins."
+TUTORIAL_OTHERWISE_ANGRY,«En cualquier otro caso» vale solo si no se cumple ninguna fila de arriba. Y ~está enojado~.,"""Any other case"" only counts if none of the rows above apply. And he's ~angry~."
+TUTORIAL_SKULL,"¡Esa es la calavera, la más peligrosa! Busca la correcta.","That's the skull, the most dangerous one! Find the right one."
+TUTORIAL_LEON_CALL_AGUSTIN,El Agus también está con el Gonza y te escribió. Abre su chat.,Agus is with Gonza too and he messaged you. Open his chat.
+TUTORIAL_AGUSTIN_HELLO,¡Mati! Ahora me toca a mí molestar al Gonza.,Mati! My turn to mess with Gonza.
+TUTORIAL_AGUSTIN_PAGE,"Tu cuaderno recuerda una página para cada uno, y en mi chat todavía no hay ninguna. Haz clic en su nombre.","Your notebook keeps a page open for each of us, and there's none in my chat yet. Click his name."
+TUTORIAL_ROUND_ASK,Pregúntame qué veo y qué oigo.,Ask me what I see and what I hear.
+TUTORIAL_ROUND_DECIDE,¿Qué hago? Busca la fila que se cumple.,What do I do? Find the row that applies.
+TUTORIAL_NOT_ANGRY,Pero ~no está enojado~: «Si está enojado» no se cumple.,"But he's ~not angry~: ""If he's angry"" doesn't apply."
+TUTORIAL_NOT_HUNGRY,"~Acaba de comer~, así que «Si tiene hambre» no se cumple.","~He just ate~, so ""If he's hungry"" doesn't apply."
+TUTORIAL_AGUSTIN_DONE,Se echó desodorante. Por fin se puede respirar acá.,He put on deodorant. Finally we can breathe in here.
+TUTORIAL_AGUSTIN_CALL_LEON,El León te necesita de nuevo. Vuelve a su chat.,León needs you again. Go back to his chat.
+TUTORIAL_LEON_ROUND_3,"Lo hicimos correr alrededor de la cabaña, jaja.","We made him run laps around the cabin, haha."
+TUTORIAL_LEON_PAGE_AGAIN,"Con cada pedido nuevo, el cuaderno vuelve al índice: ábrele la página de nuevo.","With every new request, the notebook goes back to the index: open his page again."
+TUTORIAL_OTHERWISE_HUNGRY,«En cualquier otro caso» vale solo si no se cumple ninguna fila de arriba. Y ~tiene hambre~.,"""Any other case"" only counts if none of the rows above apply. And he's ~hungry~."
+TUTORIAL_CROSS,Esa está marcada como incorrecta en la fila que se cumple.,That one's marked wrong in the row that applies.
+TUTORIAL_LEON_ROUND_3_DONE,Le pedimos la pizza. Se le pasó todo.,We ordered him a pizza. He's all better.
 TUTORIAL_LEON_WORST,"Ahora, prueba equivocarte: elige la de la calavera. Es la más arriesgada, pero nos da contenido extra. Útil si aún no alcanzamos la cuota para el canal.","Now try getting it wrong: pick the one with the skull. It's the riskiest, but it gets us extra content. Handy if we still haven't hit the quota for the channel."
 TUTORIAL_LEON_WORST_RETRY,Esa no es la de la calavera. Prueba otra.,That's not the skull one. Try another one.
+TUTORIAL_RISKY_IS_CORRECT,Esa es la correcta. Ahora quiero la de la calavera.,That's the right one. Now I want the skull one.
+TUTORIAL_RISKY_NO_SKULL,Esa no tiene calavera en la fila que se cumple.,That one has no skull in the row that applies.
+TUTORIAL_RISKY_OTHER_ROW,Esa calavera es de otra fila. Busca la de «Si tiene hambre».,"That skull is from another row. Find the one in ""If he's hungry""."
 TUTORIAL_LEON_WORST_OK,"¡AY! Me pegó un combo. Pero lo grabé todo, te lo mando.","OW! He punched me. But I got it all on video, sending it to you."
 TUTORIAL_LEON_DOWNLOAD,Mantén apretada la barra del video hasta que se descargue.,Hold down the video bar until it downloads.
 TUTORIAL_LEON_VIDEO_OK,Con esos videos llegaremos al millón de suscriptores.,With videos like that we'll hit a million subscribers.
@@ -159,7 +179,7 @@ TUTORIAL_GONZALO_ALONE,"No me contestaste, así que fui a buscarlos a ciegas.","
 TUTORIAL_GONZALO_HURT,"¡Me pegué con la puerta! Concéntrate, Mati.","I walked into the door! Focus, Mati."
 TUTORIAL_LEON_NO_ANSWER,"Viste? Si no contestas a tiempo, decidiremos solos, casi siempre sale mal.","See? If you don't answer in time, we decide on our own, and it almost always goes wrong."
 TUTORIAL_LEON_STATIC,Me metí al baño y acá casi no tengo señal. ¿Me lees bien o no?,I went into the bathroom and there's barely any signal here. Can you read me or not?
-TUTORIAL_LEON_STATIC_EXPLAIN,"Con poca señal, se corta la llamada. Si se tapa algo importante, puedes sincronizar nuestro audio y preguntar de nuevo, o solo preguntar de nuevo si no te queda mucho tiempo, aunque puede volver a cortarse el mensaje.","With low signal, the call cuts out. If something important gets covered, you can sync our audio and ask again, or just ask again if you're short on time, though the message can get cut again."
+TUTORIAL_LEON_STATIC_EXPLAIN,"Con poca señal, se corta la llamada. Primero se tapan palabras que no importan: es el aviso. Si la señal sigue bajando, se tapa lo importante: sincroniza nuestro audio, o vuelve a preguntar, que cuesta solo 2 segundos.","With low signal, the call cuts out. First it covers words that don't matter: that's your warning. If the signal keeps dropping, it covers the important stuff: sync our audio, or ask again, which only costs 2 seconds."
 TUTORIAL_LEON_SIGNAL_CUT,"Mati, se me está cort…","Mati, I'm breaking u…"
 TUTORIAL_LEON_BACK,¡Volví! Así se arregla.,I'm back! That's how you fix it.
 TUTORIAL_LEON_READY,"Ya estás listo, Mati. Nos vemos en la noche.","You're ready, Mati. See you tonight."

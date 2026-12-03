@@ -96,6 +96,7 @@ func test_el_ingles_lleva_lo_mismo_que_el_espanol() -> bool:
 			check_eq(_found("\\*[^*]+\\*", en).size(), _found("\\*[^*]+\\*", es).size(), "%s: las frases entre *" % row[0])
 			check_eq(en.count("*") % 2, 0, "%s: los * van de a pares" % row[0])
 			check_eq(_found("~[^~]+~", en).size(), _found("~[^~]+~", es).size(), "%s: lo azul entre ~" % row[0])
+			check_eq(_found("\\^[^^]+\\^", en).size(), _found("\\^[^^]+\\^", es).size(), "%s: lo rojo entre ^" % row[0])
 			check_eq(_found("\\[/?[a-z]+[^\\]]*\\]", en), _found("\\[/?[a-z]+[^\\]]*\\]", es), "%s: el BBCode" % row[0])
 			check_eq(en.count("\n"), es.count("\n"), "%s: las líneas" % row[0])
 			check_eq(en.count("•"), es.count("•"), "%s: las viñetas" % row[0])

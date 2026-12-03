@@ -9,6 +9,7 @@
 
 Última actualización: 30 de noviembre de 2026.
 
+- 1 de diciembre (decisión de Benja): **la cinemática final es una trampa y termina mal y abierta.** El León amarrado en la cabaña es un Piuchén; destroza el PC de Matías, que llega a la cueva justo para ver el ritual sobre el León verdadero, y los créditos corren sobre su silueta con los ojos sangrando (§15). Reemplaza la del 17 de noviembre.
 - 30 de noviembre (F6, decisiones de Benja): **el juego en inglés.** La primera vez se elige el idioma en una pantalla negra con "Language" y las banderas; después, en las Opciones del menú principal. Las criaturas del folclore conservan su nombre (Tue Tué, Calchona, Trauco e Imbunche), las otras se traducen (the Hide, the Widow y the Basilisk), y el canal se llama Dead Air (§1, §5 y §19).
 - 29 de noviembre (S22, feedback de los testers: el ritmo era difícil para quien no conoce el género): **en Audio Sync, el ritmo del amigo queda como fantasma** en las luces durante el turno del jugador, y **un marcador recorre la fila** y llega a cada luz cuando hay que golpear (§10.6).
 - 28 de noviembre (S22, feedback de los testers: el turno de Audio Sync se les venía encima): **la cuenta de Audio Sync es de 2 golpes y, entre el amigo y el jugador, hay una cuenta regresiva** «3», «2», «1» y «YA», grande y con su sonido, mientras las luces del ritmo del amigo siguen encendidas (§10.6).
@@ -40,6 +41,7 @@
 - 12 de noviembre (S21k, `docs/30`): **un tercer modo, Extremo**, que se desbloquea al terminar Difícil: olas más seguidas, menos tiempo, más obstrucciones, Trust por error ×1,5 y un amigo al azar que empieza cada noche con 1 de vida. Se gana jugando como experto.
 - 16 de noviembre (F2, `docs/36`): **las criaturas medidas como puzzles.** Cada lugar es de 2 criaturas, los señuelos ya no delatan a la criatura, las reglas del Basilisco y del Imbunche se reparten mejor, y cada criatura tiene sus 3 reacciones.
 - 14 de noviembre (S21n, `docs/33`), tras la segunda prueba de la noche 1: **la noche termina cuando se acaba**, con las olas en cadena y sin saltarse ninguna; la historia se lee más lento; una **nota S, A, B o C** al ganar cada noche, y Difícil 5 con 9 consultas.
+- 3 de diciembre (S22, `docs/42`), tras las pruebas con personas: **el tutorial en 3 rondas** de molestar a Gonzalo (León, Agustín en su chat y León), cada una con otra fila del cuaderno, con correcciones que explican por qué no es la fila que el jugador creyó; **la señal baja a 2/3 de su velocidad**, **volver a preguntar cuesta 2 s** y **la estática empieza con un aviso** que solo tapa palabras de relleno.
 
 ---
 
@@ -102,15 +104,17 @@ Durante cinco noches tiene que hacer cuatro cosas:
   - **cada error baja Trust ×1,5:** una respuesta incorrecta −22,5, la de mayor riesgo −30, sin respuesta −22,5 más y un video perdido −15. Tardar en contestar no cambia;
   - **cada noche, un amigo al azar empieza con 1 de vida** (de 3), y su chat lo avisa en rojo al empezar. Con él no se puede fallar, y la acción de mayor riesgo es una apuesta mortal. Los accidentes no le tocan, porque nunca matan;
   - **se gana jugando como experto:** a Extremo solo llega quien terminó Difícil, y la prueba de equilibrio comprueba que cada noche se gana resolviendo cada consulta en unos 11 s (Difícil pide 14), con tiempo libre para sincronizar y scrollear (§14).
-- **Noche 0 (tutorial)**, **sin perder** (sesión 18). Desde el 25 de noviembre (decisión de Benja) **es un modo aparte**: se elige primero en la lista de dificultades, no toca la partida guardada y, al terminar sus tarjetas, el juego vuelve a la lista de dificultades. Antes iba antes de la noche 1 (sesión 16). Desde el 11 de noviembre no es un onboarding con un aviso arriba: **León enseña en su chat**, de forma natural, con chistes y sin entidades reales. Desde el 12 de noviembre (S21j, tras el primer testeo), **solo funciona lo que León va enseñando**, cuando terminó de escribir, y **eso parpadea** hasta que se aprieta. Al empezar solo responden su entrada y la pausa; el cuaderno se desbloquea con el nombre, Gonzalo en su parte y el mixer cuando hay que sincronizar; el celular, las cortinas y Agustín, nunca. Los pasos:
+- **Noche 0 (tutorial)**, **sin perder** (sesión 18). Desde el 25 de noviembre (decisión de Benja) **es un modo aparte**: se elige primero en la lista de dificultades, no toca la partida guardada y, al terminar sus tarjetas, el juego vuelve a la lista de dificultades. Antes iba antes de la noche 1 (sesión 16). Desde el 11 de noviembre no es un onboarding con un aviso arriba: **León enseña en su chat**, de forma natural, con chistes y sin entidades reales. Desde el 12 de noviembre (S21j, tras el primer testeo), **solo funciona lo que León va enseñando**, cuando terminó de escribir, y **eso parpadea** hasta que se aprieta. Al empezar solo responden su entrada y la pausa; el cuaderno se desbloquea con el nombre, Agustín en su ronda (desde el 3 de diciembre), Gonzalo en su parte y el mixer cuando hay que sincronizar; el celular y las cortinas, nunca. Los pasos:
   - **describe a Gonzalo** ("usa lentes", "huele mal"), y el cuaderno tiene una sola página, la suya, con su tabla de decisiones;
   - hay que preguntarle qué ve, y León explica que **cada pregunta cuesta 5 s**; después, marcar lo amarillo (un señuelo, "un polerón rojo", no sirve);
   - León explica que **lo azul no se clickea pero decide la fila de la tabla**, y pide preguntarle qué oye: manda **un audio, las tripas de Gonzalo** (tiene hambre), que hay que escuchar;
   - preguntar por el ambiente, marcar la otra y abrir la página de Gonzalo cuando aparece su nombre;
-  - León cuenta que Gonzalo está enojado y con hambre, y pide **la mejor decisión** (la del ✓) y después **la peor** (la de la calavera). Si se elige otra, dice que se intente de nuevo;
-  - la peor le cuesta un combo, pero manda un video, que hay que descargar;
+  - León cuenta que Gonzalo está enojado y con hambre, y que en la tabla vale **la primera** fila que se cumple (la palabra va en rojo), y pide **la mejor decisión** (la del ✓);
+  - **3 rondas de molestar a Gonzalo** (decisión de Benja, 3 de diciembre; `docs/42`), cada una con otra fila de su página: **la primera** (León, la de arriba: enojado y con hambre), **la última** (Agustín, en su propio chat: ni enojado ni con hambre, «En cualquier otro caso») y **la segunda** (León: con hambre). En las rondas 2 y 3, Gonzalo llega ya identificado: el amigo manda al jugador a su chat (la entrada parpadea), pide abrir la página (en el cuaderno de Agustín no hay ninguna abierta, y con el pedido nuevo de León vuelve al índice), que le pregunten qué ve y qué oye, y que escuche el audio;
+  - **si se elige otra, el amigo explica por qué no es la fila que el jugador creyó** (la fila donde esa acción es la ✓: «no está enojado», «En cualquier otro caso vale solo si…», «esa es la calavera») y pide intentarlo de nuevo. **Cada error nuevo reemplaza al anterior de esa ronda** (la respuesta de Matías y la corrección), así que queda a la vista un solo intento fallido, sin límite de intentos;
+  - al final de la ronda 3, León pide **la peor** (la de la calavera, el desodorante, que en la ronda 2 era la correcta); le cuesta un combo, pero manda un video, que hay que descargar;
   - **Gonzalo muestra qué pasa si nadie contesta** (decisión de Benja, D6): pide ayuda en su chat con **15 s reales**, que corren desde que se abre, sin poder preguntar ni responder. Al llegar a 0 decide solo, se pega con la puerta y sale el aviso de daño, sin efecto real. De vuelta con León, explica que si no contestas a tiempo deciden solos, casi siempre mal, y baja Trust;
-  - **la estática:** la señal de León baja y un mensaje llega con una de cada 3 palabras tapadas, siempre igual; León explica que con poca señal sus mensajes llegan tapados;
+  - **la estática:** la señal de León baja y un mensaje llega con una de cada 3 palabras tapadas, siempre igual; León explica que con poca señal sus mensajes llegan tapados, primero en palabras que no importan (el aviso) y después en lo importante, y que volver a preguntar cuesta solo 2 s;
   - **se le corta la señal** y hay que sincronizarlo con el botón de las barritas (en el mixer parpadea su canal y, en tu turno, tu VU-metro). Al volver, se abre su chat, dice que ya estás listo y se despide;
   - después aparecen **4 tarjetas, cada una con un video del juego**: los medidores y cómo baja cada uno, el celular y Sanity, la sombra en la ventana y la cortina, y la Mano con el flash. Desde el 12 de noviembre van **en viñetas, con Connection en verde, Sanity en rojo y Trust en amarillo** (el color de su aguja) y lo importante en ámbar. "Siguiente" pasa de una a otra, y la última vuelve a la lista de dificultades (desde el 25 de noviembre; antes empezaba la noche 1);
   - el tiempo para responder no corre solo, el plazo del video espera, nadie sale herido y Trust no baja;
@@ -185,7 +189,8 @@ Cada objeto cumple una función:
 
 Según la **señal de ese amigo** (§10), algunas palabras de su mensaje llegan tapadas por estática (▒▒▒).
 
-- Puede taparse cualquier palabra: **también una característica** o el dato que decide la regla.
+- **Primero, un aviso** (decisión de Benja, 3 de diciembre; `docs/42`): con la señal entre 50 y 70, la estática solo tapa palabras de relleno de las consultas, nunca lo que sirve para resolverlas (las características, los señuelos, lo azul, el audio, el lugar ni la respuesta "nada"), y no toca la historia ni las decisiones. Así se ve que la señal está bajando sin perder nada.
+- **Bajo 50, puede taparse cualquier palabra: también una característica** o el dato que decide la regla.
 - Una frase destacada de varias palabras se tapa entera o no se tapa.
 - Con la señal alta no hay estática; mientras más baja, más palabras se pierden.
 - Así, mantener la señal es mantener la información.
@@ -217,7 +222,7 @@ Detalles:
 Junto a las respuestas hay preguntas: **¿Qué ves? · ¿Qué oyes? · ¿Cómo está el ambiente? · ¿Hay rastros?**
 
 - **Es la forma de averiguar casi todo** (decisión de Benja, 3-nov): el mensaje inicial no describe nada. Elegir las preguntas correctas es parte del juego, porque cada una cuesta tiempo.
-- Cada pregunta cuesta **5 segundos** del temporizador (el amigo tarda en mirar). Con 5 segundos o menos ya no se puede preguntar.
+- Cada pregunta cuesta **5 segundos** del temporizador (el amigo tarda en mirar). Con 5 segundos o menos ya no se puede preguntar. **Volver a preguntar lo que tapó la estática cuesta 2 s** (decisión de Benja, 3 de diciembre), para no castigar tanto la mala señal; su botón muestra "−2 s".
 - La respuesta trae las características y los señuelos de esa categoría, y todas las observaciones de esa categoría. También puede llegar con estática si la señal sigue baja.
 - **Cada botón muestra lo que cuesta** ("−5 s"), y al preguntar, la pestaña del amigo también (decisión de Benja, 11 de noviembre, tras el primer testeo).
 - **Una pregunta ya respondida no se repite:** queda con ✓, más tenue. **Excepción:** si la estática tapó algo que sirve de su respuesta (una característica, un señuelo, una observación o el audio; en la respuesta de "nada", cualquier palabra), el botón vuelve con un ícono de estática, porque hay que volver a preguntar para recuperarlo, y la estática se tira de nuevo.
@@ -297,10 +302,10 @@ Decisión de Benja, 7 de noviembre.
 
 - **Cada amigo tiene su propia señal** (0–100). Se ve en las barras de su entrada del PC y en su fader del mixer.
 - **Baja de dos formas:**
-  - poco a poco, con un ritmo que cambia según el amigo y la noche;
+  - poco a poco, con un ritmo que cambia según el amigo y la noche (desde el 3 de diciembre, decisión de Benja tras las pruebas con personas, a 2/3 de la velocidad de antes: 1 punto cada 4,5 a 9 s, porque los testers pasaban mucho rato sincronizando);
   - de golpe, con **interferencias al azar**. Cada interferencia se **anuncia 3 segundos antes** con estática y la entrada titilando.
 - **Efectos:**
-  - con la señal bajo 50 hay estática en los mensajes (§8.2) y las descargas son más lentas;
+  - con la señal bajo 70 hay estática en los mensajes, primero solo como aviso y bajo 50 en cualquier palabra (§8.2), y bajo 50 las descargas son más lentas;
   - con 0, el amigo **queda sin señal** (decisión de Benja, sesión 14):
     - le siguen llegando situaciones, pero su mensaje llega tapado entero y no lee las preguntas ni las respuestas de Matías;
     - si Matías lo reconecta con Audio Sync antes de que se acabe su tiempo, se pregunta y se responde como siempre. Si no, elige mal (§8.7);
@@ -479,7 +484,7 @@ Siete criaturas del folclore chileno, con la plantilla de `docs/02`. Desde la se
 - León termina poseído.
 - Lo que Matías realmente buscaba no era contenido, sino amistad.
 
-**La cinemática final** (idea de Benja, 17 de noviembre): los brujos y sus criaturas invaden la base de Matías; llegan los 3 amigos y lo salvan, con León lúcido por un rato; León empieza a actuar raro y lo amarran; Matías, Gonzalo y Agustín van a la cueva a terminar el ritual de los brujos y salvar a León, y Matías cierra su viaje del héroe arriesgando su vida por su amigo.
+**La cinemática final** (decisión de Benja, 1 de diciembre; reemplaza la del 17 de noviembre, con la invasión de la base): **es una trampa de los brujos y el final es malo y abierto.** El León que salió de la cueva en la noche 5 es falso: **un Piuchén** que tomó su forma en el caos de la ola final, mientras los brujos se quedaban con el verdadero. En 5 escenas, en pixel art en vista 3/4 en un cuadro de 180×180 a ×3: (1) en la cabaña, de día, con el falso León amarrado, Gonzalo y Agustín van a la cueva a quemar el altar del embrujo y Matías se queda guiándolos desde el PC; (2) los 2 entran por la entrada trasera que marca el mapa del sótano; (3) de noche, el Piuchén se suelta, destroza el PC y deja a Matías incomunicado, y Matías toma el cuaderno y la linterna del celular y huye por la puerta (no lo espanta, y el Piuchén no lo sigue); (4) solo en el túnel, encuentra la cámara del vlog grabando y las velas se encienden a su paso; (5) en el salón del ritual llega tarde: Gonzalo y Agustín de rodillas, los brujos en círculo y el León verdadero que **levita a ráfagas, como la Mano, con rayos rojos que suben y culminan justo antes del corte**. En los créditos, la silueta de la cara de Matías con los ojos sangrando. **El guion con acotaciones** está en su documento, "KALKU — Guion de la cinemática final" (https://claude.ai/artifact/XaJKSJcr7DFopaZp65Bb6h), donde Benja lo pule.
 
 El guion de las cinemáticas lo escribe Benja. Los guiones del chat se trabajan en un documento compartido (enlazado en `docs/21`).
 

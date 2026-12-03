@@ -406,8 +406,8 @@ func _refresh_entries() -> void:
 
 
 ## En la noche 0 solo responde lo que León va enseñando (observación 4 del primer testeo): el cuaderno y el mixer cuando
-## se desbloquean, la entrada y la pestaña de León siempre y las de Gonzalo en su parte. El celular, las cortinas y
-## Agustín, nunca. La entrada que hay que abrir parpadea. En las demás noches, todo responde.
+## se desbloquean, la entrada y la pestaña de León siempre, las de Agustín desde su ronda (Plan 9.13) y las de Gonzalo en
+## su parte. El celular y las cortinas, nunca. La entrada que hay que abrir parpadea. En las demás noches, todo responde.
 func _refresh_locks() -> void:
 	var tutorial := _requests.is_tutorial()
 	($DeskPlane/Notebook as Node).enabled = _requests.is_unlocked(TutorialChat.Unlock.NOTEBOOK)
@@ -420,6 +420,7 @@ func _refresh_locks() -> void:
 		_chat_panel.set_tab_enabled(index, unlocked)
 		var calls := (_requests.tutorial_wants(TutorialChat.Focus.DEMO_ENTRY) and index == _requests.tutorial_demo_friend()) \
 				or (_requests.tutorial_wants(TutorialChat.Focus.GUIDE_ENTRY) and index == _requests.tutorial_guide()) \
+				or (_requests.tutorial_wants(TutorialChat.Focus.HELPER_ENTRY) and index == _requests.tutorial_helper()) \
 				or _requests.waiting_for_call
 		_entries[index].highlighted = calls
 
@@ -444,7 +445,7 @@ func _refresh_meters() -> void:
 func _on_tutorial_page_changed(friend_index: int, entity: EntityData) -> void:
 	var request := _requests.requests[friend_index]
 	if request != null and entity == request.entity:
-		_requests.tutorial_page_opened()
+		_requests.tutorial_page_opened(friend_index)
 
 
 ## León se despidió: aparecen las tarjetas con videos (pedido de Benja, 11 de noviembre) y, al terminarlas, la noche 1.

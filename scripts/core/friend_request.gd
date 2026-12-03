@@ -14,6 +14,9 @@ enum ClueState { UNMARKED, MARKED, DECOY }
 ## Segundos del temporizador que cuesta una pregunta por defecto (docs/02 §3.2); el del juego es el de
 ## BalanceData.question_cost, que el generador copia a `question_cost`.
 const QUESTION_COST := 5.0
+## Segundos que cuesta volver a preguntar lo que la estática tapó, por defecto (decisión de Benja, 3 de diciembre); el del
+## juego es BalanceData.reask_cost, que el generador copia a `reask_cost`.
+const REASK_COST := 2.0
 ## Segundos que Matías piensa antes de que aparezca el nombre de la entidad, por defecto (docs/02 §3.1); el del juego
 ## es BalanceData.thinking_seconds, que el generador copia a `thinking_seconds`.
 const THINKING_SECONDS := 2.0
@@ -41,6 +44,8 @@ var greeting_key := ""
 var predicament_key := ""
 ## Segundos que cuesta una pregunta.
 var question_cost := QUESTION_COST
+## Segundos que cuesta volver a preguntar una categoría cuya respuesta tapó la estática.
+var reask_cost := REASK_COST
 ## Segundos que Matías piensa antes de que aparezca el nombre.
 var thinking_seconds := THINKING_SECONDS
 ## Segundos que quedan para responder.
@@ -103,6 +108,13 @@ func click_clue(clue_id: StringName) -> ClueState:
 	return clue_state(clue_id)
 
 
+## Ya está identificada: sus características quedan marcadas y el nombre se ve (las rondas 2 y 3 del tutorial, Plan 9.13).
+func reveal() -> void:
+	for trait_data: TraitData in traits:
+		_clue_states[trait_data.id] = ClueState.MARKED
+	identification = Identification.REVEALED
+
+
 ## Con lo que cuesta una pregunta o menos ya no se puede preguntar: el amigo no alcanza a mirar (decisión de
 ## Benja).
 func can_ask() -> bool:
@@ -130,13 +142,22 @@ func record_answer(category: ClueCategory.Kind, covered: bool) -> void:
 	_answers[category] = covered
 
 
-## Descuenta el costo de una pregunta. Devuelve false si ya no se puede preguntar.
-func pay_question() -> bool:
+## Lo que cuesta preguntar por `category`: volver a preguntar lo que la estática tapó cuesta `reask_cost`, para no
+## castigar tanto la mala señal (decisión de Benja, 3 de diciembre); lo demás, `question_cost`.
+func cost_of(category: ClueCategory.Kind) -> float:
+	return reask_cost if was_asked(category) and answer_covered(category) else question_cost
+
+
+## Descuenta el costo de preguntar por `category` (sin categoría, el de una pregunta nueva). Devuelve false si ya no se
+## puede preguntar. Con el costo de una pregunta nueva o menos no se puede, tampoco volver a preguntar (decisión de Benja,
+## 26 de octubre).
+func pay_question(category: int = -1) -> bool:
 	if not can_ask():
 		return false
-	time_left -= question_cost
+	var cost := question_cost if category < 0 else cost_of(category as ClueCategory.Kind)
+	time_left -= cost
 	questions_asked += 1
-	open_seconds += question_cost
+	open_seconds += cost
 	return true
 
 

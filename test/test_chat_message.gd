@@ -129,3 +129,30 @@ func test_en_el_tutorial_se_destacan_palabras() -> bool:
 	var plain := _message("Un ~raro~ olor")
 	check_eq(plain.plain_text(), "Un ~raro~ olor", "fuera del tutorial, las virgulillas no cambian nada")
 	return true
+
+
+## En el tutorial, ^así^ va en rojo, sin clickearse: "primera" en la regla de la tabla (pedido de Benja, 3 de diciembre).
+## Fuera del tutorial, los acentos circunflejos no cambian nada.
+func test_en_el_tutorial_lo_rojo() -> bool:
+	var message := ChatMessage.new(ChatMessage.Sender.FRIEND, null)
+	message.add_fragment("Vale la ^primera^ fila que se cumpla.", &"", false, true)
+	check_eq(message.plain_text(), "Vale la primera fila que se cumpla.", "sin las marcas")
+	var red := message.tokens.filter(func(token: ChatMessage.Token) -> bool: return token.is_alert)
+	check_eq(red.map(func(token: ChatMessage.Token) -> String: return token.text), ["primera"], "en rojo")
+	check(not message.tokens.any(func(token: ChatMessage.Token) -> bool: return token.is_clue()), "nada clickeable")
+	check_eq(_message("Un ^raro^ olor").plain_text(), "Un ^raro^ olor", "fuera del tutorial, igual")
+	return true
+
+
+## La estática de aviso no tapa lo que sirve para resolver la consulta (Plan 9.13): las frases clickeables, las
+## observaciones, el audio y lo marcado como clave (el lugar y la respuesta "nada").
+func test_lo_que_importa() -> bool:
+	var message := _message("Veo un *hombrecito*.", &"little_man")
+	message.add_fragment("Está enojado.", &"", true)
+	message.add_fragment("Estoy en el bosque.", &"", false, false, true)
+	var matters: Array = message.tokens.filter(func(token: ChatMessage.Token) -> bool: return token.matters()) \
+			.map(func(token: ChatMessage.Token) -> String: return token.text)
+	for word: String in ["hombrecito", "enojado.", "bosque."]:
+		check(matters.has(word), "%s importa" % word)
+	check(not matters.has("Veo"), "el relleno no")
+	return true

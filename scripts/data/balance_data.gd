@@ -108,6 +108,10 @@ extends Resource
 ## menos, ya no se puede preguntar. Es la palanca principal de la identificación por preguntas (decisión de
 ## Benja, 3-nov).
 @export var question_cost := 5.0
+## Segundos que cuesta volver a preguntar una categoría cuya respuesta tapó la estática: menos que una pregunta nueva,
+## para no castigar tanto la mala señal (decisión de Benja, 3 de diciembre; Plan 9.13). Con question_cost o menos
+## igual no se puede.
+@export var reask_cost := 2.0
 ## Segundos que Matías piensa, después de marcar las 2 características, antes de que aparezca el nombre de la entidad
 ## (docs/02 §3.1). Eran 3; el primer testeo los encontró largos (decisión de Benja, 11 de noviembre).
 @export var thinking_seconds := 2.0

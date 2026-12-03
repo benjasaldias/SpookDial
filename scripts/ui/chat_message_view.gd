@@ -228,6 +228,8 @@ func _token_bbcode(token: ChatMessage.Token) -> String:
 		return _colored(text, OBSERVATION_COLOR)
 	if token.is_emphasis:
 		return _colored(text, CLUE_COLOR)
+	if token.is_alert:
+		return _colored(text, DANGER_COLOR)
 	if not token.is_clue():
 		return text
 	match message.request.clue_state(token.clue_id):
@@ -248,8 +250,10 @@ func _token_bbcode(token: ChatMessage.Token) -> String:
 
 ## El audio se escucha con un clic, hasta que termina su solicitud. Con la opción, se lee qué se oye.
 func _audio_bbcode(text: String) -> String:
-	var bbcode := _attention(_colored(text, OBSERVATION_COLOR), audio_attention)
-	if audio_enabled and (message.request == null or not message.request.finished):
+	var open := message.request == null or not message.request.finished
+	# El audio de una consulta que ya terminó no late: en el tutorial, solo el de la ronda en curso (Plan 9.13).
+	var bbcode := _attention(_colored(text, OBSERVATION_COLOR), audio_attention and open)
+	if audio_enabled and open:
 		bbcode = "[url=%s]%s[/url]" % [AUDIO_META, bbcode]
 	if show_caption:
 		bbcode += " (%s)" % message.audio_caption.replace("[", "[lb]")

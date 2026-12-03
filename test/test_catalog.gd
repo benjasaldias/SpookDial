@@ -138,13 +138,14 @@ func test_el_tutorial() -> bool:
 	if tutorial == null:
 		return true
 	check_eq(tutorial.number, 0, "es la noche 0")
-	# León enseña en su chat describiendo a Gonzalo (decisión de Benja, 11 de noviembre).
-	check_eq(tutorial.tutorial_requests.size(), 2, "la de León y la demostración de Gonzalo")
-	if tutorial.tutorial_requests.size() != 2:
+	# León enseña en su chat describiendo a Gonzalo (decisión de Benja, 11 de noviembre), en 3 rondas con Agustín
+	# (Plan 9.13).
+	check_eq(tutorial.tutorial_requests.size(), 4, "las 3 rondas y la demostración de Gonzalo")
+	if tutorial.tutorial_requests.size() != 4:
 		return true
 	var data := tutorial.tutorial_requests[0]
 	check_eq(data.demo_seconds, 0.0, "la de León se responde")
-	var demo := tutorial.tutorial_requests[1]
+	var demo := tutorial.tutorial_requests[3]
 	check_eq(demo.friend.id, &"gonzalo", "la demostración es de Gonzalo")
 	check_eq(demo.demo_seconds, 10.0, "con 10 s que corren de verdad (D6)")
 	var hungry: ObservationData = data.entity.observations.filter(func(observation: ObservationData) -> bool:
@@ -156,6 +157,15 @@ func test_el_tutorial() -> bool:
 	check_eq(data.decoys.size(), 1, "con un señuelo fijo")
 	check_eq(RuleEvaluator.applicable_rule(data.entity, data.situation).text_key, "TUTORIAL_RULE_ANGRY",
 			"enojado y con hambre: vale la primera fila")
+	# Las rondas: la primera fila (León), la última (Agustín) y la segunda (León), y la calavera al final (Benja, 3-dic).
+	var rows := tutorial.tutorial_requests.slice(0, 3).map(func(round_data: TutorialRequestData) -> int:
+		return round_data.entity.rules.find(RuleEvaluator.applicable_rule(round_data.entity, round_data.situation)))
+	check_eq(rows, [0, data.entity.rules.size() - 1, 1], "la primera, la última y la segunda fila")
+	check_eq(tutorial.tutorial_requests.slice(0, 3).map(func(round_data: TutorialRequestData) -> StringName:
+		return round_data.friend.id), [&"leon", &"agustin", &"leon"], "León, Agustín y León")
+	check(tutorial.tutorial_requests[2].asks_risky, "la ronda 3 pide la calavera")
+	check(tutorial.tutorial_requests[1].identified and tutorial.tutorial_requests[2].identified,
+			"las rondas 2 y 3 llegan identificadas")
 	check_eq(catalog.known_entities(0).map(func(entity: EntityData) -> StringName: return entity.id), [&"gonzalo"],
 			"el cuaderno solo tiene su página")
 	check_eq(tutorial.scripted_scare_time, 0.0, "sin susto guionado")

@@ -4,6 +4,82 @@ La entrada más reciente va arriba, y sus listas de pendientes son la lista vige
 
 ---
 
+## Sesión 22 (sexta parte) — 3 de diciembre de 2026 — El tutorial en 3 rondas y la señal más justa
+
+Benja trajo el feedback de las pruebas con personas. **Sobre el tutorial,** pidió:
+
+- 3 rondas pauteadas de ayudar a León y a Agustín a molestar a Gonzalo, con 3 filas distintas del cuaderno (la primera, la última y la segunda);
+- que, si el jugador se equivoca, León explique por qué no es la fila que creyó, sin llenar el chat;
+- "primera" / "first" en rojo.
+
+**Sobre el juego,** pidió:
+
+- que la señal baje más lento, sin cambiar las interferencias;
+- que volver a preguntar cueste 2 s;
+- que la estática empiece tapando palabras que no importan, como aviso, y tape cualquier cosa si la señal sigue bajando.
+
+Claude hizo un plan (`docs/42`, Plan 9.13) y Benja contestó 4 preguntas:
+
+- la ronda 2 va en el chat de Agustín;
+- la calavera va al final de la ronda 3;
+- se ve un solo intento fallido por ronda;
+- la señal baja a 2/3 de su velocidad.
+
+Benja aprobó el plan y se ejecutó en la misma sesión.
+
+### Realizado
+
+- **El tutorial en 3 rondas** (`data/nights/night_0.tres`, `TutorialChat`, `RequestManager`):
+  - **Ronda 1 (León):** Gonzalo está enojado y con hambre, así que vale la primera fila. Es como antes hasta la página.
+  - **Ronda 2 (Agustín, en su chat):** León te manda con él, y su entrada se desbloquea y parpadea. Gonzalo está de buen humor y recién comido: vale «En cualquier otro caso».
+  - **Ronda 3 (León):** Agustín te manda de vuelta. Gonzalo tiene hambre: vale la segunda fila. Después se pide **la calavera** (el desodorante) y llega el video.
+  - **Las rondas 2 y 3 llegan con Gonzalo identificado:** el amigo cuenta qué le hicieron y pide abrir la página. En el cuaderno de Agustín no hay ninguna abierta, y con el pedido nuevo de León vuelve al índice. Si ya está abierta, no la pide. Después pide que le pregunten qué ve y qué oye, y que escuche el audio. Cada paso parpadea.
+  - **Las correcciones:** cada acción equivocada tiene su propia corrección, según la fila donde es la ✓. Por ejemplo: "Sí tiene hambre, pero también está enojado, y esa fila va más arriba: vale la primera que se cumpla". Las 3 rondas tienen sus correcciones, y también el paso de la calavera.
+  - **Un intento a la vista:** cada error nuevo de la ronda borra la respuesta y la corrección anteriores (`ChatMessage.slot`).
+  - Las rondas son datos de la noche 0, editables en el Inspector (grupo «Ronda» de cada solicitud). El validador revisa que no falte ninguna corrección.
+- **"primera" / "first" en rojo** (`^así^` en los textos del tutorial), en la regla y en la corrección que la repite.
+- **La señal baja a 2/3 de su velocidad** en las 15 noches: cada `signal_decay_interval` se multiplicó por 1,5 (de 3 a 6 s por punto, a 4,5 a 9 s). Las interferencias siguen quitando 40.
+- **Volver a preguntar cuesta 2 s** (`BalanceData.reask_cost`). El botón con el ícono de estática dice "−2 s", y el aviso de la pestaña muestra lo que costó. Con 5 s o menos sigue sin poderse.
+- **La estática empieza con un aviso:** de 50 a 70 de señal solo tapa el 20 % de las palabras de relleno de las consultas. Nunca tapa:
+  - lo amarillo, lo azul ni el audio;
+  - el lugar;
+  - la respuesta "nada";
+  - la historia ni las decisiones.
+
+  Así no obliga a volver a preguntar. Bajo 50 tapa como antes. Las barritas van en ámbar de 50 a 70 y en rojo bajo 50 (antes, bajo 30).
+- **Textos nuevos** en `ui.csv`, con su inglés: las líneas de las rondas y las correcciones (la lista, en `docs/42` §1.3). `TUTORIAL_LEON_STATIC_EXPLAIN` también cambió: ahora explica el aviso y los 2 s.
+- **El audio de una ronda ya terminada no late ni cuenta.**
+- **Pruebas:** 1021 OK. Hay pruebas nuevas en `test_tutorial_chat`, `test_chat_message`, `test_chat_message_view`, `test_request_manager`, `test_tutorial_desk`, `test_chat_static`, `test_friend_request`, `test_chat_panel`, `test_validator_catalog`, `test_catalog` y `test_translations`, y el catálogo de prueba tiene las 3 rondas.
+- **Prueba al azar:** 400 noches sin fallas (65 ganadas) y 200 tutoriales sin fallas, en español y en inglés. Con el jugador ideal, el tutorial dura unos 190 s.
+- **Capturas:** `C:\dev\capturas\s22c\` (`s22c_es_*` y `s22c_en_*`, de `test/capture_s22c.gd`).
+- **Documentos:**
+  - `docs/42` (el plan y su resultado);
+  - `CLAUDE.md` (la decisión, lo técnico y el aviso de la prueba al azar);
+  - el diseño v2 (§5, §8.2, §8.4 y §10.1);
+  - `docs/02` (§3.2, §4 y §6);
+  - `docs/04` (AO);
+  - `docs/00_log.md`.
+
+### Errores encontrados
+
+- **Un error de tipo en `test/random_player.gd` dejaba la prueba al azar colgada,** sin fallar ni avisar. Anotado en `CLAUDE.md`.
+- La reimportación creó los `.import` de 2 sprites nuevos de Benja (`gonzalo_sprite` y `matias_sprite`), como lo haría el editor.
+
+### Pendientes Código
+
+- [x] **Commit de esta parte** (lo autorizó Benja, sin sus `.aseprite` nuevos ni `docs/41`), sin push.
+- [ ] Ajustar las rondas, el 20 % del aviso o la velocidad de la señal con lo que digan Benja y los testers.
+- [ ] Si Benja corrige los textos de las rondas, revisar que cada corrección siga diciendo la verdad: que hable de la fila donde esa acción es la ✓.
+- Siguen abiertos los pendientes de código de las partes anteriores de S22 y de F6.
+
+### Pendientes Externos
+
+- [ ] **Probar el tutorial en 3 rondas y la señal nueva** (`docs/04`, AO), o ver antes las capturas de `C:\dev\capturas\s22c\`.
+- [ ] **Corregir los textos nuevos** de `ui.csv` (`docs/42` §1.3) y el nuevo `TUTORIAL_LEON_STATIC_EXPLAIN`.
+- Siguen abiertos los pendientes externos de las partes anteriores de S22 y de F6.
+
+---
+
 ## Sesión 22 (quinta parte) — 30 de noviembre de 2026 — La portada con el logo y la flecha en el centro
 
 Benja pidió una portada más simple, que se vea bien en la pestaña del navegador (solo su logo sobre negro), y que en Audio Sync la flecha calce con el centro del cuadrito en cada pulso: en el borde izquierdo se sentía atrasada y confundía.

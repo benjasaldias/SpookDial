@@ -263,6 +263,16 @@ func test_las_observaciones_van_en_azul() -> bool:
 	return true
 
 
+## En el tutorial, lo rojo (^primera^) va en el rojo de los avisos (pedido de Benja, 3 de diciembre).
+func test_lo_rojo_del_tutorial() -> bool:
+	var message := ChatMessage.new(ChatMessage.Sender.FRIEND, null)
+	message.add_fragment("Vale la ^primera^ fila.", &"", false, true)
+	var view := _make_view(message)
+	check(_label(view).text.contains("[color=#%s]primera[/color]" % ChatMessageView.DANGER_COLOR), "en rojo")
+	view.free()
+	return true
+
+
 ## Un audio es una observación: va en azul, y se sigue escuchando con un clic.
 func test_el_audio_va_en_azul() -> bool:
 	var view := _make_view(_make_audio_message(_make_request()))

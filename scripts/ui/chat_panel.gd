@@ -127,9 +127,10 @@ const SIGNAL_SHEET := preload("res://art/ui/chat_signal.png")
 const SIGNAL_FRAME_SIZE := Vector2(15, 12)
 ## Una barrita por cada tantos puntos de señal.
 const SIGNAL_PER_BAR := 25.0
-## Los colores siguen los tramos de la estática (ChatStatic.COVERAGE): verde sin estática, rojo con mucha.
+## Los colores siguen los tramos de la estática (ChatStatic.COVERAGE): verde sin estática, ámbar con la de aviso, que
+## solo tapa palabras de relleno, y rojo cuando ya puede tapar lo que importa (desde 50, Plan 9.13; antes, desde 30).
 const SIGNAL_CLEAR := 70.0
-const SIGNAL_WEAK := 30.0
+const SIGNAL_WEAK := 50.0
 ## Sin señal, el botón parpadea con un borde rojo.
 const SYNC_ALERT_COLOR := Color(1.0, 0.3, 0.37)
 ## El cuaderno junto al nombre de la entidad: se entiende que abre su página (docs/26 §2.3). Crece con la letra del nombre.
@@ -661,7 +662,13 @@ func _update_questions() -> void:
 			mark = QuestionButton.Mark.STATIC if request.answer_covered(category) else QuestionButton.Mark.ASKED
 		var enabled := request != null and online and request.can_ask_about(category) \
 				and _allows(QUESTION_FOCUS.get(category, TutorialChat.Focus.NONE))
-		(_question_buttons[category] as QuestionButton).show_state(mark, enabled)
+		var button: QuestionButton = _question_buttons[category]
+		button.show_state(mark, enabled)
+		# Volver a preguntar lo que tapó la estática cuesta menos (decisión de Benja, 3 de diciembre).
+		var cost := request.cost_of(category) if request != null else _manager.catalog.balance.question_cost
+		var cost_text := _cost_text(cost)
+		if button.cost_text != cost_text:
+			button.cost_text = cost_text
 	var detail := ""
 	if request != null and not online:
 		detail = tr(NO_SIGNAL_KEY)
@@ -823,6 +830,7 @@ func _is_mouse_over(control: Control) -> bool:
 
 
 func _on_message_added(friend_index: int, message: ChatMessage) -> void:
+	_remove_slot(friend_index, message.slot)
 	# Quién escribe, en mayúsculas y con su color: el amigo o Matías. Los avisos del juego van sin nombre.
 	var speaker := ""
 	var color := PLAYER_COLOR
@@ -852,6 +860,24 @@ func _on_message_added(friend_index: int, message: ChatMessage) -> void:
 			_unread_from[friend_index] = first
 		if message.sender == ChatMessage.Sender.FRIEND and not message.urgent:
 			_play_notify()
+
+
+## Un mensaje con marca reemplaza a los de la misma marca en la conversación de `friend_index`: se borran antes de que
+## llegue el nuevo, que aparece al final (el tutorial deja a la vista un solo intento fallido por ronda; decisión de
+## Benja, 3 de diciembre). Si el que se borra todavía se escribe, termina de golpe, para que nadie quede esperándolo.
+func _remove_slot(friend_index: int, slot: StringName) -> void:
+	if slot.is_empty():
+		return
+	for view: ChatMessageView in message_views(friend_index):
+		if view.message.slot != slot:
+			continue
+		view.finish_typing()
+		if _last_typed[friend_index] == view:
+			_last_typed[friend_index] = null
+		if _unread_from[friend_index] == view:
+			_unread_from[friend_index] = null
+		_lists[friend_index].remove_child(view)
+		view.queue_free()
 
 
 ## Una línea de la historia en la llamada grupal (Plan 9.7): con el nombre de quien habla, en su color, y su voz. Se
@@ -925,7 +951,8 @@ func _on_letter_typed(letter: String, friend_index: int) -> void:
 func _on_audio_clicked(view: ChatMessageView) -> void:
 	_audio_clip.stream = view.message.audio
 	_audio_clip.play()
-	if view.message.request != null:
+	# Solo cuenta el audio de una consulta abierta: en el tutorial, el de la ronda en curso (Plan 9.13).
+	if view.message.request != null and not view.message.request.finished:
 		_manager.tutorial_audio_played(view.message.request.friend_index, view.message.audio)
 
 
@@ -945,8 +972,9 @@ func _on_request_changed(friend_index: int, request: FriendRequest) -> void:
 ## Pregunta y, si se pudo, la pestaña del amigo muestra lo que costó.
 func _on_question_pressed(category: ClueCategory.Kind) -> void:
 	var request := _manager.requests[selected_friend]
+	var cost := request.cost_of(category) if request != null else 0.0
 	if request != null and _manager.ask(selected_friend, category):
-		_show_cost(selected_friend, request.question_cost)
+		_show_cost(selected_friend, cost)
 
 
 ## Lo que costó una pregunta, sobre el borde de abajo de la pestaña del amigo: un "−5 s" rojo, con fondo para leerse sobre

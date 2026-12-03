@@ -232,3 +232,24 @@ func test_con_la_respuesta_tapada_se_puede_repetir() -> bool:
 	request.record_answer(ClueCategory.Kind.SIGHT, false)
 	check(not request.can_ask_about(ClueCategory.Kind.SIGHT), "la segunda llegó entera: ya no")
 	return true
+
+
+## Volver a preguntar lo que tapó la estática cuesta 2 s, no 5 (decisión de Benja, 3 de diciembre); una pregunta nueva
+## sigue costando 5, y con 5 s o menos no se puede ni volver a preguntar.
+func test_volver_a_preguntar_cuesta_2_segundos() -> bool:
+	var request := _make_request()
+	check_eq(request.cost_of(ClueCategory.Kind.SIGHT), 5.0, "la primera vez, 5 s")
+	check(request.pay_question(ClueCategory.Kind.SIGHT), "pregunta")
+	request.record_answer(ClueCategory.Kind.SIGHT, true)
+	check_eq(request.time_left, 25.0, "costó 5 s")
+	check_eq(request.cost_of(ClueCategory.Kind.SIGHT), 2.0, "repetirla, 2 s")
+	check_eq(request.cost_of(ClueCategory.Kind.SOUND), 5.0, "una nueva, 5 s")
+	check(request.pay_question(ClueCategory.Kind.SIGHT), "la repite")
+	check_eq(request.time_left, 23.0, "costó 2 s")
+	check_eq(request.questions_asked, 2, "cuenta las 2")
+	request.record_answer(ClueCategory.Kind.SIGHT, false)
+	check_eq(request.cost_of(ClueCategory.Kind.SIGHT), 5.0, "llegó entera: ya no es repetir")
+	request.record_answer(ClueCategory.Kind.SIGHT, true)
+	request.time_left = 5.0
+	check(not request.can_ask_about(ClueCategory.Kind.SIGHT), "con 5 s, ni repetir")
+	return true

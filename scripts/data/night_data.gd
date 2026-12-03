@@ -48,8 +48,10 @@ extends Resource
 
 @export_group("Señal")
 @export var signal_decays := false
-## Segundos por cada punto de señal perdido (mínimo y máximo; varía).
-@export var signal_decay_interval := Vector2(3, 6)
+## Segundos por cada punto de señal perdido (mínimo y máximo; varía). Desde el 3 de diciembre, 1,5 veces lo de antes
+## (de 3 a 6 s pasó a 4,5 a 9 s): la señal se perdía muy rápido y los testers pasaban mucho rato sincronizando
+## (decisión de Benja, Plan 9.13). Las interferencias siguen quitando lo mismo.
+@export var signal_decay_interval := Vector2(4.5, 9)
 @export var interference_count := 0
 ## Tiempos del Audio Sync (0 si esta noche no hay).
 @export var audio_sync_beats := 0

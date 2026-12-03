@@ -593,17 +593,40 @@ func _tutorial_until_best(manager: RequestManager) -> FriendRequest:
 	_until_idle(manager)
 	_run_night(manager, 3.0)
 	_until_idle(manager)
-	manager.tutorial_page_opened()
+	manager.tutorial_page_opened(0)
 	_until_idle(manager)
 	return request
 
 
-## Lleva el tutorial hasta que Gonzalo pide ayuda: la mejor, la peor y el video descargado.
+## Juega una ronda de las que llegan ya identificadas (Plan 9.13) en el chat de `friend_index`, hasta la correcta: abre su
+## chat, la página, pregunta qué ve y qué oye, escucha el audio y responde.
+func _tutorial_play_round(manager: RequestManager, friend_index: int) -> FriendRequest:
+	_until_idle(manager)
+	manager.tutorial_view(friend_index)
+	_until_idle(manager)
+	manager.tutorial_page_opened(friend_index)
+	_until_idle(manager)
+	manager.ask(friend_index, ClueCategory.Kind.SIGHT)
+	_until_idle(manager)
+	manager.ask(friend_index, ClueCategory.Kind.SOUND)
+	_until_idle(manager)
+	var request := manager.requests[friend_index]
+	manager.tutorial_audio_played(friend_index, Fixtures.make_audio(0.5))
+	_until_idle(manager)
+	manager.answer(friend_index, _correct_action(manager, friend_index))
+	_until_idle(manager)
+	return request
+
+
+## Lleva el tutorial hasta que Gonzalo pide ayuda: las 3 rondas (León, Agustín y León), la calavera y el video
+## descargado.
 func _tutorial_until_demo(manager: RequestManager) -> void:
 	var request := _tutorial_until_best(manager)
 	var rule := RuleEvaluator.applicable_rule(request.entity, request.situation)
 	manager.answer(0, request.entity.find_action(rule.correct_action_id))
-	manager.answer(0, request.entity.find_action(rule.risky_action_id))
+	_tutorial_play_round(manager, 2)
+	var last := _tutorial_play_round(manager, 0)
+	manager.answer(0, last.entity.find_action(RuleEvaluator.applicable_rule(last.entity, last.situation).risky_action_id))
 	_until_idle(manager)
 	manager.state.holding_download = 0
 	_run_night(manager, 11.0)
@@ -660,7 +683,8 @@ func test_en_el_tutorial_leon_espera_el_audio() -> bool:
 	return true
 
 
-## Hasta la mejor decisión y la peor: una respuesta que no cuenta no termina la solicitud, y nadie sale herido.
+## La mejor decisión de la ronda 1: una respuesta que no cuenta no termina la solicitud, León explica por qué no es la
+## fila que Matías creyó (la corrección de esa acción) y nadie sale herido. La correcta termina la ronda.
 func test_en_el_tutorial_una_respuesta_que_no_cuenta() -> bool:
 	var manager := _make_tutorial_manager()
 	var request := _tutorial_until_best(manager)
@@ -668,21 +692,161 @@ func test_en_el_tutorial_una_respuesta_que_no_cuenta() -> bool:
 	check(manager.is_unlocked(TutorialChat.Unlock.NOTEBOOK), "el cuaderno se desbloqueó con el nombre")
 	check(manager.tutorial_wants(TutorialChat.Focus.ANSWERS), "parpadean las hojas")
 	var rule := RuleEvaluator.applicable_rule(request.entity, request.situation)
-	var wrong: ActionData = request.entity.actions.filter(func(action: ActionData) -> bool:
-		return action.id != rule.correct_action_id and action.id != rule.risky_action_id)[0]
 	var events := []
 	_record(manager, events)
-	manager.answer(0, wrong)
+	manager.answer(0, request.entity.find_action(&"a3"))
 	check(manager.requests[0] == request and not request.finished, "una incorrecta no cuenta: sigue abierta")
 	check_eq(_messages(events)[0].sender, ChatMessage.Sender.PLAYER, "se ve la respuesta de Matías")
 	_run(manager, 20.0)
-	check(_leon_lines(events).has(_line(TutorialChat.RETRY_KEY)), "León pide intentarlo de nuevo")
-	manager.answer(0, request.entity.find_action(rule.correct_action_id))
-	check(manager.requests[0] == request, "la mejor tampoco termina: ahora pide la peor")
+	check(_leon_lines(events).has(_line("K_TUT_R1_a3")), "León explica por qué no es la fila de a3")
 	manager.answer(0, request.entity.find_action(rule.risky_action_id))
-	check(manager.requests[0] == null and request.finished, "la peor termina la solicitud")
+	_run(manager, 20.0)
+	check(_leon_lines(events).has(_line("K_TUT_R1_a2")), "y por qué no es la calavera")
+	manager.answer(0, request.entity.find_action(rule.correct_action_id))
+	check(manager.requests[0] == null and request.finished, "la correcta termina la ronda")
 	check_eq(manager.state.friends[0].health, 3, "León sigue entero")
 	check_eq(manager.state.trust, 100.0, "Trust igual")
+	manager.free()
+	return true
+
+
+## Un error nuevo reemplaza al anterior de la misma ronda (decisión de Benja, 3 de diciembre): la respuesta de Matías y
+## la corrección llevan la misma marca en cada intento de la ronda, y la de otra ronda es otra.
+func test_en_el_tutorial_un_intento_a_la_vista() -> bool:
+	var manager := _make_tutorial_manager()
+	var request := _tutorial_until_best(manager)
+	var events := []
+	_record(manager, events)
+	manager.answer(0, request.entity.find_action(&"a3"))
+	_until_idle(manager)
+	manager.answer(0, request.entity.find_action(&"a4"))
+	_until_idle(manager)
+	var slots: Array = _messages(events).map(func(message: ChatMessage) -> StringName: return message.slot)
+	check_eq(slots.size(), 4, "2 respuestas y 2 correcciones")
+	if slots.size() == 4:
+		check(not slots[0].is_empty(), "la respuesta lleva marca")
+		check_eq(slots[2], slots[0], "la segunda respuesta reemplaza a la primera")
+		check_eq(slots[3], slots[1], "la segunda corrección, a la primera")
+		check(slots[0] != slots[1], "la respuesta y la corrección son distintas")
+	manager.answer(0, request.entity.find_action(&"a1"))
+	check(_messages(events)[-1].slot.is_empty(), "la correcta no reemplaza nada")
+	_until_idle(manager)
+	manager.tutorial_view(2)
+	_until_idle(manager)
+	manager.tutorial_page_opened(2)
+	_until_idle(manager)
+	manager.ask(2, ClueCategory.Kind.SIGHT)
+	manager.ask(2, ClueCategory.Kind.SOUND)
+	manager.tutorial_audio_played(2, Fixtures.make_audio(0.5))
+	_until_idle(manager)
+	events.clear()
+	manager.answer(2, manager.requests[2].entity.find_action(&"a1"))
+	check(not _messages(events)[0].slot.is_empty() and _messages(events)[0].slot != slots[0],
+			"en la ronda 2, otra marca")
+	manager.free()
+	return true
+
+
+## Las rondas 2 y 3 (Plan 9.13): León manda a Matías al chat de Agustín, que se desbloquea y parpadea; su solicitud
+## llega ya identificada, pide abrir la página, que le pregunten y responder; después manda de vuelta con León, cuya
+## solicitud nueva pide la calavera al final y manda el video.
+func test_en_el_tutorial_las_rondas_de_agustin_y_leon() -> bool:
+	var manager := _make_tutorial_manager()
+	var request := _tutorial_until_best(manager)
+	var events := []
+	_record(manager, events)
+	manager.answer(0, _correct_action(manager, 0))
+	check(not manager.is_friend_unlocked(2), "Agustín, todavía bloqueado")
+	_until_idle(manager)
+	check(_leon_lines(events).has(_line("K_TUT_R1_DONE")), "León dice cómo le fue")
+	check(_leon_lines(events).has(_line("K_TUT_R2_CALL")), "y manda al chat de Agustín")
+	var second := manager.requests[2]
+	check(second != null, "llegó la solicitud de Agustín")
+	if second == null:
+		manager.free()
+		return true
+	check_eq(second.identification, FriendRequest.Identification.REVEALED, "ya identificada")
+	check_eq(second.marked_count(), 2, "con sus características marcadas")
+	check(manager.is_friend_unlocked(2), "Agustín se desbloqueó")
+	check(manager.tutorial_wants(TutorialChat.Focus.HELPER_ENTRY), "parpadea su entrada")
+	check_eq(manager.tutorial_helper(), 2, "es el ayudante")
+	manager.tutorial_view(0)
+	_until_idle(manager)
+	check_eq(manager.tutorial_chat.step, TutorialChat.Step.ROUND_CALL, "mirar a León no empieza la ronda")
+	events.clear()
+	manager.tutorial_view(2)
+	_until_idle(manager)
+	var agustin := _messages(events).filter(func(message: ChatMessage) -> bool: return message.sender == ChatMessage.Sender.FRIEND)
+	check_eq(_texts(agustin), [_line("K_TUT_R2_HELLO"), _line("K_TUT_R2_PAGE")], "Agustín cuenta y pide la página")
+	check(events.all(func(entry: Array) -> bool: return entry[0] != "message_added" or entry[1] == 2), "en su chat")
+	check(manager.tutorial_wants(TutorialChat.Focus.ENTITY_NAME), "parpadea el nombre")
+	manager.tutorial_page_opened(0)
+	check(manager.tutorial_wants(TutorialChat.Focus.ENTITY_NAME), "la página en el cuaderno de León no cuenta")
+	manager.tutorial_page_opened(2)
+	_until_idle(manager)
+	check(manager.tutorial_wants(TutorialChat.Focus.ASK_SIGHT), "pide «¿Qué ves?»")
+	manager.ask(2, ClueCategory.Kind.SIGHT)
+	_until_idle(manager)
+	check(manager.tutorial_wants(TutorialChat.Focus.ASK_SOUND), "después «¿Qué oyes?»")
+	manager.ask(2, ClueCategory.Kind.SOUND)
+	_until_idle(manager)
+	check(manager.tutorial_wants(TutorialChat.Focus.AUDIO), "y el audio")
+	manager.tutorial_audio_played(2, Fixtures.make_audio(0.5))
+	_until_idle(manager)
+	check(manager.tutorial_wants(TutorialChat.Focus.ANSWERS), "parpadean las hojas")
+	events.clear()
+	manager.answer(2, second.entity.find_action(&"a1"))
+	_until_idle(manager)
+	check(_leon_lines(events).has(_line("K_TUT_R2_a1")), "Agustín explica por qué no es la fila de a1")
+	manager.answer(2, _correct_action(manager, 2))
+	check(manager.requests[2] == null and second.finished, "la correcta termina su ronda")
+	_until_idle(manager)
+	check(_leon_lines(events).has(_line("K_TUT_R2_DONE")), "Agustín dice cómo le fue")
+	check(_leon_lines(events).has(_line("K_TUT_R3_CALL")), "y manda de vuelta con León")
+	var third := manager.requests[0]
+	check(third != null and third != request, "León pide ayuda de nuevo, con una solicitud nueva")
+	check(manager.tutorial_wants(TutorialChat.Focus.GUIDE_ENTRY), "parpadea la entrada de León")
+	if third == null:
+		manager.free()
+		return true
+	manager.tutorial_view(0)
+	_until_idle(manager)
+	manager.tutorial_page_opened(0)
+	_until_idle(manager)
+	manager.ask(0, ClueCategory.Kind.SIGHT)
+	manager.ask(0, ClueCategory.Kind.SOUND)
+	manager.tutorial_audio_played(0, Fixtures.make_audio(0.5))
+	_until_idle(manager)
+	events.clear()
+	manager.answer(0, _correct_action(manager, 0))
+	check(manager.requests[0] == third, "la correcta no termina la ronda 3: pide la calavera")
+	_until_idle(manager)
+	check(_leon_lines(events).has(_line(TutorialChat.WORST_KEY)), "León pide la calavera")
+	manager.answer(0, third.entity.find_action(&"a1"))
+	_until_idle(manager)
+	check(_leon_lines(events).has(_line("K_TUT_RISKY_a1")), "y explica por qué esa no")
+	manager.answer(0, third.entity.find_action(&"a4"))
+	check(manager.requests[0] == null and third.finished, "la calavera termina la ronda")
+	_until_idle(manager)
+	check(manager.tutorial_wants(TutorialChat.Focus.DOWNLOAD), "y manda el video")
+	manager.free()
+	return true
+
+
+## Si la página ya está abierta cuando el amigo de la ronda la iba a pedir, no la pide: pasa a las preguntas.
+func test_en_el_tutorial_la_pagina_abierta_antes() -> bool:
+	var manager := _make_tutorial_manager()
+	_tutorial_until_best(manager)
+	manager.answer(0, _correct_action(manager, 0))
+	_until_idle(manager)
+	manager.tutorial_page_opened(2)
+	var events := []
+	_record(manager, events)
+	manager.tutorial_view(2)
+	_until_idle(manager)
+	check_eq(_texts(_messages(events)), [_line("K_TUT_R2_HELLO"), _line(TutorialChat.ROUND_ASK_KEY)],
+			"cuenta y pide que le pregunten")
+	check(manager.tutorial_wants(TutorialChat.Focus.ASK_SIGHT), "«¿Qué ves?»")
 	manager.free()
 	return true
 
@@ -762,9 +926,9 @@ func test_en_el_tutorial_la_estatica_y_la_senal() -> bool:
 ## El susto guionado espera las solicitudes fijas del tutorial que faltan.
 func test_en_el_tutorial_lo_pendiente_hace_esperar_al_susto() -> bool:
 	var manager := _make_tutorial_manager()
-	check_eq(manager.pending_count(), 2, "al empezar faltan la de León y la de Gonzalo")
+	check_eq(manager.pending_count(), 4, "al empezar faltan las 3 rondas y la de Gonzalo")
 	manager.advance(5.1)
-	check_eq(manager.pending_count(), 2, "llegó la de León: ahora es una solicitud activa")
+	check_eq(manager.pending_count(), 4, "llegó la de León: ahora es una solicitud activa")
 	manager.free()
 	return true
 

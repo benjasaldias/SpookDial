@@ -2,8 +2,10 @@ extends "res://test/test_case.gd"
 ## La conversación de León en la noche 0 (Plan 9.5, docs/26 §4): enseña a preguntar (y lo que cuesta), a marcar, lo azul,
 ## los audios, a abrir la página, la mejor y la peor decisión y a descargar el video; Gonzalo muestra qué pasa si se
 ## acaba el tiempo, y León enseña la estática y a sincronizar antes de despedirse. Cada paso dice qué parpadea (Focus)
-## y qué se desbloquea (Unlock).
+## y qué se desbloquea (Unlock). Desde el Plan 9.13, en 3 rondas (las pruebas del final, con las del catálogo de prueba);
+## sin rondas, la conversación tiene una sola, que pide la mejor y la peor.
 
+const Fixtures := preload("res://test/content_fixtures.gd")
 const RuleEvaluator := preload("res://scripts/core/rule_evaluator.gd")
 const TutorialChat := preload("res://scripts/core/tutorial_chat.gd")
 
@@ -23,9 +25,9 @@ func _until(step: TutorialChat.Step) -> TutorialChat:
 		func() -> void: chat.answered(RuleEvaluator.Outcome.CORRECT),
 		func() -> void: chat.answered(RuleEvaluator.Outcome.RISKY),
 		func() -> void: chat.video_received(),
-		func() -> void: chat.chat_opened(true),
+		func() -> void: chat.chat_opened(TutorialChat.Role.DEMO),
 		func() -> void: chat.demo_timed_out(),
-		func() -> void: chat.chat_opened(false),
+		func() -> void: chat.chat_opened(TutorialChat.Role.GUIDE),
 	]
 	for action: Callable in actions:
 		if chat.step == step:
@@ -157,11 +159,11 @@ func test_gonzalo_escribe() -> bool:
 	check(reply.has(TutorialChat.Command.START_DEMO), "llega su solicitud")
 	check_eq(reply.value_of(TutorialChat.Command.UNLOCK), TutorialChat.Unlock.DEMO_FRIEND, "Gonzalo se desbloquea")
 	check_eq(reply.value_of(TutorialChat.Command.FOCUS), TutorialChat.Focus.DEMO_ENTRY, "parpadea su entrada")
-	check(not chat.chat_opened(false).run_demo, "el chat de León no lo echa a andar")
-	var opened := chat.chat_opened(true)
+	check(not chat.chat_opened(TutorialChat.Role.GUIDE).run_demo, "el chat de León no lo echa a andar")
+	var opened := chat.chat_opened(TutorialChat.Role.DEMO)
 	check(opened.run_demo, "al abrir su chat, corre su tiempo")
 	check_eq(opened.value_of(TutorialChat.Command.FOCUS), TutorialChat.Focus.NONE, "y nada parpadea: hay que mirar")
-	check(not chat.chat_opened(true).run_demo, "una sola vez")
+	check(not chat.chat_opened(TutorialChat.Role.DEMO).run_demo, "una sola vez")
 	return true
 
 
@@ -181,8 +183,8 @@ func test_gonzalo_decide_solo() -> bool:
 ## explica y se le corta la señal. El mixer se desbloquea y parpadean las barritas.
 func test_la_estatica_y_la_senal() -> bool:
 	var chat := _until(TutorialChat.Step.DEMO_DONE)
-	check_eq(chat.chat_opened(true).items, [], "en el chat de Gonzalo, nada")
-	var reply := chat.chat_opened(false)
+	check_eq(chat.chat_opened(TutorialChat.Role.DEMO).items, [], "en el chat de Gonzalo, nada")
+	var reply := chat.chat_opened(TutorialChat.Role.GUIDE)
 	check_eq(reply.lines(), [TutorialChat.NO_ANSWER_KEY, TutorialChat.STATIC_KEY, TutorialChat.STATIC_EXPLAIN_KEY,
 			TutorialChat.SIGNAL_CUT_KEY], "explica y se corta")
 	check_eq(reply.value_of(TutorialChat.Command.SET_SIGNAL), TutorialChat.STATIC_SIGNAL, "su señal baja")
@@ -225,4 +227,126 @@ func test_fuera_de_su_paso_nada() -> bool:
 func test_sus_textos_existen() -> bool:
 	for key: String in TutorialChat.ALL_KEYS:
 		check(String(TranslationServer.translate(key)) != key, "falta %s en ui.csv" % key)
+	return true
+
+
+# ---------------------------------------------------------------------------------------------------------------------
+# Las 3 rondas (Plan 9.13), con las del catálogo de prueba: León (regla 1), Agustín (regla 3) y León (regla 2 y la
+# calavera).
+# ---------------------------------------------------------------------------------------------------------------------
+
+## Una conversación con las rondas del catálogo de prueba, hasta la mejor decisión de la ronda 1.
+func _rounds_until_best() -> TutorialChat:
+	var rounds: Array[TutorialRequestData] = []
+	rounds.assign(Fixtures.make_catalog().tutorial.tutorial_requests.filter(
+			func(data: TutorialRequestData) -> bool: return data.is_round()))
+	var chat := TutorialChat.new(rounds)
+	chat.start()
+	chat.question_asked(ClueCategory.Kind.SIGHT)
+	chat.clue_marked(false, 1)
+	chat.question_asked(ClueCategory.Kind.SOUND)
+	chat.audio_played()
+	chat.question_asked(ClueCategory.Kind.ENVIRONMENT)
+	chat.identified()
+	chat.page_opened()
+	return chat
+
+
+func _commands(reply: TutorialChat.Reply) -> Array:
+	return reply.items.map(func(item: TutorialChat.Item) -> TutorialChat.Command: return item.command)
+
+
+## Las rondas 2 y 3 son iguales: al abrir el chat de su amigo cuenta qué pasó y pide la página; después, qué ve, qué oye,
+## el audio y la respuesta.
+func _check_round_steps(chat: TutorialChat, role: TutorialChat.Role, number: int) -> void:
+	var other := TutorialChat.Role.GUIDE if role == TutorialChat.Role.HELPER else TutorialChat.Role.HELPER
+	check_eq(chat.chat_opened(other).items, [], "ronda %d: el chat de otro no la empieza" % number)
+	var opened := chat.chat_opened(role)
+	check_eq(opened.lines(), ["K_TUT_R%d_HELLO" % number, "K_TUT_R%d_PAGE" % number], "ronda %d: cuenta y pide la página" % number)
+	check(opened.items.all(func(item: TutorialChat.Item) -> bool: return item.command != TutorialChat.Command.LINE),
+			"ronda %d: lo dice su amigo" % number)
+	check_eq(opened.value_of(TutorialChat.Command.FOCUS), TutorialChat.Focus.ENTITY_NAME, "ronda %d: el nombre" % number)
+	var page := chat.page_opened()
+	check_eq(page.lines(), [TutorialChat.ROUND_ASK_KEY], "ronda %d: pide que le pregunten" % number)
+	check_eq(page.value_of(TutorialChat.Command.FOCUS), TutorialChat.Focus.ASK_SIGHT, "ronda %d: «¿Qué ves?»" % number)
+	check_eq(chat.question_asked(ClueCategory.Kind.SOUND).items, [], "ronda %d: primero qué ve" % number)
+	check_eq(chat.question_asked(ClueCategory.Kind.SIGHT).value_of(TutorialChat.Command.FOCUS), TutorialChat.Focus.ASK_SOUND,
+			"ronda %d: después «¿Qué oyes?»" % number)
+	check_eq(chat.question_asked(ClueCategory.Kind.SOUND).value_of(TutorialChat.Command.FOCUS), TutorialChat.Focus.AUDIO,
+			"ronda %d: y el audio" % number)
+	var heard := chat.audio_played()
+	check_eq(heard.lines(), [TutorialChat.ROUND_DECIDE_KEY], "ronda %d: ¿qué hago?" % number)
+	check_eq(heard.value_of(TutorialChat.Command.FOCUS), TutorialChat.Focus.ANSWERS, "ronda %d: las hojas" % number)
+	check_eq(chat.step, TutorialChat.Step.BEST, "ronda %d: espera la correcta" % number)
+
+
+## La ronda 1 termina con la correcta: León lo celebra y manda al chat de Agustín, que se desbloquea y parpadea. La
+## ronda 2 es de Agustín; al terminarla manda de vuelta con León, y la ronda 3 pide la calavera y manda el video.
+func test_las_3_rondas() -> bool:
+	var chat := _rounds_until_best()
+	var first := chat.answered(RuleEvaluator.Outcome.CORRECT, &"a1")
+	check_eq(first.lines(), ["K_TUT_R1_DONE", "K_TUT_R2_CALL"], "León lo celebra y manda con Agustín")
+	check(first.accept_answer, "la ronda 1 termina")
+	var commands := _commands(first)
+	check(commands.find(TutorialChat.Command.START_ROUND) > commands.rfind(TutorialChat.Command.ROUND_LINE),
+			"llega la ronda 2 después de que León lo dice")
+	check_eq(first.value_of(TutorialChat.Command.UNLOCK), TutorialChat.Unlock.HELPER_FRIEND, "Agustín se desbloquea")
+	check_eq(first.value_of(TutorialChat.Command.FOCUS), TutorialChat.Focus.HELPER_ENTRY, "parpadea su entrada")
+	check_eq(chat.round_index, 1, "ronda 2")
+	check_eq(chat.round_role(1), TutorialChat.Role.HELPER, "de Agustín")
+	_check_round_steps(chat, TutorialChat.Role.HELPER, 2)
+	var second := chat.answered(RuleEvaluator.Outcome.CORRECT, &"a2")
+	check_eq(second.lines(), ["K_TUT_R2_DONE", "K_TUT_R3_CALL"], "Agustín lo celebra y manda con León")
+	check(second.accept_answer, "la ronda 2 termina")
+	check(not second.has(TutorialChat.Command.UNLOCK), "León ya estaba desbloqueado")
+	check_eq(second.value_of(TutorialChat.Command.FOCUS), TutorialChat.Focus.GUIDE_ENTRY, "parpadea la entrada de León")
+	_check_round_steps(chat, TutorialChat.Role.GUIDE, 3)
+	var third := chat.answered(RuleEvaluator.Outcome.CORRECT, &"a3")
+	check_eq(third.lines(), ["K_TUT_R3_DONE", TutorialChat.WORST_KEY], "León lo celebra y pide la calavera")
+	check(not third.accept_answer, "la ronda 3 sigue")
+	var risky := chat.answered(RuleEvaluator.Outcome.RISKY, &"a4")
+	check_eq(risky.lines(), [TutorialChat.WORST_OK_KEY, TutorialChat.DOWNLOAD_KEY], "le pegaron y manda el video")
+	check(risky.accept_answer and risky.has(TutorialChat.Command.SEND_VIDEO), "termina y manda el video")
+	var video := chat.video_received()
+	check_eq(video.lines(), [TutorialChat.VIDEO_OK_KEY, TutorialChat.GONZALO_KEY], "después, Gonzalo")
+	check(video.has(TutorialChat.Command.START_DEMO), "llega la demostración")
+	check_eq(chat.step, TutorialChat.Step.DEMO_CALL, "espera el chat de Gonzalo")
+	return true
+
+
+## Si Matías se equivoca, el amigo de la ronda explica por qué no es la fila que creyó: la corrección de esa acción en la
+## ronda (o la genérica, si no tiene). La respuesta no cuenta, y la marca del intento es una por ronda y por paso.
+func test_la_correccion_segun_lo_elegido() -> bool:
+	var chat := _rounds_until_best()
+	for action_id: StringName in [&"a2", &"a3", &"a4"]:
+		var reply := chat.answered(RuleEvaluator.Outcome.WRONG, action_id)
+		check_eq(reply.lines(), ["K_TUT_R1_%s" % action_id], "la corrección de %s" % action_id)
+		check(reply.rejected and not reply.accept_answer, "%s no cuenta" % action_id)
+		check_eq(_commands(reply), [TutorialChat.Command.CORRECTION], "es una corrección")
+	check_eq(chat.answered(RuleEvaluator.Outcome.WRONG, &"other").lines(), [TutorialChat.RETRY_KEY], "sin corrección propia, la genérica")
+	var best_slot := chat.retry_slot()
+	chat.answered(RuleEvaluator.Outcome.CORRECT, &"a1")
+	_check_round_steps(chat, TutorialChat.Role.HELPER, 2)
+	check(chat.retry_slot() != best_slot, "otra ronda, otra marca")
+	check_eq(chat.answered(RuleEvaluator.Outcome.WRONG, &"a4").lines(), ["K_TUT_R2_a4"], "la de la ronda 2")
+	chat.answered(RuleEvaluator.Outcome.CORRECT, &"a2")
+	_check_round_steps(chat, TutorialChat.Role.GUIDE, 3)
+	var slot_3 := chat.retry_slot()
+	chat.answered(RuleEvaluator.Outcome.CORRECT, &"a3")
+	check(chat.retry_slot() != slot_3, "pidiendo la calavera, otra marca")
+	var risky := chat.answered(RuleEvaluator.Outcome.CORRECT, &"a3")
+	check_eq(risky.lines(), ["K_TUT_RISKY_a3"], "la correcta no es la calavera")
+	check(risky.rejected, "no cuenta")
+	return true
+
+
+## Si la página de la ronda se abre antes de que su amigo la pida, después no la pide: pasa a las preguntas.
+func test_la_pagina_abierta_antes_no_se_pide() -> bool:
+	var chat := _rounds_until_best()
+	chat.answered(RuleEvaluator.Outcome.CORRECT, &"a1")
+	check_eq(chat.page_opened().items, [], "abrirla antes no dice nada")
+	var opened := chat.chat_opened(TutorialChat.Role.HELPER)
+	check_eq(opened.lines(), ["K_TUT_R2_HELLO", TutorialChat.ROUND_ASK_KEY], "cuenta y pide que le pregunten")
+	check_eq(opened.value_of(TutorialChat.Command.FOCUS), TutorialChat.Focus.ASK_SIGHT, "«¿Qué ves?»")
+	check_eq(chat.step, TutorialChat.Step.ROUND_SIGHT, "ya en las preguntas")
 	return true

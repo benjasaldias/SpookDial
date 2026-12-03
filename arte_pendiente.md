@@ -75,7 +75,7 @@ Todo el arte que falta para la v1, en un solo lugar. Actualizado el 28 de noviem
 - `blink` de los ojos de la ventana y `twinkle` de la estrella.
 - La franja de luz de luna como archivo aparte.
 - Manchas de humedad que crecen noche a noche.
-- Cinemáticas opcionales (prioridad 2): una ilustración por escena.
+- Cinemáticas opcionales (prioridad 2): una ilustración por escena. **Desde el 1-dic, la final es animada** (pixel art en 3/4, cuadro de 180×180 a ×3; guion en "KALKU — Guion de la cinemática final", https://claude.ai/artifact/XaJKSJcr7DFopaZp65Bb6h). Lo que dibuja Benja, con placeholders de Claude mientras tanto (`docs/41`): **el Piuchén** (caída desde el techo, golpe al monitor y ojos en la viga), **los rayos rojos de la levitación de León** (capas que se suman, de pocos a todos), **el escritorio de Matías en 3/4** (PC encendido y PC roto con chispas), la vela animada y la sombra de León con alas, León tendido y Gonzalo y Agustín de rodillas, la cámara del vlog con la luz REC, y la silueta de la cara de Matías con la sangre que cae (créditos).
 
 ## Ya no hace falta
 

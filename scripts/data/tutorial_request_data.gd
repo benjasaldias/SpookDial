@@ -18,3 +18,31 @@ extends Resource
 ## responder, y su tiempo, de estos segundos, corre desde que se abre su chat. Al llegar a 0 cuenta qué hizo solo, sin
 ## efecto. Con 0, se responde como la de León, con el temporizador en espera.
 @export var demo_seconds := 0.0
+
+@export_group("Ronda")
+## Desde el 3 de diciembre (decisión de Benja, Plan 9.13, docs/42), las solicitudes del tutorial que no son la
+## demostración son rondas en que León y Agustín molestan a Gonzalo, cada una con otra fila de su página. Lo que dice cada
+## amigo va en ui.csv.
+## Llega ya identificada: el nombre se ve desde el principio y sus características vienen marcadas (rondas 2 y 3).
+@export var identified := false
+## Lo que dice el amigo de la ronda anterior para mandar a Matías a este chat. Vacío si no hace falta.
+@export var call_key := ""
+## Lo que cuenta este amigo al abrir su chat, en orden (rondas 2 y 3).
+@export var intro_keys: Array[String] = []
+## Lo que dice para que se abra la página de la entidad con su nombre, si no está abierta (rondas 2 y 3).
+@export var page_key := ""
+## Lo que dice cuando Matías elige la correcta.
+@export var done_key := ""
+## Lo que dice si Matías elige otra acción: id de la acción → clave. Explica por qué no es la fila que Matías creyó.
+## Tiene que estar cada acción que no es la correcta.
+@export var corrections: Dictionary[StringName, String] = {}
+## Después de la correcta pide la de la calavera, que manda un video para descargar. Solo la última ronda.
+@export var asks_risky := false
+## Lo que dice si, pidiendo la calavera, Matías elige otra acción: id de la acción → clave. Tiene que estar cada acción
+## que no es la de mayor riesgo.
+@export var risky_corrections: Dictionary[StringName, String] = {}
+
+
+## Es una ronda (no la demostración de Gonzalo).
+func is_round() -> bool:
+	return demo_seconds <= 0.0

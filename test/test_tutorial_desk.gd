@@ -72,8 +72,12 @@ func _leon_lines(desk: Node2D) -> Array:
 
 
 func _said(desk: Node2D, key: String) -> bool:
-	# Las marcas de color (*amarillo* y ~azul~) no se ven.
-	return _leon_lines(desk).has(String(TranslationServer.translate(key)).replace("*", "").replace("~", ""))
+	return _leon_lines(desk).has(_shown(key))
+
+
+## El texto de `key` como se ve: las marcas de color (*amarillo*, ~azul~ y ^rojo^) no se ven.
+func _shown(key: String) -> String:
+	return String(TranslationServer.translate(key)).replace("*", "").replace("~", "").replace("^", "")
 
 
 func test_sin_aviso_arriba() -> bool:
@@ -170,7 +174,26 @@ func _friend_lines(desk: Node2D, friend_index: int) -> Array:
 
 
 func _says(desk: Node2D, friend_index: int, key: String) -> bool:
-	return _friend_lines(desk, friend_index).has(String(TranslationServer.translate(key)))
+	return _friend_lines(desk, friend_index).has(_shown(key))
+
+
+## Juega una de las rondas que llegan ya identificadas (Plan 9.13) en el chat de `friend_index`, con la página abierta:
+## pregunta qué ve y qué oye y escucha el audio, hasta que pide la respuesta.
+func _ask_round(desk: Node2D, friend_index: int) -> void:
+	var manager := desk.get_node("RequestManager")
+	var chat := desk.get_node("UI/ChatPanel")
+	check(_question(desk, ClueCategory.Kind.SIGHT).disabled == false, "amigo %d: se puede preguntar qué ve" % friend_index)
+	check(_question(desk, ClueCategory.Kind.SOUND).disabled, "amigo %d: qué oye, después" % friend_index)
+	manager.ask(friend_index, ClueCategory.Kind.SIGHT)
+	_settle(desk)
+	manager.ask(friend_index, ClueCategory.Kind.SOUND)
+	var audio: ChatMessage = (chat.message_views(friend_index)[-1] as Node).message
+	check(audio.audio != null, "amigo %d: manda el audio" % friend_index)
+	_play(desk, 4.0)
+	manager.tutorial_audio_played(friend_index, audio.audio)
+	_settle(desk)
+	check(_says(desk, friend_index, TutorialChat.ROUND_DECIDE_KEY), "amigo %d: pide que busque la fila" % friend_index)
+	check(chat._highlights[TutorialChat.Focus.ANSWERS].active, "amigo %d: parpadean las hojas" % friend_index)
 
 
 ## De punta a punta (Plan 9.5): León saluda; se le pregunta qué ve, se marca (con el señuelo); explica lo azul; se le
@@ -224,14 +247,74 @@ func test_el_tutorial_de_punta_a_punta() -> bool:
 	_settle(desk)
 	check(_said(desk, TutorialChat.BEST_KEY), "pide la mejor")
 	check(chat._highlights[TutorialChat.Focus.ANSWERS].active, "parpadean las hojas")
-	var rule := RuleEvaluator.applicable_rule(request.entity, request.situation)
 	manager.answer(0, request.entity.find_action(&"pizza"))
 	_settle(desk)
-	check(_said(desk, TutorialChat.RETRY_KEY), "la de la pizza no: enojado gana, porque es la primera fila")
-	manager.answer(0, request.entity.find_action(rule.correct_action_id))
+	check(_said(desk, "TUTORIAL_FIRST_WINS"), "la de la pizza no: enojado gana, porque es la primera fila")
+	manager.answer(0, request.entity.find_action(&"joke"))
 	_settle(desk)
+	check(_said(desk, TutorialChat.BEST_OK_KEY), "se rió")
+	check(_said(desk, "TUTORIAL_LEON_CALL_AGUSTIN"), "manda al chat de Agustín")
+	# La ronda 2, en el chat de Agustín (Plan 9.13).
+	var agustin_entry := desk.get_node("DeskPlane/Entries/EntryAgustin")
+	check(agustin_entry.enabled, "la entrada de Agustín se desbloqueó")
+	check(agustin_entry.highlighted, "y parpadea")
+	var second: FriendRequest = manager.requests[2]
+	check(second != null, "Agustín pide ayuda")
+	if second == null:
+		desk.free()
+		return true
+	agustin_entry.pressed.emit()
+	_play(desk, 1.0)
+	_settle(desk)
+	check(_says(desk, 2, "TUTORIAL_AGUSTIN_HELLO") and _says(desk, 2, "TUTORIAL_AGUSTIN_PAGE"), "cuenta y pide la página")
+	check(not (desk.get_node("UI/NotebookPanel") as Control).visible or desk.notebook_memory.page_for(2) == null,
+			"en su cuaderno no hay página abierta")
+	check((chat.get_node("%EntityName/Highlight") as Node).active, "parpadea el nombre")
+	(desk.get_node("UI/ChatPanel/%EntityName") as Button).pressed.emit()
+	_settle(desk)
+	_ask_round(desk, 2)
+	manager.answer(2, second.entity.find_action(&"joke"))
+	_settle(desk)
+	check(_says(desk, 2, "TUTORIAL_NOT_ANGRY"), "el chiste no: no está enojado")
+	manager.answer(2, second.entity.find_action(&"pizza"))
+	_settle(desk)
+	check(_says(desk, 2, "TUTORIAL_NOT_HUNGRY"), "la pizza no: acaba de comer")
+	check(not _says(desk, 2, "TUTORIAL_NOT_ANGRY"), "la corrección anterior se borró")
+	var tried: Array = chat.message_views(2).filter(func(view: Node) -> bool:
+		return view.message.sender == ChatMessage.Sender.PLAYER and not view.message.slot.is_empty())
+	check_eq(tried.size(), 1, "un solo intento fallido a la vista")
+	if tried.size() == 1:
+		check_eq(tried[0].message.plain_text(), _shown("TUTORIAL_ACTION_PIZZA"), "el último")
+	manager.answer(2, second.entity.find_action(&"deodorant"))
+	_settle(desk)
+	check(_says(desk, 2, "TUTORIAL_AGUSTIN_DONE"), "se echó desodorante")
+	check(_says(desk, 2, "TUTORIAL_AGUSTIN_CALL_LEON"), "manda de vuelta con León")
+	# La ronda 3, de nuevo con León.
+	var third: FriendRequest = manager.requests[0]
+	check(third != null and third != request, "León pide ayuda de nuevo")
+	if third == null:
+		desk.free()
+		return true
+	check(desk.get_node("DeskPlane/Entries/EntryLeon").highlighted, "parpadea la entrada de León")
+	desk.get_node("DeskPlane/Entries/EntryLeon").pressed.emit()
+	_play(desk, 1.0)
+	_settle(desk)
+	check(_said(desk, "TUTORIAL_LEON_ROUND_3") and _said(desk, "TUTORIAL_LEON_PAGE_AGAIN"), "cuenta y pide la página de nuevo")
+	check(desk.notebook_memory.page_for(0) == null, "el pedido nuevo dejó su cuaderno en el índice")
+	(desk.get_node("UI/ChatPanel/%EntityName") as Button).pressed.emit()
+	_settle(desk)
+	_ask_round(desk, 0)
+	manager.answer(0, third.entity.find_action(&"deodorant"))
+	_settle(desk)
+	check(_said(desk, "TUTORIAL_OTHERWISE_HUNGRY"), "el desodorante no: tiene hambre y esa fila va antes")
+	manager.answer(0, third.entity.find_action(&"pizza"))
+	_settle(desk)
+	check(_said(desk, "TUTORIAL_LEON_ROUND_3_DONE"), "le pidieron la pizza")
 	check(_said(desk, TutorialChat.WORST_KEY), "pide la peor")
-	manager.answer(0, request.entity.find_action(rule.risky_action_id))
+	manager.answer(0, third.entity.find_action(&"hide_glasses"))
+	_settle(desk)
+	check(_said(desk, "TUTORIAL_RISKY_OTHER_ROW"), "esa calavera es de otra fila")
+	manager.answer(0, third.entity.find_action(&"deodorant"))
 	_play_until(desk, func() -> bool: return manager.state.videos.offer_for(0) != null)
 	check(manager.state.videos.offer_for(0) != null, "mandó el video")
 	_play(desk, 1.0)

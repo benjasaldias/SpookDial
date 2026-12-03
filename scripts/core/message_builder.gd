@@ -67,8 +67,9 @@ static func first_message(request: FriendRequest, translate: Callable) -> ChatMe
 		message.add_fragment(_text(translate, request.greeting_key))
 	if not request.predicament_key.is_empty():
 		message.add_fragment(_text(translate, request.predicament_key))
+	# El lugar acota la criatura: la estática de aviso no lo tapa (Plan 9.13).
 	if request.says_place:
-		message.add_fragment(_text(translate, request.place_key))
+		message.add_fragment(_text(translate, request.place_key), &"", false, false, true)
 	if request.hint != null:
 		message.add_fragment(_text(translate, request.text_key_for(request.hint)), request.hint.id)
 	return message
@@ -92,8 +93,9 @@ static func answer(request: FriendRequest, category: ClueCategory.Kind, translat
 			message.add_audio(stream, _text(translate, AUDIO_LABEL_KEY), _observation_text(request, observation, translate))
 		else:
 			message.add_fragment(_observation_text(request, observation, translate), &"", true)
+	# "Nada" también es información: la estática de aviso no la tapa (Plan 9.13).
 	if message.tokens.is_empty():
-		message.add_fragment(_text(translate, NOTHING_KEYS[category]))
+		message.add_fragment(_text(translate, NOTHING_KEYS[category]), &"", false, false, true)
 	return message
 
 

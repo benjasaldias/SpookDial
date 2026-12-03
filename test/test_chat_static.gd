@@ -2,6 +2,7 @@ extends "res://test/test_case.gd"
 
 const ChatMessage := preload("res://scripts/core/chat_message.gd")
 const ChatStatic := preload("res://scripts/core/chat_static.gd")
+const FriendRequest := preload("res://scripts/core/friend_request.gd")
 
 
 func _rng() -> RandomNumberGenerator:
@@ -25,9 +26,64 @@ func _covered(message: ChatMessage) -> int:
 
 
 func test_probabilidad_segun_la_senal() -> bool:
-	var expected := {100: 0.0, 70: 0.0, 69: 0.10, 50: 0.10, 49: 0.25, 30: 0.25, 29: 0.45, 1: 0.45, 0: 1.0}
+	var expected := {100: 0.0, 70: 0.0, 69: 0.20, 50: 0.20, 49: 0.25, 30: 0.25, 29: 0.45, 1: 0.45, 0: 1.0}
 	for signal_level: int in expected:
 		check_eq(ChatStatic.coverage_for_signal(signal_level), expected[signal_level], "señal %d" % signal_level)
+	# El aviso va de 50 a 70 (Plan 9.13).
+	var warning := {100: false, 70: false, 69: true, 50: true, 49: false, 10: false, 0: false}
+	for signal_level: int in warning:
+		check_eq(ChatStatic.is_warning(signal_level), warning[signal_level], "aviso con %d" % signal_level)
+	return true
+
+
+## Una respuesta de consulta: relleno, una característica, una observación y una clave (el lugar).
+func _answer_message() -> ChatMessage:
+	var message := ChatMessage.new(ChatMessage.Sender.FRIEND, FriendRequest.new())
+	message.add_fragment("Vi un *hombrecito* chico, con sombrero y todo.", &"little_man")
+	message.add_fragment("Está mirando fijo para acá.", &"", true)
+	message.add_fragment("Estoy en el bosque, cerca del río.", &"", false, false, true)
+	return message
+
+
+## Con la señal entre 50 y 70, la estática es un aviso: solo tapa palabras de relleno de las consultas, nunca lo que sirve
+## para resolverlas, y así no obliga a volver a preguntar (decisión de Benja, 3 de diciembre).
+func test_el_aviso_solo_tapa_lo_que_no_importa() -> bool:
+	var rng := _rng()
+	var filler_covered := 0
+	for _i in 200:
+		var message := _answer_message()
+		ChatStatic.apply(message, 60.0, rng)
+		for token: ChatMessage.Token in message.tokens:
+			if token.matters():
+				check(not token.covered, "tapó <%s>, que importa" % token.text)
+			elif token.covered:
+				filler_covered += 1
+		check(not message.lost_information(), "no pierde información")
+	# Unas 5 palabras de relleno por mensaje, al 20 %: unas 200 en 200 mensajes.
+	check(filler_covered > 120 and filler_covered < 280, "relleno tapado: %d" % filler_covered)
+	return true
+
+
+## En el aviso, lo que no es una consulta (la historia, las decisiones, los videos) no se tapa: ahí no se sabe qué palabra
+## importa.
+func test_el_aviso_no_toca_lo_que_no_es_una_consulta() -> bool:
+	var message := _long_message(300)
+	ChatStatic.apply(message, 60.0, _rng())
+	check_eq(_covered(message), 0, "palabras tapadas")
+	return true
+
+
+## Bajo 50, la estática tapa cualquier cosa, también lo que importa, como antes.
+func test_bajo_50_tapa_lo_que_importa() -> bool:
+	var rng := _rng()
+	var important := 0
+	for _i in 100:
+		var message := _answer_message()
+		ChatStatic.apply(message, 40.0, rng)
+		for token: ChatMessage.Token in message.tokens:
+			if token.matters() and token.covered:
+				important += 1
+	check(important > 50, "lo que importa, tapado %d veces" % important)
 	return true
 
 

@@ -91,7 +91,8 @@ Preguntar es la forma de averiguar casi todo (decisión de Benja, 3-nov). Hay un
 - La respuesta trae las características y los señuelos de esa categoría (también la pista del mensaje inicial, si es de esa categoría) y **todas** las observaciones de esa categoría.
 - Qué preguntar es la decisión del jugador. Antes de identificar a la entidad, la pregunta correcta es la categoría donde puede estar una característica; después, la categoría de la observación que pide la regla. Desde el 11 de noviembre, la página del cuaderno ya no dice qué pregunta trae cada característica ni lista las observaciones: la condición de cada fila de la tabla dice qué hay que averiguar, y elegir la pregunta es parte de pensar (decisión de Benja).
 - Cada pregunta descuenta **5 segundos** del temporizador (`question_cost` en `BalanceData`), y su botón lo muestra ("−5 s"). Con 5 s o menos ya no se puede preguntar: los botones se desactivan.
-- **Una pregunta ya respondida no se repite** (tras el primer testeo): `FriendRequest` guarda cada categoría preguntada y si la estática tapó algo que sirve de su respuesta (`ChatMessage.lost_information()`: una frase clickeable, una observación o el audio; en la respuesta de "nada", cualquier palabra). Solo entonces se puede volver a preguntar.
+- **Una pregunta ya respondida no se repite** (tras el primer testeo): `FriendRequest` guarda cada categoría preguntada y si la estática tapó algo que sirve de su respuesta (`ChatMessage.lost_information()`: una frase clickeable, una observación, el audio o la respuesta de "nada"). Solo entonces se puede volver a preguntar.
+- **Volver a preguntar cuesta 2 s** (decisión de Benja, 3 de diciembre; `reask_cost` en `BalanceData`), para no castigar tanto la mala señal; su botón muestra "−2 s". Con 5 s o menos tampoco se puede.
 - Si no hay nada en esa categoría, el amigo responde "nada", que también es información.
 - Las respuestas pasan por la misma estática que los mensajes, y volver a preguntar tira la estática de nuevo.
 
@@ -104,12 +105,13 @@ Cada palabra de un mensaje del amigo se tapa (▒▒▒) con una probabilidad qu
 | Señal del amigo | Palabras tapadas |
 | --- | --- |
 | 70 a 100 | 0 % |
-| 50 a 69 | 10 % |
+| 50 a 69 | **Aviso:** 20 % de las palabras de relleno de las consultas |
 | 30 a 49 | 25 % |
 | 1 a 29 | 45 % |
 | 0 (sin señal) | 100 % |
 
-- Las características y las observaciones se tapan con la misma probabilidad que cualquier palabra.
+- **El aviso** (decisión de Benja, 3 de diciembre; `docs/42`): entre 50 y 69 la estática solo tapa palabras que no sirven para resolver la consulta, nunca las frases clickeables, las observaciones, el audio, el lugar del mensaje inicial ni la respuesta "nada" (`ChatMessage.Token.matters()`), y no toca los mensajes sin consulta (la historia, las decisiones, los videos), donde no se sabe qué palabra importa. Así avisa sin obligar a volver a preguntar. Las barritas de la señal van en ámbar en ese tramo y en rojo bajo 50 (antes, bajo 30).
+- Bajo 50, las características y las observaciones se tapan con la misma probabilidad que cualquier palabra.
 - Una frase clickeable (característica o señuelo) cuenta como una sola palabra: se tapa entera o no se tapa. Los espacios y los signos sueltos nunca se tapan.
 - El tamaño del ▒▒▒ no revela cuántas letras tenía la palabra tapada.
 
@@ -233,7 +235,7 @@ Lo demás: olas de 2 y la final de 3, 3 solicitudes a la vez, la señal que baja
 
 **Las calmas del Plan 9.9** (`docs/33`): sin el tiempo muerto del final, la holgura de Extremo caía a 0,78 a 0,90 en las noches 2 a 5, así que la calma pasó de 20 a 30 s a **30 a 40 s** (con 25 a 35 s, la noche 5 queda en 0,99). Y las noches que, jugando bien, terminaban antes de las 04:30 en promedio se alargaron solo donde faltaba: Normal 2 (75 a 95 s), Normal 3 (45 a 65 s) y Difícil 2 (65 a 85 s). Difícil 5, con 9 consultas, tenía holgura 0,92, y con 45 a 65 s de calma queda en 1,04.
 
-**La noche 1 de los 3 modos tiene historia** (Plan 9.8, `docs/32`): cuando terminaba a las 06:30 (desde el Plan 9.9 termina cuando se acaba), y para quedar con el mismo equilibrio de antes, Sanity baja lo mismo en total (−1 cada 10,8 s en Normal y Difícil, cada 6,5 s en Extremo) y la señal cae un poco más rápido (cada amigo, entre 2,9 y 5,8 s por punto en Normal, 2,8 y 5,6 en Difícil, y 2,5 y 5 en Extremo). Además, los castigos de la dificultad (`DifficultyData`, grupo **Castigos**):
+**La noche 1 de los 3 modos tiene historia** (Plan 9.8, `docs/32`): cuando terminaba a las 06:30 (desde el Plan 9.9 termina cuando se acaba), y para quedar con el mismo equilibrio de antes, Sanity baja lo mismo en total (−1 cada 10,8 s en Normal y Difícil, cada 6,5 s en Extremo) y la señal cae un poco más rápido (cada amigo, entre 2,9 y 5,8 s por punto en Normal, 2,8 y 5,6 en Difícil, y 2,5 y 5 en Extremo; desde el 3 de diciembre, 1,5 veces eso: 4,35 a 8,7, 4,2 a 8,4 y 3,75 a 7,5). Además, los castigos de la dificultad (`DifficultyData`, grupo **Castigos**):
 
 - **Trust por error ×1,5** (`error_trust_scale`): incorrecta −22,5, mayor riesgo −30, sin respuesta −22,5 más y video perdido −15. Tardar en contestar no cambia.
 - **Un amigo al azar empieza cada noche con 1 de vida** (`wounded_friends` y `wounded_health`), y su chat lo avisa al empezar (`CHAT_WOUNDED_START`). Los accidentes no le tocan.
@@ -255,7 +257,7 @@ Lo demás: olas de 2 y la final de 3, 3 solicitudes a la vez, la señal que baja
 
 | Medidor | Inicio | Baja | Sube | Efecto gradual | En 0 |
 | --- | --- | --- | --- | --- | --- |
-| Señal (cada amigo) | 100 | Entre −1 cada 3 s y −1 cada 6 s: a cada amigo le toca un ritmo al azar en ese rango. Interferencia: −40, anunciada 3 s antes. La Mano en Connection: −6 por segundo a cada uno, hasta 15. | Audio Sync exitoso: vuelve a 100 | Estática (§4). Descargas más lentas bajo 50. | Ese amigo queda sin señal (§4.1) |
+| Señal (cada amigo) | 100 | Entre −1 cada 4,5 s y −1 cada 9 s: a cada amigo le toca un ritmo al azar en ese rango (desde el 3 de diciembre, decisión de Benja; antes, de 3 a 6 s). Interferencia: −40, anunciada 3 s antes. La Mano en Connection: −6 por segundo a cada uno, hasta 15. | Audio Sync exitoso: vuelve a 100 | Estática (§4). Descargas más lentas bajo 50. | Ese amigo queda sin señal (§4.1) |
 | Connection (dial) | — | Es el promedio de las 3 señales | — | — | Se pierde la noche |
 | Sanity | 100 | −1 cada 6 s (N1: cada 10 s). Screamer: −8 ambiental, −15 la criatura de la ventana. Cortinas cerradas: −0,3 por segundo más. Criatura afuera con la cortina abierta: −2 por segundo más. La Mano: −6 por segundo hasta 15. | +4 por segundo mientras scrolleas, con batería (48 s de scroll por noche, sin recarga; cada flash gasta 10 %) | Viñeta oscura y screamers auditivos falsos, más fuertes cuanto más baja | Se pierde la noche |
 | Trust | 100 al empezar cada noche | Ver §5.2 (incorrecta −15, sin respuesta −15 más, mayor riesgo −20). Video perdido: −10. Con amigos sin señal, −1 cada 4 s por cada uno (§4.1). Cada solicitud abierta más de 30 s: −0,25 por segundo (45 s con "Temporizadores ×1,5"; decisión de Benja, 4 de noviembre). La Mano: −6 por segundo hasta 15. | No se recupera durante la noche (decisión de Benja, 11 de noviembre) | Temporizador × (0,6 + 0,4 × Trust/100) | Se pierde la noche |
