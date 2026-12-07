@@ -28,9 +28,10 @@ const StoryRunner := preload("res://scripts/core/story_runner.gd")
 const AudioSyncRound := preload("res://scripts/core/audio_sync_round.gd")
 
 const REQUEST_ATTENTION := 12.0
-## En Difícil se identifica leyendo (decisión de Benja, D3). Con 15 s, la noche 5 de Difícil ya no se puede ganar.
+## En Difícil se identifica leyendo (decisión de Benja, D3). Antes del Plan 9.14 (docs/43), con 15 s la noche 5 de Difícil ya no
+## se podía ganar; desde entonces, lo que aguanta cada noche lo mide tolerance().
 const READING_ATTENTION := 14.0
-## En Extremo juega un experto (docs/30). Con 12 s, las noches 4 y 5 de Extremo ya no se pueden ganar.
+## En Extremo juega un experto (docs/30). Antes del Plan 9.14, con 12 s las noches 4 y 5 de Extremo ya no se podían ganar.
 const EXPERT_ATTENTION := 11.0
 ## Se sincroniza a un amigo cuando su señal baja de 30 (mucha estática), y se recupera hasta 100.
 const SYNC_RECOVERY := 70.0
@@ -52,6 +53,12 @@ const SANITY_MARGIN := 10.0
 const FRIENDS := 3
 ## Cada cuánto avanza la simulación.
 const STEP := 0.1
+## Lo que cuenta como sobrevivir una noche al medir cuánto aguanta (survives, Plan 9.14): Trust en 30 o más. "Jugar bien"
+## pide 75 (test_balance.gd), pero con menos de 75 la noche igual se gana.
+const SURVIVE_TRUST := 30.0
+## Entre cuántos segundos por consulta se busca lo que aguanta una noche (tolerance).
+const TOLERANCE_FROM := 8.0
+const TOLERANCE_TO := 30.0
 ## Un tope de seguridad, en segundos: ninguna noche jugada bien dura tanto. Si una llega aquí, no se completó.
 const MAX_NIGHT_SECONDS := 1200.0
 
@@ -133,6 +140,29 @@ static func sanity_loss(night: NightData, balance: BalanceData, length: float) -
 	var open := (CREATURE_REACTION + CREATURE_CHECKS * CHECK_SECONDS) * balance.creature_sanity
 	loss += night.total_creatures() * (open + balance.creature_stay.y * balance.closed_curtains_sanity)
 	return loss
+
+
+## Si quien dedica `attention` s a cada consulta sobrevive la noche en `seeds` semillas (Plan 9.14, docs/43): ninguna
+## tarea vence, Trust queda en SURVIVE_TRUST o más y la holgura alcanza. No es "jugar bien": mide cuánto le perdona una
+## noche a un jugador más lento. `balance` es el de la dificultad (DifficultyData.balance_for), con sus castigos.
+static func survives(night: NightData, balance: BalanceData, attention: float, seeds: int,
+		friends: Array[FriendData] = []) -> bool:
+	for seed_value in seeds:
+		var result := simulate(night, balance, seed_value + 1, attention, friends)
+		if result["missed"] > 0 or result["trust"] < SURVIVE_TRUST:
+			return false
+	return free_time_ratio(night, balance, attention, seeds) >= 1.0
+
+
+## Cuántos segundos por consulta aguanta la noche (Plan 9.14): el mayor, de a 1 s desde TOLERANCE_FROM hasta TOLERANCE_TO,
+## con el que todavía sobrevive (survives). 0 si ni con TOLERANCE_FROM.
+static func tolerance(night: NightData, balance: BalanceData, seeds: int, friends: Array[FriendData] = []) -> float:
+	var best := 0.0
+	var attention := TOLERANCE_FROM
+	while attention <= TOLERANCE_TO and survives(night, balance, attention, seeds, friends):
+		best = attention
+		attention += 1.0
+	return best
 
 
 ## La espera promedio por pedido de ayuda (consultas, accidentes y decisiones) de una noche simulada, como la de la nota

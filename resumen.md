@@ -4,6 +4,72 @@ La entrada más reciente va arriba, y sus listas de pendientes son la lista vige
 
 ---
 
+## Sesión 22 (séptima parte) — 3 de diciembre de 2026 — Las dificultades, reguladas
+
+Benja sintió que Difícil y Extremo estaban algo elevados. Pidió regularlos para que el aumento de un modo al siguiente tenga sentido y sea claro, y propuso quitar la segunda ronda de Audio Sync de la noche 5 y dar más tiempo para responder en Difícil y Extremo.
+
+Claude midió cuántos segundos por consulta aguanta cada noche con el modelo de equilibrio. Encontró que Extremo no tenía curva (12 a 13 s en las 5 noches, su noche 1 más dura que Difícil 5) y que Difícil 5 dejaba 14 s, sin nada resaltado.
+
+Benja contestó 3 preguntas:
+
+- Audio Sync de 2 rondas en las 5 noches de Extremo y en las noches 4 y 5 de Difícil;
+- Normal no cambia, salvo su noche 5, que pasa a 1 ronda;
+- Extremo baja a 9, 10, 11, 12 y 12 consultas.
+
+Claude escribió el plan (`docs/43`, Plan 9.14) y Benja lo aprobó entero.
+
+### Realizado
+
+- **La regla de las dificultades:** Difícil y Extremo siguen la curva de Normal con una diferencia fija en cada noche.
+
+  | | Tiempo para responder | Base de Audio Sync | Interferencias |
+  | --- | --- | --- | --- |
+  | Difícil | Normal − 5 s: 85, 75, 65, 60 y 55 (antes, 80 a 45) | Normal + 5 golpes por minuto | Normal + 1 |
+  | Extremo | Normal − 15 s: 75, 65, 55, 50 y 45 (antes, 45 a 38) | Normal + 10 | Normal + 2 |
+
+- **Audio Sync de 2 rondas** solo en Extremo y en Difícil 4 y 5. Normal 5 pasa a 1 ronda.
+- **Extremo con 9 a 12 consultas**; sus noches terminan a más tardar a las 06:46 (antes, a las 07:38), y la batería de las noches 4 y 5 baja de 99-100 % a 93-95 %.
+- **La señal de la noche 1** de Difícil y de Extremo baja como en sus otras noches (4,5 a 9 s por punto).
+- **Lo que aguanta cada noche** (segundos por consulta, 20 semillas):
+  - Normal: 30, 30, 28, 20 y 18;
+  - Difícil: 25, 23, 20, 18 y 17 (antes, 24 a 14);
+  - Extremo: 21, 19, 17, 15 y 14 (antes, 13 a 12).
+
+  En cada noche, Normal perdona más que Difícil y Difícil más que Extremo, y cada modo aprieta noche a noche. Difícil 5 sigue siendo la referencia, con la holgura de antes (1,26).
+- **Pruebas:**
+  - `test_la_regla_de_las_dificultades` revisa la regla;
+  - `test_lo_que_aguanta_cada_modo` revisa el piso de cada modo (18, 17 y 14 s por consulta);
+  - `BalanceModel.survives()` y `tolerance()` son la base de esas mediciones;
+  - `test/dump_tolerance.gd` mide la tabla;
+  - los valores nuevos, en `test_balance.gd`.
+
+  En total, 1023 pruebas OK.
+- **Prueba al azar:** 400 noches sin fallas (62 ganadas), más 150 de Difícil y 150 de Extremo, también sin fallas.
+- **Documentos:**
+  - `docs/43` (el plan y su resultado);
+  - `CLAUDE.md`;
+  - el diseño v2 (§5, §14 y el registro);
+  - `docs/02` §6;
+  - `docs/04` (AP);
+  - `docs/00_log.md`.
+
+### Errores encontrados
+
+- Ninguno. Al escribir `CLAUDE.md`, OneDrive hizo responder "no such file" a Edit, pero el cambio quedó escrito (está anotado en `CLAUDE.md`).
+
+### Pendientes Código
+
+- [ ] **Commit de esta parte** (preguntarle a Benja; sin sus `.aseprite` nuevos ni `docs/41`), sin push.
+- [ ] Ajustar los descuentos (5 y 15 s) o el piso de cada modo con lo que digan Benja y los testers. Si los testers siguen perdiendo en la ola final de Difícil, el siguiente paso es dejar Difícil con el mismo tiempo que Normal.
+- Siguen abiertos los pendientes de código de las partes anteriores de S22 y de F6.
+
+### Pendientes Externos
+
+- [ ] **Probar las dificultades reguladas** (`docs/04`, AP): Normal 5, Difícil 1, 4 y 5, y Extremo 1 y 5.
+- Siguen abiertos los pendientes externos de las partes anteriores de S22 y de F6.
+
+---
+
 ## Sesión 22 (sexta parte) — 3 de diciembre de 2026 — El tutorial en 3 rondas y la señal más justa
 
 Benja trajo el feedback de las pruebas con personas. **Sobre el tutorial,** pidió:

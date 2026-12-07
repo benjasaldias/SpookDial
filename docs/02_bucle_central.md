@@ -159,21 +159,21 @@ Los valores que valen para todas las noches y los dos modos están en `data/bala
 
 ### Por noche, en Difícil
 
-Son los valores de antes del primer testeo, salvo la noche 5, que pasa de 11 a 9 consultas (decisión de Benja, 14 de noviembre: antes se saltaba una ola que no cabía y Benja jugó de 9 a 11; en cadena llegarían las 11), y las calmas de las noches 2 y 5 (Plan 9.9, abajo).
+Son los valores de antes del primer testeo, salvo la noche 5, que pasa de 11 a 9 consultas (decisión de Benja, 14 de noviembre: antes se saltaba una ola que no cabía y Benja jugó de 9 a 11; en cadena llegarían las 11), y las calmas de las noches 2 y 5 (Plan 9.9, abajo). Desde el 3 de diciembre (Plan 9.14, `docs/43`), el tiempo para responder, las interferencias y Audio Sync siguen la regla de las dificultades (abajo, en Extremo).
 
 | Parámetro | N1 | N2 | N3 | N4 | N5 |
 | --- | --- | --- | --- | --- | --- |
 | Solicitudes por noche | 7 | 7 | 9 | 9 | 9 |
 | Solicitudes simultáneas máx. | 3 | 3 | 3 | 3 | 3 |
-| Tiempo base para responder (s) | 80 | 65 | 55 | 50 | 45 |
+| Tiempo base para responder (s; Plan 9.14: Normal − 5) | 85 | 75 | 65 | 60 | 55 |
 | Probabilidad de que el mensaje inicial diga el lugar (noche 0: siempre) | 60 % | 55 % | 50 % | 45 % | 40 % |
 | Probabilidad de pista en el mensaje inicial | 100 % | 75 % | 0 % | 0 % | 0 % |
 | Señuelos por solicitud | 1 | 2 | 3 | 3 | 4 |
 | Accidentes por noche | 1 | 1 | 2 | 2 | 3 |
 | La señal baja | Sí | Sí | Sí | Sí | Sí |
-| Interferencias (aprox. por noche) | 1 | 3 | 3 | 4 | 6 |
+| Interferencias (aprox. por noche; Plan 9.14: Normal + 1) | 2 | 3 | 3 | 4 | 5 |
 | Audio Sync (aplausos; 8 son 2 rondas de 4) | 4 | 4 | 4 | 8 | 8 |
-| Audio Sync (golpes por minuto de la base) | 90 | 100 | 115 | 130 | 145 |
+| Audio Sync (golpes por minuto de la base; Plan 9.14: Normal + 5) | 95 | 100 | 110 | 120 | 130 |
 | Cuota de videos (= envíos programados) | 2 | 3 | 3 | 4 | 4 |
 | Solicitudes por ola común | 2 | 2 | 2 | 2 | 2 |
 | Solicitudes de la ola final (los 3 amigos a la vez) | 3 | 3 | 3 | 3 | 3 |
@@ -181,7 +181,7 @@ Son los valores de antes del primer testeo, salvo la noche 5, que pasa de 11 a 9
 | Cuántos de ellos son la criatura de la ventana (el antiguo jumpscare) | 0 | 1 | 2 | 2 | 3 |
 | Visitas de la Mano (la noche 0 la enseña aparte) | 1 | 1 | 2 | 2 | 3 |
 | Calma entre olas (`wave_calm`; Plan 9.9) | 40 a 60 s | 65 a 85 s | 40 a 60 s | 40 a 60 s | 45 a 65 s |
-| Batería que pide jugando bien (flashes y Sanity; `test_balance.gd`) | 10 % | 24 % | 52 % | 57 % | 88 % |
+| Batería que pide jugando bien (flashes y Sanity; `test_balance.gd`) | 10 % | 27 % | 54 % | 60 % | 94 % |
 | Susto guionado (va en la noche 0 cuando exista) | A los 60 s | — | — | — | — |
 
 ### Por noche, en Normal
@@ -197,7 +197,7 @@ Es una curva más suave (decisiones de Benja tras el primer testeo, 11 de noviem
 | Señuelos por solicitud | 1 | 1 | 2 | 2 | 3 |
 | Accidentes por noche | 0 | 1 | 1 | 2 | 2 |
 | Interferencias | 1 (plan) | 2 | 2 | 3 | 4 |
-| Audio Sync (aplausos) | 4 | 4 | 4 | 4 | 8 |
+| Audio Sync (aplausos; Plan 9.14: la noche 5 pasa a 1 ronda) | 4 | 4 | 4 | 4 | 4 |
 | Audio Sync (golpes por minuto) | 90 | 95 | 105 | 115 | 125 |
 | Cuota de videos | 2 | 2 | 3 | 3 | 4 |
 | Solicitudes de la ola final | 2 (plan) | 2 | 2 | 3 | 3 |
@@ -205,7 +205,7 @@ Es una curva más suave (decisiones de Benja tras el primer testeo, 11 de noviem
 | Visitas de la criatura | 0 | 1 | 1 | 2 | 2 |
 | Visitas de la Mano | 1 (plan) | 1 | 1 | 2 | 2 |
 | Calma entre olas (`wave_calm`; Plan 9.9) | plan | 75 a 95 s | 45 a 65 s | 40 a 60 s | 40 a 60 s |
-| Batería que pide jugando bien (`test_balance.gd`) | 10 % | 24 % | 25 % | 54 % | 59 % |
+| Batería que pide jugando bien (`test_balance.gd`) | 10 % | 27 % | 26 % | 57 % | 67 % |
 
 Lo demás (olas de 2, 3 solicitudes a la vez, la señal que baja y Sanity) es igual que en Difícil.
 
@@ -213,23 +213,25 @@ Lo demás (olas de 2, 3 solicitudes a la vez, la señal que baja y Sanity) es ig
 
 Más exigente que Difícil en cada noche (pedido de Benja, 12 de noviembre; `docs/30`). Se desbloquea al terminar Difícil y se gana jugando como experto (11 s por consulta en el modelo de "jugar bien").
 
+**La regla de las dificultades** (Plan 9.14, `docs/43`; decisiones de Benja, 3 de diciembre): Difícil y Extremo siguen la curva de Normal con una diferencia fija en cada noche. **Difícil:** 5 s menos para responder, la base de Audio Sync 5 golpes por minuto más rápida y 1 interferencia más. **Extremo:** 15 s menos, 10 golpes por minuto más y 2 interferencias más. **Audio Sync de 2 rondas** solo en Extremo (las 5 noches) y en las noches 4 y 5 de Difícil. Lo que aguanta cada noche (segundos por consulta con los que todavía se sobrevive; `test/dump_tolerance.gd`): Normal 30, 30, 28, 20 y 18; Difícil 25, 23, 20, 18 y 17; Extremo 21, 19, 17, 15 y 14. `test_balance.gd` revisa la regla y el piso de cada modo.
+
 | Parámetro | N1 | N2 | N3 | N4 | N5 |
 | --- | --- | --- | --- | --- | --- |
-| Solicitudes por noche | 11 | 13 | 13 | 15 | 15 |
-| Tiempo base para responder (s) | 45 | 42 | 40 | 40 | 38 |
-| Calma entre olas (`wave_calm`) | 30 a 40 s | 30 a 40 s | 30 a 40 s | 30 a 40 s | 30 a 40 s |
+| Solicitudes por noche (Plan 9.14; antes 11, 13, 13, 15 y 15) | 9 | 10 | 11 | 12 | 12 |
+| Tiempo base para responder (s; Plan 9.14: Normal − 15) | 75 | 65 | 55 | 50 | 45 |
+| Calma entre olas (`wave_calm`) | 30 a 40 s | 30 a 40 s | 30 a 40 s | 30 a 40 s | 24 a 34 s |
 | Probabilidad de que diga el lugar | 40 % | 35 % | 30 % | 25 % | 20 % |
 | Probabilidad de pista | 0 % | 0 % | 0 % | 0 % | 0 % |
 | Señuelos por solicitud | 3 | 3 | 4 | 4 | 4 |
 | Accidentes | 2 | 2 | 3 | 3 | 4 |
-| Interferencias | 4 | 5 | 6 | 7 | 8 |
-| Audio Sync (aplausos) | 8 | 8 | 8 | 8 | 8 |
-| Audio Sync (golpes por minuto) | 115 | 125 | 135 | 145 | 150 |
+| Interferencias (Plan 9.14: Normal + 2) | 3 | 4 | 4 | 5 | 6 |
+| Audio Sync (aplausos; 2 rondas de 4) | 8 | 8 | 8 | 8 | 8 |
+| Audio Sync (golpes por minuto; Plan 9.14: Normal + 10) | 100 | 105 | 115 | 125 | 135 |
 | Cuota de videos | 3 | 3 | 4 | 4 | 4 |
 | Screamers | 4 | 5 | 5 | 6 | 6 |
 | Visitas de la criatura | 1 | 2 | 2 | 3 | 3 |
 | Visitas de la Mano | 2 | 2 | 2 | 3 | 3 |
-| Batería que pide jugando bien | 40 % | 60 % | 60 % | 95 % | 95 % |
+| Batería que pide jugando bien | 32 % | 57 % | 57 % | 93 % | 95 % |
 
 Lo demás: olas de 2 y la final de 3, 3 solicitudes a la vez, la señal que baja y Sanity −1 cada 6 s (la noche 1, cada 6,5 s).
 

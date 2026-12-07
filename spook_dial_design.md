@@ -42,6 +42,7 @@
 - 16 de noviembre (F2, `docs/36`): **las criaturas medidas como puzzles.** Cada lugar es de 2 criaturas, los señuelos ya no delatan a la criatura, las reglas del Basilisco y del Imbunche se reparten mejor, y cada criatura tiene sus 3 reacciones.
 - 14 de noviembre (S21n, `docs/33`), tras la segunda prueba de la noche 1: **la noche termina cuando se acaba**, con las olas en cadena y sin saltarse ninguna; la historia se lee más lento; una **nota S, A, B o C** al ganar cada noche, y Difícil 5 con 9 consultas.
 - 3 de diciembre (S22, `docs/42`), tras las pruebas con personas: **el tutorial en 3 rondas** de molestar a Gonzalo (León, Agustín en su chat y León), cada una con otra fila del cuaderno, con correcciones que explican por qué no es la fila que el jugador creyó; **la señal baja a 2/3 de su velocidad**, **volver a preguntar cuesta 2 s** y **la estática empieza con un aviso** que solo tapa palabras de relleno.
+- 3 de diciembre (S22, `docs/43`; decisiones de Benja): **las dificultades, reguladas.** Difícil y Extremo siguen la curva de Normal con una diferencia fija: Difícil, 5 s menos para responder, Audio Sync 5 golpes por minuto más rápido y 1 interferencia más; Extremo, 15 s menos, 10 golpes más y 2 interferencias más. Audio Sync de 2 rondas solo en Extremo y en las noches 4 y 5 de Difícil (Normal 5 pasa a 1 ronda). Extremo baja a 9, 10, 11, 12 y 12 consultas. Normal no cambia en lo demás.
 
 ---
 
@@ -100,7 +101,8 @@ Durante cinco noches tiene que hacer cuatro cosas:
 - **Un tercer modo, Extremo** (pedido de Benja, 12 de noviembre; `docs/30`), más exigente que Difícil, pero que se puede ganar de verdad:
   - **se desbloquea al terminar Difícil**, empieza en la noche 1 y se identifica leyendo, como Difícil;
   - **olas más seguidas:** más consultas, en olas de 2 con calmas de 30 a 40 s (en vez de 40 a 60; eran 20 a 30 hasta el Plan 9.9), y menos tiempo para responder que Difícil en cada noche;
-  - **más obstrucciones:** más interferencias, Manos, visitas de la criatura, screamers, accidentes y señuelos; sin pista, y Audio Sync de 8 aplausos más rápido;
+  - **más obstrucciones:** más interferencias, Manos, visitas de la criatura, screamers, accidentes y señuelos; sin pista, y Audio Sync de 8 aplausos (2 rondas) más rápido;
+  - **la regla de las dificultades** (decisiones de Benja, 3 de diciembre; Plan 9.14, `docs/43`): Difícil y Extremo siguen la curva de Normal con una diferencia fija en cada noche. **Difícil:** 5 s menos para responder, la base de Audio Sync 5 golpes por minuto más rápida y 1 interferencia más. **Extremo:** 15 s menos, 10 golpes por minuto más y 2 interferencias más. **Audio Sync de 2 rondas** solo en Extremo (las 5 noches) y en las noches 4 y 5 de Difícil; Normal siempre tiene 1. Extremo tiene de 9 a 12 consultas (antes, de 11 a 15). En una línea: Difícil quita las ayudas y 5 segundos; Extremo quita 15 segundos y castiga cada error;
   - **cada error baja Trust ×1,5:** una respuesta incorrecta −22,5, la de mayor riesgo −30, sin respuesta −22,5 más y un video perdido −15. Tardar en contestar no cambia;
   - **cada noche, un amigo al azar empieza con 1 de vida** (de 3), y su chat lo avisa en rojo al empezar. Con él no se puede fallar, y la acción de mayor riesgo es una apuesta mortal. Los accidentes no le tocan, porque nunca matan;
   - **se gana jugando como experto:** a Extremo solo llega quien terminó Difícil, y la prueba de equilibrio comprueba que cada noche se gana resolviendo cada consulta en unos 11 s (Difícil pide 14), con tiempo libre para sincronizar y scrollear (§14).
@@ -453,7 +455,7 @@ Siete criaturas del folclore chileno, con la plantilla de `docs/02`. Desde la se
   Hay 90 s para responder, la cuota es de 2 y no hay accidente: los accidentes empiezan en la noche 2.
 - **Las noches 2 a 5 de Normal** tienen más tiempo para responder, menos consultas, menos señuelos, accidentes, interferencias, Manos y visitas de la criatura, y un Audio Sync más lento. Los screamers son los mismos: son el terror, no la dificultad.
 
-**Extremo** (§5; `data/nights/extreme/`) es más duro que Difícil en cada noche: de 11 a 15 consultas en olas de 2 con calmas de 30 a 40 s, de 45 a 38 s para responder, y más interferencias, Manos, visitas de la criatura, screamers, accidentes y señuelos. Su noche 1 se gana al ritmo de Difícil, y desde la noche 2 pide jugar como experto. Los valores están en `docs/02` §6.
+**Extremo** (§5; `data/nights/extreme/`) es más duro que Difícil en cada noche: de 9 a 12 consultas en olas de 2 con calmas de 30 a 40 s, de 75 a 45 s para responder (Plan 9.14; antes, de 11 a 15 consultas y de 45 a 38 s), y más interferencias, Manos, visitas de la criatura, screamers, accidentes y señuelos. Empieza más amable y aprieta noche a noche (Plan 9.14): su noche 1 se sobrevive dedicando 21 s a cada consulta y la 5, 14 (lo que pedía Difícil 5 antes del 3 de diciembre). Los valores están en `docs/02` §6.
 
 **Toda noche se puede ganar** (requisito de Benja): la prueba de equilibrio lo comprueba en los 3 modos con quien juega bien (12 s por consulta en Normal, 14 en Difícil y 11 en Extremo), y revisa que el tiempo libre alcance para sincronizar a los amigos y reponer Sanity con el celular. La referencia es Difícil 5, que Benja probó: difícil pero ganable.
 

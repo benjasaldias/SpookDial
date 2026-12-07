@@ -1224,3 +1224,20 @@ Los videos de las tarjetas del tutorial no cambian: no muestran el chat, el cuad
 - **Qué dice cada ronda, su situación y sus correcciones:** en el **FileSystem**, abre `data/nights/night_0.tres` con doble clic. En el **Inspector**, despliega **Tutorial Requests**: las 3 primeras son las rondas (León, Agustín y León) y la cuarta es Gonzalo. En cada ronda, el grupo **Ronda** tiene **Corrections** (la acción → la clave de su corrección), **Done Key**, **Intro Keys**, **Page Key**, **Call Key**, **Asks Risky** y **Risky Corrections**. Al guardar (**Ctrl+S**), corre las pruebas: el validador avisa si a una acción le falta su corrección.
 - **Lo que cuesta volver a preguntar:** `data/balance.tres`, grupo **Identificación**, **Reask Cost** (2).
 - **Lo rápido que baja la señal:** cada noche en `data/nights/<modo>/night_N.tres`, grupo **Señal**, **Signal Decay Interval** (segundos por punto, mínimo y máximo).
+
+## AP. Probar las dificultades reguladas (S22, 3-dic)
+
+**Estado: pendiente.** Unos 40 minutos. No hay nada que hacer en la interfaz de Godot: Claude ya cambió los valores de 11 noches (`docs/43`). **Abre el editor de nuevo** para que tome los cambios. Para jugar Difícil y Extremo sin desbloquearlos, usa una partida tuya que ya los tenga.
+
+1. **Juega la noche 5 de Normal.** **Verifica:** al sincronizar a un amigo hay **1 sola ronda** de Audio Sync (antes, 2).
+2. **Juega las noches 1 y 4 de Difícil.** **Verifica:**
+   - en la noche 1 hay más tiempo para responder (85 s; antes, 80);
+   - en la noche 4, Audio Sync sigue con **2 rondas**, pero la base va más lenta (120 golpes por minuto; antes, 130);
+   - la ola final de 3 a la vez se alcanza a responder sin que venza la tercera.
+3. **Juega la noche 5 de Difícil.** Es la referencia. **Verifica** que sigue siendo difícil pero se siente más justa: hay 55 s para responder (antes, 45) y 5 interferencias (antes, 6).
+4. **Juega las noches 1 y 5 de Extremo.** **Verifica:**
+   - la noche 1 se siente más amable que antes (9 consultas y 75 s para responder; antes, 11 y 45 s), pero más dura que Difícil 1: un amigo empieza herido y cada error baja más Trust;
+   - la noche 5 termina antes de las 07:00 (antes llegaba a las 07:30) y la batería alcanza.
+5. **Dile a Claude** si el salto de un modo al siguiente se nota y se siente justo.
+
+**Si quieres cambiar algo:** cada noche está en `data/nights/<modo>/night_N.tres`. Haz doble clic en el **FileSystem** para abrirla. En el **Inspector**, el tiempo para responder es **Base Decision Time** (grupo **Solicitudes**); las rondas de Audio Sync, **Audio Sync Beats** (4 es 1 ronda; 8 son 2), y su velocidad, **Audio Sync Bpm** (grupo **Señal**). **Ojo:** la prueba `test_la_regla_de_las_dificultades` exige que Difícil tenga 5 s menos que Normal en cada noche y Extremo 15 s menos. Si cambias una noche de Normal, cambia también la misma noche de Difícil y de Extremo, o pídele a Claude que cambie la regla.

@@ -141,7 +141,8 @@ func test_identificacion_por_preguntas() -> bool:
 	# Difícil 5 baja de 11 a 9 (decisión de Benja, 14 de noviembre): antes se saltaba una ola que no cabía, y con las olas
 	# en cadena (Plan 9.9) llegarían las 11.
 	var requests := [7, 7, 9, 9, 9]
-	var times := [80.0, 65.0, 55.0, 50.0, 45.0]
+	# Plan 9.14 (3-dic): 5 s menos que Normal en cada noche (antes 80, 65, 55, 50 y 45).
+	var times := [85.0, 75.0, 65.0, 60.0, 55.0]
 	var hints := [1.0, 0.75, 0.0, 0.0, 0.0]
 	var decoys := [1, 2, 3, 3, 4]
 	var nights := _nights(catalog, &"hard")
@@ -160,9 +161,11 @@ func test_identificacion_por_preguntas() -> bool:
 func test_mantenimiento_de_cada_noche() -> bool:
 	var catalog: ContentCatalog = load("res://data/catalog.tres")
 	var simultaneous := [3, 3, 3, 3, 3]
-	var interferences := [1, 3, 3, 4, 6]
+	# Plan 9.14 (3-dic): una interferencia más que Normal, la base 5 golpes por minuto más rápida y 2 rondas solo en las
+	# noches 4 y 5 (antes 1, 3, 3, 4 y 6 interferencias y 90, 100, 115, 130 y 145 golpes por minuto).
+	var interferences := [2, 3, 3, 4, 5]
 	var beats := [4, 4, 4, 8, 8]
-	var bpms := [90.0, 100.0, 115.0, 130.0, 145.0]
+	var bpms := [95.0, 100.0, 110.0, 120.0, 130.0]
 	var nights := _nights(catalog, &"hard")
 	for index in nights.size():
 		var night: NightData = nights[index]
@@ -403,7 +406,8 @@ func test_valores_de_normal() -> bool:
 		"hand_visits": [1, 1, 2, 2],
 		"creature_visits": [1, 1, 2, 2],
 		"audio_sync_bpm": [95.0, 105.0, 115.0, 125.0],
-		"audio_sync_beats": [4, 4, 4, 8],
+		# Plan 9.14 (3-dic): la noche 5 pasa a 1 ronda (decisión de Benja): en Normal nunca hay 2.
+		"audio_sync_beats": [4, 4, 4, 4],
 		"content_quota": [2, 3, 3, 4],
 		"scare_count": [4, 4, 5, 6],
 		# Las noches que, en cadena, terminaban antes de las 04:30 (Plan 9.9 y, sin accidentes, 25-nov): sus calmas son
@@ -484,17 +488,17 @@ func test_valores_de_extremo() -> bool:
 		return true
 	var nights := _nights(catalog, &"extreme")
 	var expected := {
-		"requests_total": [11, 13, 13, 15, 15],
-		# La noche 3, 41 s desde S21r: con la historia, quien elige la buena opción más cara de la cuerda (Trust −10) tiene
-		# los temporizadores un 4 % más cortos, y con 40 s la ola final le vencía en 4 de 20 semillas por menos de 1 s.
-		"base_decision_time": [45.0, 42.0, 41.0, 40.0, 38.0],
-		"interference_count": [4, 5, 6, 7, 8],
+		# Plan 9.14 (3-dic): menos consultas (decisión de Benja; antes 11, 13, 13, 15 y 15), 15 s menos que Normal para
+		# responder (antes 45, 42, 41, 40 y 38) y 2 interferencias más que Normal (antes 4, 5, 6, 7 y 8).
+		"requests_total": [9, 10, 11, 12, 12],
+		"base_decision_time": [75.0, 65.0, 55.0, 50.0, 45.0],
+		"interference_count": [3, 4, 4, 5, 6],
 		"hand_visits": [2, 2, 2, 3, 3],
 		"creature_visits": [1, 2, 2, 3, 3],
 		"scare_count": [4, 5, 5, 6, 6],
 		"decoys_per_request": [3, 3, 4, 4, 4],
 		"place_chance": [0.4, 0.35, 0.3, 0.25, 0.2],
-		"audio_sync_bpm": [115.0, 125.0, 135.0, 145.0, 150.0],
+		"audio_sync_bpm": [100.0, 105.0, 115.0, 125.0, 135.0],
 		"content_quota": [3, 3, 4, 4, 4],
 	}
 	for index in nights.size():
@@ -511,6 +515,45 @@ func test_valores_de_extremo() -> bool:
 		# La noche 1 tiene −1 cada 6,5 s (Plan 9.8, cuando duraba hasta las 06:30).
 		check_eq(night.sanity_drain_interval, 6.5 if night.number == 1 else 6.0, who + ": Sanity −1 cada 6 s")
 		check(night.signal_decays, who + ": la señal baja")
+	return true
+
+
+## La regla de las dificultades (Plan 9.14, docs/43; decisiones de Benja, 3 de diciembre): Difícil y Extremo siguen la
+## curva de Normal con una diferencia fija en cada noche, para que el salto de un modo al siguiente sea claro.
+## Difícil: 5 s menos para responder, la base de Audio Sync 5 golpes por minuto más rápida y 1 interferencia más.
+## Extremo: 15 s menos, 10 golpes por minuto más y 2 interferencias más.
+## Audio Sync de 2 rondas: solo en Extremo (las 5 noches) y en las noches 4 y 5 de Difícil.
+func test_la_regla_de_las_dificultades() -> bool:
+	var catalog: ContentCatalog = load("res://data/catalog.tres")
+	var normal := _nights(catalog, &"normal")
+	var modes := {&"hard": [5.0, 5.0, 1, [4, 4, 4, 8, 8]], &"extreme": [15.0, 10.0, 2, [8, 8, 8, 8, 8]]}
+	for index in normal.size():
+		check_eq(normal[index].audio_sync_beats, 4, "normal, noche %d: 1 ronda de Audio Sync" % (index + 1))
+	for id: StringName in modes:
+		var rule: Array = modes[id]
+		var nights := _nights(catalog, id)
+		for index in nights.size():
+			var night := nights[index]
+			var who := "%s, noche %d" % [id, night.number]
+			check_eq(night.base_decision_time, normal[index].base_decision_time - rule[0], who + ": tiempo para responder")
+			check_eq(night.audio_sync_bpm, normal[index].audio_sync_bpm + rule[1], who + ": golpes por minuto")
+			check_eq(night.total_interferences(), normal[index].total_interferences() + rule[2], who + ": interferencias")
+			check_eq(night.audio_sync_beats, rule[3][index], who + ": aplausos de Audio Sync")
+	return true
+
+
+## Lo que aguanta cada modo (Plan 9.14, docs/43 §4): toda noche se sobrevive dedicando a cada consulta lo que aguanta la
+## noche 5 de su modo (18 s en Normal, 17 en Difícil y 14 en Extremo), sin que nada venza, con Trust en 30 o más y con
+## holgura. Es el piso de la escalera; la tabla entera se mide con test/dump_tolerance.gd.
+func test_lo_que_aguanta_cada_modo() -> bool:
+	var catalog: ContentCatalog = load("res://data/catalog.tres")
+	var floors := {&"normal": 18.0, &"hard": 17.0, &"extreme": 14.0}
+	for id: StringName in floors:
+		var difficulty := catalog.find_difficulty(id)
+		var balance := difficulty.balance_for(catalog.balance)
+		for night: NightData in difficulty.nights:
+			check(BalanceModel.survives(night, balance, floors[id], SEEDS, catalog.friends),
+					"%s, noche %d: no aguanta %.0f s por consulta" % [id, night.number, floors[id]])
 	return true
 
 
