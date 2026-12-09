@@ -47,7 +47,7 @@ func test_siguiente_hasta_la_ultima() -> bool:
 	for _press in 3:
 		next.pressed.emit()
 	check_eq(_text(cards, "Center/Box/Row/Side/Title"), _tr(data[3].title_key), "la última")
-	check_eq(next.text, _tr("TUTORIAL_CARDS_START"), "empieza la noche 1")
+	check_eq(next.text, _tr("TUTORIAL_CARDS_START"), "vuelve al menú (Benja, 9-dic)")
 	check(done.is_empty(), "todavía no termina")
 	next.pressed.emit()
 	check_eq(done.size(), 1, "termina")

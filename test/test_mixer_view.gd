@@ -111,7 +111,7 @@ func test_si_repite_el_ritmo_la_senal_vuelve_a_100() -> bool:
 	_tap_pattern(mixer)
 	check(mixer.sync_round.succeeded, "salió bien")
 	check_eq(_manager.state.friends[1].signal_level, 100.0, "la señal de Gonzalo vuelve a 100")
-	check_eq(notices, [1], "y el chat avisa que volvió")
+	check_eq(notices, [], "sin aviso en el chat: lo dicen sus barritas (Benja, 9-dic)")
 	check((mixer.get_node("Success") as AudioStreamPlayer).playing, "suena el acierto")
 	check_eq(mixer.status_text(), tr("MIXER_SUCCESS").format({"friend": tr(_manager.catalog.friends[1].name_key)}), "lo dice")
 	_free(mixer)
@@ -175,7 +175,7 @@ func test_sus_textos_existen() -> bool:
 	var previous := TranslationServer.get_locale()
 	TranslationServer.set_locale("es")
 	var mixer_script := preload("res://scripts/ui/mixer_view.gd")
-	for key: String in [mixer_script.TITLE_KEY, mixer_script.YOU_KEY, mixer_script.COUNT_IN_KEY,
+	for key: String in [mixer_script.YOU_KEY, mixer_script.COUNT_IN_KEY,
 			mixer_script.LISTEN_KEY, mixer_script.YOUR_TURN_KEY, mixer_script.SUCCESS_KEY, mixer_script.FAIL_KEY,
 			mixer_script.NO_SYNC_KEY, mixer_script.GO_KEY]:
 		check(String(TranslationServer.translate(key)) != key, "falta %s en ui.csv" % key)

@@ -24,8 +24,7 @@ const FRAME := preload("res://art/ui/phone_frame.png")
 const APP_NAME_KEY := "PHONE_APP_NAME"
 ## Lo que se ve sin batería (phone.csv).
 const NO_BATTERY_KEY := "PHONE_NO_BATTERY"
-## El nombre de la linterna, al pasar el mouse, y lo que dice su botón (phone.csv).
-const FLASH_KEY := "PHONE_FLASH"
+## Lo que dice el botón de la linterna (phone.csv). Desde el 9-dic (pedido de Benja), sin la ayuda al pasar el mouse.
 const FLASH_BUTTON_KEY := "PHONE_FLASH_BUTTON"
 ## El botón del flash (pixel art de Claude, art/ui/phone_flash_button.png): 3 cuadros de 14×14 (normal, con el mouse
 ## encima y apretado), que se estiran como 9-slice.
@@ -187,11 +186,6 @@ func flash_rect() -> Rect2:
 ## El botón del flash se ve hundido: se acaba de apretar.
 func is_flash_pressed() -> bool:
 	return _flash_pressed_left > 0.0
-
-
-## Lo que dice el mouse sobre la linterna.
-func _get_tooltip(at_position: Vector2) -> String:
-	return tr(FLASH_KEY) if flash_rect().has_point(at_position) else ""
 
 
 ## La rueda del mouse y el touchpad scrollean. El clic izquierdo en la linterna pide el flash. El clic derecho cierra

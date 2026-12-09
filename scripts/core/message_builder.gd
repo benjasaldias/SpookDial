@@ -46,14 +46,11 @@ const INCIDENT_BAD_KEY := "INCIDENT_BAD"
 const INCIDENT_NO_ANSWER_KEY := "INCIDENT_NO_ANSWER"
 ## El amigo avisa que mandó un video (messages.csv).
 const VIDEO_SENT_KEY := "FRIEND_VIDEO_SENT"
-## Avisos del juego sobre los videos y la señal (ui.csv). Llevan {friend}; el del video recibido, también
-## {received} y {quota}.
-const VIDEO_RECEIVED_KEY := "CHAT_VIDEO_RECEIVED"
+## El aviso del juego cuando se pierde un video (ui.csv). Lleva {friend}.
 const VIDEO_LOST_KEY := "CHAT_VIDEO_LOST"
-## Los videos que quedan ya no alcanzan la cuota (decisión de Benja, 11 de noviembre). Lleva {received} y {quota}.
+## Los videos que quedan ya no alcanzan la cuota (decisión de Benja, 11 de noviembre). Lleva {received} y {quota}, y
+## {skull}, que el chat dibuja como la calavera del cuaderno (ChatMessageView.RISK_ICON_MARK).
 const VIDEOS_SHORT_KEY := "CHAT_VIDEOS_SHORT"
-const SIGNAL_LOST_KEY := "CHAT_SIGNAL_LOST"
-const SIGNAL_BACK_KEY := "CHAT_SIGNAL_BACK"
 
 
 ## Mensaje inicial (decisiones de Benja, 3 y 11 de noviembre): el saludo ("¡Mati, ayuda!!"), qué le pasa ("Me

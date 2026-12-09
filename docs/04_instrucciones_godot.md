@@ -1241,3 +1241,36 @@ Los videos de las tarjetas del tutorial no cambian: no muestran el chat, el cuad
 5. **Dile a Claude** si el salto de un modo al siguiente se nota y se siente justo.
 
 **Si quieres cambiar algo:** cada noche está en `data/nights/<modo>/night_N.tres`. Haz doble clic en el **FileSystem** para abrirla. En el **Inspector**, el tiempo para responder es **Base Decision Time** (grupo **Solicitudes**); las rondas de Audio Sync, **Audio Sync Beats** (4 es 1 ronda; 8 son 2), y su velocidad, **Audio Sync Bpm** (grupo **Señal**). **Ojo:** la prueba `test_la_regla_de_las_dificultades` exige que Difícil tenga 5 s menos que Normal en cada noche y Extremo 15 s menos. Si cambias una noche de Normal, cambia también la misma noche de Difícil y de Extremo, o pídele a Claude que cambie la regla.
+
+## AQ. Probar la Colección del menú (7-dic)
+
+**Estado: pendiente.** Unos 15 minutos. No hay nada que hacer en la interfaz de Godot. **Abre el editor de nuevo** para que tome los cambios.
+
+1. **Abre el juego.** **Verifica** que el menú tiene **Colección** entre Nueva partida y Opciones.
+2. **Aprieta Colección.** **Verifica:**
+   - el logo y los botones se esconden, y aparece una tabla con Normal, Difícil y Extremo, y las noches 1 a 5;
+   - las noches que ya ganaste **desde hoy** muestran su medallón (las notas de antes no se guardaron, así que al principio todo es silueta);
+   - una dificultad que no has desbloqueado sale con el candado y el nombre apagado;
+   - **Volver**, `Esc` o el clic derecho la cierran y vuelven el logo y los botones.
+3. **Gana una noche** de Normal y vuelve al menú. **Verifica** que su medallón aparece en la Colección con la nota de la pantalla de victoria.
+4. **Gana la misma noche con una nota peor.** **Verifica** que el medallón sigue siendo el mejor.
+5. **Dile a Claude** si el tamaño (×2), la silueta o el lugar de la tabla se ven bien. Ojo: el nombre "Difícil" queda sobre la luna de la ventana; si molesta, se puede correr la tabla o ponerle un fondo.
+
+## AR. Probar los textos que se quitaron y se acortaron (9-dic)
+
+**Estado: pendiente.** Unos 15 minutos. No hay nada que hacer en la interfaz de Godot. **Abre el editor de nuevo** para que tome los cambios (los textos ya están reimportados).
+
+1. **Pierde una noche** dejando morir a un amigo. **Verifica** que la pantalla dice solo "Perdiste la noche" y "Gonzalo murió." (o el amigo que sea), sin la criatura, la regla ni las acciones.
+2. **Pierde otra** dejando bajar un dial a 0 (lo más fácil es Sanity con la cortina cerrada). **Verifica** el texto nuevo, por ejemplo "Perdiste la cordura: SANITY llegó a 0.".
+3. **Gana una noche.** **Verifica** que la victoria tiene 3 líneas (Espera, Vidas y Contenido, sin Tiempo), que debajo del medallón no dice "Nota A" y que, si la noche siguiente no suma páginas, no hay ninguna línea sobre eso.
+4. **Durante una noche, verifica:**
+   - al recibir un video, el chat **no** dice "Video de León recibido"; el contador del PC sí sube;
+   - cuando un amigo se queda sin señal o vuelve, el chat **no** lo avisa; las barritas y la entrada del PC sí;
+   - si se pierde un video y ya no alcanzan, el aviso rojo dice "Ya no alcanzan los videos (1 de 3): crear contenido adicional con" y **la calavera roja del cuaderno**. Dile a Claude si la calavera se ve del tamaño correcto;
+   - con poca señal, la barra de descarga dice "Descarga lenta 40 % · 12";
+   - el cuaderno ya no dice "Ayudando a León" arriba a la derecha, y las pestañas quedan arriba;
+   - el mixer ya no dice "AUDIO SYNC" arriba a la izquierda;
+   - en el celular, con el mouse sobre el botón FLASH, no aparece ninguna ayuda.
+5. **Opciones:** "Cámara fija" y "Temporizadores ×1,5" van sin paréntesis.
+6. **Tutorial:** en la última tarjeta, el botón dice **"Volver al menú"** y lleva a la lista de dificultades.
+7. **El cuaderno:** en la noche 4 o 5 (con las 7 criaturas), abre la página de cada una. **Verifica** que las pestañas dicen "Tue Tué", "Calchona", "Cuero"… sin "El" ni "La", que el título de la página sí lo lleva ("El Imbunche") y que **ninguna página tiene scroll** con el tamaño de texto por defecto (125 %): se ven el folclore corto, las características, la tabla, las leyendas y las 4 acciones.

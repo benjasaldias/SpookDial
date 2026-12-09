@@ -84,7 +84,6 @@ static func make_catalog() -> ContentCatalog:
 	var normal := DifficultyData.new()
 	normal.id = &"normal"
 	normal.name_key = "K_NORMAL"
-	normal.description_key = "K_NORMAL_INFO"
 	for number in range(1, 6):
 		var night := NightData.new()
 		night.number = number
@@ -107,7 +106,6 @@ static func add_hard(catalog: ContentCatalog) -> DifficultyData:
 	var hard := DifficultyData.new()
 	hard.id = &"hard"
 	hard.name_key = "K_HARD"
-	hard.description_key = "K_HARD_INFO"
 	hard.first_night = 1
 	hard.highlights = false
 	hard.unlocked_by = catalog.difficulties[0]

@@ -24,7 +24,6 @@ CHAT_NO_SIGNAL,Sin señal,No signal
 IDENTIFY_PROGRESS,Características: {marked} de {total},Traits: {marked} of {total}
 IDENTIFY_THINKING,Matías piensa…,Matías is thinking…
 NOTEBOOK_PICK_ENTITY,Elige una entidad en el índice,Pick an entity in the index
-NOTEBOOK_FOR_FRIEND,Ayudando a {friend},Helping {friend}
 CHAT_PLAYER_NAME,Matías,Matías
 CHAT_DAMAGE,{friend} recibió daño: {health}/{max},{friend} took damage: {health}/{max}
 PC_VIDEOS,Videos: {received} de {quota},Videos: {received} of {quota}
@@ -35,33 +34,21 @@ END_WON_TITLE,Llegaste a las {time},You made it to {time}
 END_LOST_TITLE,Perdiste la noche,You lost the night
 END_WON,Tus amigos sobrevivieron la noche y consiguieron {received} de {quota} videos.,Your friends survived the night and got {received} of {quota} videos.
 END_FRIEND_DIED,{friend} murió.,{friend} died.
-END_SANITY,Matías entró en pánico: su Sanity llegó a 0.,Matías panicked: his Sanity hit 0.
-END_TRUST,Tus amigos dejaron de confiar en ti: Trust llegó a 0.,Your friends stopped trusting you: Trust hit 0.
-END_CONNECTION,Se perdió la conexión con los tres amigos.,You lost the connection with all three friends.
+END_SANITY,Perdiste la cordura: SANITY llegó a 0.,You lost your mind: SANITY hit 0.
+END_TRUST,Tus amigos ya no confían en ti: TRUST llegó a 0.,Your friends don't trust you anymore: TRUST hit 0.
+END_CONNECTION,Perdiste la conexión con tus amigos: CONNECTION llegó a 0.,You lost the connection with your friends: CONNECTION hit 0.
 END_QUOTA,Llegaron las {time} con {received} de {quota} videos: faltó contenido.,It's {time} and you have {received} of {quota} videos: not enough content.
-END_ENTITY,Era {entity}.,It was {entity}.
-END_SITUATION,Lo que observaba:,What he saw:
-END_RULE,Se aplicaba la regla {number}: {rule}.,Rule {number} applied: {rule}.
-END_CORRECT,La acción correcta era: {action}.,The right action was: {action}.
-END_CHOSEN_BY_PLAYER,Respondiste: {action}.,You answered: {action}.
-END_CHOSEN_ALONE,"Nadie respondió a tiempo, y {friend} eligió: {action}.","Nobody answered in time, and {friend} chose: {action}."
 END_RETRY,Reintentar,Retry
-END_CHOSEN_OFFLINE,{friend} estaba sin señal y eligió: {action}.,{friend} had no signal and chose: {action}.
-END_LETHAL,Esa acción siempre mata: es la lápida del cuaderno.,That action always kills: it's the tombstone in the notebook.
-CHAT_VIDEO_RECEIVED,Video de {friend} recibido: {received} de {quota},{friend}'s video received: {received} of {quota}
 CHAT_VIDEO_LOST,Se perdió el video de {friend},{friend}'s video was lost
-CHAT_VIDEOS_SHORT,Ya no alcanzan los videos ({received} de {quota}): alguien tiene que arriesgarse. La acción de mayor riesgo da un video extra.,Not enough videos left ({received} of {quota}): someone has to take a risk. The riskiest action gives an extra video.
-CHAT_SIGNAL_LOST,{friend} se quedó sin señal,{friend} lost signal
-CHAT_SIGNAL_BACK,{friend} volvió a conectarse,{friend} is back online
+CHAT_VIDEOS_SHORT,Ya no alcanzan los videos ({received} de {quota}): crear contenido adicional con {skull},Not enough videos left ({received} of {quota}): make extra content with {skull}
 ENTRY_VIDEO,Video {seconds},Video {seconds}
 ENTRY_OFFLINE,Sin señal,No signal
 DOWNLOAD_START,Mantén presionado para descargar · {seconds},Hold to download · {seconds}
 DOWNLOAD_ACTIVE,Descargando {percent} % · {seconds},Downloading {percent}% · {seconds}
-DOWNLOAD_SLOW,Señal débil: descarga lenta {percent} % · {seconds},Weak signal: slow download {percent}% · {seconds}
+DOWNLOAD_SLOW,Descarga lenta {percent} % · {seconds},Slow download {percent}% · {seconds}
 DOWNLOAD_PAUSED,En pausa {percent} %: mantén presionado · {seconds},Paused {percent}%: hold to resume · {seconds}
 DOWNLOAD_OFFLINE,Sin señal: la descarga no avanza · {seconds},No signal: download stalled · {seconds}
 CHAT_OFFLINE,Sin señal: sincronízalo,No signal: sync him
-MIXER_TITLE,Audio Sync,Audio Sync
 MIXER_YOU,Tú,You
 MIXER_COUNT_IN,Prepárate…,Get ready…
 MIXER_LISTEN,Escucha a {friend},Listen to {friend}
@@ -71,17 +58,12 @@ MIXER_FAIL,Fuera de ritmo: espacio para reintentar,Off beat: space to retry
 MIXER_NO_SYNC,La señal está estable: esta noche no hace falta sincronizar,The signal is stable: no need to sync tonight
 CHAT_SYNC,Sincronizar,Sync
 NIGHT_0_PLACE,Alrededores de la cabaña,Around the cabin
-END_TUTORIAL_TITLE,Práctica terminada,Practice complete
-END_TUTORIAL,"Ya sabes cómo ayudar a tus amigos. Desde ahora, cada error puede costarles caro.","Now you know how to help your friends. From here on, every mistake can cost them dearly."
 END_VICTORY_TITLE,Sobreviviste las 5 noches,You survived the 5 nights
 END_VICTORY,"Tus amigos volvieron a la cabaña con todo el material. Esta vez, nadie se quedó atrás.","Your friends made it back to the cabin with all the footage. This time, nobody was left behind."
 END_NEW_PAGES,"Para la noche {night}, el cuaderno suma: {pages}.","For night {night}, the notebook adds: {pages}."
-END_NO_NEW_PAGES,"Para la noche {night}, el cuaderno no suma páginas.","For night {night}, the notebook adds no pages."
 END_NEXT,Empezar la noche {night},Start night {night}
 END_MENU,Volver al menú,Back to menu
-END_GRADE,Nota {grade},Grade {grade}
 END_NIGHT_LABEL,NOCHE {night},NIGHT {night}
-END_STAT_TIME,TIEMPO,TIME
 END_STAT_WAIT,ESPERA,WAIT
 END_STAT_WAIT_VALUE,{seconds} s / {goal} s,{seconds}s / {goal}s
 END_STAT_LIVES,VIDAS,LIVES
@@ -91,30 +73,29 @@ OPTIONS_VOLUME_MASTER,Volumen general,Master volume
 OPTIONS_VOLUME_AMBIENCE,Ambiente,Ambience
 OPTIONS_VOLUME_EFFECTS,Efectos,Effects
 OPTIONS_REDUCE_FLASHES,Reducir destellos,Reduce flashes
-OPTIONS_STILL_CAMERA,Cámara fija (sin parallax),Still camera (no parallax)
-OPTIONS_SLOW_TIMERS,"Temporizadores ×1,5 (más tiempo para responder)",Timers ×1.5 (more time to answer)
+OPTIONS_STILL_CAMERA,Cámara fija,Still camera
+OPTIONS_SLOW_TIMERS,"Temporizadores ×1,5",Timers ×1.5
 OPTIONS_BACK,Volver,Back
 MENU_CONTINUE,Continuar,Continue
 MENU_CONTINUE_INFO,Noche {night},Night {night}
 MENU_NEW_GAME,Nueva partida,New game
 MENU_OPTIONS,Opciones,Options
+MENU_COLLECTION,Colección,Collection
+MENU_COLLECTION_NIGHT,Noche {night},Night {night}
 MENU_QUIT,Salir,Quit
 MENU_CONFIRM_NEW,Se va a borrar la partida guardada. ¿Empezar de nuevo?,Your saved game will be deleted. Start over?
 MENU_YES,"Sí, empezar","Yes, start"
 MENU_NO,Cancelar,Cancel
 DIFFICULTY_NORMAL,Normal,Normal
 DIFFICULTY_HARD,Difícil,Hard
-DIFFICULTY_NORMAL_INFO,"Lo que importa se destaca en colores, y Matías te dice qué criatura es.","What matters is highlighted in color, and Matías tells you which creature it is."
-DIFFICULTY_HARD_INFO,Nada se destaca: lees lo que te cuentan y buscas la página tú mismo.,Nothing is highlighted: you read what they tell you and find the page yourself.
 DIFFICULTY_EXTREME,Extremo,Extreme
-DIFFICULTY_EXTREME_INFO,"Las olas no dan respiro, todo estorba más, cada error cuesta más Trust y un amigo empieza herido.","The waves give you no break, everything gets in the way more, each mistake costs more Trust and one friend starts wounded."
 MENU_DIFFICULTY_TITLE,Elige la dificultad,Choose the difficulty
 MENU_LOCKED,Termina {difficulty} para desbloquearla.,Finish {difficulty} to unlock it.
 MENU_START,Empezar,Start
 MENU_BACK,Volver,Back
 MENU_TUTORIAL,Tutorial,Tutorial
 CHAT_WOUNDED_START,{friend} empieza herido: {health}/{max}. No te equivoques con él.,{friend} starts wounded: {health}/{max}. Don't make mistakes with him.
-END_UNLOCKED,Desbloqueaste el modo {difficulty}: elígelo en «Nueva partida».,"You unlocked {difficulty} mode: choose it in ""New game""."
+END_UNLOCKED,Desbloqueaste el modo {difficulty}.,You unlocked {difficulty} mode.
 PAUSE_TITLE,Pausa,Paused
 PAUSE_RESUME,Continuar,Resume
 PAUSE_OPTIONS,Opciones,Options
@@ -204,7 +185,7 @@ TUTORIAL_CARD_HAND_TEXT,"• Si una mano va hacia un dial, abre el celular y apr
 • Cada flash gasta batería.","• If a hand reaches for a dial, open the phone and press [b]FLASH[/b]: the flash scares it off.
 • Each flash uses battery."
 TUTORIAL_CARDS_NEXT,Siguiente,Next
-TUTORIAL_CARDS_START,Empezar la noche 1,Start night 1
+TUTORIAL_CARDS_START,Volver al menú,Back to menu
 TUTORIAL_CARDS_SKIP,Saltar,Skip
 TUTORIAL_CARDS_PAGE,{page} de {total},{page} of {total}
 CHAT_CALL_TITLE,Llamada grupal,Group call

@@ -4,6 +4,72 @@ La entrada más reciente va arriba, y sus listas de pendientes son la lista vige
 
 ---
 
+## Sesión 22 (novena parte) — 9 de diciembre de 2026 — Menos texto en pantalla
+
+Benja pidió revisar los textos explicativos del juego y reportar los que se pueden quitar para reducir el ruido visual. Claude los revisó (`ui.csv`, `notebook.csv`, `phone.csv`, el código que los usa y las capturas) y propuso quitar, acortar o dejar a elección. Benja aprobó lo que se quitaba, dictó los textos nuevos de la derrota y del aviso de videos, y pidió resumir el lore del cuaderno para que la página no se scrollee: Claude propuso resúmenes medidos, Benja los corrigió y eligió las pestañas sin artículo para que quepa el Imbunche. También pidió borrar los textos que no se ven.
+
+### Realizado
+
+- **La derrota dice solo la causa:** "Gonzalo murió.", "Perdiste la conexión con tus amigos: CONNECTION llegó a 0.", "Perdiste la cordura: SANITY llegó a 0." y "Tus amigos ya no confían en ti: TRUST llegó a 0." (la cuota, como antes). Ya no explica la consulta: se borraron `END_ENTITY`, `END_SITUATION`, `END_RULE`, `END_CORRECT`, `END_CHOSEN_*` y `END_LETHAL` (`scripts/core/ending_text.gd`).
+- **La victoria:** sin la línea Tiempo (queda la hora en el título), sin "Nota A" bajo el medallón y sin la línea de una noche sin páginas nuevas (`END_STAT_TIME`, `END_GRADE` y `END_NO_NEW_PAGES`, borrados). "Desbloqueaste el modo Difícil." va sin "elígelo en «Nueva partida»".
+- **El chat:** ya no avisa el video recibido ni la señal perdida o recuperada (`CHAT_VIDEO_RECEIVED`, `CHAT_SIGNAL_LOST` y `CHAT_SIGNAL_BACK`, borrados). El aviso de videos dice "Ya no alcanzan los videos (1 de 3): crear contenido adicional con" y la calavera del cuaderno (`{skull}` en el CSV; `ChatMessageView.RISK_ICON_MARK`). "Descarga lenta 40 % · 12" va sin "Señal débil:".
+- **Se quitaron** "Ayudando a León" del cuaderno (`NOTEBOOK_FOR_FRIEND`), el título "Audio Sync" del mixer (`MIXER_TITLE`), la ayuda de la linterna al pasar el mouse (`PHONE_FLASH`) y los paréntesis de "Cámara fija" y "Temporizadores ×1,5".
+- **Error corregido:** el último botón de las tarjetas del tutorial decía "Empezar la noche 1", pero lleva a la lista de dificultades; ahora dice "Volver al menú".
+- **El inglés** de cada texto cambiado, con el mismo sentido.
+- **El cuaderno sin scroll:** el lore de las 7 criaturas, resumido con los textos de Benja (de 6 a 9 líneas pasan a 2 a 5), y su inglés. **Las pestañas van sin artículo** ("Tue Tué", "Calchona", "Cuero"…; en inglés, como el nombre): cada criatura tiene su texto de pestaña (`EntityData.tab_key`, `ENTITY_*_TAB` en `notebook.csv`), y el título de la página sigue con el nombre completo. Con eso, las 7 páginas se ven enteras con la letra al 125 % en los 2 idiomas (el Imbunche, la más larga, con 6 px de sobra en español y 28 en inglés; antes le faltaban 185).
+- **Medición del cuaderno:** `test/measure_notebook_pages.gd` dice cuánto le sobra o falta a cada página para verse sin scroll, con la letra al 125 % y en los 2 idiomas; mide un lore de prueba desde un JSON sin tocar los CSV y, con ventana, guarda una captura de cada página. Capturas: `C:\dev\capturas\s22d\`.
+- **Se borraron los textos que no se veían:** las descripciones de las dificultades (`DIFFICULTY_*_INFO` y `DifficultyData.description_key`) y los del final del tutorial (`END_TUTORIAL_TITLE` y `END_TUTORIAL`; el tutorial termina con sus tarjetas).
+- **Pruebas:** las de la pantalla final, los textos del final, el chat, el cuaderno, el mixer, el celular y las tarjetas, ajustadas. Pruebas nuevas: la pestaña usa el nombre corto y la barra de scroll tiene su espacio reservado. En total, 1025 pruebas OK. La prueba al azar, después del arreglo: 400 noches sin fallas (62 ganadas). La prueba al azar: 400 noches sin fallas (62 ganadas). El video de la Mano del tutorial no mostraba la ayuda de la linterna, así que no hay que volver a grabarlo.
+- **Documentos:** el diseño v2 (§5, §10.4, §12 y §18 y el registro), `CLAUDE.md` (la decisión), `docs/04` (AR) y `docs/00_log.md`.
+
+### Errores encontrados
+
+- Faltaba cargar `PixelText` en `chat_message_view.gd` al dibujar la calavera; las pruebas lo mostraron y se corrigió.
+- **Las pestañas sin artículo colgaban el juego** en una noche de la prueba al azar (la semilla 157, noche 5 de Extremo): la página del Imbunche quedaba justo en el límite, y la barra de scroll aparecía y desaparecía sin fin (al aparecer, angostaba el texto y lo alargaba), hasta llenar la cola de mensajes de Godot. Se corrigió reservando siempre el espacio de la barra (`vertical_scroll_mode` en "Reserve": solo se ve si hace falta) y, para que el Imbunche siga cabiendo, bajando el espacio entre el título de la página y el texto (de 4 a 0 px) y entre las pestañas y la página (de 4 a 2 px). Una prueba nueva cuida el espacio reservado.
+
+### Pendientes Código
+
+- [x] **Commit de esta parte** (Benja lo pidió al terminar), sin push.
+- Siguen abiertos los pendientes de código de las partes anteriores de S22 y de F6.
+
+### Pendientes Externos
+
+- [ ] **Probar los textos que se quitaron y se acortaron, y el cuaderno sin scroll** (`docs/04`, AR).
+- [ ] Revisar el inglés del lore resumido (`ENTITY_*_LORE` en `notebook.csv`) y decidir si las pestañas en inglés también van sin "The" (hoy, "The Hide", "The Widow" y "The Basilisk"; caben igual).
+- [ ] Corregir los textos nuevos: `END_SANITY`, `END_TRUST`, `END_CONNECTION`, `CHAT_VIDEOS_SHORT`, `END_UNLOCKED` y `TUTORIAL_CARDS_START` (`ui.csv`), sobre todo su inglés.
+- Siguen abiertos los pendientes externos de las partes anteriores de S22 y de F6.
+
+## Sesión 22 (octava parte) — 7 de diciembre de 2026 — La Colección
+
+Benja pidió una sección "Colección" en el menú, con el medallón que se sacó en cada noche de cada dificultad, y que el juego guarde la nota de cada noche. Contestó 3 preguntas: se guarda **la mejor nota**, los medallones van **a ×2** y una noche sin medallón muestra **la silueta oscura** (la dificultad bloqueada sale igual, con su candado).
+
+### Realizado
+
+- **Las notas se guardan:** al ganar una noche de la 1 a la 5 (fuera del tutorial), su nota queda en el progreso (`user://progress.cfg`, sección `grades`), solo si es mejor que la que había. El progreso no se borra al terminar una partida. `mark_finished()` ahora lee el archivo antes de escribir, para no borrar las notas.
+- **La Colección en el menú:** el botón **Colección** va entre Nueva partida y Opciones. Abre una tabla con las 3 dificultades y las 5 noches, con el medallón de Benja a ×2 o la silueta. Mientras está abierta, el logo y los botones se esconden; Volver, `Esc` o el clic derecho la cierran (`scenes/ui/collection_view.tscn`).
+- **Textos nuevos** (en `ui.csv`, para que Benja los corrija): `MENU_COLLECTION` ("Colección" / "Collection") y `MENU_COLLECTION_NIGHT` ("Noche {night}" / "Night {night}").
+- **El recorte del medallón** pasó a `scripts/ui/medal_art.gd`, que usan la victoria y la Colección.
+- **Pruebas:** la mejor nota y que convive con lo terminado (`test_game_progress.gd`), ganar guarda la nota y perder o el tutorial no (`test_game_state.gd`), y la Colección en el menú (`test_main_menu.gd`). En total, 1028 pruebas OK. Capturas: `test/capture_collection.gd`.
+- **Documentos:** el diseño v2 (§5 y el registro), `CLAUDE.md` (la decisión, la regla 10 y el entorno técnico), `docs/04` (AQ) y `docs/00_log.md`.
+
+### Errores encontrados
+
+- Ninguno.
+
+### Pendientes Código
+
+- [ ] **Commit de esta parte** (preguntarle a Benja), sin push.
+- [ ] Si el nombre "Difícil" sobre la luna de la ventana molesta, correr la tabla o ponerle un fondo (`docs/04`, AQ).
+- Siguen abiertos los pendientes de código de las partes anteriores de S22 y de F6.
+
+### Pendientes Externos
+
+- [ ] **Probar la Colección** (`docs/04`, AQ).
+- [ ] Corregir los textos nuevos `MENU_COLLECTION` y `MENU_COLLECTION_NIGHT` (`ui.csv`).
+- Siguen abiertos los pendientes externos de las partes anteriores de S22 y de F6.
+
+---
+
 ## Sesión 22 (séptima parte) — 3 de diciembre de 2026 — Las dificultades, reguladas
 
 Benja sintió que Difícil y Extremo estaban algo elevados. Pidió regularlos para que el aumento de un modo al siguiente tenga sentido y sea claro, y propuso quitar la segunda ronda de Audio Sync de la noche 5 y dar más tiempo para responder en Difícil y Extremo.

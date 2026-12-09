@@ -115,6 +115,7 @@ variant_keys = Array[String](["TRAIT_OINTMENT_SMELL_2", "TRAIT_OINTMENT_SMELL_3"
 script = ExtResource("1_entity")
 id = &"tue_tue"
 name_key = "ENTITY_TUE_TUE_NAME"
+tab_key = "ENTITY_TUE_TUE_TAB"
 lore_key = "ENTITY_TUE_TUE_LORE"
 place_keys = Array[String](["PLACE_YARD", "PLACE_WOODSHED", "PLACE_FOREST", "PLACE_HENHOUSE"])
 cave_place_keys = Array[String](["PLACE_CAVE_HALL"])

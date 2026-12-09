@@ -1,15 +1,16 @@
 extends Control
-## Pantalla del final de la noche (Plan 5): dice si se ganó o se perdió y por qué. Si murió un amigo,
-## explica la solicitud (EndingText). Aparece de a poco, para que se alcance a ver cómo quedó el
+## Pantalla del final de la noche (Plan 5): dice si se ganó o se perdió y por qué (EndingText; al perder, solo la
+## causa). Aparece de a poco, para que se alcance a ver cómo quedó el
 ## escritorio, y tapa todo porque la noche ya terminó.
 ## Desde el Plan 8, al ganar es el resumen entre noches (diseño §5) y su botón empieza la noche siguiente; al
 ## perder, se reintenta la noche. Siempre se puede volver al menú. Al ganar la noche 5, solo queda el menú.
 ## Desde el Plan 9.9, al ganar una noche de la 1 a la 5 muestra su nota (NightGrade).
 ## Desde S21aa (pedido de Benja: la victoria se sentía blanda), al ganar una noche de la 1 a la 5 es un momento de alivio,
 ## como el resumen de Cuphead: sin marco, el cuarto ya en silencio y el fondo que se aclara como un amanecer, a la
-## izquierda aparecen en orden lo que duró la noche, la espera, las vidas y los videos, cada valor contando y con los
-## rombos de sus puntos, y después, a la derecha, el medallón de la nota sale de la oscuridad. Al final aparecen lo que
-## viene y los botones. Un clic o una tecla la salta. La derrota y el final del tutorial siguen con el marco.
+## izquierda aparecen en orden la espera, las vidas y los videos, cada valor contando y con los rombos de sus puntos, y
+## después, a la derecha, el medallón de la nota sale de la oscuridad. Desde el 9-dic (pedido de Benja), sin la línea de
+## lo que duró la noche (el título ya dice la hora en que terminó) ni el nombre de la nota bajo el medallón. Al final
+## aparecen lo que viene y los botones. Un clic o una tecla la salta. La derrota y el final del tutorial siguen con el marco.
 
 ## Se eligió volver a jugar la noche.
 signal retry_pressed
@@ -21,6 +22,7 @@ signal menu_pressed
 signal reveal_finished
 
 const EndingText := preload("res://scripts/core/ending_text.gd")
+const MedalArt := preload("res://scripts/ui/medal_art.gd")
 const FriendRequest := preload("res://scripts/core/friend_request.gd")
 const NightState := preload("res://scripts/core/night_state.gd")
 const NightResults := preload("res://scripts/core/night_results.gd")
@@ -32,7 +34,6 @@ const MENU_KEY := "END_MENU"
 ## Lo de la victoria (ui.csv): el número de la noche (lleva {night}), el nombre de cada línea y el valor de la espera
 ## (lleva {seconds} y {goal}).
 const NIGHT_KEY := "END_NIGHT_LABEL"
-const TIME_KEY := "END_STAT_TIME"
 const WAIT_KEY := "END_STAT_WAIT"
 const WAIT_VALUE_KEY := "END_STAT_WAIT_VALUE"
 const LIVES_KEY := "END_STAT_LIVES"
@@ -66,7 +67,7 @@ const SHAKE_PIXELS := 2.0
 ## Los medallones de Benja (art/sprites/medallion_sprite.aseprite, 28-nov): un cuadro de 36×36 por nota, con su tag
 ## (S, A, B y C). Se ven a ×MEDAL_SCALE, lo más grande que cabe (pedido de Benja: son pocos píxeles).
 @export var medal_frames: SpriteFrames
-## El color del metal de cada nota: los rombos llenos, el nombre de la nota y el resplandor.
+## El color del metal de cada nota: los rombos llenos y el resplandor.
 @export var metal_colors: Dictionary[String, Color] = {}
 ## Qué tan fuerte es el resplandor detrás del medallón, de 0 a 1.
 @export_range(0.0, 1.0) var glow_alpha := 0.45
@@ -91,11 +92,10 @@ var _shake_tween: Tween
 @onready var _kicker: Label = $Center/Box/Kicker
 @onready var _title: Label = $Center/Box/Title
 @onready var _results_box: HBoxContainer = $Center/Box/Results
-@onready var _rows: Array[Node] = [$Center/Box/Results/Stats/Time, $Center/Box/Results/Stats/Wait,
-		$Center/Box/Results/Stats/Lives, $Center/Box/Results/Stats/Content]
+@onready var _rows: Array[Node] = [$Center/Box/Results/Stats/Wait, $Center/Box/Results/Stats/Lives,
+		$Center/Box/Results/Stats/Content]
 @onready var _medal: TextureRect = $Center/Box/Results/Medal/Sprite
 @onready var _glow: ColorRect = $Center/Box/Results/Medal/Glow
-@onready var _caption: Label = $Center/Box/Results/Medal/Caption
 @onready var _dawn: ColorRect = $Dawn
 @onready var _body: RichTextLabel = $Center/Box/Body
 @onready var _buttons: HBoxContainer = $Center/Box/Buttons
@@ -173,42 +173,14 @@ func show_ending(ending: NightState.Ending, state: NightState, fatal_request: Fr
 		_set_outro(1.0)
 
 
-## El medallón de la nota `grade`, como una textura suelta: el cuadro de su tag en medal_frames viene recortado de la hoja
-## (un AtlasTexture), y el brillo del shader cuenta los píxeles de la textura que recibe. Null si no hay medallón.
+## El medallón de la nota `grade`, como una textura suelta (MedalArt). Null si no hay medallón.
 func medal_texture(grade: String) -> Texture2D:
-	if medal_frames == null or not medal_frames.has_animation(grade):
-		return null
 	if not _medal_textures.has(grade):
-		var image := medal_frames.get_frame_texture(grade, 0).get_image()
-		image.convert(Image.FORMAT_RGBA8)
-		_clear_outer_black(image)
-		_medal_textures[grade] = ImageTexture.create_from_image(image)
+		var medal := MedalArt.texture(medal_frames, grade)
+		if medal == null:
+			return null
+		_medal_textures[grade] = medal
 	return _medal_textures[grade]
-
-
-## El medallón de Benja trae debajo una capa negra que llena el cuadro: adentro es el negro de los detalles, pero en las
-## esquinas, fuera del medallón, se vería como un cuadrado. Se vuelve transparente solo el negro que toca el borde del
-## cuadro (relleno por inundación desde los bordes); el de adentro, rodeado de metal, se queda.
-static func _clear_outer_black(image: Image) -> void:
-	var width := image.get_width()
-	var height := image.get_height()
-	var pending: Array[Vector2i] = []
-	for x in width:
-		pending.append(Vector2i(x, 0))
-		pending.append(Vector2i(x, height - 1))
-	for y in height:
-		pending.append(Vector2i(0, y))
-		pending.append(Vector2i(width - 1, y))
-	while not pending.is_empty():
-		var point: Vector2i = pending.pop_back()
-		if point.x < 0 or point.y < 0 or point.x >= width or point.y >= height:
-			continue
-		var color := image.get_pixelv(point)
-		if color.a < 1.0 or color.r > 0.0 or color.g > 0.0 or color.b > 0.0:
-			continue
-		image.set_pixelv(point, Color(0.0, 0.0, 0.0, 0.0))
-		for step: Vector2i in [Vector2i.RIGHT, Vector2i.LEFT, Vector2i.DOWN, Vector2i.UP]:
-			pending.append(point + step)
 
 
 ## Está mostrando la secuencia de la victoria.
@@ -251,18 +223,14 @@ func _prepare(results: NightResults) -> void:
 		return tr(WAIT_VALUE_KEY).format({"seconds": value, "goal": results.wait_goal})
 	var lives_value := func(value: int) -> String: return "%d/%d" % [value, results.lives_max]
 	var videos_value := func(value: int) -> String: return "%d/%d" % [value, results.quota]
-	_rows[0].setup(tr(TIME_KEY), results.seconds, NightResults.clock)
-	_rows[1].setup(tr(WAIT_KEY), results.wait, wait_value, results.wait_points, color)
-	_rows[2].setup(tr(LIVES_KEY), results.lives, lives_value, results.life_points, color)
-	_rows[3].setup(tr(CONTENT_KEY), results.videos, videos_value)
+	_rows[0].setup(tr(WAIT_KEY), results.wait, wait_value, results.wait_points, color)
+	_rows[1].setup(tr(LIVES_KEY), results.lives, lives_value, results.life_points, color)
+	_rows[2].setup(tr(CONTENT_KEY), results.videos, videos_value)
 	_medal.texture = medal_texture(results.grade)
 	_medal.visible = false
 	_medal.position = _medal_rest
 	_medal_material().set_shader_parameter(&"light", 0.0)
 	_medal_material().set_shader_parameter(&"sweep", -1.0)
-	_caption.text = EndingText.grade_title(results.grade, tr)
-	_caption.add_theme_color_override(&"font_color", color)
-	_caption.modulate.a = 0.0
 	var glow := _glow.material as ShaderMaterial
 	glow.set_shader_parameter(&"inner_color", Color(color, glow_alpha))
 	glow.set_shader_parameter(&"strength", 0.0)
@@ -318,7 +286,7 @@ func _fill_pip(row: Node, index: int) -> void:
 
 
 ## El medallón sale de la oscuridad: cae un poco mientras se ilumina hasta su metal, con el resplandor detrás y un golpe
-## que hace temblar la pantalla; después lo cruza un brillo y aparece el nombre de la nota.
+## que hace temblar la pantalla; después lo cruza un brillo.
 func _land_medal() -> void:
 	_medal_landed = true
 	_medal.visible = true
@@ -330,7 +298,6 @@ func _land_medal() -> void:
 	_medal_tween.tween_property(_medal, ^"position", _medal_rest, 0.35) \
 			.set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
 	_medal_tween.tween_property(_glow.material, ^"shader_parameter/strength", 1.0, 0.7).set_ease(Tween.EASE_OUT)
-	_medal_tween.tween_property(_caption, ^"modulate:a", 1.0, 0.4).set_delay(0.35)
 	if not reduce_flashes:
 		_medal_tween.tween_property(material, ^"shader_parameter/sweep", 1.15, 0.7).from(-0.15).set_delay(0.5)
 	_shake_tween = create_tween()

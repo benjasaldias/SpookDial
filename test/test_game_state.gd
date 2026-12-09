@@ -208,6 +208,36 @@ func test_ganar_la_noche_5_termina_la_dificultad() -> bool:
 	return true
 
 
+## Al ganar una noche, su nota queda en el progreso para la Colección, solo si es la mejor (pedido de Benja, 7-dic).
+## Perder, o el tutorial, no guardan nada.
+func test_ganar_una_noche_guarda_su_nota() -> bool:
+	var game := _make_game()
+	game.difficulty = game.catalog.find_difficulty(&"hard")
+	var desk: Node = game.prepare_night(2)
+	var state := NightState.new(game.catalog.night(2, game.difficulty), game.catalog.balance, 3,
+			RandomNumberGenerator.new())
+	state.asked = 4
+	state.waited = 20.0
+	game._on_night_ended(NightState.Ending.SANITY, null, state)
+	check_eq(game.progress.best_grade(&"hard", 2), "", "perder no guarda nota")
+	game._on_night_ended(NightState.Ending.WON, null, state)
+	check_eq(game.progress.best_grade(&"hard", 2), "S", "ganar sin esperas ni heridas guarda la S")
+	state.waited = 4000.0
+	state.friends[0].health_lost = 3
+	game._on_night_ended(NightState.Ending.WON, null, state)
+	check_eq(game.progress.best_grade(&"hard", 2), "S", "una nota peor no la baja")
+	check_eq(game.collection_grades()[&"hard"], ["", "S", "", "", ""], "la Colección la ve en la noche 2 de Difícil")
+	check_eq(game.collection_grades()[&"normal"], ["", "", "", "", ""], "y Normal sigue sin medallones")
+	desk.free()
+	game.tutorial_mode = true
+	desk = game.prepare_night(0)
+	game._on_night_ended(NightState.Ending.WON, null, state)
+	check_eq(game.progress.best_grade(&"normal", 0), "", "el tutorial no tiene nota")
+	desk.free()
+	_free(game)
+	return true
+
+
 ## El menú bloquea Difícil mientras no se termine Normal (D1), y Extremo mientras no se termine Difícil (12 de
 ## noviembre).
 func test_dificil_bloqueada_hasta_terminar_normal() -> bool:

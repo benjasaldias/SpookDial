@@ -13,6 +13,8 @@ extends Control
 ## de siempre), con el logo de Benja a ×3 arriba y los botones flotando sin marco, en ámbar, entre el logo y el PC.
 ## Continuar dice solo "Continuar": la noche y la dificultad aparecen a su derecha al pasar el mouse o al tener el foco.
 ## Desde F6 (30-nov), las Opciones del menú traen el idioma: al cambiarlo, el menú vuelve a escribir sus textos al tiro.
+## Desde el 7-dic (pedido de Benja), Colección, entre Nueva partida y Opciones, muestra el medallón de la mejor nota de
+## cada noche en cada dificultad (CollectionView); mientras está abierta, el logo y los botones se esconden.
 
 signal continue_pressed
 ## Se eligió empezar una partida nueva en `difficulty`.
@@ -31,6 +33,7 @@ const TEXT_KEYS := {
 	"Continue": "MENU_CONTINUE",
 	"ContinueInfo": "MENU_CONTINUE_INFO",
 	"NewGame": "MENU_NEW_GAME",
+	"Collection": "MENU_COLLECTION",
 	"Tutorial": "MENU_TUTORIAL",
 	"Options": "MENU_OPTIONS",
 	"Quit": "MENU_QUIT",
@@ -63,6 +66,10 @@ var _settings := GameSettings.new()
 @onready var _continue_info: Label = $Center/Box/Continue/ContinueInfo
 @onready var _new_game: Button = $Center/Box/NewGame
 @onready var _options_button: Button = $Center/Box/Options
+@onready var _collection_button: Button = $Center/Box/Collection
+@onready var _collection: Control = $CollectionView
+@onready var _logo: Control = $Logo
+@onready var _center: Control = $Center
 @onready var _quit: Button = $Center/Box/Quit
 @onready var _confirm: Control = $Center/Box/Confirm
 @onready var _choice: Control = $Center/Box/Difficulty
@@ -88,6 +95,9 @@ var _saved_difficulty: DifficultyData
 var _all_difficulties: Array[DifficultyData] = []
 var _locked: Array[DifficultyData] = []
 var _with_tutorial := false
+## La nota de cada noche, por id de dificultad (GameState.collection_grades), y cuántas noches tiene cada una.
+var _grades: Dictionary = {}
+var _nights := 5
 
 
 func _ready() -> void:
@@ -110,6 +120,8 @@ func _ready() -> void:
 	_continue.focus_exited.connect(_update_continue_info)
 	_new_game.pressed.connect(_show_choice)
 	_options_button.pressed.connect(func() -> void: _options.open(_settings, true))
+	_collection_button.pressed.connect(_show_collection)
+	_collection.closed.connect(_hide_collection)
 	_quit.pressed.connect(quit_pressed.emit)
 	start.pressed.connect(_on_start_pressed)
 	back.pressed.connect(_show_main)
@@ -121,6 +133,7 @@ func _ready() -> void:
 		var game := get_node("/root/GameState")
 		setup(game.continue_night(), game.settings, game.catalog.find_difficulty(game.save.stored_difficulty()),
 				game.catalog.difficulties, game.locked_difficulties(), true, game.tutorial_done())
+		set_collection(game.collection_grades(), game.LAST_NIGHT)
 		continue_pressed.connect(game.continue_game)
 		new_game_pressed.connect(game.new_game)
 		tutorial_pressed.connect(game.start_tutorial)
@@ -147,6 +160,7 @@ func _apply_texts() -> void:
 	_continue.text = tr(TEXT_KEYS["Continue"])
 	_new_game.text = tr(TEXT_KEYS["NewGame"])
 	_options_button.text = tr(TEXT_KEYS["Options"])
+	_collection_button.text = tr(TEXT_KEYS["Collection"])
 	_quit.text = tr(TEXT_KEYS["Quit"])
 	(_confirm.get_node("Question") as Label).text = tr(TEXT_KEYS["Question"])
 	(_confirm.get_node("Buttons/Yes") as Button).text = tr(TEXT_KEYS["Yes"])
@@ -178,6 +192,27 @@ func setup(saved_night: int, settings: GameSettings, saved_difficulty: Difficult
 	_locked = locked.duplicate()
 	_with_tutorial = with_tutorial
 	_refresh_saved()
+
+
+## Las notas que muestra la Colección: por id de dificultad, un Array con la nota de cada una de sus `nights` noches
+## ("" sin medallón).
+func set_collection(grades: Dictionary, nights: int) -> void:
+	_grades = grades
+	_nights = nights
+
+
+## Abre la Colección y esconde el logo y los botones, que la taparían.
+func _show_collection() -> void:
+	_logo.hide()
+	_center.hide()
+	_collection.open(_all_difficulties, _locked, _grades, _nights)
+
+
+## Al cerrar la Colección vuelven el logo y los botones, con el foco en Colección.
+func _hide_collection() -> void:
+	_logo.show()
+	_center.show()
+	_collection_button.grab_focus()
 
 
 ## La noche guardada junto a Continuar y la lista de dificultades, en el idioma de ahora. La opción marcada se conserva.
@@ -302,7 +337,7 @@ func _show_main() -> void:
 
 
 func _set_main_visible(shown: bool) -> void:
-	for button: Button in [_continue, _new_game, _options_button]:
+	for button: Button in [_continue, _new_game, _collection_button, _options_button]:
 		button.visible = shown
 	_quit.visible = shown and _can_quit()
 	_update_continue_info()

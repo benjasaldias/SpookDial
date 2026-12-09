@@ -431,19 +431,17 @@ func reply_chat_script() -> bool:
 	return true
 
 
-## Avisa en el chat lo que pasó en un paso de la noche: el amigo que se quedó sin señal, el video que mandó
-## un amigo y el que se recibió o se perdió. Si al perderse uno los que quedan ya no alcanzan la cuota, lo avisa ahí
-## mismo: alguien tiene que arriesgarse (decisión de Benja, 11 de noviembre). NightManager lo llama después de
-## avanzar el estado de la noche.
+## Avisa en el chat lo que pasó en un paso de la noche: el video que mandó un amigo y el que se perdió. Si al perderse
+## uno los que quedan ya no alcanzan la cuota, lo avisa ahí mismo: alguien tiene que arriesgarse (decisión de Benja, 11
+## de noviembre). Desde el 9-dic (pedido de Benja), el chat no avisa el video recibido (lo dice el PC) ni la señal que se
+## pierde o vuelve (lo dicen las barritas y la entrada del PC). NightManager lo llama después de avanzar el estado de la
+## noche.
 func report(events: NightState.Events) -> void:
-	for friend_index: int in events.disconnected:
-		_add_notice(friend_index, MessageBuilder.SIGNAL_LOST_KEY, ChatMessage.Tone.DANGER)
 	for friend_index: int in events.videos.offered:
 		# En el tutorial, León ya dijo que mantengas apretada la barra: no repite que mandó un video.
 		if not night().is_tutorial():
 			_add_friend_message(friend_index, MessageBuilder.video_sent(tr))
 	for friend_index: int in events.videos.received:
-		_add_notice(friend_index, MessageBuilder.VIDEO_RECEIVED_KEY, ChatMessage.Tone.GOOD)
 		if friend_index == _round_friend:
 			_tutorial(tutorial_chat.video_received())
 	for friend_index: int in events.videos.lost:
@@ -452,15 +450,13 @@ func report(events: NightState.Events) -> void:
 			_add_notice(friend_index, MessageBuilder.VIDEOS_SHORT_KEY, ChatMessage.Tone.DANGER)
 
 
-## Audio Sync salió bien: la señal del amigo vuelve a 100. Si estaba desconectado, el chat avisa que volvió.
+## Audio Sync salió bien: la señal del amigo vuelve a 100. En el tutorial, si estaba desconectado, León sigue.
 func restore_signal(friend_index: int) -> void:
 	var friend := state.friends[friend_index]
 	var was_offline := not friend.is_online()
 	friend.restore_signal()
-	if was_offline:
-		_add_notice(friend_index, MessageBuilder.SIGNAL_BACK_KEY, ChatMessage.Tone.GOOD)
-		if friend_index == _tutorial_friend:
-			_tutorial(tutorial_chat.signal_restored())
+	if was_offline and friend_index == _tutorial_friend:
+		_tutorial(tutorial_chat.signal_restored())
 
 
 ## El amigo no tiene ni solicitud ni accidente, y está disponible.
@@ -737,7 +733,6 @@ func _do_story(item: StoryRunner.Item) -> void:
 			if friend.is_online():
 				friend.cut_signal()
 				director.friend_hurt()
-				_add_notice(item.friend, MessageBuilder.SIGNAL_LOST_KEY, ChatMessage.Tone.DANGER)
 		StoryRunner.Command.DECISION:
 			incidents[item.friend] = FriendIncident.for_decision(item.decision, item.friend,
 					item.decision.time(catalog.balance.incident_seconds * timer_scale)) as FriendIncident

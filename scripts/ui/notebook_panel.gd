@@ -10,22 +10,19 @@ const NotebookMemory := preload("res://scripts/core/notebook_memory.gd")
 const NotebookPage := preload("res://scripts/core/notebook_page.gd")
 const PixelText := preload("res://scripts/ui/pixel_text.gd")
 
-## Textos del panel (ui.csv). NOTEBOOK_FOR_FRIEND lleva {friend}.
+## Textos del panel (ui.csv). Desde el 9-dic (pedido de Benja), sin "Ayudando a León": lo dice la pestaña del chat.
 const PICK_ENTITY_KEY := "NOTEBOOK_PICK_ENTITY"
-const FOR_FRIEND_KEY := "NOTEBOOK_FOR_FRIEND"
 
 ## El amigo cuya página se muestra: el del chat.
 var friend_index := 0
 
 var _memory: NotebookMemory
 var _entities: Array[EntityData] = []
-var _friend_names: Array[String] = []
 var _tabs: Array[Button] = []
 ## La entidad cuya página se ve ahora: al cambiar de página, la página vuelve arriba.
 var _shown_entity: EntityData
 
 @onready var _page: PanelContainer = $Page
-@onready var _friend_label: Label = $Page/Layout/Friend
 @onready var _index: HFlowContainer = $Page/Layout/Index
 @onready var _scroll: ScrollContainer = $Page/Layout/Scroll
 @onready var _title: Label = $Page/Layout/Scroll/Content/Title
@@ -40,16 +37,14 @@ func _ready() -> void:
 
 
 ## Conecta el cuaderno a la memoria de páginas. Crea una pestaña por cada entidad de `entities`
-## (las conocidas en la noche), en orden.
-func setup(memory: NotebookMemory, entities: Array[EntityData], friends: Array[FriendData]) -> void:
+## (las conocidas en la noche), en orden. Los amigos ya no se usan (decían "Ayudando a León" hasta el 9-dic).
+func setup(memory: NotebookMemory, entities: Array[EntityData], _friends: Array[FriendData]) -> void:
 	_memory = memory
 	_entities = entities
-	for friend: FriendData in friends:
-		_friend_names.append(tr(friend.name_key))
 	var tab_group := ButtonGroup.new()
 	for entity: EntityData in entities:
 		var tab := Button.new()
-		tab.text = tr(entity.name_key)
+		tab.text = tr(entity.name_key if entity.tab_key.is_empty() else entity.tab_key)
 		tab.toggle_mode = true
 		tab.button_group = tab_group
 		tab.pressed.connect(_on_tab_pressed.bind(entity))
@@ -90,7 +85,6 @@ func _refresh() -> void:
 	if _memory == null:
 		return
 	var entity := _memory.page_for(friend_index)
-	_friend_label.text = tr(FOR_FRIEND_KEY).format({"friend": _friend_names[friend_index]})
 	for index in _tabs.size():
 		_tabs[index].set_pressed_no_signal(_entities[index] == entity)
 	if entity != _shown_entity:

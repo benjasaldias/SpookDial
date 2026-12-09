@@ -9,8 +9,6 @@ extends Resource
 @export var id: StringName
 ## Su nombre (ui.csv).
 @export var name_key: String
-## Una línea que la describe en el menú (ui.csv).
-@export var description_key: String
 ## Las noches 1 a 5, en orden. La noche 0 (el tutorial) es una sola, la del catálogo.
 @export var nights: Array[NightData] = []
 ## En qué noche empieza una partida nueva: la 1 en las 3 dificultades desde el 25-nov, porque el tutorial es un modo

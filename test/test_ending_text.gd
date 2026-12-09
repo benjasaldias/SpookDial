@@ -8,17 +8,9 @@ const NightState := preload("res://scripts/core/night_state.gd")
 const FORMATS := {
 	"END_WON": "Ganaste con {received} de {quota}.",
 	"END_NEW_PAGES": "Noche {night}: {pages}.",
-	"END_NO_NEW_PAGES": "Noche {night}: nada.",
 	"END_QUOTA": "Faltó: {received} de {quota}.",
 	"END_FRIEND_DIED": "Murió {friend}.",
-	"END_ENTITY": "Era {entity}.",
-	"END_RULE": "Regla {number}: {rule}.",
-	"END_CORRECT": "Correcta: {action}.",
-	"END_CHOSEN_BY_PLAYER": "Respondiste: {action}.",
-	"END_CHOSEN_ALONE": "{friend} eligió solo: {action}.",
-	"END_CHOSEN_OFFLINE": "{friend} sin señal eligió: {action}.",
 	"END_UNLOCKED": "Desbloqueaste {difficulty}.",
-	"END_GRADE": "Nota {grade}",
 }
 const FRIENDS: Array[String] = ["León", "Gonzalo", "Agustín"]
 
@@ -77,28 +69,12 @@ func test_un_dial_en_0() -> bool:
 	return true
 
 
-func test_si_murio_un_amigo_explica_la_solicitud() -> bool:
-	var body := EndingText.body(NightState.Ending.FRIEND_DIED, _make_state(), _fatal_request(&"a4", true), FRIENDS, _translate)
-	var expected := "\n".join([
-		"Murió Gonzalo.",
-		"",
-		"Era K_beast_NAME.",
-		"END_SITUATION",
-		"• K_beast_O1_Q — K_beast_O1_NO",
-		"• K_beast_O2_Q — K_beast_O2_YES",
-		"Regla 2: K_RULE.",
-		"Correcta: K_beast_A3.",
-		"Respondiste: K_beast_A4.",
-	])
-	check_eq(_plain(body), expected, "la explicación")
-	check(body.contains("[color=#%s]K_beast_A3[/color]" % EndingText.CORRECT_COLOR), "la correcta, en verde")
-	check(body.contains("[color=#%s]K_beast_A4[/color]" % EndingText.CHOSEN_COLOR), "la elegida, en rojo")
-	return true
-
-
-func test_si_el_amigo_decidio_solo() -> bool:
-	var body := EndingText.body(NightState.Ending.FRIEND_DIED, _make_state(), _fatal_request(&"a1", false), FRIENDS, _translate)
-	check(_plain(body).ends_with("Gonzalo eligió solo: K_beast_A1."), "dice que nadie respondió: %s" % _plain(body))
+## Al perder, solo la causa (pedido de Benja, 9-dic): ya no explica la consulta en que murió el amigo.
+func test_si_murio_un_amigo_solo_dice_quien() -> bool:
+	for by_player: bool in [true, false]:
+		var body := EndingText.body(NightState.Ending.FRIEND_DIED, _make_state(), _fatal_request(&"a4", by_player), FRIENDS,
+				_translate)
+		check_eq(_plain(body), "Murió Gonzalo.", "solo la causa")
 	return true
 
 
@@ -113,12 +89,9 @@ func test_los_corchetes_se_ven_como_texto() -> bool:
 func test_sus_textos_existen() -> bool:
 	var previous := TranslationServer.get_locale()
 	TranslationServer.set_locale("es")
-	var keys: Array = [EndingText.WON_TITLE_KEY, EndingText.LOST_TITLE_KEY, EndingText.ENTITY_KEY, EndingText.SITUATION_KEY,
-			EndingText.RULE_KEY, EndingText.CORRECT_KEY, EndingText.CHOSEN_BY_PLAYER_KEY, EndingText.CHOSEN_ALONE_KEY,
-			EndingText.CHOSEN_OFFLINE_KEY, EndingText.TUTORIAL_TITLE_KEY, EndingText.VICTORY_TITLE_KEY,
-			EndingText.TUTORIAL_KEY, EndingText.VICTORY_KEY, EndingText.NEW_PAGES_KEY, EndingText.NO_NEW_PAGES_KEY,
-			"END_NEXT", "END_MENU", EndingText.UNLOCKED_KEY, EndingText.GRADE_KEY, "END_NIGHT_LABEL", "END_STAT_TIME",
-			"END_STAT_WAIT", "END_STAT_WAIT_VALUE", "END_STAT_LIVES", "END_STAT_CONTENT"]
+	var keys: Array = [EndingText.WON_TITLE_KEY, EndingText.LOST_TITLE_KEY,
+			EndingText.VICTORY_TITLE_KEY, EndingText.VICTORY_KEY, EndingText.NEW_PAGES_KEY,
+			"END_NEXT", "END_MENU", EndingText.UNLOCKED_KEY, "END_NIGHT_LABEL", "END_STAT_WAIT", "END_STAT_WAIT_VALUE", "END_STAT_LIVES", "END_STAT_CONTENT"]
 	keys.append_array(EndingText.REASON_KEYS.values())
 	for key: String in keys:
 		check(String(TranslationServer.translate(key)) != key, "falta %s en ui.csv" % key)
@@ -127,14 +100,7 @@ func test_sus_textos_existen() -> bool:
 		"END_QUOTA": ["{time}", "{received}", "{quota}"],
 		"END_WON_TITLE": ["{time}"],
 		"END_FRIEND_DIED": ["{friend}"],
-		"END_ENTITY": ["{entity}"],
-		"END_RULE": ["{number}", "{rule}"],
-		"END_CORRECT": ["{action}"],
-		"END_CHOSEN_BY_PLAYER": ["{action}"],
-		"END_CHOSEN_ALONE": ["{friend}", "{action}"],
-		"END_CHOSEN_OFFLINE": ["{friend}", "{action}"],
 		"END_UNLOCKED": ["{difficulty}"],
-		"END_GRADE": ["{grade}"],
 		"END_NIGHT_LABEL": ["{night}"],
 		"END_STAT_WAIT_VALUE": ["{seconds}", "{goal}"],
 	}
@@ -145,17 +111,8 @@ func test_sus_textos_existen() -> bool:
 	return true
 
 
-func test_si_el_amigo_estaba_sin_senal() -> bool:
-	var request := _fatal_request(&"a1", false)
-	request.decided_offline = true
-	var body := EndingText.body(NightState.Ending.FRIEND_DIED, _make_state(), request, FRIENDS, _translate)
-	check(_plain(body).ends_with("Gonzalo sin señal eligió: K_beast_A1."), "dice que estaba sin señal: %s" % _plain(body))
-	return true
-
-
-## Los títulos al ganar: el tutorial, una noche y la última (diseño §5).
+## Los títulos al ganar: una noche y la última (diseño §5).
 func test_titulos_al_ganar() -> bool:
-	check_eq(EndingText.won_title(0, _translate), "END_TUTORIAL_TITLE", "tutorial")
 	check_eq(EndingText.won_title(3, _translate), "END_WON_TITLE", "una noche")
 	var with_time := func(key: String) -> String: return "A las {time}" if key == "END_WON_TITLE" else key
 	check_eq(EndingText.won_title(1, with_time, "06:30"), "A las 06:30", "dice la hora en que terminó (Plan 9.8)")
@@ -171,8 +128,7 @@ func test_el_resumen_entre_noches() -> bool:
 	check_eq(_plain(EndingText.summary(2, state, pages, _translate)), "Ganaste con 2 de 2.\n\nNoche 3: El [Cuero], La Viuda.",
 			"con páginas nuevas")
 	var none: Array[String] = []
-	check_eq(EndingText.summary(4, state, none, _translate), "Ganaste con 2 de 2.\n\nNoche 5: nada.", "sin páginas")
-	check_eq(EndingText.summary(0, state, none, _translate), "END_TUTORIAL", "el tutorial")
+	check_eq(EndingText.summary(4, state, none, _translate), "Ganaste con 2 de 2.", "sin páginas, nada más")
 	check_eq(EndingText.summary(EndingText.LAST_NIGHT, state, none, _translate), "Ganaste con 2 de 2.\n\nEND_VICTORY",
 			"la victoria final")
 	return true
@@ -190,34 +146,11 @@ func test_la_victoria_avisa_lo_desbloqueado() -> bool:
 	return true
 
 
-## La nota al ganar (Plan 9.9): la letra. Desde S21aa, la espera y las vidas son líneas de la pantalla de victoria.
-func test_la_nota() -> bool:
-	check_eq(EndingText.grade_title("A", _translate), "Nota A", "la letra")
-	return true
-
-
 ## Lo que viene, sin los videos (S21aa): la pantalla de victoria lo muestra debajo del medallón.
 func test_lo_que_viene() -> bool:
 	var pages: Array[String] = ["El [Cuero]", "La Viuda"]
 	var none: Array[String] = []
 	check_eq(_plain(EndingText.outlook(2, pages, _translate)), "Noche 3: El [Cuero], La Viuda.", "las páginas")
-	check_eq(EndingText.outlook(4, none, _translate), "Noche 5: nada.", "sin páginas")
+	check_eq(EndingText.outlook(4, none, _translate), "", "sin páginas, nada (Benja, 9-dic)")
 	check_eq(EndingText.outlook(EndingText.LAST_NIGHT, none, _translate), "END_VICTORY", "la victoria")
-	return true
-
-
-## Si el amigo murió por la acción letal, la pantalla final lo dice: esa acción siempre mata (decisión de Benja en F3).
-func test_si_murio_por_la_accion_letal() -> bool:
-	var request := FriendRequest.new()
-	request.friend_index = 1
-	request.entity = Fixtures.make_entity()
-	request.entity.rules[1].lethal_action_id = &"a1"
-	request.situation = {&"o1": &"no", &"o2": &"yes"}
-	request.finish(request.entity.find_action(&"a1"), true)
-	var body := _plain(EndingText.body(NightState.Ending.FRIEND_DIED, _make_state(), request, FRIENDS, _translate))
-	check(body.ends_with("Respondiste: K_beast_A1.\nEND_LETHAL"), "agrega que esa acción siempre mata: " + body)
-	var previous := TranslationServer.get_locale()
-	TranslationServer.set_locale("es")
-	check(String(TranslationServer.translate(EndingText.LETHAL_KEY)) != EndingText.LETHAL_KEY, "existe END_LETHAL")
-	TranslationServer.set_locale(previous)
 	return true

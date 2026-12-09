@@ -413,3 +413,55 @@ func test_cambia_de_idioma_al_tiro() -> bool:
 	menu.free()
 	TranslationServer.set_locale(previous)
 	return true
+
+
+## La Colección (pedido de Benja, 7-dic): una fila por dificultad y una columna por noche, con el medallón de la mejor nota
+## a ×2 y la silueta donde todavía no hay; la dificultad bloqueada sale con su candado. Mientras está abierta, el logo y
+## los botones se esconden, y Volver o Esc la cierran.
+func test_la_coleccion() -> bool:
+	var menu := _make_menu(-1)
+	var collection_button := _button(menu, "Collection")
+	check(collection_button.visible, "el botón Colección")
+	check_eq(collection_button.text, tr("MENU_COLLECTION"), "con su texto")
+	check_eq(collection_button.get_index(), _button(menu, "NewGame").get_index() + 1, "después de Nueva partida")
+	menu.set_collection({&"normal": ["S", "A", "", "C", ""], &"hard": ["", "", "", "", ""]}, 5)
+	var view := menu.get_node("CollectionView") as Control
+	check(not view.visible, "cerrada al empezar")
+	collection_button.pressed.emit()
+	check(view.visible, "se abre")
+	check(not (menu.get_node("Logo") as Control).visible and not (menu.get_node("Center") as Control).visible,
+			"sin el logo ni los botones")
+	check_eq(view.medal_cell(0, 1).texture, view.medal_texture("S"), "Normal 1, el oro")
+	check_eq(view.medal_cell(0, 2).texture, view.medal_texture("A"), "Normal 2, la plata")
+	check_eq(view.medal_cell(0, 4).texture, view.medal_texture("C"), "Normal 4, el cobre gastado")
+	check_eq(view.medal_cell(0, 3).texture, view.medal_texture(""), "Normal 3, la silueta")
+	check_eq(view.medal_cell(1, 5).texture, view.medal_texture(""), "Difícil 5, la silueta")
+	check(view.medal_texture("") != view.medal_texture("C"), "la silueta no es un medallón")
+	check_eq(view.medal_cell(0, 1).custom_minimum_size, Vector2(72, 72), "a ×2")
+	var hard_name := view.get_node("Center/Box/Grid").get_child(2 * 6) as HBoxContainer
+	check(hard_name.get_child(0) is TextureRect, "Difícil, bloqueada, con el candado")
+	var normal_name := view.get_node("Center/Box/Grid").get_child(6) as HBoxContainer
+	check_eq(normal_name.get_child_count(), 1, "Normal, sin candado")
+	view.get_node("Center/Box/Back").pressed.emit()
+	check(not view.visible, "Volver la cierra")
+	check((menu.get_node("Logo") as Control).visible and (menu.get_node("Center") as Control).visible,
+			"vuelven el logo y los botones")
+	collection_button.pressed.emit()
+	var escape := InputEventAction.new()
+	escape.action = &"ui_cancel"
+	escape.pressed = true
+	view._unhandled_input(escape)
+	check(not view.visible, "Esc también")
+	menu.free()
+	return true
+
+
+## Al elegir la dificultad, Colección se esconde con los demás botones del menú, y vuelve con ellos.
+func test_la_coleccion_se_esconde_al_elegir() -> bool:
+	var menu := _make_menu(-1)
+	_button(menu, "NewGame").pressed.emit()
+	check(not _button(menu, "Collection").visible, "escondida en la elección")
+	_button(menu, "Difficulty/Buttons/Back").pressed.emit()
+	check(_button(menu, "Collection").visible, "vuelve")
+	menu.free()
+	return true

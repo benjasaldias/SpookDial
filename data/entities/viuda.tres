@@ -122,6 +122,7 @@ variant_keys = Array[String](["TRAIT_ICY_MIST_2", "TRAIT_ICY_MIST_3", "TRAIT_ICY
 script = ExtResource("1_entity")
 id = &"viuda"
 name_key = "ENTITY_VIUDA_NAME"
+tab_key = "ENTITY_VIUDA_TAB"
 lore_key = "ENTITY_VIUDA_LORE"
 place_keys = Array[String](["PLACE_DIRT_ROAD", "PLACE_BRIDGE", "PLACE_LAKE_SHORE", "PLACE_PASTURE"])
 cave_place_keys = Array[String](["PLACE_CAVE_LAGOON"])

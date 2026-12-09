@@ -232,12 +232,11 @@ func test_los_textos_de_videos_y_senal_existen() -> bool:
 	TranslationServer.set_locale("es")
 	check(String(TranslationServer.translate(MessageBuilder.VIDEO_SENT_KEY)) != MessageBuilder.VIDEO_SENT_KEY,
 			"falta FRIEND_VIDEO_SENT en messages.csv")
-	for key: String in [MessageBuilder.VIDEO_RECEIVED_KEY, MessageBuilder.VIDEO_LOST_KEY, MessageBuilder.SIGNAL_LOST_KEY,
-			MessageBuilder.SIGNAL_BACK_KEY]:
-		check(String(TranslationServer.translate(key)).contains("{friend}"), "%s debe estar en ui.csv con {friend}" % key)
-	for placeholder: String in ["{received}", "{quota}"]:
-		check(String(TranslationServer.translate(MessageBuilder.VIDEO_RECEIVED_KEY)).contains(placeholder),
-				"CHAT_VIDEO_RECEIVED debe tener %s" % placeholder)
+	check(String(TranslationServer.translate(MessageBuilder.VIDEO_LOST_KEY)).contains("{friend}"),
+			"CHAT_VIDEO_LOST debe estar en ui.csv con {friend}")
+	for placeholder: String in ["{received}", "{quota}", "{skull}"]:
+		check(String(TranslationServer.translate(MessageBuilder.VIDEOS_SHORT_KEY)).contains(placeholder),
+				"CHAT_VIDEOS_SHORT debe tener %s" % placeholder)
 	TranslationServer.set_locale(previous)
 	return true
 

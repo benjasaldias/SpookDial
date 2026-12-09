@@ -6,7 +6,10 @@ extends Resource
 @export var id: StringName
 ## Clave del nombre en notebook.csv. Los amigos nunca lo dicen; aparece al identificarla.
 @export var name_key: String
-## Clave del folclore (2 a 4 líneas) en notebook.csv.
+## Clave del nombre de su pestaña en el cuaderno (notebook.csv), sin artículo: con él, las 7 pestañas de la noche 5 caben
+## en una fila (pedido de Benja, 9-dic). Vacío: el nombre (name_key).
+@export var tab_key: String
+## Clave del folclore (1 a 5 líneas: la página se ve sin scroll con la letra al 125 %, 9-dic) en notebook.csv.
 @export var lore_key: String
 @export var sketch: Texture2D
 ## Claves de los lugares donde aparece, en messages.csv. Cada lugar es de 2 criaturas (decisión de Benja en F2).

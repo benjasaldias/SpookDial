@@ -44,3 +44,35 @@ func test_dificil_se_desbloquea_al_terminar_normal() -> bool:
 	check(progress.is_unlocked(hard), "al terminar Normal, desbloqueada")
 	progress.clear()
 	return true
+
+
+## La Colección del menú (pedido de Benja, 7-dic): cada noche de cada dificultad guarda su mejor nota, y una peor no la
+## baja.
+func test_la_mejor_nota_de_cada_noche() -> bool:
+	var progress := _make_progress()
+	check_eq(progress.best_grade(&"normal", 1), "", "sin ganar, sin nota")
+	check(progress.record_grade(&"normal", 1, "B"), "la primera nota se guarda")
+	check_eq(GameProgress.new(TEST_PATH).best_grade(&"normal", 1), "B", "otra lectura la ve")
+	check(not progress.record_grade(&"normal", 1, "C"), "una peor no se guarda")
+	check_eq(progress.best_grade(&"normal", 1), "B", "sigue la B")
+	check(progress.record_grade(&"normal", 1, "S"), "una mejor, sí")
+	check_eq(progress.best_grade(&"normal", 1), "S", "queda la S")
+	check(not progress.record_grade(&"normal", 1, "S"), "la misma no cambia nada")
+	check_eq(progress.best_grade(&"normal", 2), "", "la noche 2 es aparte")
+	check_eq(progress.best_grade(&"hard", 1), "", "y la noche 1 de Difícil también")
+	check(not progress.record_grade(&"hard", 1, "Z"), "una nota que no existe no se guarda")
+	progress.clear()
+	return true
+
+
+## Las notas y las dificultades terminadas van en el mismo archivo: guardar una no borra la otra.
+func test_las_notas_y_lo_terminado_conviven() -> bool:
+	var progress := _make_progress()
+	progress.record_grade(&"normal", 5, "A")
+	progress.mark_finished(&"normal")
+	check_eq(progress.best_grade(&"normal", 5), "A", "terminar Normal no borra la nota")
+	progress.record_grade(&"hard", 1, "C")
+	check(progress.has_finished(&"normal"), "guardar una nota no borra lo terminado")
+	progress.clear()
+	check_eq(progress.best_grade(&"normal", 5), "", "al borrarlo, nada")
+	return true

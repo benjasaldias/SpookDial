@@ -134,6 +134,7 @@ variant_keys = Array[String](["TRAIT_SHED_SKIN_2", "TRAIT_SHED_SKIN_3"])
 script = ExtResource("1_entity")
 id = &"imbunche"
 name_key = "ENTITY_IMBUNCHE_NAME"
+tab_key = "ENTITY_IMBUNCHE_TAB"
 lore_key = "ENTITY_IMBUNCHE_LORE"
 place_keys = Array[String](["PLACE_ABANDONED_HOUSE", "PLACE_DOCK"])
 cave_place_keys = Array[String](["PLACE_CAVE", "PLACE_CAVE_TUNNEL"])

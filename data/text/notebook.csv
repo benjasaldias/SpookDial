@@ -1,7 +1,8 @@
 keys,es,en
 RULE_OTHERWISE,En cualquier otro caso,Any other case
 ENTITY_TUE_TUE_NAME,El Tue Tué,Tue Tué
-ENTITY_TUE_TUE_LORE,"Un brujo que se unta la garganta con un ungüento: su cabeza se desprende y sale a volar de noche, con las orejas como alas y la cara cubierta de plumas. Su grito de dos notas anuncia una muerte. En el campo le ofrecen sal: dicen que al otro día el brujo llega en persona a pedirla.","A warlock who rubs an ointment on his throat: his head comes off and flies out at night, with his ears as wings and his face covered in feathers. His two-note cry foretells a death. In the countryside people offer him salt: they say the next day the warlock shows up in person to ask for it."
+ENTITY_TUE_TUE_TAB,Tue Tué,Tue Tué
+ENTITY_TUE_TUE_LORE,"Un brujo cuya cabeza vuela de noche, con las orejas como alas. Su grito de dos notas anuncia una muerte.","A warlock whose head flies at night, with his ears as wings. His two-note cry foretells a death."
 TRAIT_BIRD_WITH_FACE_LABEL,pájaro con cara de persona,bird with a person's face
 TRAIT_TWO_NOTE_CRY_LABEL,grito de dos notas,two-note cry
 TRAIT_OINTMENT_SMELL_LABEL,olor dulzón a ungüento,sickly-sweet ointment smell
@@ -15,7 +16,8 @@ RULE_TUE_TUE_1,Si gritó tres veces,If it cried three times
 RULE_TUE_TUE_2,Si gritó una vez y da vueltas sobre una casa,If it cried once and is circling over a house
 RULE_TUE_TUE_3,Si ahora no grita,If it's not crying now
 ENTITY_CALCHONA_NAME,La Calchona,Calchona
-ENTITY_CALCHONA_LORE,"Una mujer del campo que tomaba pociones a escondidas para volverse oveja y salir de noche. Su marido encontró los frascos y los tiró al río: ella quedó para siempre como una oveja negra, con el pelo de mujer. Vaga sola, balando. Dicen que basta con dejarle un plato de comida, pero no perdona a quien se acerca a burlarse.","A country woman who secretly drank potions to turn into a sheep and roam at night. Her husband found the jars and threw them in the river: she was left forever as a black sheep, with a woman's hair. She wanders alone, bleating. They say leaving her a plate of food is enough, but she never forgives anyone who comes close to mock her."
+ENTITY_CALCHONA_TAB,Calchona,Calchona
+ENTITY_CALCHONA_LORE,Una mujer que tomaba pociones para volverse oveja. Su marido tiró los frascos al río y quedó así para siempre.,A woman who drank potions to turn into a sheep. Her husband threw the jars in the river and she stayed that way forever.
 TRAIT_LONE_BLEAT_LABEL,oveja balando sola,sheep bleating alone
 TRAIT_LONG_TANGLED_HAIR_LABEL,pelo largo y enredado,"long, tangled hair"
 TRAIT_SNAGGED_THREADS_LABEL,hebras enganchadas,snagged threads
@@ -28,7 +30,8 @@ OBS_CALCHONA_APPROACHING_Q,¿Se está acercando?,Is it coming closer?
 RULE_CALCHONA_1,Si bufa y se está acercando,If it snorts and is coming closer
 RULE_CALCHONA_2,Si bala como llorando,If it bleats like it's crying
 ENTITY_CUERO_NAME,El Cuero,The Hide
-ENTITY_CUERO_LORE,"Vive en los lagos y pozones. Parece un cuero de vaca estirado, con garras en los bordes y ojos por encima. Sale a secarse en las piedras de la orilla y, si alguien se acerca, lo envuelve y lo arrastra al fondo. Dicen que les teme a las ramas con espinas.","It lives in lakes and deep pools. It looks like a stretched cowhide, with claws along its edges and eyes on top. It comes out to dry on the rocks by the shore and, if someone gets close, it wraps them up and drags them to the bottom. They say it fears thorny branches."
+ENTITY_CUERO_TAB,Cuero,The Hide
+ENTITY_CUERO_LORE,"Vive en lagos y pozones. Parece un cuero de vaca estirado, con garras en los bordes. Si alguien se acerca, lo envuelve y lo arrastra al fondo. Dicen que les teme a las ramas con espinas.","It lives in lakes and deep pools. It looks like a stretched cowhide, with claws along its edges. If someone gets close, it wraps them up and drags them under. They say it fears thorny branches."
 TRAIT_FLOATING_HIDE_LABEL,cuero de vaca estirado,stretched cowhide
 TRAIT_ICY_MIST_LABEL,neblina helada,icy mist
 TRAIT_DRAG_MARKS_LABEL,marcas de arrastre,drag marks
@@ -41,7 +44,8 @@ OBS_CUERO_WHISTLE_Q,¿Se oye un silbido?,Can you hear a whistle?
 RULE_CUERO_1,Si se oye un silbido,If there's a whistle
 RULE_CUERO_2,Si está en la orilla,If it's on the shore
 ENTITY_VIUDA_NAME,La Viuda,The Widow
-ENTITY_VIUDA_LORE,"Una mujer altísima, vestida de negro y con la cara tapada, que se aparece de noche en los caminos solitarios. A veces pide que la ayuden a cruzar un estero, y quien la carga ya no vuelve a ser el mismo. Dicen que se aleja con oraciones.","A very tall woman, dressed in black with her face covered, who appears at night on lonely roads. Sometimes she asks for help crossing a creek, and whoever carries her is never the same again. They say prayers drive her away."
+ENTITY_VIUDA_TAB,Viuda,The Widow
+ENTITY_VIUDA_LORE,"Una mujer altísima, de negro y con la cara tapada, que ronda los caminos solitarios. Quien la carga para cruzar un estero no vuelve a ser el mismo.","A very tall woman in black with her face covered, who haunts lonely roads. Whoever carries her across a creek is never the same again."
 TRAIT_BLACK_VEIL_LABEL,velo negro,black veil
 TRAIT_HEEL_STEPS_LABEL,pasos de tacos,clicking heels
 ACTION_VIUDA_PRAY,Rezar en voz alta,Pray out loud
@@ -55,7 +59,8 @@ RULE_VIUDA_1,Si sus tacos suenan rápido,If her heels sound fast
 RULE_VIUDA_2,Si pidió ayuda para cruzar,If she asked for help crossing
 RULE_VIUDA_3,Si no deja huellas,If she leaves no footprints
 ENTITY_TRAUCO_NAME,El Trauco,Trauco
-ENTITY_TRAUCO_LORE,"Un hombrecito de los bosques de Chiloé, de menos de un metro, con traje y sombrero de quilineja. Se apoya en un bastón retorcido, y con su hacha de piedra derriba un árbol en tres golpes. Su mirada tuerce la cara de quien la recibe. Nunca actúa frente a testigos, y si le tiras arena se queda contando los granos.","A little man from the forests of Chiloé, under three feet tall, with a suit and hat woven from quilineja. He leans on a twisted cane, and with his stone ax he fells a tree in three blows. His gaze twists the face of whoever meets it. He never acts in front of witnesses, and if you throw sand at him he stays there counting the grains."
+ENTITY_TRAUCO_TAB,Trauco,Trauco
+ENTITY_TRAUCO_LORE,"Un hombrecito de Chiloé que bota un árbol en tres hachazos. Su mirada te tuerce la cara, y la arena lo distrae.","A little man from Chiloé who fells a tree in three ax blows. His gaze twists your face, and sand distracts him."
 TRAIT_LITTLE_MAN_LABEL,hombrecito,little man
 TRAIT_THREE_BLOWS_LABEL,tres golpes secos,three dull thuds
 ACTION_TRAUCO_LOOK_DOWN,"Mirar al suelo, nunca a los ojos","Look at the ground, never in his eyes"
@@ -69,7 +74,8 @@ RULE_TRAUCO_1,Si sus pasos chapotean,If his steps squelch
 RULE_TRAUCO_2,Si el Trauco lo vio primero,If Trauco saw him first
 RULE_TRAUCO_3,Si lleva el bastón,If he's carrying the cane
 ENTITY_BASILISCO_NAME,El Basilisco,The Basilisk
-ENTITY_BASILISCO_LORE,"Nace de un huevo chico y arrugado que pone un gallo viejo. Es una culebra con cabeza de gallo que se esconde bajo el piso de las casas y se alimenta del aliento de quienes duermen arriba, que se secan de a poco. Hay que encontrar el huevo y quemarlo antes de que nazca.","It hatches from a small, wrinkled egg laid by an old rooster. It's a snake with a rooster's head that hides under the floor of houses and feeds on the breath of those who sleep above, who slowly wither away. You have to find the egg and burn it before it hatches."
+ENTITY_BASILISCO_TAB,Basilisco,The Basilisk
+ENTITY_BASILISCO_LORE,"Una culebra con cabeza de gallo que nace del huevo de un gallo viejo. Bajo el piso, se alimenta del aliento de quienes duermen arriba.","A snake with a rooster's head that hatches from an old rooster's egg. Under the floor, it feeds on the breath of those sleeping above."
 TRAIT_CROW_UNDERFLOOR_LABEL,canto de gallo bajo el piso,rooster crowing under the floor
 TRAIT_SHED_SKIN_LABEL,piel de culebra mudada,shed snakeskin
 TRAIT_STALE_AIR_LABEL,aire viciado y pesado,"stale, heavy air"
@@ -83,7 +89,8 @@ OBS_BASILISCO_CROWS_Q,¿Cuántas veces canta el gallo?,How many times does the r
 RULE_BASILISCO_1,Si hay un huevo chico y el gallo canta una vez,If there's a small egg and the rooster crows once
 RULE_BASILISCO_2,Si hay una tabla levantada,If there's a raised board
 ENTITY_IMBUNCHE_NAME,El Imbunche,Imbunche
-ENTITY_IMBUNCHE_LORE,El guardián de la cueva donde se reúnen los brujos de Chiloé. Es un ser deforme que avanza saltando en una sola pierna y no habla: solo gruñe. Los brujos lo robaron cuando era guagua y a veces todavía llora como entonces. Nadie entra a la cueva sin que él lo sepa. Dicen que se le deja pan en la entrada para tenerlo tranquilo.,"The guardian of the cave where the warlocks of Chiloé gather. It's a deformed being that hops forward on a single leg and doesn't speak: it only grunts. The warlocks stole it as a baby, and sometimes it still cries like it did back then. Nobody enters the cave without it knowing. They say you leave bread at the entrance to keep it calm."
+ENTITY_IMBUNCHE_TAB,Imbunche,Imbunche
+ENTITY_IMBUNCHE_LORE,Un bebé deformado por años que protege la cueva de los brujos.,A baby deformed over the years who protects the warlocks' cave.
 TRAIT_ONE_LEG_HOP_LABEL,salta en una sola pierna,hops on one leg
 TRAIT_HOARSE_GRUNTS_LABEL,gruñidos roncos,hoarse grunts
 ACTION_IMBUNCHE_BACK_OUT,"Salir retrocediendo, sin darle la espalda",Back out while facing it

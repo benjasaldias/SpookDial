@@ -8,9 +8,12 @@ extends Node
 ## Desde el 25-nov (decisión de Benja), el tutorial (la noche 0) es un modo aparte, que se elige primero en la lista de
 ## dificultades: no toca la partida guardada, al terminarlo queda marcado en el progreso y el menú vuelve a abrirse en la
 ## lista. Normal empieza en la noche 1, como las demás.
+## Desde el 7-dic (pedido de Benja), al ganar una noche de la 1 a la 5 su nota queda en el progreso, si es la mejor que se
+## sacó en esa noche y dificultad: es lo que muestra la Colección del menú.
 
 const GameProgress := preload("res://scripts/core/game_progress.gd")
 const GameSettings := preload("res://scripts/core/game_settings.gd")
+const NightGrade := preload("res://scripts/core/night_grade.gd")
 const NightState := preload("res://scripts/core/night_state.gd")
 const SaveGame := preload("res://scripts/core/save_game.gd")
 const DESK_SCENE := preload("res://scenes/desk/desk.tscn")
@@ -91,6 +94,18 @@ func locked_difficulties() -> Array[DifficultyData]:
 	return locked
 
 
+## Lo que muestra la Colección del menú: por id de dificultad, la mejor nota de cada noche, de la 1 a la LAST_NIGHT
+## ("" si todavía no se ganó).
+func collection_grades() -> Dictionary:
+	var grades := {}
+	for each: DifficultyData in catalog.difficulties:
+		var row: Array[String] = []
+		for night in range(1, LAST_NIGHT + 1):
+			row.append(progress.best_grade(each.id, night))
+		grades[each.id] = row
+	return grades
+
+
 ## Las dificultades que se desbloquean al ganar la noche `number` de la partida: las que piden terminar esta dificultad
 ## y todavía estaban bloqueadas. Solo en la última noche.
 func unlocked_by_winning(number: int) -> Array[DifficultyData]:
@@ -162,7 +177,9 @@ func prepare_night(number: int) -> Node:
 	desk.retry_requested.connect(retry)
 	desk.menu_requested.connect(go_to_menu)
 	desk.settings_changed.connect(func(_changed: GameSettings) -> void: save_settings())
-	desk.get_node("NightManager").night_ended.connect(_on_night_ended)
+	var night_manager := desk.get_node("NightManager")
+	night_manager.night_ended.connect(func(ending: NightState.Ending, fatal_request: RefCounted) -> void:
+		_on_night_ended(ending, fatal_request, night_manager.state()))
 	if number == 0:
 		desk.get_node("RequestManager").tutorial_finished.connect(_on_tutorial_finished)
 	return desk
@@ -170,10 +187,12 @@ func prepare_night(number: int) -> Node:
 
 ## Al ganar una noche se guarda la siguiente, para que "Continuar" no repita la noche ganada si el jugador vuelve al menú
 ## (observación 11 del primer testeo). Al ganar la última, el juego terminó: la partida se borra y la dificultad queda
-## terminada en el progreso.
-func _on_night_ended(ending: NightState.Ending, _fatal_request: RefCounted) -> void:
+## terminada en el progreso. Con el estado de la noche (`state`), su nota queda en el progreso si es la mejor.
+func _on_night_ended(ending: NightState.Ending, _fatal_request: RefCounted, state: NightState = null) -> void:
 	if ending != NightState.Ending.WON or tutorial_mode:
 		return
+	if state != null and night_number >= 1:
+		progress.record_grade(current_difficulty().id, night_number, NightGrade.letter_for(state))
 	var next := next_night_number(night_number)
 	if next < 0:
 		save.clear()

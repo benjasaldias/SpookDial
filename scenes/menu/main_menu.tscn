@@ -6,6 +6,7 @@
 [ext_resource type="PackedScene" path="res://scenes/menu/title_art.tscn" id="title_art"]
 [ext_resource type="Texture2D" path="res://art/sprites/kalku_title_logo_sprite.aseprite" id="logo"]
 [ext_resource type="PackedScene" path="res://scenes/ui/options_panel.tscn" id="options_panel"]
+[ext_resource type="PackedScene" path="res://scenes/ui/collection_view.tscn" id="collection_view"]
 [ext_resource type="Shader" path="res://shaders/vhs.gdshader" id="vhs_shader"]
 [ext_resource type="Script" path="res://scripts/ui/menu_vhs.gd" id="vhs_script"]
 [ext_resource type="AudioStream" uid="uid://jbj8v0ydcrfp" path="res://audio/sfx/freesound_community-vhs-glitch-84951.mp3" id="vhs_sound"]
@@ -115,6 +116,11 @@ layout_mode = 2
 size_flags_horizontal = 4
 theme_override_font_sizes/font_size = 22
 
+[node name="Collection" type="Button" parent="Center/Box"]
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_font_sizes/font_size = 22
+
 [node name="Options" type="Button" parent="Center/Box"]
 layout_mode = 2
 size_flags_horizontal = 4
@@ -177,6 +183,9 @@ theme_override_font_sizes/font_size = 22
 [node name="Back" type="Button" parent="Center/Box/Difficulty/Buttons"]
 layout_mode = 2
 theme_override_font_sizes/font_size = 22
+
+[node name="CollectionView" parent="." instance=ExtResource("collection_view")]
+layout_mode = 1
 
 [node name="OptionsPanel" parent="." instance=ExtResource("options_panel")]
 layout_mode = 1

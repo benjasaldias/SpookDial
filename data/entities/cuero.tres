@@ -102,6 +102,7 @@ variant_keys = Array[String](["TRAIT_DRAG_MARKS_2", "TRAIT_DRAG_MARKS_3"])
 script = ExtResource("1_entity")
 id = &"cuero"
 name_key = "ENTITY_CUERO_NAME"
+tab_key = "ENTITY_CUERO_TAB"
 lore_key = "ENTITY_CUERO_LORE"
 place_keys = Array[String](["PLACE_LAKE_SHORE", "PLACE_DOCK", "PLACE_BRIDGE"])
 cave_place_keys = Array[String](["PLACE_CAVE_LAGOON"])

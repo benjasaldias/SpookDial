@@ -24,8 +24,7 @@ const BODY_TEXTURE := preload("res://art/ui/mixer_body.png")
 const FADER_CAP := preload("res://art/ui/mixer_fader_cap.png")
 
 ## Textos del mixer (ui.csv). MIXER_LISTEN y MIXER_SUCCESS llevan {friend}. Desde el 25-nov (pedido de Benja), abajo ya
-## no dice "Elige un canal" ni "Espacio/clic: ritmo · Clic derecho: salir".
-const TITLE_KEY := "MIXER_TITLE"
+## no dice "Elige un canal" ni "Espacio/clic: ritmo · Clic derecho: salir", y desde el 9-dic, arriba no dice "Audio Sync".
 const YOU_KEY := "MIXER_YOU"
 const COUNT_IN_KEY := "MIXER_COUNT_IN"
 const LISTEN_KEY := "MIXER_LISTEN"
@@ -424,7 +423,6 @@ func _weakest_friend() -> int:
 
 func _draw() -> void:
 	draw_texture(BODY_TEXTURE, Vector2.ZERO)
-	_draw_text(tr(TITLE_KEY).to_upper(), Vector2(18, 26), DIM_COLOR)
 	_draw_led(Vector2(410, 16), LED_RED, _led if is_playing() else 0.0)
 	_draw_needle(METER_PLAYER, player_level)
 	_draw_needle(METER_FRIEND, friend_level)

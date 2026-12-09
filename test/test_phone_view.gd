@@ -189,7 +189,7 @@ func test_la_linterna_avisa() -> bool:
 	click.position = Vector2(130, 300)
 	phone._gui_input(click)
 	check_eq(flashes.size(), 1, "un clic en el feed no")
-	check(String(phone._get_tooltip(phone.flash_rect().get_center())) != "", "tiene su nombre al pasar el mouse")
+	check(not phone.has_method(&"_get_tooltip"), "sin ayuda al pasar el mouse (Benja, 9-dic)")
 	phone.free()
 	return true
 

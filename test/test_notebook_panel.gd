@@ -85,11 +85,11 @@ func test_se_actualiza_si_cambia_la_memoria() -> bool:
 	return true
 
 
-func test_dice_a_que_amigo_ayuda() -> bool:
+## Desde el 9-dic (pedido de Benja), sin "Ayudando a León": lo dice la pestaña del chat.
+func test_no_dice_a_que_amigo_ayuda() -> bool:
 	var panel := _make_panel()
 	panel.open_for(2)
-	check_eq((panel.get_node("Page/Layout/Friend") as Label).text,
-			tr(panel.FOR_FRIEND_KEY).format({"friend": tr("K_FRIEND_agustin")}), "Agustín")
+	check(not panel.has_node("Page/Layout/Friend"), "sin la etiqueta")
 	panel.free()
 	return true
 
@@ -123,10 +123,8 @@ func test_sus_textos_existen() -> bool:
 	var previous := TranslationServer.get_locale()
 	TranslationServer.set_locale("es")
 	var panel_script := preload("res://scripts/ui/notebook_panel.gd")
-	for key: String in [panel_script.PICK_ENTITY_KEY, panel_script.FOR_FRIEND_KEY]:
-		check(String(TranslationServer.translate(key)) != key, "falta %s en ui.csv" % key)
-	check(String(TranslationServer.translate(panel_script.FOR_FRIEND_KEY)).contains("{friend}"),
-			"NOTEBOOK_FOR_FRIEND debe tener {friend}")
+	check(String(TranslationServer.translate(panel_script.PICK_ENTITY_KEY)) != panel_script.PICK_ENTITY_KEY,
+			"falta NOTEBOOK_PICK_ENTITY en ui.csv")
 	TranslationServer.set_locale(previous)
 	return true
 
@@ -166,5 +164,35 @@ func test_en_el_indice_no_muestra_una_pagina() -> bool:
 	var panel := _make_panel()
 	panel.open_for(0)
 	check(not panel.shows_page(), "en el índice")
+	panel.free()
+	return true
+
+
+## La pestaña usa el nombre corto de la criatura (sin artículo), si lo tiene; el título de la página, su nombre
+## (pedido de Benja, 9-dic: así las 7 pestañas de la noche 5 caben en una fila).
+func test_la_pestana_usa_el_nombre_corto() -> bool:
+	var catalog := Fixtures.make_catalog()
+	_entities = catalog.known_entities(2)
+	_entities[0].tab_key = "K_SHORT_TAB"
+	_memory = NotebookMemory.new(catalog.friends.size())
+	var panel := PANEL.instantiate()
+	(Engine.get_main_loop() as SceneTree).root.add_child(panel)
+	panel.setup(_memory, _entities, catalog.friends)
+	check_eq((_tabs(panel)[0] as Button).text, tr("K_SHORT_TAB"), "el nombre corto")
+	check_eq((_tabs(panel)[1] as Button).text, tr(_entities[1].name_key), "sin nombre corto, el nombre")
+	_memory.open_page(0, _entities[0])
+	panel.open_for(0)
+	check_eq(_title(panel).text, tr(_entities[0].name_key), "el título, con su nombre")
+	panel.free()
+	return true
+
+
+## El espacio de la barra de scroll queda reservado aunque no se vea (9-dic): si el ancho del texto cambiara con la barra,
+## una página justo en el límite la haría aparecer y desaparecer sin fin, hasta colgar el juego (la prueba al azar lo
+## encontró con las pestañas sin artículo, en la página del Imbunche).
+func test_la_barra_de_scroll_tiene_su_espacio_reservado() -> bool:
+	var panel := _make_panel()
+	var scroll := panel.get_node("Page/Layout/Scroll") as ScrollContainer
+	check_eq(scroll.vertical_scroll_mode, ScrollContainer.SCROLL_MODE_RESERVE, "reservado")
 	panel.free()
 	return true

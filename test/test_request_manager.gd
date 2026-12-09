@@ -412,7 +412,9 @@ func _ui(key: String, values: Dictionary) -> String:
 	return String(TranslationServer.translate(key)).format(values)
 
 
-func test_avisa_en_el_chat_los_videos_y_la_senal() -> bool:
+## El chat avisa el video que mandó un amigo y el que se perdió. Desde el 9-dic (pedido de Benja), no el video recibido
+## (lo dice el PC) ni la señal perdida (lo dicen las barritas y la entrada del PC).
+func test_avisa_en_el_chat_los_videos() -> bool:
 	var manager := _make_manager()
 	var events := []
 	_record(manager, events)
@@ -424,19 +426,13 @@ func test_avisa_en_el_chat_los_videos_y_la_senal() -> bool:
 	night_events.videos.lost.append(1)
 	manager.state.videos.received = 1
 	manager.report(night_events)
-	check_eq(events.map(func(entry: Array) -> int: return entry[1]), [0, 1, 2, 1], "cada aviso en el chat de su amigo")
+	check_eq(events.map(func(entry: Array) -> int: return entry[1]), [1, 1], "solo el video mandado y el perdido")
 	var messages := _messages(events)
-	if messages.size() == 4:
-		check_eq((messages[0] as ChatMessage).plain_text(), _ui("CHAT_SIGNAL_LOST", {"friend": "K_FRIEND_leon"}),
-				"León se quedó sin señal")
-		check_eq((messages[0] as ChatMessage).tone, ChatMessage.Tone.DANGER, "en rojo")
-		check_eq((messages[1] as ChatMessage).sender, ChatMessage.Sender.FRIEND, "Gonzalo avisa que mandó un video")
-		check_eq((messages[2] as ChatMessage).plain_text(),
-				_ui("CHAT_VIDEO_RECEIVED", {"friend": "K_FRIEND_agustin", "received": 1, "quota": 2}), "con la cuota")
-		check_eq((messages[2] as ChatMessage).tone, ChatMessage.Tone.GOOD, "el video recibido, en verde")
-		check_eq((messages[3] as ChatMessage).plain_text(), _ui("CHAT_VIDEO_LOST", {"friend": "K_FRIEND_gonzalo"}),
+	if messages.size() == 2:
+		check_eq((messages[0] as ChatMessage).sender, ChatMessage.Sender.FRIEND, "Gonzalo avisa que mandó un video")
+		check_eq((messages[1] as ChatMessage).plain_text(), _ui("CHAT_VIDEO_LOST", {"friend": "K_FRIEND_gonzalo"}),
 				"el de Gonzalo se perdió")
-		check_eq((messages[3] as ChatMessage).tone, ChatMessage.Tone.DANGER, "en rojo")
+		check_eq((messages[1] as ChatMessage).tone, ChatMessage.Tone.DANGER, "en rojo")
 	manager.free()
 	return true
 
@@ -467,21 +463,15 @@ func test_avisa_cuando_los_videos_no_alcanzan() -> bool:
 	return true
 
 
-func test_restaurar_la_senal_avisa_si_estaba_desconectado() -> bool:
+## Desde el 9-dic (pedido de Benja), el chat no avisa que el amigo volvió: lo dicen sus barritas.
+func test_restaurar_la_senal_no_avisa_en_el_chat() -> bool:
 	var manager := _make_manager()
 	var events := []
 	_record(manager, events)
-	manager.restore_signal(1)
-	check(events.is_empty(), "si tenía señal, no hay aviso")
 	manager.state.friends[1].signal_level = 0.0
 	manager.restore_signal(1)
 	check_eq(manager.state.friends[1].signal_level, 100.0, "señal al 100")
-	var messages := _messages(events)
-	check_eq(messages.size(), 1, "avisa que volvió")
-	if messages.size() == 1:
-		check_eq((messages[0] as ChatMessage).plain_text(), _ui("CHAT_SIGNAL_BACK", {"friend": "K_FRIEND_gonzalo"}),
-				"Gonzalo volvió")
-		check_eq((messages[0] as ChatMessage).tone, ChatMessage.Tone.GOOD, "en verde")
+	check(events.is_empty(), "sin aviso")
 	manager.free()
 	return true
 
@@ -2091,7 +2081,7 @@ func test_un_amigo_inconsciente_no_recibe_consultas() -> bool:
 	return true
 
 
-## La historia deja a Gonzalo sin señal: su chat lo avisa, como siempre, y lo que falta de la ola se atrasa, como con un
+## La historia deja a Gonzalo sin señal, sin aviso en el chat desde el 9-dic (lo dicen sus barritas), y lo que falta de la ola se atrasa, como con un
 ## amigo herido (decisión de Benja en S21m).
 func test_la_historia_corta_la_senal_y_atrasa_la_ola() -> bool:
 	var catalog := Fixtures.make_catalog()
@@ -2101,8 +2091,7 @@ func test_la_historia_corta_la_senal_y_atrasa_la_ola() -> bool:
 	var next_at := manager.director.next_at
 	manager.advance(0.1)
 	check_eq(manager.state.friends[1].signal_level, 0.0, "Gonzalo sin señal")
-	check_eq(_chat_texts(events, 1), [_ui("CHAT_SIGNAL_LOST", {"friend": tr(catalog.friends[1].name_key)})],
-			"su chat lo avisa")
+	check_eq(_chat_texts(events, 1), [], "su chat no lo avisa")
 	check_eq(manager.director.next_at, next_at + catalog.balance.hurt_respite, "lo que falta se atrasa")
 	manager.state.advance(4.0)
 	check_eq(manager.state.trust, 99.0, "y Trust baja, como con cualquier amigo sin señal")
@@ -2110,7 +2099,7 @@ func test_la_historia_corta_la_senal_y_atrasa_la_ola() -> bool:
 	return true
 
 
-## Lo que sigue espera a que Matías sincronice a Gonzalo: entonces Gonzalo escribe, después del aviso de que volvió.
+## Lo que sigue espera a que Matías sincronice a Gonzalo: entonces Gonzalo escribe.
 func test_las_lineas_esperan_la_sincronizacion() -> bool:
 	var catalog := Fixtures.make_catalog()
 	var manager := _story_manager([_friend_step(catalog, StoryStepData.Kind.SIGNAL_CUT, 1),
@@ -2119,14 +2108,14 @@ func test_las_lineas_esperan_la_sincronizacion() -> bool:
 	var events := []
 	_record(manager, events)
 	_run(manager, 10.0)
-	check_eq(_chat_texts(events, 1).size(), 1, "sin señal, solo el aviso")
+	check_eq(_chat_texts(events, 1).size(), 0, "sin señal, nada")
 	check(not manager.story.holds(), "y la ola no espera")
 	manager.restore_signal(1)
 	_run(manager, 1.0)
 	var texts := _chat_texts(events, 1)
-	check_eq(texts.size(), 3, "el aviso de que volvió y la línea")
-	if texts.size() == 3:
-		check_eq(texts[2], tr("K_FOUND"), "Gonzalo escribe, sin estática")
+	check_eq(texts.size(), 1, "la línea")
+	if texts.size() == 1:
+		check_eq(texts[0], tr("K_FOUND"), "Gonzalo escribe, sin estática")
 	check_eq(manager.story.flags, [&"found"], "la marca")
 	manager.free()
 	return true

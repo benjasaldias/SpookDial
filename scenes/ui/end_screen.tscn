@@ -114,9 +114,6 @@ layout_mode = 2
 size_flags_vertical = 4
 theme_override_constants/separation = 16
 
-[node name="Time" parent="Center/Box/Results/Stats" instance=ExtResource("stat_row")]
-layout_mode = 2
-
 [node name="Wait" parent="Center/Box/Results/Stats" instance=ExtResource("stat_row")]
 layout_mode = 2
 
@@ -127,7 +124,7 @@ layout_mode = 2
 layout_mode = 2
 
 [node name="Medal" type="Control" parent="Center/Box/Results"]
-custom_minimum_size = Vector2(260, 300)
+custom_minimum_size = Vector2(260, 252)
 layout_mode = 2
 mouse_filter = 2
 
@@ -148,15 +145,6 @@ offset_right = 256.0
 offset_bottom = 252.0
 mouse_filter = 2
 expand_mode = 1
-
-[node name="Caption" type="Label" parent="Center/Box/Results/Medal"]
-layout_mode = 0
-offset_top = 266.0
-offset_right = 260.0
-offset_bottom = 292.0
-theme_override_fonts/font = ExtResource("pixel_font")
-theme_override_font_sizes/font_size = 22
-horizontal_alignment = 1
 
 [node name="Body" type="RichTextLabel" parent="Center/Box"]
 layout_mode = 2

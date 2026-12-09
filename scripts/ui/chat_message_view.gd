@@ -27,6 +27,7 @@ signal typing_finished
 
 const ChatMessage := preload("res://scripts/core/chat_message.gd")
 const FriendRequest := preload("res://scripts/core/friend_request.gd")
+const PixelText := preload("res://scripts/ui/pixel_text.gd")
 
 ## Velocidad de la escritura progresiva.
 const CHARS_PER_SECOND := 60.0
@@ -46,6 +47,11 @@ const CLUE_COLOR := "ffb347"
 const MARKED_COLOR := "7ee08a"
 const DECOY_COLOR := "ff4d5e"
 const STATIC_COLOR := "56637f"
+## En un aviso del juego, esta marca se dibuja como la calavera del cuaderno (pedido de Benja, 9-dic: "crear contenido
+## adicional con" la calavera, en CHAT_VIDEOS_SHORT). Del tamaño de la letra, como en el cuaderno.
+const RISK_ICON_MARK := "{skull}"
+const RISK_ICON_PATH := "res://art/ui/mark_risk.png"
+const RISK_ICON_PIXELS := 9
 ## Los avisos del juego: los malos, como el de daño, y los buenos, como un video recibido.
 const DANGER_COLOR := "ff4d5e"
 const GOOD_COLOR := "7ee08a"
@@ -190,7 +196,10 @@ func finish_typing() -> void:
 func refresh() -> void:
 	if message.sender == ChatMessage.Sender.SYSTEM:
 		var color := GOOD_COLOR if message.tone == ChatMessage.Tone.GOOD else DANGER_COLOR
-		_label.text = "[center]%s[/center]" % _colored("── %s ──" % message.plain_text().replace("[", "[lb]"), color)
+		var icon_size := PixelText.icon_size(RISK_ICON_PIXELS)
+		var icon := "[img=%dx%d]%s[/img]" % [icon_size, icon_size, RISK_ICON_PATH]
+		var text := message.plain_text().replace("[", "[lb]").replace(RISK_ICON_MARK, icon)
+		_label.text = "[center]%s[/center]" % _colored("── %s ──" % text, color)
 		return
 	var parts := PackedStringArray()
 	if not speaker.is_empty():

@@ -111,6 +111,7 @@ variant_keys = Array[String](["TRAIT_SNAGGED_THREADS_2", "TRAIT_SNAGGED_THREADS_
 script = ExtResource("1_entity")
 id = &"calchona"
 name_key = "ENTITY_CALCHONA_NAME"
+tab_key = "ENTITY_CALCHONA_TAB"
 lore_key = "ENTITY_CALCHONA_LORE"
 place_keys = Array[String](["PLACE_DIRT_ROAD", "PLACE_PASTURE", "PLACE_YARD", "PLACE_CLEARING"])
 cave_place_keys = Array[String](["PLACE_CAVE_HALL"])

@@ -317,7 +317,6 @@ static func _text_keys(catalog: ContentCatalog) -> Array[Array]:
 		keys.append(["Amigo '%s'" % friend.id, friend.name_key])
 	for difficulty: DifficultyData in catalog.difficulties:
 		keys.append(["Dificultad '%s', nombre" % difficulty.id, difficulty.name_key])
-		keys.append(["Dificultad '%s', descripción" % difficulty.id, difficulty.description_key])
 	var nights := _all_nights(catalog)
 	if catalog.tutorial != null:
 		nights.append(catalog.tutorial)
@@ -335,6 +334,8 @@ static func _text_keys(catalog: ContentCatalog) -> Array[Array]:
 	for entity: EntityData in _entities_with_tutorial(catalog):
 		var who := "Entidad '%s'" % entity.id
 		keys.append([who + ", nombre", entity.name_key])
+		if not entity.tab_key.is_empty():
+			keys.append([who + ", pestaña", entity.tab_key])
 		keys.append([who + ", folclore", entity.lore_key])
 		for place_key: String in entity.place_keys:
 			keys.append([who + ", lugar", place_key])
