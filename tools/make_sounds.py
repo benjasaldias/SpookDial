@@ -18,6 +18,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 import numpy as np  # noqa: E402
+from scipy import signal as scipy_signal  # noqa: E402
 
 from sound_lib import (RATE, attack_decay, bandpass, brown, bubble, compress, decay, fade, fit, formants,  # noqa: E402
                        friction, generator, highpass, hump, impulse_train, limit, load, loop_seamless, loudness,
@@ -421,28 +422,8 @@ def hallucination_scratch():
 
 
 # --- La Mano y el flash (Plan 9.1) ---------------------------------------------------------------------------------
-
-def hand_creak():
-    """La Mano da un tirón (idea de Benja, 11 de noviembre): algo que se retuerce. Un crujido grave de tendones que se
-    estiran, dos chasquidos de nudillos y un roce húmedo de pelo y carne. Es sutil: se oye detrás del cuaderno, pero
-    no tapa nada."""
-    seconds = 0.45
-    out = silence(seconds)
-    # Los tendones: fricción lenta que se pega y se suelta, por un cuerpo blando y grave.
-    rate = 18 + 55 * hump(0.4, 0.55, 1.2)
-    clicks = friction(0.4, rate, 301, 0.45)
-    body = modes(0.05, [(170, 0.02, 1.0), (310, 0.014, 0.7), (640, 0.008, 0.35)], 302, 0.08)
-    tendons = np.convolve(clicks, body)[:samples(0.4)]
-    place(out, lowpass(tendons / (np.abs(tendons).max() + 1e-9), 1800) * hump(0.4, 0.4, 0.8), 0.0)
-    # Los nudillos: dos chasquidos secos y cortos.
-    for index, at in enumerate((0.11, 0.27)):
-        knuckle = strike(0.06, [(1450, 0.006, 1.0), (2600, 0.004, 0.6), (4100, 0.002, 0.35)], 0.0008,
-                         seed=303 + index, brightness=0.6)
-        place(out, knuckle, at, 0.55 - 0.15 * index)
-    # Lo húmedo: un roce de ruido que va y viene.
-    wet = bandpass(white(0.4, 305), 280, 1300) * smooth_random(0.4, 306, 22, 0.1, 1.0) * hump(0.4, 0.5, 1.0)
-    place(out, wet, 0.02, 0.35)
-    return master(fade(reverb(out, CABIN, 0.12), 0.005, 0.08), -26)
+# Los tirones de la Mano suenan desde el 10-dic con 2 quiebres de hueso grabados (hand_snap_1 y 2, que hace
+# tools/process_recordings.py; Benja: un par, para que se reconozca).
 
 
 def phone_flash():
@@ -992,6 +973,73 @@ def clue_sounds():
     return result
 
 
+# --- La cinemática final (docs/46), provisionales de Claude ---------------------------------------------------------
+
+CINE = ROOT / "audio" / "cinematics"
+
+
+def cine_master(x, lufs, loop=False):
+    """master() sin lo que no se oye (S22, 9-dic): el ruido café de varias generaba una deriva bajo los 20 Hz que
+    llenaba casi toda la onda (el mar y el fuego, más del 99 % de su energía) y que la sonoridad K, que no la cuenta,
+    no corregía. Se quita con un pasa altos de fase cero en 25 Hz; en un bucle, en círculo, para que el empalme siga
+    sin costura, y en un sonido suelto, con 2 ms de fundido para que no empiece con un salto."""
+    sos = scipy_signal.butter(4, 25, "high", fs=RATE, output="sos")
+    if loop:
+        n = len(x)
+        y = scipy_signal.sosfiltfilt(sos, np.concatenate([x, x, x]))[n:2 * n]
+    else:
+        y = fade(scipy_signal.sosfiltfilt(sos, x), 0.002, 0.002)
+    return master(y, lufs)
+
+
+# Desde el 10-dic (S22), la lluvia, el mar, las alas, el golpe al monitor, las chispas, el canto (y sus variantes),
+# los crujidos, la tormenta y el estallido salen de las grabaciones de Freesound que eligió Benja, con
+# tools/cinematics/cine_sounds.py; el zumbido de los créditos lo reemplazó su música. En la versión 8 (10-dic) se
+# sumaron el teclado, la puerta que golpea, las velas y el fuego del altar. Aquí quedan los provisionales que todavía
+# no tienen grabación.
+
+
+def cine_chair_fall():
+    """La silla de Matías cae en la oscuridad: las patas que golpean el piso de tablas, el respaldo y un rebote."""
+    seconds = 0.9
+    out = silence(seconds)
+    for at, gain, seed in ((0.0, 0.7, 1251), (0.06, 1.0, 1252), (0.31, 0.45, 1253)):
+        place(out, strike(0.5, FLOOR + [(900, 0.012, 0.3)], 0.003, seed=seed, brightness=0.5), at, gain)
+    return cine_master(fade(reverb(out, CABIN, 0.35), 0, 0.2), -16)
+
+
+def cine_pc_on():
+    """El PC se enciende: el clic del botón, el ventilador que arranca y un pitido corto."""
+    seconds = 1.6
+    t = timeline(seconds)
+    out = silence(seconds)
+    place(out, strike(0.05, [(2600, 0.004, 1.0), (4200, 0.003, 0.5)], 0.0005, seed=1341), 0.0)
+    fan = bandpass(pink(seconds, 1342), 400, 3000) * np.clip(t / 0.8, 0, 1) * 0.12
+    whir = np.sin(2 * np.pi * np.cumsum(60 + 120 * np.clip(t / 0.9, 0, 1)) / RATE) * 0.05 * np.clip(t / 0.5, 0, 1)
+    place(out, fan + whir, 0.05)
+    place(out, np.sin(2 * np.pi * 1000 * timeline(0.12)) * decay(0.12, 0.05) * 0.25, 0.9)
+    return cine_master(fade(reverb(out, CABIN, 0.1), 0, 0.3), -26)
+
+
+def cine_drips():
+    """El túnel, en bucle de 8 s: gotas que caen en charcos, a distintas distancias, y el aire de la cueva."""
+    loop, crossfade = 8.0, 1.0
+    seconds = loop + crossfade
+    rng = generator(1361)
+    out = 0.05 * lowpass(brown(seconds, 1362), 160)
+    for at in np.sort(rng.uniform(0, seconds - 0.1, 14)):
+        place(out, bubble(0.08, rng.uniform(900, 2200), 0.02, 0.6) * rng.uniform(0.05, 0.2), at)
+    return cine_master(loop_seamless(reverb(out, CAVE, 0.7), crossfade), -30, loop=True)
+
+
+CINE_SOUNDS = {
+    "cine_chair_fall": cine_chair_fall,
+    "cine_pc_on": cine_pc_on,
+    "cine_drips": cine_drips,
+    # La voz de Matías en la cinemática (en el juego no tiene): grave y suave, con la boca casi cerrada.
+    "voice_matias": lambda: murmur(0.055, 112, VOWELS["u"], 0.35, 4),
+}
+
 SFX_SOUNDS = {
     "sync_kick": sync_kick,
     "sync_tick": sync_tick,
@@ -1016,7 +1064,6 @@ SFX_SOUNDS = {
     "hallucination_steps": hallucination_steps,
     "hallucination_whisper": hallucination_whisper,
     "hallucination_scratch": hallucination_scratch,
-    "hand_creak": hand_creak,
     "phone_flash": phone_flash,
     # Cada amigo con su alarma (Plan 9.8): un doble bip, un zumbido y un trino.
     "alarm_leon": alarm_double_beep,
@@ -1044,7 +1091,12 @@ def main(names):
         if not names or name in names:
             write(SFX / (name + ".wav"), make())
             print("sfx  ", name)
-    if not names or any(name not in SFX_SOUNDS for name in names):
+    # Los de la cinemática final: "cine" los hace todos.
+    for name, make in CINE_SOUNDS.items():
+        if not names or "cine" in names or name in names:
+            write(CINE / (name + ".wav"), make())
+            print("cine ", name)
+    if not names or any(name not in SFX_SOUNDS and name not in CINE_SOUNDS and name != "cine" for name in names):
         for name, sound in clue_sounds().items():
             if not names or name in names:
                 write(CLUES / (name + ".wav"), sound)

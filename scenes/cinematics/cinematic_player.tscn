@@ -1,0 +1,187 @@
+[gd_scene load_steps=15 format=3]
+
+[ext_resource type="Script" path="res://scripts/cinematics/cinematic_player.gd" id="1_player"]
+[ext_resource type="Theme" path="res://scenes/ui/title_menu_theme.tres" id="2_theme"]
+[ext_resource type="FontVariation" path="res://fonts/body_font.tres" id="3_body"]
+[ext_resource type="AudioStream" path="res://audio/sfx/chat_notify.wav" id="4_notify"]
+[ext_resource type="Resource" path="res://data/friends/leon.tres" id="5_leon"]
+[ext_resource type="Resource" path="res://data/friends/gonzalo.tres" id="6_gonzalo"]
+[ext_resource type="Resource" path="res://data/friends/agustin.tres" id="7_agustin"]
+[ext_resource type="Resource" path="res://data/cinematics/matias.tres" id="8_matias"]
+[ext_resource type="SpriteFrames" path="res://art/cinematics/characters/matias_talk_frames.tres" id="10_talk_matias"]
+[ext_resource type="SpriteFrames" path="res://art/cinematics/characters/gonzalo_talk_frames.tres" id="11_talk_gonzalo"]
+[ext_resource type="SpriteFrames" path="res://art/cinematics/characters/agustin_talk_frames.tres" id="12_talk_agustin"]
+
+[sub_resource type="ViewportTexture" id="ViewportTexture_frame"]
+viewport_path = NodePath("Viewport")
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_box"]
+bg_color = Color(0, 0, 0, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.93, 0.91, 0.86, 1)
+
+[node name="CinematicPlayer" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("1_player")
+speakers = {
+&"agustin": ExtResource("7_agustin"),
+&"gonzalo": ExtResource("6_gonzalo"),
+&"leon": ExtResource("5_leon"),
+&"matias": ExtResource("8_matias")
+}
+portraits = {
+&"agustin": ExtResource("12_talk_agustin"),
+&"gonzalo": ExtResource("11_talk_gonzalo"),
+&"matias": ExtResource("10_talk_matias")
+}
+
+[node name="Back" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0, 0, 0, 1)
+
+[node name="Viewport" type="SubViewport" parent="."]
+canvas_item_default_texture_filter = 0
+snap_2d_transforms_to_pixel = true
+snap_2d_vertices_to_pixel = true
+size = Vector2i(180, 180)
+render_target_update_mode = 4
+
+[node name="Frame" type="TextureRect" parent="."]
+texture_filter = 1
+layout_mode = 0
+offset_left = 370.0
+offset_top = 16.0
+offset_right = 910.0
+offset_bottom = 556.0
+mouse_filter = 2
+texture = SubResource("ViewportTexture_frame")
+expand_mode = 1
+stretch_mode = 0
+
+[node name="Caption" type="Control" parent="."]
+layout_mode = 0
+offset_left = 370.0
+offset_top = 572.0
+offset_right = 910.0
+offset_bottom = 712.0
+mouse_filter = 2
+
+[node name="Box" type="Panel" parent="Caption"]
+visible = false
+layout_mode = 0
+offset_right = 540.0
+offset_bottom = 140.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_box")
+
+[node name="Portrait" type="TextureRect" parent="Caption"]
+visible = false
+texture_filter = 1
+layout_mode = 0
+offset_left = 19.0
+offset_top = 44.0
+offset_right = 85.0
+offset_bottom = 95.0
+mouse_filter = 2
+expand_mode = 1
+
+[node name="Line" type="RichTextLabel" parent="Caption"]
+layout_mode = 0
+offset_left = 100.0
+offset_top = 14.0
+offset_right = 526.0
+offset_bottom = 132.0
+mouse_filter = 2
+theme_override_fonts/normal_font = ExtResource("3_body")
+theme_override_font_sizes/normal_font_size = 20
+bbcode_enabled = true
+scroll_active = false
+
+[node name="Credits" type="Control" parent="."]
+clip_contents = true
+layout_mode = 0
+offset_left = 930.0
+offset_top = 16.0
+offset_right = 1250.0
+offset_bottom = 556.0
+mouse_filter = 2
+
+[node name="Roll" type="VBoxContainer" parent="Credits"]
+layout_mode = 0
+offset_right = 320.0
+offset_bottom = 40.0
+theme_override_constants/separation = 14
+
+[node name="SkipConfirm" type="Control" parent="."]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("2_theme")
+
+[node name="Dim" type="ColorRect" parent="SkipConfirm"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 0.75)
+
+[node name="Center" type="CenterContainer" parent="SkipConfirm"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="Box" type="VBoxContainer" parent="SkipConfirm/Center"]
+layout_mode = 2
+theme_override_constants/separation = 22
+
+[node name="Question" type="Label" parent="SkipConfirm/Center/Box"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.93, 0.91, 0.86, 1)
+theme_override_font_sizes/font_size = 22
+horizontal_alignment = 1
+
+[node name="Buttons" type="HBoxContainer" parent="SkipConfirm/Center/Box"]
+layout_mode = 2
+theme_override_constants/separation = 44
+alignment = 1
+
+[node name="Yes" type="Button" parent="SkipConfirm/Center/Box/Buttons"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 22
+
+[node name="No" type="Button" parent="SkipConfirm/Center/Box/Buttons"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 22
+
+[node name="VoicePlayer" type="AudioStreamPlayer" parent="."]
+volume_db = -6.0
+bus = &"Effects"
+
+[node name="Notify" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("4_notify")
+bus = &"Effects"

@@ -26,7 +26,6 @@ const SOUNDS := {
 	"hallucination_steps": 2.0,
 	"hallucination_whisper": 2.0,
 	"hallucination_scratch": 1.5,
-	"hand_creak": 0.45,
 	"phone_flash": 0.5,
 	# Las alarmas de cada amigo (Plan 9.8): duran menos que el cuarto de segundo de su luz… o casi.
 	"alarm_leon": 0.27,
@@ -95,6 +94,9 @@ const RECORDINGS := {
 	"creature_breathing_monster.ogg": 59.4,
 	"hallucination_door_knock.wav": 1.85,
 	"hallucination_breath_stinger.wav": 6.0,
+	# Los tirones de la Mano (10-dic): 2 quiebres de hueso de Freesound que se alternan.
+	"hand_snap_1.wav": 0.46,
+	"hand_snap_2.wav": 0.46,
 }
 ## Las grabaciones que el menú usa tal cual (S21x).
 const MENU_RECORDINGS: Array[String] = [
@@ -124,4 +126,25 @@ func test_el_ambiente_y_la_respiracion_van_en_bucle() -> bool:
 	for sound_name: String in LOOPING_SOUNDS:
 		var stream: AudioStreamWAV = load("res://audio/sfx/%s.wav" % sound_name)
 		check(stream != null and stream.loop_mode == AudioStreamWAV.LOOP_FORWARD, sound_name + " va en bucle")
+	return true
+
+
+## La Mano suena siempre con los mismos 2 quiebres, uno y otro (Benja, 10-dic: un par, para que se reconozca).
+func test_la_mano_alterna_2_quiebres() -> bool:
+	var snaps := load("res://audio/sfx/hand_snap.tres") as AudioStreamRandomizer
+	check(snaps != null, "los quiebres de la Mano se cargan")
+	check(snaps.streams_count == 2, "son 2 (%d)" % snaps.streams_count)
+	check(snaps.playback_mode == AudioStreamRandomizer.PLAYBACK_SEQUENTIAL, "se alternan, uno y otro")
+	for index in snaps.streams_count:
+		check(snaps.get_stream(index) is AudioStreamWAV, "el quiebre %d es una grabación" % (index + 1))
+	check(snaps.random_pitch <= 1.0, "la altura la cambia la Mano, no el sonido")
+	return true
+
+
+## La música de las calmas (10-dic): el zumbido de Matio888, en bucle de 74 s, que MusicPlayer encuentra.
+func test_la_musica_de_las_calmas_se_carga() -> bool:
+	var music := load("res://audio/music/calm.ogg") as AudioStreamOggVorbis
+	check(music != null, "la pista de las calmas está en audio/music/calm.ogg")
+	if music != null:
+		check(absf(music.get_length() - 74.0) < 0.1, "dura 74 s: %s" % music.get_length())
 	return true

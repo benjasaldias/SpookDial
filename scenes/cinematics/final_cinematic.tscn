@@ -1,0 +1,4771 @@
+[gd_scene format=4]
+
+[ext_resource type="Script" path="res://scripts/cinematics/cine_stage.gd" id="1_jlsiu"]
+[ext_resource type="PackedScene" path="res://scenes/cinematics/cabin.tscn" id="2_rnxh6"]
+[ext_resource type="TileSet" path="res://art/cinematics/tiles/cabin_tileset.tres" id="3_ojjn2"]
+[ext_resource type="SpriteFrames" path="res://art/cinematics/sprites/cabin_door_sprite.aseprite" id="4_hep0i"]
+[ext_resource type="Script" path="res://scripts/cinematics/cine_sprite.gd" id="5_ts330"]
+[ext_resource type="SpriteFrames" path="res://art/cinematics/sprites/cabin_window_sprite.aseprite" id="6_rh6x4"]
+[ext_resource type="SpriteFrames" path="res://art/cinematics/sprites/cabin_window_glass_sprite.aseprite" id="7_qgasa"]
+[ext_resource type="SpriteFrames" path="res://art/cinematics/sprites/leon_shadow_sprite.aseprite" id="8_dtk6q"]
+[ext_resource type="SpriteFrames" path="res://art/cinematics/sprites/cabin_bunk_sprite.aseprite" id="9_rl10e"]
+[ext_resource type="SpriteFrames" path="res://art/cinematics/sprites/cabin_desk_sprite.aseprite" id="10_5norc"]
+[ext_resource type="SpriteFrames" path="res://art/cinematics/sprites/cabin_screen_sprite.aseprite" id="11_hm33i"]
+[ext_resource type="SpriteFrames" path="res://art/cinematics/sprites/notebook_prop_sprite.aseprite" id="12_02u7y"]
+[ext_resource type="SpriteFrames" path="res://art/cinematics/sprites/pc_sparks_sprite.aseprite" id="13_q0xad"]
+[ext_resource type="SpriteFrames" path="res://art/cinematics/sprites/pc_smoke_sprite.aseprite" id="14_ge2pm"]
+[ext_resource type="SpriteFrames" path="res://art/cinematics/sprites/piuchen_sprite.aseprite" id="15_fot5j"]
+[ext_resource type="SpriteFrames" path="res://art/cinematics/sprites/desk_chair_sprite.aseprite" id="16_kg32j"]
+[ext_resource type="SpriteFrames" path="res://art/cinematics/sprites/leon_chair_sprite.aseprite" id="17_yb2ex"]
+[ext_resource type="SpriteFrames" path="res://art/cinematics/sprites/cut_ropes_sprite.aseprite" id="18_6gykl"]
+[ext_resource type="SpriteFrames" path="res://art/cinematics/sprites/leon_ropes_sprite.aseprite" id="19_r82jg"]
+[ext_resource type="SpriteFrames" path="res://art/cinematics/sprites/candle_sprite.aseprite" id="20_5s0yd"]
+[ext_resource type="Script" path="res://scripts/cinematics/cine_character.gd" id="21_s5c1k"]
+[ext_resource type="SpriteFrames" path="res://art/cinematics/characters/leon_body_frames.tres" id="22_o6am3"]
+[ext_resource type="SpriteFrames" path="res://art/cinematics/characters/leon_face_frames.tres" id="23_nsi61"]
+[ext_resource type="SpriteFrames" path="res://art/cinematics/sprites/leon_poses_sprite.aseprite" id="24_5hayv"]
+[ext_resource type="SpriteFrames" path="res://art/cinematics/characters/matias_body_frames.tres" id="25_btqff"]
+[ext_resource type="SpriteFrames" path="res://art/cinematics/sprites/matias_poses_sprite.aseprite" id="26_okgw6"]
+[ext_resource type="Script" path="res://scripts/cinematics/cine_light.gd" id="27_wut1p"]
+[ext_resource type="SpriteFrames" path="res://art/cinematics/characters/gonzalo_body_frames.tres" id="28_ly7d1"]
+[ext_resource type="SpriteFrames" path="res://art/cinematics/characters/gonzalo_gear_frames.tres" id="29_fgjs7"]
+[ext_resource type="SpriteFrames" path="res://art/cinematics/sprites/gonzalo_poses_sprite.aseprite" id="30_ek4la"]
+[ext_resource type="SpriteFrames" path="res://art/cinematics/characters/agustin_body_frames.tres" id="31_5p7su"]
+[ext_resource type="SpriteFrames" path="res://art/cinematics/sprites/agustin_poses_sprite.aseprite" id="32_lv8wb"]
+[ext_resource type="SpriteFrames" path="res://art/cinematics/sprites/cabin_beam_sprite.aseprite" id="33_rha57"]
+[ext_resource type="SpriteFrames" path="res://art/cinematics/sprites/piuchen_eyes_sprite.aseprite" id="34_yyjcq"]
+[ext_resource type="PackedScene" path="res://scenes/cinematics/cave_entrance.tscn" id="35_d6nst"]
+[ext_resource type="TileSet" path="res://art/cinematics/tiles/cave_tileset.tres" id="36_01kmj"]
+[ext_resource type="SpriteFrames" path="res://art/cinematics/sprites/cave_crack_sprite.aseprite" id="37_jov7p"]
+[ext_resource type="SpriteFrames" path="res://art/cinematics/sprites/crack_glow_sprite.aseprite" id="38_k1muo"]
+[ext_resource type="SpriteFrames" path="res://art/cinematics/sprites/cave_rock_sprite.aseprite" id="39_m4q5b"]
+[ext_resource type="SpriteFrames" path="res://art/cinematics/sprites/fog_band_sprite.aseprite" id="40_lgo68"]
+[ext_resource type="SpriteFrames" path="res://art/cinematics/sprites/sea_spray_sprite.aseprite" id="41_w7vmf"]
+[ext_resource type="PackedScene" path="res://scenes/cinematics/cave_tunnel.tscn" id="42_m5pf6"]
+[ext_resource type="SpriteFrames" path="res://art/cinematics/sprites/tunnel_candle_sprite.aseprite" id="43_hsuy2"]
+[ext_resource type="SpriteFrames" path="res://art/cinematics/sprites/vlog_camera_sprite.aseprite" id="44_ab1g1"]
+[ext_resource type="SpriteFrames" path="res://art/cinematics/sprites/rec_light_sprite.aseprite" id="45_gdf1v"]
+[ext_resource type="PackedScene" path="res://scenes/cinematics/ritual_hall.tscn" id="46_fa7qr"]
+[ext_resource type="Material" path="res://shaders/cine_air.tres" id="47_nrfxl"]
+[ext_resource type="SpriteFrames" path="res://art/cinematics/sprites/altar_sprite.aseprite" id="48_uxsc3"]
+[ext_resource type="SpriteFrames" path="res://art/cinematics/sprites/altar_fire_sprite.aseprite" id="49_rmw1i"]
+[ext_resource type="SpriteFrames" path="res://art/cinematics/sprites/ritual_stone_sprite.aseprite" id="50_hwmyh"]
+[ext_resource type="SpriteFrames" path="res://art/cinematics/characters/sorcerer_neutral_frames.tres" id="51_dlmxj"]
+[ext_resource type="Texture2D" path="res://art/cinematics/characters/sorcerer_eyes.png" id="52_7xyf2"]
+[ext_resource type="SpriteFrames" path="res://art/cinematics/characters/sorcerer_horns_frames.tres" id="53_dldq0"]
+[ext_resource type="SpriteFrames" path="res://art/cinematics/characters/sorcerer_skull_frames.tres" id="54_l5m62"]
+[ext_resource type="SpriteFrames" path="res://art/cinematics/characters/sorcerer_mask_frames.tres" id="55_p6im6"]
+[ext_resource type="SpriteFrames" path="res://art/cinematics/characters/sorcerer_hat_frames.tres" id="56_j2pp8"]
+[ext_resource type="SpriteFrames" path="res://art/cinematics/sprites/handheld_sprite.aseprite" id="57_i7rch"]
+[ext_resource type="Script" path="res://scripts/cinematics/cine_storm.gd" id="58_yi861"]
+[ext_resource type="PackedScene" path="res://scenes/cinematics/credits_face.tscn" id="59_4gbkj"]
+[ext_resource type="SpriteFrames" path="res://art/cinematics/characters/matias_head_frames.tres" id="60_cygyq"]
+[ext_resource type="Script" path="res://scripts/cinematics/cine_blood.gd" id="61_6kjq4"]
+[ext_resource type="Script" path="res://scripts/cinematics/cine_camera.gd" id="62_cassx"]
+[ext_resource type="AudioStream" path="res://audio/cinematics/cine_rain.wav" id="63_st1ml"]
+[ext_resource type="AudioStream" path="res://audio/cinematics/cine_sea.wav" id="64_f1ilq"]
+[ext_resource type="AudioStream" path="res://audio/cinematics/cine_wind.wav" id="65_xcso4"]
+[ext_resource type="AudioStream" path="res://audio/cinematics/cine_typing.wav" id="66_p6hbe"]
+[ext_resource type="AudioStream" path="res://audio/cinematics/cine_pc_on.wav" id="67_pj4ys"]
+[ext_resource type="AudioStream" path="res://audio/sfx/scare_slam.wav" id="68_lge4h"]
+[ext_resource type="AudioStream" path="res://audio/cinematics/cine_door_bang.wav" id="69_t6uw0"]
+[ext_resource type="AudioStream" path="res://audio/cinematics/cine_wings.wav" id="70_gjejc"]
+[ext_resource type="AudioStream" path="res://audio/cinematics/cine_wings_roof.wav" id="71_3b6y0"]
+[ext_resource type="AudioStream" path="res://audio/cinematics/cine_wings_fall.wav" id="72_7poen"]
+[ext_resource type="AudioStream" path="res://audio/cinematics/cine_pc_hit.wav" id="73_ncg7w"]
+[ext_resource type="AudioStream" path="res://audio/cinematics/cine_sparks.wav" id="74_274es"]
+[ext_resource type="AudioStream" path="res://audio/cinematics/cine_chair_fall.wav" id="75_7ac1a"]
+[ext_resource type="AudioStream" path="res://audio/sfx/phone_flash.wav" id="76_vt0vb"]
+[ext_resource type="AudioStream" path="res://audio/cinematics/cine_candle.wav" id="77_8opgy"]
+[ext_resource type="AudioStream" path="res://audio/cinematics/cine_drips.wav" id="78_gvmg7"]
+[ext_resource type="AudioStream" path="res://audio/cinematics/cine_chant_far.wav" id="79_mpaiu"]
+[ext_resource type="AudioStream" path="res://audio/cinematics/cine_chant.wav" id="80_44g74"]
+[ext_resource type="AudioStream" path="res://audio/cinematics/cine_chant_low.wav" id="81_g1kmu"]
+[ext_resource type="AudioStream" path="res://audio/cinematics/cine_fire.wav" id="82_bsrbn"]
+[ext_resource type="AudioStream" path="res://audio/cinematics/cine_creak_1.wav" id="83_4g1t4"]
+[ext_resource type="AudioStream" path="res://audio/cinematics/cine_creak_2.wav" id="84_nxbb2"]
+[ext_resource type="AudioStream" path="res://audio/cinematics/cine_creak_3.wav" id="85_qs2yf"]
+[ext_resource type="AudioStream" path="res://audio/cinematics/cine_creak_4.wav" id="86_orpjy"]
+[ext_resource type="AudioStream" path="res://audio/cinematics/cine_crack_1.wav" id="87_r713y"]
+[ext_resource type="AudioStream" path="res://audio/cinematics/cine_crack_2.wav" id="88_lj6uw"]
+[ext_resource type="AudioStream" path="res://audio/cinematics/cine_crack_3.wav" id="89_l6qw3"]
+[ext_resource type="AudioStream" path="res://audio/cinematics/cine_crack_4.wav" id="90_3yxhi"]
+[ext_resource type="AudioStream" path="res://audio/cinematics/cine_burst.wav" id="91_xtuwd"]
+[ext_resource type="AudioStream" path="res://audio/cinematics/cine_crackle.wav" id="92_k72yr"]
+[ext_resource type="AudioStream" path="res://audio/cinematics/cine_credits_music.wav" id="93_fvgiu"]
+[ext_resource type="AudioStream" path="res://audio/sfx/chat_notify.wav" id="94_4j31x"]
+[ext_resource type="AudioStream" path="res://audio/cinematics/cine_neck_crack.wav" id="95_1k13q"]
+[ext_resource type="AudioStream" path="res://audio/cinematics/cine_ash.wav" id="96_n2ubm"]
+[ext_resource type="AudioStream" path="res://audio/cinematics/cine_door_creak.wav" id="97_im7qt"]
+[ext_resource type="AudioStream" path="res://audio/cinematics/cine_candle_out.wav" id="98_mx60j"]
+[ext_resource type="Script" path="res://scripts/cinematics/cine_storm_sound.gd" id="99_7ey3v"]
+[ext_resource type="AudioStream" path="res://audio/cinematics/cine_zap_1.wav" id="100_jdjyq"]
+[ext_resource type="AudioStream" path="res://audio/cinematics/cine_zap_2.wav" id="101_21qex"]
+[ext_resource type="AudioStream" path="res://audio/cinematics/cine_zap_3.wav" id="102_h22lt"]
+[ext_resource type="AudioStream" path="res://audio/cinematics/cine_zap_4.wav" id="103_3twav"]
+[ext_resource type="AudioStream" path="res://audio/cinematics/cine_bolt_1.wav" id="104_mc7pb"]
+[ext_resource type="AudioStream" path="res://audio/cinematics/cine_bolt_2.wav" id="105_4ulgf"]
+[ext_resource type="AudioStream" path="res://audio/cinematics/cine_bolt_3.wav" id="106_cfxx1"]
+[ext_resource type="AudioStream" path="res://audio/cinematics/cine_thunder_1.wav" id="107_cdoy2"]
+[ext_resource type="AudioStream" path="res://audio/cinematics/cine_thunder_2.wav" id="108_887ip"]
+[ext_resource type="Script" path="res://scripts/cinematics/cine_lighting.gd" id="109_guqj3"]
+
+[sub_resource type="Animation" id="Animation_gh0go"]
+length = 47.0
+tracks/0/type = "method"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 4),
+"transitions": PackedFloat32Array(1, 1),
+"values": [{
+"args": [],
+"method": &"hush"
+}, {
+"args": [40.0],
+"method": &"roll_credits"
+}]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Cabin:visible")
+tracks/1/interp = 0
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Entrance:visible")
+tracks/2/interp = 0
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("Tunnel:visible")
+tracks/3/interp = 0
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("Hall:visible")
+tracks/4/interp = 0
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+tracks/5/type = "value"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("Credits:visible")
+tracks/5/interp = 0
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+tracks/6/type = "value"
+tracks/6/imported = false
+tracks/6/enabled = true
+tracks/6/path = NodePath("Camera:spot")
+tracks/6/interp = 1
+tracks/6/loop_wrap = true
+tracks/6/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(4090, 90)]
+}
+tracks/7/type = "value"
+tracks/7/imported = false
+tracks/7/enabled = true
+tracks/7/path = NodePath("Lighting:ambient")
+tracks/7/interp = 1
+tracks/7/loop_wrap = true
+tracks/7/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(0, 0, 0, 1)]
+}
+tracks/8/type = "value"
+tracks/8/imported = false
+tracks/8/enabled = true
+tracks/8/path = NodePath("Fade/Black:color")
+tracks/8/interp = 1
+tracks/8/loop_wrap = true
+tracks/8/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(0, 0, 0, 0)]
+}
+tracks/9/type = "value"
+tracks/9/imported = false
+tracks/9/enabled = true
+tracks/9/path = NodePath("Credits/Face:modulate")
+tracks/9/interp = 1
+tracks/9/loop_wrap = true
+tracks/9/keys = {
+"times": PackedFloat32Array(0, 4),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 0), Color(1, 1, 1, 1)]
+}
+tracks/10/type = "value"
+tracks/10/imported = false
+tracks/10/enabled = true
+tracks/10/path = NodePath("Credits/Face/Head:animation")
+tracks/10/interp = 0
+tracks/10/loop_wrap = true
+tracks/10/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [&"Levitate"]
+}
+tracks/11/type = "value"
+tracks/11/imported = false
+tracks/11/enabled = true
+tracks/11/path = NodePath("Credits/Face/Head:frame")
+tracks/11/interp = 0
+tracks/11/loop_wrap = true
+tracks/11/keys = {
+"times": PackedFloat32Array(4, 4.4, 4.8, 5.2, 5.6, 6, 6.4, 6.8, 7.2, 7.6, 8, 8.4, 8.8, 9.2, 9.6, 10),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15]
+}
+tracks/12/type = "value"
+tracks/12/imported = false
+tracks/12/enabled = true
+tracks/12/path = NodePath("Credits/Face/Blood:time")
+tracks/12/interp = 1
+tracks/12/loop_wrap = true
+tracks/12/keys = {
+"times": PackedFloat32Array(0, 47),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [0.0, 47.0]
+}
+tracks/13/type = "method"
+tracks/13/imported = false
+tracks/13/enabled = true
+tracks/13/path = NodePath("Sound/CreditsMusic")
+tracks/13/interp = 1
+tracks/13/loop_wrap = true
+tracks/13/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"values": [{
+"args": [0.0],
+"method": &"play"
+}]
+}
+tracks/14/type = "value"
+tracks/14/imported = false
+tracks/14/enabled = true
+tracks/14/path = NodePath("Sound/CreditsMusic:volume_db")
+tracks/14/interp = 1
+tracks/14/loop_wrap = true
+tracks/14/keys = {
+"times": PackedFloat32Array(0, 44, 46.5),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [-6.0, -6.0, -50.0]
+}
+
+[sub_resource type="Animation" id="Animation_ts08v"]
+length = 43.199999999999996
+tracks/0/type = "method"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"values": [{
+"args": [],
+"method": &"hush"
+}]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Cabin:visible")
+tracks/1/interp = 0
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Entrance:visible")
+tracks/2/interp = 0
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("Tunnel:visible")
+tracks/3/interp = 0
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("Hall:visible")
+tracks/4/interp = 0
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+tracks/5/type = "value"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("Credits:visible")
+tracks/5/interp = 0
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+tracks/6/type = "value"
+tracks/6/imported = false
+tracks/6/enabled = true
+tracks/6/path = NodePath("Camera:spot")
+tracks/6/interp = 1
+tracks/6/loop_wrap = true
+tracks/6/keys = {
+"times": PackedFloat32Array(0, 34.6, 38.6),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector2(104, 90), Vector2(104, 90), Vector2(98, 96)]
+}
+tracks/7/type = "value"
+tracks/7/imported = false
+tracks/7/enabled = true
+tracks/7/path = NodePath("Lighting:ambient")
+tracks/7/interp = 1
+tracks/7/loop_wrap = true
+tracks/7/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(0.64, 0.66, 0.7, 1)]
+}
+tracks/8/type = "value"
+tracks/8/imported = false
+tracks/8/enabled = true
+tracks/8/path = NodePath("Fade/Black:color")
+tracks/8/interp = 1
+tracks/8/loop_wrap = true
+tracks/8/keys = {
+"times": PackedFloat32Array(0, 1.8, 40.6, 42.6),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [Color(0, 0, 0, 1), Color(0, 0, 0, 0), Color(0, 0, 0, 0), Color(0, 0, 0, 1)]
+}
+tracks/9/type = "value"
+tracks/9/imported = false
+tracks/9/enabled = true
+tracks/9/path = NodePath("Cabin/World/Desk:anim")
+tracks/9/interp = 0
+tracks/9/loop_wrap = true
+tracks/9/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [&"Day"]
+}
+tracks/10/type = "value"
+tracks/10/imported = false
+tracks/10/enabled = true
+tracks/10/path = NodePath("Cabin/World/Desk/Screen:anim")
+tracks/10/interp = 0
+tracks/10/loop_wrap = true
+tracks/10/keys = {
+"times": PackedFloat32Array(0, 33),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [&"Off", &"On"]
+}
+tracks/11/type = "value"
+tracks/11/imported = false
+tracks/11/enabled = true
+tracks/11/path = NodePath("Cabin/World/Desk/Notebook:visible")
+tracks/11/interp = 0
+tracks/11/loop_wrap = true
+tracks/11/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+tracks/12/type = "value"
+tracks/12/imported = false
+tracks/12/enabled = true
+tracks/12/path = NodePath("Cabin/World/Desk/Smoke:visible")
+tracks/12/interp = 0
+tracks/12/loop_wrap = true
+tracks/12/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+tracks/13/type = "value"
+tracks/13/imported = false
+tracks/13/enabled = true
+tracks/13/path = NodePath("Cabin/World/Desk/Piuchen:anim")
+tracks/13/interp = 0
+tracks/13/loop_wrap = true
+tracks/13/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [&"None"]
+}
+tracks/14/type = "value"
+tracks/14/imported = false
+tracks/14/enabled = true
+tracks/14/path = NodePath("Cabin/World/Desk/Sparks:anim")
+tracks/14/interp = 0
+tracks/14/loop_wrap = true
+tracks/14/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [&"None"]
+}
+tracks/15/type = "value"
+tracks/15/imported = false
+tracks/15/enabled = true
+tracks/15/path = NodePath("Cabin/World/DeskChair:visible")
+tracks/15/interp = 0
+tracks/15/loop_wrap = true
+tracks/15/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+tracks/16/type = "value"
+tracks/16/imported = false
+tracks/16/enabled = true
+tracks/16/path = NodePath("Cabin/World/FloorNotebook:visible")
+tracks/16/interp = 0
+tracks/16/loop_wrap = true
+tracks/16/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+tracks/17/type = "value"
+tracks/17/imported = false
+tracks/17/enabled = true
+tracks/17/path = NodePath("Cabin/World/LeonChair:anim")
+tracks/17/interp = 0
+tracks/17/loop_wrap = true
+tracks/17/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [&"Tied"]
+}
+tracks/18/type = "value"
+tracks/18/imported = false
+tracks/18/enabled = true
+tracks/18/path = NodePath("Cabin/World/CutRopes:visible")
+tracks/18/interp = 0
+tracks/18/loop_wrap = true
+tracks/18/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+tracks/19/type = "value"
+tracks/19/imported = false
+tracks/19/enabled = true
+tracks/19/path = NodePath("Cabin/World/Candle:visible")
+tracks/19/interp = 0
+tracks/19/loop_wrap = true
+tracks/19/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+tracks/20/type = "value"
+tracks/20/imported = false
+tracks/20/enabled = true
+tracks/20/path = NodePath("Cabin/Wall/Glass:anim")
+tracks/20/interp = 0
+tracks/20/loop_wrap = true
+tracks/20/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [&"Day"]
+}
+tracks/21/type = "value"
+tracks/21/imported = false
+tracks/21/enabled = true
+tracks/21/path = NodePath("Cabin/Wall/Glass:modulate")
+tracks/21/interp = 0
+tracks/21/loop_wrap = true
+tracks/21/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [Color(1, 1, 1, 1)]
+}
+tracks/22/type = "value"
+tracks/22/imported = false
+tracks/22/enabled = true
+tracks/22/path = NodePath("Cabin/Wall/Door:anim")
+tracks/22/interp = 0
+tracks/22/loop_wrap = true
+tracks/22/keys = {
+"times": PackedFloat32Array(0, 25.9, 27.8),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 1,
+"values": [&"Closed", &"Open", &"Closed"]
+}
+tracks/23/type = "value"
+tracks/23/imported = false
+tracks/23/enabled = true
+tracks/23/path = NodePath("Cabin/Wall/LeonShadow:visible")
+tracks/23/interp = 0
+tracks/23/loop_wrap = true
+tracks/23/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+tracks/24/type = "value"
+tracks/24/imported = false
+tracks/24/enabled = true
+tracks/24/path = NodePath("Cabin/Wall/LeonShadow:modulate")
+tracks/24/interp = 1
+tracks/24/loop_wrap = true
+tracks/24/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 1)]
+}
+tracks/25/type = "value"
+tracks/25/imported = false
+tracks/25/enabled = true
+tracks/25/path = NodePath("Cabin/World/TiedRopes:visible")
+tracks/25/interp = 0
+tracks/25/loop_wrap = true
+tracks/25/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+tracks/26/type = "value"
+tracks/26/imported = false
+tracks/26/enabled = true
+tracks/26/path = NodePath("Cabin/Front/PiuchenEyes:anim")
+tracks/26/interp = 0
+tracks/26/loop_wrap = true
+tracks/26/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [&"Closed"]
+}
+tracks/27/type = "value"
+tracks/27/imported = false
+tracks/27/enabled = true
+tracks/27/path = NodePath("Cabin/Lights/WindowLight:energy")
+tracks/27/interp = 1
+tracks/27/loop_wrap = true
+tracks/27/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.55]
+}
+tracks/28/type = "value"
+tracks/28/imported = false
+tracks/28/enabled = true
+tracks/28/path = NodePath("Cabin/Lights/ScreenLight:energy")
+tracks/28/interp = 1
+tracks/28/loop_wrap = true
+tracks/28/keys = {
+"times": PackedFloat32Array(0, 33, 33.6),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [0.0, 0.0, 0.85]
+}
+tracks/29/type = "value"
+tracks/29/imported = false
+tracks/29/enabled = true
+tracks/29/path = NodePath("Cabin/Lights/CandleLight:energy")
+tracks/29/interp = 1
+tracks/29/loop_wrap = true
+tracks/29/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
+tracks/30/type = "value"
+tracks/30/imported = false
+tracks/30/enabled = true
+tracks/30/path = NodePath("Cabin/Lights/DoorLight:energy")
+tracks/30/interp = 1
+tracks/30/loop_wrap = true
+tracks/30/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
+tracks/31/type = "value"
+tracks/31/imported = false
+tracks/31/enabled = true
+tracks/31/path = NodePath("Cabin/World/Matias/PhoneLight:energy")
+tracks/31/interp = 1
+tracks/31/loop_wrap = true
+tracks/31/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
+tracks/32/type = "value"
+tracks/32/imported = false
+tracks/32/enabled = true
+tracks/32/path = NodePath("Cabin/World/Leon:visible")
+tracks/32/interp = 0
+tracks/32/loop_wrap = true
+tracks/32/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+tracks/33/type = "value"
+tracks/33/imported = false
+tracks/33/enabled = true
+tracks/33/path = NodePath("Cabin/World/Matias:visible")
+tracks/33/interp = 0
+tracks/33/loop_wrap = true
+tracks/33/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+tracks/34/type = "value"
+tracks/34/imported = false
+tracks/34/enabled = true
+tracks/34/path = NodePath("Cabin/World/Gonzalo:visible")
+tracks/34/interp = 0
+tracks/34/loop_wrap = true
+tracks/34/keys = {
+"times": PackedFloat32Array(0, 26.7),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [true, false]
+}
+tracks/35/type = "value"
+tracks/35/imported = false
+tracks/35/enabled = true
+tracks/35/path = NodePath("Cabin/World/Agustin:visible")
+tracks/35/interp = 0
+tracks/35/loop_wrap = true
+tracks/35/keys = {
+"times": PackedFloat32Array(0, 27.3),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [true, false]
+}
+tracks/36/type = "value"
+tracks/36/imported = false
+tracks/36/enabled = true
+tracks/36/path = NodePath("Cabin/World/Leon:scared")
+tracks/36/interp = 0
+tracks/36/loop_wrap = true
+tracks/36/keys = {
+"times": PackedFloat32Array(0, 38.2),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [false, true]
+}
+tracks/37/type = "value"
+tracks/37/imported = false
+tracks/37/enabled = true
+tracks/37/path = NodePath("Cabin/World/Leon:modulate")
+tracks/37/interp = 1
+tracks/37/loop_wrap = true
+tracks/37/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 1)]
+}
+tracks/38/type = "value"
+tracks/38/imported = false
+tracks/38/enabled = true
+tracks/38/path = NodePath("Cabin/World/Gonzalo:gear")
+tracks/38/interp = 0
+tracks/38/loop_wrap = true
+tracks/38/keys = {
+"times": PackedFloat32Array(0, 19.7),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [false, true]
+}
+tracks/39/type = "value"
+tracks/39/imported = false
+tracks/39/enabled = true
+tracks/39/path = NodePath("Cabin/World/Leon:anim")
+tracks/39/interp = 0
+tracks/39/loop_wrap = true
+tracks/39/keys = {
+"times": PackedFloat32Array(0, 36.8),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [&"TiedDown", &"TiedUp"]
+}
+tracks/40/type = "value"
+tracks/40/imported = false
+tracks/40/enabled = true
+tracks/40/path = NodePath("Cabin/World/Leon:spot")
+tracks/40/interp = 1
+tracks/40/loop_wrap = true
+tracks/40/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(92, 123)]
+}
+tracks/41/type = "value"
+tracks/41/imported = false
+tracks/41/enabled = true
+tracks/41/path = NodePath("Cabin/World/Matias:anim")
+tracks/41/interp = 0
+tracks/41/loop_wrap = true
+tracks/41/keys = {
+"times": PackedFloat32Array(0, 4.6, 5.6, 8.4, 8.8, 14.6, 28.6, 32, 32.3),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [&"Notebook", &"IL", &"WD", &"IL", &"holdingSheet", &"IR", &"WU", &"IU", &"SitStill"]
+}
+tracks/42/type = "value"
+tracks/42/imported = false
+tracks/42/enabled = true
+tracks/42/path = NodePath("Cabin/World/Matias:spot")
+tracks/42/interp = 1
+tracks/42/loop_wrap = true
+tracks/42/keys = {
+"times": PackedFloat32Array(0, 5.6, 8.4, 28.6, 32, 32.29, 32.3),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(126, 100), Vector2(126, 100), Vector2(54, 154), Vector2(54, 154), Vector2(164, 104), Vector2(164, 104), Vector2(164, 102)]
+}
+tracks/43/type = "value"
+tracks/43/imported = false
+tracks/43/enabled = true
+tracks/43/path = NodePath("Cabin/World/Gonzalo:anim")
+tracks/43/interp = 0
+tracks/43/loop_wrap = true
+tracks/43/keys = {
+"times": PackedFloat32Array(0, 12.8, 17.2, 19.2, 20.1, 21, 22, 24.3, 26.5),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [&"IR", &"ID", &"WD", &"IL", &"IR", &"WU", &"IR", &"WU", &"IU"]
+}
+tracks/44/type = "value"
+tracks/44/imported = false
+tracks/44/enabled = true
+tracks/44/path = NodePath("Cabin/World/Gonzalo:spot")
+tracks/44/interp = 1
+tracks/44/loop_wrap = true
+tracks/44/keys = {
+"times": PackedFloat32Array(0, 17.2, 19.2, 21, 22, 24.3, 26.5),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(54, 74), Vector2(54, 74), Vector2(62, 148), Vector2(62, 148), Vector2(70, 128), Vector2(70, 128), Vector2(38, 70)]
+}
+tracks/45/type = "value"
+tracks/45/imported = false
+tracks/45/enabled = true
+tracks/45/path = NodePath("Cabin/World/Agustin:anim")
+tracks/45/interp = 0
+tracks/45/loop_wrap = true
+tracks/45/keys = {
+"times": PackedFloat32Array(0, 8.8, 11.8, 12.5, 17.4, 17.7, 18.9, 24.6, 27),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [&"SitRead", &"Sit", &"ID", &"holdingMap", &"ID", &"WD", &"IR", &"WU", &"IU"]
+}
+tracks/46/type = "value"
+tracks/46/imported = false
+tracks/46/enabled = true
+tracks/46/path = NodePath("Cabin/World/Agustin:spot")
+tracks/46/interp = 1
+tracks/46/loop_wrap = true
+tracks/46/keys = {
+"times": PackedFloat32Array(0, 11.79, 11.8, 17.7, 18.9, 24.6, 27),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(30, 153), Vector2(30, 153), Vector2(30, 156), Vector2(30, 156), Vector2(46, 142), Vector2(46, 142), Vector2(30, 72)]
+}
+tracks/47/type = "method"
+tracks/47/imported = false
+tracks/47/enabled = true
+tracks/47/path = NodePath("Sound/Rain")
+tracks/47/interp = 1
+tracks/47/loop_wrap = true
+tracks/47/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"values": [{
+"args": [0.0],
+"method": &"play"
+}]
+}
+tracks/48/type = "value"
+tracks/48/imported = false
+tracks/48/enabled = true
+tracks/48/path = NodePath("Sound/Rain:volume_db")
+tracks/48/interp = 1
+tracks/48/loop_wrap = true
+tracks/48/keys = {
+"times": PackedFloat32Array(0, 40.6, 42.6),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [-4.0, -4.0, -40.0]
+}
+tracks/49/type = "method"
+tracks/49/imported = false
+tracks/49/enabled = true
+tracks/49/path = NodePath("Sound/Door")
+tracks/49/interp = 1
+tracks/49/loop_wrap = true
+tracks/49/keys = {
+"times": PackedFloat32Array(27.8),
+"transitions": PackedFloat32Array(1),
+"values": [{
+"args": [0.0],
+"method": &"play"
+}]
+}
+tracks/50/type = "method"
+tracks/50/imported = false
+tracks/50/enabled = true
+tracks/50/path = NodePath("Sound/PcOn")
+tracks/50/interp = 1
+tracks/50/loop_wrap = true
+tracks/50/keys = {
+"times": PackedFloat32Array(33),
+"transitions": PackedFloat32Array(1),
+"values": [{
+"args": [0.0],
+"method": &"play"
+}]
+}
+tracks/51/type = "method"
+tracks/51/imported = false
+tracks/51/enabled = true
+tracks/51/path = NodePath("Sound/NeckCrack")
+tracks/51/interp = 1
+tracks/51/loop_wrap = true
+tracks/51/keys = {
+"times": PackedFloat32Array(36.8),
+"transitions": PackedFloat32Array(1),
+"values": [{
+"args": [0.0],
+"method": &"play"
+}]
+}
+
+[sub_resource type="Animation" id="Animation_cg0i6"]
+length = 21.5
+tracks/0/type = "method"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"values": [{
+"args": [],
+"method": &"hush"
+}]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Cabin:visible")
+tracks/1/interp = 0
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Entrance:visible")
+tracks/2/interp = 0
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("Tunnel:visible")
+tracks/3/interp = 0
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("Hall:visible")
+tracks/4/interp = 0
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+tracks/5/type = "value"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("Credits:visible")
+tracks/5/interp = 0
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+tracks/6/type = "value"
+tracks/6/imported = false
+tracks/6/enabled = true
+tracks/6/path = NodePath("Camera:spot")
+tracks/6/interp = 1
+tracks/6/loop_wrap = true
+tracks/6/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(1090, 90)]
+}
+tracks/7/type = "value"
+tracks/7/imported = false
+tracks/7/enabled = true
+tracks/7/path = NodePath("Lighting:ambient")
+tracks/7/interp = 1
+tracks/7/loop_wrap = true
+tracks/7/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(0.08, 0.085, 0.12, 1)]
+}
+tracks/8/type = "value"
+tracks/8/imported = false
+tracks/8/enabled = true
+tracks/8/path = NodePath("Fade/Black:color")
+tracks/8/interp = 1
+tracks/8/loop_wrap = true
+tracks/8/keys = {
+"times": PackedFloat32Array(0, 1.6),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(0, 0, 0, 1), Color(0, 0, 0, 0)]
+}
+tracks/9/type = "method"
+tracks/9/imported = false
+tracks/9/enabled = true
+tracks/9/path = NodePath("Sound/Rain")
+tracks/9/interp = 1
+tracks/9/loop_wrap = true
+tracks/9/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"values": [{
+"args": [0.0],
+"method": &"play"
+}]
+}
+tracks/10/type = "value"
+tracks/10/imported = false
+tracks/10/enabled = true
+tracks/10/path = NodePath("Sound/Rain:volume_db")
+tracks/10/interp = 1
+tracks/10/loop_wrap = true
+tracks/10/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [-11.0]
+}
+tracks/11/type = "value"
+tracks/11/imported = false
+tracks/11/enabled = true
+tracks/11/path = NodePath("Entrance/World/Gonzalo:visible")
+tracks/11/interp = 0
+tracks/11/loop_wrap = true
+tracks/11/keys = {
+"times": PackedFloat32Array(0, 15.8),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [true, false]
+}
+tracks/12/type = "value"
+tracks/12/imported = false
+tracks/12/enabled = true
+tracks/12/path = NodePath("Entrance/World/Gonzalo:gear")
+tracks/12/interp = 0
+tracks/12/loop_wrap = true
+tracks/12/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+tracks/13/type = "value"
+tracks/13/imported = false
+tracks/13/enabled = true
+tracks/13/path = NodePath("Entrance/World/Agustin:visible")
+tracks/13/interp = 0
+tracks/13/loop_wrap = true
+tracks/13/keys = {
+"times": PackedFloat32Array(0, 16.5),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [true, false]
+}
+tracks/14/type = "value"
+tracks/14/imported = false
+tracks/14/enabled = true
+tracks/14/path = NodePath("Entrance/World/Gonzalo/Flashlight:energy")
+tracks/14/interp = 1
+tracks/14/loop_wrap = true
+tracks/14/keys = {
+"times": PackedFloat32Array(0, 14.6, 17.6),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [0.9, 0.9, 0.0]
+}
+tracks/15/type = "value"
+tracks/15/imported = false
+tracks/15/enabled = true
+tracks/15/path = NodePath("Entrance/World/Agustin/Flashlight:energy")
+tracks/15/interp = 1
+tracks/15/loop_wrap = true
+tracks/15/keys = {
+"times": PackedFloat32Array(0, 15.3, 18.3),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [0.85, 0.9, 0.0]
+}
+tracks/16/type = "value"
+tracks/16/imported = false
+tracks/16/enabled = true
+tracks/16/path = NodePath("Entrance/World/Gonzalo/Flashlight:radius")
+tracks/16/interp = 1
+tracks/16/loop_wrap = true
+tracks/16/keys = {
+"times": PackedFloat32Array(0, 14.6, 17.6),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [110.0, 100.0, 10.0]
+}
+tracks/17/type = "value"
+tracks/17/imported = false
+tracks/17/enabled = true
+tracks/17/path = NodePath("Entrance/World/Agustin/Flashlight:radius")
+tracks/17/interp = 1
+tracks/17/loop_wrap = true
+tracks/17/keys = {
+"times": PackedFloat32Array(0, 15.3, 18.3),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [100.0, 100.0, 10.0]
+}
+tracks/18/type = "value"
+tracks/18/imported = false
+tracks/18/enabled = true
+tracks/18/path = NodePath("Entrance/Lights/CrackLight:energy")
+tracks/18/interp = 1
+tracks/18/loop_wrap = true
+tracks/18/keys = {
+"times": PackedFloat32Array(0, 8.6, 9.8),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [0.15, 0.15, 0.75]
+}
+tracks/19/type = "value"
+tracks/19/imported = false
+tracks/19/enabled = true
+tracks/19/path = NodePath("Entrance/Wall/CrackGlow:modulate")
+tracks/19/interp = 1
+tracks/19/loop_wrap = true
+tracks/19/keys = {
+"times": PackedFloat32Array(0, 8.6, 9.8),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 0.35), Color(1, 1, 1, 0.35), Color(1, 1, 1, 1)]
+}
+tracks/20/type = "value"
+tracks/20/imported = false
+tracks/20/enabled = true
+tracks/20/path = NodePath("Entrance/Front/Fog:spot")
+tracks/20/interp = 1
+tracks/20/loop_wrap = true
+tracks/20/keys = {
+"times": PackedFloat32Array(0, 24),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(80, 54), Vector2(96, 54)]
+}
+tracks/21/type = "method"
+tracks/21/imported = false
+tracks/21/enabled = true
+tracks/21/path = NodePath("Sound/Sea")
+tracks/21/interp = 1
+tracks/21/loop_wrap = true
+tracks/21/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"values": [{
+"args": [0.0],
+"method": &"play"
+}]
+}
+tracks/22/type = "method"
+tracks/22/imported = false
+tracks/22/enabled = true
+tracks/22/path = NodePath("Sound/Wind")
+tracks/22/interp = 1
+tracks/22/loop_wrap = true
+tracks/22/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"values": [{
+"args": [0.0],
+"method": &"play"
+}]
+}
+tracks/23/type = "value"
+tracks/23/imported = false
+tracks/23/enabled = true
+tracks/23/path = NodePath("Sound/Wind:volume_db")
+tracks/23/interp = 1
+tracks/23/loop_wrap = true
+tracks/23/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [-17.0]
+}
+tracks/24/type = "value"
+tracks/24/imported = false
+tracks/24/enabled = true
+tracks/24/path = NodePath("Entrance/Front/Spray:anim")
+tracks/24/interp = 0
+tracks/24/loop_wrap = true
+tracks/24/keys = {
+"times": PackedFloat32Array(3, 3.05, 11, 11.05, 19, 19.05),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [&"None", &"Burst", &"None", &"Burst", &"None", &"Burst"]
+}
+tracks/25/type = "value"
+tracks/25/imported = false
+tracks/25/enabled = true
+tracks/25/path = NodePath("Entrance/World/Gonzalo:anim")
+tracks/25/interp = 0
+tracks/25/loop_wrap = true
+tracks/25/keys = {
+"times": PackedFloat32Array(1, 6.4, 11, 12.6, 13.6, 15.8),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [&"WU", &"IU", &"IR", &"IU", &"WU", &"IU"]
+}
+tracks/26/type = "value"
+tracks/26/imported = false
+tracks/26/enabled = true
+tracks/26/path = NodePath("Entrance/World/Gonzalo:spot")
+tracks/26/interp = 1
+tracks/26/loop_wrap = true
+tracks/26/keys = {
+"times": PackedFloat32Array(1, 6.4, 13.6, 15.8),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(30, 200), Vector2(104, 128), Vector2(104, 128), Vector2(110, 102)]
+}
+tracks/27/type = "value"
+tracks/27/imported = false
+tracks/27/enabled = true
+tracks/27/path = NodePath("Entrance/World/Agustin:anim")
+tracks/27/interp = 0
+tracks/27/loop_wrap = true
+tracks/27/keys = {
+"times": PackedFloat32Array(1.6, 6.8, 11, 12.7, 14.1, 16.5),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [&"WU", &"IU", &"IL", &"IU", &"WU", &"IU"]
+}
+tracks/28/type = "value"
+tracks/28/imported = false
+tracks/28/enabled = true
+tracks/28/path = NodePath("Entrance/World/Agustin:spot")
+tracks/28/interp = 1
+tracks/28/loop_wrap = true
+tracks/28/keys = {
+"times": PackedFloat32Array(1.6, 6.8, 14.1, 16.5),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(52, 210), Vector2(122, 134), Vector2(122, 134), Vector2(114, 103)]
+}
+
+[sub_resource type="Animation" id="Animation_0x3lh"]
+length = 38.1
+tracks/0/type = "method"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"values": [{
+"args": [],
+"method": &"hush"
+}]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Cabin:visible")
+tracks/1/interp = 0
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Entrance:visible")
+tracks/2/interp = 0
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("Tunnel:visible")
+tracks/3/interp = 0
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("Hall:visible")
+tracks/4/interp = 0
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+tracks/5/type = "value"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("Credits:visible")
+tracks/5/interp = 0
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+tracks/6/type = "value"
+tracks/6/imported = false
+tracks/6/enabled = true
+tracks/6/path = NodePath("Camera:spot")
+tracks/6/interp = 1
+tracks/6/loop_wrap = true
+tracks/6/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(104, 90)]
+}
+tracks/7/type = "value"
+tracks/7/imported = false
+tracks/7/enabled = true
+tracks/7/path = NodePath("Lighting:ambient")
+tracks/7/interp = 1
+tracks/7/loop_wrap = true
+tracks/7/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(0.018, 0.02, 0.032, 1)]
+}
+tracks/8/type = "value"
+tracks/8/imported = false
+tracks/8/enabled = true
+tracks/8/path = NodePath("Fade/Black:color")
+tracks/8/interp = 1
+tracks/8/loop_wrap = true
+tracks/8/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(0, 0, 0, 0)]
+}
+tracks/9/type = "value"
+tracks/9/imported = false
+tracks/9/enabled = true
+tracks/9/path = NodePath("Cabin/World/Desk:anim")
+tracks/9/interp = 0
+tracks/9/loop_wrap = true
+tracks/9/keys = {
+"times": PackedFloat32Array(0, 21.4),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [&"Night", &"Broken"]
+}
+tracks/10/type = "value"
+tracks/10/imported = false
+tracks/10/enabled = true
+tracks/10/path = NodePath("Cabin/World/Desk/Screen:anim")
+tracks/10/interp = 0
+tracks/10/loop_wrap = true
+tracks/10/keys = {
+"times": PackedFloat32Array(0, 20.05, 20.55),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 1,
+"values": [&"On", &"Cracked", &"Dead"]
+}
+tracks/11/type = "value"
+tracks/11/imported = false
+tracks/11/enabled = true
+tracks/11/path = NodePath("Cabin/World/Desk/Notebook:visible")
+tracks/11/interp = 0
+tracks/11/loop_wrap = true
+tracks/11/keys = {
+"times": PackedFloat32Array(0, 21.4),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [true, false]
+}
+tracks/12/type = "value"
+tracks/12/imported = false
+tracks/12/enabled = true
+tracks/12/path = NodePath("Cabin/World/Desk/Smoke:visible")
+tracks/12/interp = 0
+tracks/12/loop_wrap = true
+tracks/12/keys = {
+"times": PackedFloat32Array(0, 21.4),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [false, true]
+}
+tracks/13/type = "value"
+tracks/13/imported = false
+tracks/13/enabled = true
+tracks/13/path = NodePath("Cabin/World/Desk/Piuchen:anim")
+tracks/13/interp = 0
+tracks/13/loop_wrap = true
+tracks/13/keys = {
+"times": PackedFloat32Array(0, 19.4, 19.95, 20.55),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 1,
+"values": [&"None", &"Fall", &"Hit", &"None"]
+}
+tracks/14/type = "value"
+tracks/14/imported = false
+tracks/14/enabled = true
+tracks/14/path = NodePath("Cabin/World/Desk/Piuchen:spot")
+tracks/14/interp = 1
+tracks/14/loop_wrap = true
+tracks/14/keys = {
+"times": PackedFloat32Array(0, 19.4, 19.65),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector2(10, -150), Vector2(10, -150), Vector2(10, -26)]
+}
+tracks/15/type = "value"
+tracks/15/imported = false
+tracks/15/enabled = true
+tracks/15/path = NodePath("Cabin/World/Desk/Sparks:anim")
+tracks/15/interp = 0
+tracks/15/loop_wrap = true
+tracks/15/keys = {
+"times": PackedFloat32Array(0, 20.05),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [&"None", &"Burst"]
+}
+tracks/16/type = "value"
+tracks/16/imported = false
+tracks/16/enabled = true
+tracks/16/path = NodePath("Cabin/World/DeskChair:visible")
+tracks/16/interp = 0
+tracks/16/loop_wrap = true
+tracks/16/keys = {
+"times": PackedFloat32Array(0, 21.4),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [false, true]
+}
+tracks/17/type = "value"
+tracks/17/imported = false
+tracks/17/enabled = true
+tracks/17/path = NodePath("Cabin/World/FloorNotebook:visible")
+tracks/17/interp = 0
+tracks/17/loop_wrap = true
+tracks/17/keys = {
+"times": PackedFloat32Array(0, 21.4, 27),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 1,
+"values": [false, true, false]
+}
+tracks/18/type = "value"
+tracks/18/imported = false
+tracks/18/enabled = true
+tracks/18/path = NodePath("Cabin/World/LeonChair:anim")
+tracks/18/interp = 0
+tracks/18/loop_wrap = true
+tracks/18/keys = {
+"times": PackedFloat32Array(0, 12.7),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [&"Tied", &"Empty"]
+}
+tracks/19/type = "value"
+tracks/19/imported = false
+tracks/19/enabled = true
+tracks/19/path = NodePath("Cabin/World/CutRopes:visible")
+tracks/19/interp = 0
+tracks/19/loop_wrap = true
+tracks/19/keys = {
+"times": PackedFloat32Array(0, 12.7),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [false, true]
+}
+tracks/20/type = "value"
+tracks/20/imported = false
+tracks/20/enabled = true
+tracks/20/path = NodePath("Cabin/World/Candle:visible")
+tracks/20/interp = 0
+tracks/20/loop_wrap = true
+tracks/20/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+tracks/21/type = "value"
+tracks/21/imported = false
+tracks/21/enabled = true
+tracks/21/path = NodePath("Cabin/World/Candle:anim")
+tracks/21/interp = 0
+tracks/21/loop_wrap = true
+tracks/21/keys = {
+"times": PackedFloat32Array(0, 8, 16.6),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 1,
+"values": [&"Idle", &"Lean", &"Out"]
+}
+tracks/22/type = "value"
+tracks/22/imported = false
+tracks/22/enabled = true
+tracks/22/path = NodePath("Cabin/Wall/Glass:anim")
+tracks/22/interp = 0
+tracks/22/loop_wrap = true
+tracks/22/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [&"Night"]
+}
+tracks/23/type = "value"
+tracks/23/imported = false
+tracks/23/enabled = true
+tracks/23/path = NodePath("Cabin/Wall/Glass:modulate")
+tracks/23/interp = 0
+tracks/23/loop_wrap = true
+tracks/23/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [Color(0.55, 0.55, 0.6, 1)]
+}
+tracks/24/type = "value"
+tracks/24/imported = false
+tracks/24/enabled = true
+tracks/24/path = NodePath("Cabin/Wall/Door:anim")
+tracks/24/interp = 0
+tracks/24/loop_wrap = true
+tracks/24/keys = {
+"times": PackedFloat32Array(0, 29.6, 30.7),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 1,
+"values": [&"Closed", &"Open", &"Bang"]
+}
+tracks/25/type = "value"
+tracks/25/imported = false
+tracks/25/enabled = true
+tracks/25/path = NodePath("Cabin/Wall/LeonShadow:visible")
+tracks/25/interp = 0
+tracks/25/loop_wrap = true
+tracks/25/keys = {
+"times": PackedFloat32Array(0, 12.7),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [true, false]
+}
+tracks/26/type = "value"
+tracks/26/imported = false
+tracks/26/enabled = true
+tracks/26/path = NodePath("Cabin/Wall/LeonShadow:anim")
+tracks/26/interp = 0
+tracks/26/loop_wrap = true
+tracks/26/keys = {
+"times": PackedFloat32Array(0, 8.6, 10.4),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 1,
+"values": [&"Still", &"Grow", &"Wings"]
+}
+tracks/27/type = "value"
+tracks/27/imported = false
+tracks/27/enabled = true
+tracks/27/path = NodePath("Cabin/Wall/LeonShadow:modulate")
+tracks/27/interp = 1
+tracks/27/loop_wrap = true
+tracks/27/keys = {
+"times": PackedFloat32Array(0, 11.8, 12.7),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 0)]
+}
+tracks/28/type = "value"
+tracks/28/imported = false
+tracks/28/enabled = true
+tracks/28/path = NodePath("Cabin/World/TiedRopes:visible")
+tracks/28/interp = 0
+tracks/28/loop_wrap = true
+tracks/28/keys = {
+"times": PackedFloat32Array(0, 11.8, 12.7),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 1,
+"values": [false, true, false]
+}
+tracks/29/type = "value"
+tracks/29/imported = false
+tracks/29/enabled = true
+tracks/29/path = NodePath("Cabin/Front/PiuchenEyes:anim")
+tracks/29/interp = 0
+tracks/29/loop_wrap = true
+tracks/29/keys = {
+"times": PackedFloat32Array(0, 34.1, 34.7),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 1,
+"values": [&"Closed", &"Open", &"Stare"]
+}
+tracks/30/type = "value"
+tracks/30/imported = false
+tracks/30/enabled = true
+tracks/30/path = NodePath("Cabin/Lights/WindowLight:energy")
+tracks/30/interp = 1
+tracks/30/loop_wrap = true
+tracks/30/keys = {
+"times": PackedFloat32Array(0, 20.55),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [0.1, 0.0]
+}
+tracks/31/type = "value"
+tracks/31/imported = false
+tracks/31/enabled = true
+tracks/31/path = NodePath("Cabin/Lights/ScreenLight:energy")
+tracks/31/interp = 1
+tracks/31/loop_wrap = true
+tracks/31/keys = {
+"times": PackedFloat32Array(0, 20.05, 20.2, 20.35, 20.55),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": [0.9, 1.2, 0.3, 0.9, 0.0]
+}
+tracks/32/type = "value"
+tracks/32/imported = false
+tracks/32/enabled = true
+tracks/32/path = NodePath("Cabin/Lights/CandleLight:energy")
+tracks/32/interp = 1
+tracks/32/loop_wrap = true
+tracks/32/keys = {
+"times": PackedFloat32Array(0, 16.6, 16.9),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [1.15, 1.15, 0.0]
+}
+tracks/33/type = "value"
+tracks/33/imported = false
+tracks/33/enabled = true
+tracks/33/path = NodePath("Cabin/Lights/CandleLight:position")
+tracks/33/interp = 1
+tracks/33/loop_wrap = true
+tracks/33/keys = {
+"times": PackedFloat32Array(0, 8, 9),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector2(110, 120), Vector2(110, 120), Vector2(113, 119)]
+}
+tracks/34/type = "value"
+tracks/34/imported = false
+tracks/34/enabled = true
+tracks/34/path = NodePath("Cabin/Lights/DoorLight:energy")
+tracks/34/interp = 1
+tracks/34/loop_wrap = true
+tracks/34/keys = {
+"times": PackedFloat32Array(0, 29.6, 29.8),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [0.0, 0.0, 0.45]
+}
+tracks/35/type = "value"
+tracks/35/imported = false
+tracks/35/enabled = true
+tracks/35/path = NodePath("Cabin/World/Matias/PhoneLight:energy")
+tracks/35/interp = 1
+tracks/35/loop_wrap = true
+tracks/35/keys = {
+"times": PackedFloat32Array(0, 23, 23.1, 30.2, 30.3),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": [0.0, 0.0, 1.0, 1.0, 0.0]
+}
+tracks/36/type = "value"
+tracks/36/imported = false
+tracks/36/enabled = true
+tracks/36/path = NodePath("Cabin/World/Leon:visible")
+tracks/36/interp = 0
+tracks/36/loop_wrap = true
+tracks/36/keys = {
+"times": PackedFloat32Array(0, 12.7),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [true, false]
+}
+tracks/37/type = "value"
+tracks/37/imported = false
+tracks/37/enabled = true
+tracks/37/path = NodePath("Cabin/World/Leon:anim")
+tracks/37/interp = 0
+tracks/37/loop_wrap = true
+tracks/37/keys = {
+"times": PackedFloat32Array(0, 11.8),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [&"TiedDown", &"TiedDisappear"]
+}
+tracks/38/type = "value"
+tracks/38/imported = false
+tracks/38/enabled = true
+tracks/38/path = NodePath("Cabin/World/Leon:scared")
+tracks/38/interp = 0
+tracks/38/loop_wrap = true
+tracks/38/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+tracks/39/type = "value"
+tracks/39/imported = false
+tracks/39/enabled = true
+tracks/39/path = NodePath("Cabin/World/Leon:modulate")
+tracks/39/interp = 1
+tracks/39/loop_wrap = true
+tracks/39/keys = {
+"times": PackedFloat32Array(0, 11.8, 12.7),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 0)]
+}
+tracks/40/type = "value"
+tracks/40/imported = false
+tracks/40/enabled = true
+tracks/40/path = NodePath("Cabin/World/Leon:spot")
+tracks/40/interp = 1
+tracks/40/loop_wrap = true
+tracks/40/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(92, 123)]
+}
+tracks/41/type = "value"
+tracks/41/imported = false
+tracks/41/enabled = true
+tracks/41/path = NodePath("Cabin/World/Matias:visible")
+tracks/41/interp = 0
+tracks/41/loop_wrap = true
+tracks/41/keys = {
+"times": PackedFloat32Array(0, 30.2),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [true, false]
+}
+tracks/42/type = "value"
+tracks/42/imported = false
+tracks/42/enabled = true
+tracks/42/path = NodePath("Cabin/World/Matias:anim")
+tracks/42/interp = 0
+tracks/42/loop_wrap = true
+tracks/42/keys = {
+"times": PackedFloat32Array(0, 3.6, 13, 21.4, 27.2, 27.7, 30.1),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [&"SitBack", &"SitStill", &"SitTurn", &"FloorPhone", &"PhoneUp", &"WU", &"IU"]
+}
+tracks/43/type = "value"
+tracks/43/imported = false
+tracks/43/enabled = true
+tracks/43/path = NodePath("Cabin/World/Matias:spot")
+tracks/43/interp = 1
+tracks/43/loop_wrap = true
+tracks/43/keys = {
+"times": PackedFloat32Array(0, 21.39, 21.4, 23, 26, 27.7, 30.1),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(164, 102), Vector2(164, 102), Vector2(154, 114), Vector2(154, 114), Vector2(146, 118), Vector2(146, 118), Vector2(36, 70)]
+}
+tracks/44/type = "value"
+tracks/44/imported = false
+tracks/44/enabled = true
+tracks/44/path = NodePath("Cabin/World/Gonzalo:visible")
+tracks/44/interp = 0
+tracks/44/loop_wrap = true
+tracks/44/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+tracks/45/type = "value"
+tracks/45/imported = false
+tracks/45/enabled = true
+tracks/45/path = NodePath("Cabin/World/Agustin:visible")
+tracks/45/interp = 0
+tracks/45/loop_wrap = true
+tracks/45/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+tracks/46/type = "method"
+tracks/46/imported = false
+tracks/46/enabled = true
+tracks/46/path = NodePath("Sound/Typing")
+tracks/46/interp = 1
+tracks/46/loop_wrap = true
+tracks/46/keys = {
+"times": PackedFloat32Array(0, 3.6),
+"transitions": PackedFloat32Array(1, 1),
+"values": [{
+"args": [0.0],
+"method": &"play"
+}, {
+"args": [],
+"method": &"stop"
+}]
+}
+tracks/47/type = "method"
+tracks/47/imported = false
+tracks/47/enabled = true
+tracks/47/path = NodePath("Sound/Wind")
+tracks/47/interp = 1
+tracks/47/loop_wrap = true
+tracks/47/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"values": [{
+"args": [0.0],
+"method": &"play"
+}]
+}
+tracks/48/type = "value"
+tracks/48/imported = false
+tracks/48/enabled = true
+tracks/48/path = NodePath("Sound/Wind:volume_db")
+tracks/48/interp = 1
+tracks/48/loop_wrap = true
+tracks/48/keys = {
+"times": PackedFloat32Array(0, 30.7, 31.7),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [-20.0, -20.0, -10.0]
+}
+tracks/49/type = "method"
+tracks/49/imported = false
+tracks/49/enabled = true
+tracks/49/path = NodePath("Sound/Notify")
+tracks/49/interp = 1
+tracks/49/loop_wrap = true
+tracks/49/keys = {
+"times": PackedFloat32Array(4.6, 5.9, 7.2),
+"transitions": PackedFloat32Array(1, 1, 1),
+"values": [{
+"args": [0.0],
+"method": &"play"
+}, {
+"args": [0.0],
+"method": &"play"
+}, {
+"args": [0.0],
+"method": &"play"
+}]
+}
+tracks/50/type = "method"
+tracks/50/imported = false
+tracks/50/enabled = true
+tracks/50/path = NodePath("Sound/Wings")
+tracks/50/interp = 1
+tracks/50/loop_wrap = true
+tracks/50/keys = {
+"times": PackedFloat32Array(10.4),
+"transitions": PackedFloat32Array(1),
+"values": [{
+"args": [0.0],
+"method": &"play"
+}]
+}
+tracks/51/type = "method"
+tracks/51/imported = false
+tracks/51/enabled = true
+tracks/51/path = NodePath("Sound/Ash")
+tracks/51/interp = 1
+tracks/51/loop_wrap = true
+tracks/51/keys = {
+"times": PackedFloat32Array(11.8),
+"transitions": PackedFloat32Array(1),
+"values": [{
+"args": [0.0],
+"method": &"play"
+}]
+}
+tracks/52/type = "method"
+tracks/52/imported = false
+tracks/52/enabled = true
+tracks/52/path = NodePath("Sound/CandleOut")
+tracks/52/interp = 1
+tracks/52/loop_wrap = true
+tracks/52/keys = {
+"times": PackedFloat32Array(16.6),
+"transitions": PackedFloat32Array(1),
+"values": [{
+"args": [0.0],
+"method": &"play"
+}]
+}
+tracks/53/type = "method"
+tracks/53/imported = false
+tracks/53/enabled = true
+tracks/53/path = NodePath("Sound/WingsRoof")
+tracks/53/interp = 1
+tracks/53/loop_wrap = true
+tracks/53/keys = {
+"times": PackedFloat32Array(18),
+"transitions": PackedFloat32Array(1),
+"values": [{
+"args": [0.0],
+"method": &"play"
+}]
+}
+tracks/54/type = "method"
+tracks/54/imported = false
+tracks/54/enabled = true
+tracks/54/path = NodePath("Sound/WingsFall")
+tracks/54/interp = 1
+tracks/54/loop_wrap = true
+tracks/54/keys = {
+"times": PackedFloat32Array(19.4),
+"transitions": PackedFloat32Array(1),
+"values": [{
+"args": [0.0],
+"method": &"play"
+}]
+}
+tracks/55/type = "method"
+tracks/55/imported = false
+tracks/55/enabled = true
+tracks/55/path = NodePath("Sound/PcHit")
+tracks/55/interp = 1
+tracks/55/loop_wrap = true
+tracks/55/keys = {
+"times": PackedFloat32Array(20.05),
+"transitions": PackedFloat32Array(1),
+"values": [{
+"args": [0.0],
+"method": &"play"
+}]
+}
+tracks/56/type = "method"
+tracks/56/imported = false
+tracks/56/enabled = true
+tracks/56/path = NodePath("Sound/Sparks")
+tracks/56/interp = 1
+tracks/56/loop_wrap = true
+tracks/56/keys = {
+"times": PackedFloat32Array(20.05),
+"transitions": PackedFloat32Array(1),
+"values": [{
+"args": [0.0],
+"method": &"play"
+}]
+}
+tracks/57/type = "method"
+tracks/57/imported = false
+tracks/57/enabled = true
+tracks/57/path = NodePath("Sound/ChairFall")
+tracks/57/interp = 1
+tracks/57/loop_wrap = true
+tracks/57/keys = {
+"times": PackedFloat32Array(21.4),
+"transitions": PackedFloat32Array(1),
+"values": [{
+"args": [0.0],
+"method": &"play"
+}]
+}
+tracks/58/type = "value"
+tracks/58/imported = false
+tracks/58/enabled = true
+tracks/58/path = NodePath("Cabin/World/Desk/Smoke:anim")
+tracks/58/interp = 0
+tracks/58/loop_wrap = true
+tracks/58/keys = {
+"times": PackedFloat32Array(21.4),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [&"Rise"]
+}
+tracks/59/type = "method"
+tracks/59/imported = false
+tracks/59/enabled = true
+tracks/59/path = NodePath("Sound/Flash")
+tracks/59/interp = 1
+tracks/59/loop_wrap = true
+tracks/59/keys = {
+"times": PackedFloat32Array(23),
+"transitions": PackedFloat32Array(1),
+"values": [{
+"args": [0.0],
+"method": &"play"
+}]
+}
+tracks/60/type = "method"
+tracks/60/imported = false
+tracks/60/enabled = true
+tracks/60/path = NodePath("Sound/DoorBang")
+tracks/60/interp = 1
+tracks/60/loop_wrap = true
+tracks/60/keys = {
+"times": PackedFloat32Array(30.7),
+"transitions": PackedFloat32Array(1),
+"values": [{
+"args": [0.0],
+"method": &"play"
+}]
+}
+tracks/61/type = "method"
+tracks/61/imported = false
+tracks/61/enabled = true
+tracks/61/path = NodePath("Sound/DoorCreak")
+tracks/61/interp = 1
+tracks/61/loop_wrap = true
+tracks/61/keys = {
+"times": PackedFloat32Array(30.7),
+"transitions": PackedFloat32Array(1),
+"values": [{
+"args": [0.0],
+"method": &"play"
+}]
+}
+
+[sub_resource type="Animation" id="Animation_0clud"]
+length = 35.2
+tracks/0/type = "method"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"values": [{
+"args": [],
+"method": &"hush"
+}]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Cabin:visible")
+tracks/1/interp = 0
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Entrance:visible")
+tracks/2/interp = 0
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("Tunnel:visible")
+tracks/3/interp = 0
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("Hall:visible")
+tracks/4/interp = 0
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+tracks/5/type = "value"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("Credits:visible")
+tracks/5/interp = 0
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+tracks/6/type = "value"
+tracks/6/imported = false
+tracks/6/enabled = true
+tracks/6/path = NodePath("Camera:spot")
+tracks/6/interp = 1
+tracks/6/loop_wrap = true
+tracks/6/keys = {
+"times": PackedFloat32Array(0, 2.4, 7, 9.6, 15.6, 21.6, 23, 24.2, 27.6, 34.6),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(2090, 340), Vector2(2090, 300), Vector2(2090, 300), Vector2(2090, 250), Vector2(2090, 250), Vector2(2090, 180), Vector2(2090, 180), Vector2(2090, 220), Vector2(2090, 220), Vector2(2090, 90)]
+}
+tracks/7/type = "value"
+tracks/7/imported = false
+tracks/7/enabled = true
+tracks/7/path = NodePath("Lighting:ambient")
+tracks/7/interp = 1
+tracks/7/loop_wrap = true
+tracks/7/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(0.012, 0.012, 0.02, 1)]
+}
+tracks/8/type = "value"
+tracks/8/imported = false
+tracks/8/enabled = true
+tracks/8/path = NodePath("Fade/Black:color")
+tracks/8/interp = 1
+tracks/8/loop_wrap = true
+tracks/8/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(0, 0, 0, 0)]
+}
+tracks/9/type = "value"
+tracks/9/imported = false
+tracks/9/enabled = true
+tracks/9/path = NodePath("Tunnel/World/Candle1:anim")
+tracks/9/interp = 0
+tracks/9/loop_wrap = true
+tracks/9/keys = {
+"times": PackedFloat32Array(0, 15.6, 15.9),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 1,
+"values": [&"Off", &"Ignite", &"Lit"]
+}
+tracks/10/type = "value"
+tracks/10/imported = false
+tracks/10/enabled = true
+tracks/10/path = NodePath("Tunnel/Lights/CandleLight1:energy")
+tracks/10/interp = 1
+tracks/10/loop_wrap = true
+tracks/10/keys = {
+"times": PackedFloat32Array(0, 15.6, 15.9),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [0.0, 0.0, 0.85]
+}
+tracks/11/type = "value"
+tracks/11/imported = false
+tracks/11/enabled = true
+tracks/11/path = NodePath("Tunnel/World/Candle2:anim")
+tracks/11/interp = 0
+tracks/11/loop_wrap = true
+tracks/11/keys = {
+"times": PackedFloat32Array(0, 16.35, 16.65),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 1,
+"values": [&"Off", &"Ignite", &"Lit"]
+}
+tracks/12/type = "value"
+tracks/12/imported = false
+tracks/12/enabled = true
+tracks/12/path = NodePath("Tunnel/Lights/CandleLight2:energy")
+tracks/12/interp = 1
+tracks/12/loop_wrap = true
+tracks/12/keys = {
+"times": PackedFloat32Array(0, 16.35, 16.65),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [0.0, 0.0, 0.85]
+}
+tracks/13/type = "value"
+tracks/13/imported = false
+tracks/13/enabled = true
+tracks/13/path = NodePath("Tunnel/World/Candle3:anim")
+tracks/13/interp = 0
+tracks/13/loop_wrap = true
+tracks/13/keys = {
+"times": PackedFloat32Array(0, 17.1, 17.4),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 1,
+"values": [&"Off", &"Ignite", &"Lit"]
+}
+tracks/14/type = "value"
+tracks/14/imported = false
+tracks/14/enabled = true
+tracks/14/path = NodePath("Tunnel/Lights/CandleLight3:energy")
+tracks/14/interp = 1
+tracks/14/loop_wrap = true
+tracks/14/keys = {
+"times": PackedFloat32Array(0, 17.1, 17.4),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [0.0, 0.0, 0.85]
+}
+tracks/15/type = "value"
+tracks/15/imported = false
+tracks/15/enabled = true
+tracks/15/path = NodePath("Tunnel/World/Candle4:anim")
+tracks/15/interp = 0
+tracks/15/loop_wrap = true
+tracks/15/keys = {
+"times": PackedFloat32Array(0, 17.85, 18.15),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 1,
+"values": [&"Off", &"Ignite", &"Lit"]
+}
+tracks/16/type = "value"
+tracks/16/imported = false
+tracks/16/enabled = true
+tracks/16/path = NodePath("Tunnel/Lights/CandleLight4:energy")
+tracks/16/interp = 1
+tracks/16/loop_wrap = true
+tracks/16/keys = {
+"times": PackedFloat32Array(0, 17.85, 18.15),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [0.0, 0.0, 0.85]
+}
+tracks/17/type = "value"
+tracks/17/imported = false
+tracks/17/enabled = true
+tracks/17/path = NodePath("Tunnel/World/Candle5:anim")
+tracks/17/interp = 0
+tracks/17/loop_wrap = true
+tracks/17/keys = {
+"times": PackedFloat32Array(0, 18.6, 18.9),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 1,
+"values": [&"Off", &"Ignite", &"Lit"]
+}
+tracks/18/type = "value"
+tracks/18/imported = false
+tracks/18/enabled = true
+tracks/18/path = NodePath("Tunnel/Lights/CandleLight5:energy")
+tracks/18/interp = 1
+tracks/18/loop_wrap = true
+tracks/18/keys = {
+"times": PackedFloat32Array(0, 18.6, 18.9),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [0.0, 0.0, 0.85]
+}
+tracks/19/type = "value"
+tracks/19/imported = false
+tracks/19/enabled = true
+tracks/19/path = NodePath("Tunnel/World/Candle6:anim")
+tracks/19/interp = 0
+tracks/19/loop_wrap = true
+tracks/19/keys = {
+"times": PackedFloat32Array(0, 19.35, 19.65),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 1,
+"values": [&"Off", &"Ignite", &"Lit"]
+}
+tracks/20/type = "value"
+tracks/20/imported = false
+tracks/20/enabled = true
+tracks/20/path = NodePath("Tunnel/Lights/CandleLight6:energy")
+tracks/20/interp = 1
+tracks/20/loop_wrap = true
+tracks/20/keys = {
+"times": PackedFloat32Array(0, 19.35, 19.65),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [0.0, 0.0, 0.85]
+}
+tracks/21/type = "value"
+tracks/21/imported = false
+tracks/21/enabled = true
+tracks/21/path = NodePath("Tunnel/World/Candle7:anim")
+tracks/21/interp = 0
+tracks/21/loop_wrap = true
+tracks/21/keys = {
+"times": PackedFloat32Array(0, 20.1, 20.4),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 1,
+"values": [&"Off", &"Ignite", &"Lit"]
+}
+tracks/22/type = "value"
+tracks/22/imported = false
+tracks/22/enabled = true
+tracks/22/path = NodePath("Tunnel/Lights/CandleLight7:energy")
+tracks/22/interp = 1
+tracks/22/loop_wrap = true
+tracks/22/keys = {
+"times": PackedFloat32Array(0, 20.1, 20.4),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [0.0, 0.0, 0.85]
+}
+tracks/23/type = "value"
+tracks/23/imported = false
+tracks/23/enabled = true
+tracks/23/path = NodePath("Tunnel/World/Candle8:anim")
+tracks/23/interp = 0
+tracks/23/loop_wrap = true
+tracks/23/keys = {
+"times": PackedFloat32Array(0, 20.85, 21.15),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 1,
+"values": [&"Off", &"Ignite", &"Lit"]
+}
+tracks/24/type = "value"
+tracks/24/imported = false
+tracks/24/enabled = true
+tracks/24/path = NodePath("Tunnel/Lights/CandleLight8:energy")
+tracks/24/interp = 1
+tracks/24/loop_wrap = true
+tracks/24/keys = {
+"times": PackedFloat32Array(0, 20.85, 21.15),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [0.0, 0.0, 0.85]
+}
+tracks/25/type = "value"
+tracks/25/imported = false
+tracks/25/enabled = true
+tracks/25/path = NodePath("Tunnel/World/VlogCamera:visible")
+tracks/25/interp = 0
+tracks/25/loop_wrap = true
+tracks/25/keys = {
+"times": PackedFloat32Array(0, 10.6, 14.2),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 1,
+"values": [true, false, true]
+}
+tracks/26/type = "value"
+tracks/26/imported = false
+tracks/26/enabled = true
+tracks/26/path = NodePath("Tunnel/World/VlogCamera:spot")
+tracks/26/interp = 1
+tracks/26/loop_wrap = true
+tracks/26/keys = {
+"times": PackedFloat32Array(0, 14.19, 14.2),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector2(104, 262), Vector2(104, 262), Vector2(108, 284)]
+}
+tracks/27/type = "value"
+tracks/27/imported = false
+tracks/27/enabled = true
+tracks/27/path = NodePath("Tunnel/World/Matias:visible")
+tracks/27/interp = 0
+tracks/27/loop_wrap = true
+tracks/27/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+tracks/28/type = "value"
+tracks/28/imported = false
+tracks/28/enabled = true
+tracks/28/path = NodePath("Tunnel/World/Matias/PhoneLight:energy")
+tracks/28/interp = 1
+tracks/28/loop_wrap = true
+tracks/28/keys = {
+"times": PackedFloat32Array(0, 26.6, 26.65),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [0.95, 0.95, 0.0]
+}
+tracks/29/type = "method"
+tracks/29/imported = false
+tracks/29/enabled = true
+tracks/29/path = NodePath("Sound/Drips")
+tracks/29/interp = 1
+tracks/29/loop_wrap = true
+tracks/29/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"values": [{
+"args": [0.0],
+"method": &"play"
+}]
+}
+tracks/30/type = "value"
+tracks/30/imported = false
+tracks/30/enabled = true
+tracks/30/path = NodePath("Tunnel/World/Matias:anim")
+tracks/30/interp = 0
+tracks/30/loop_wrap = true
+tracks/30/keys = {
+"times": PackedFloat32Array(0, 2.4, 3.4, 4.7, 6, 7, 9.6, 10.6, 13.6, 14.6, 23.2, 25, 27.6, 34.6),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [&"WU", &"IU", &"IL", &"IR", &"IU", &"WU", &"IU", &"HoldCam", &"ID", &"IU", &"ID", &"IU", &"WU", &"IU"]
+}
+tracks/31/type = "value"
+tracks/31/imported = false
+tracks/31/enabled = true
+tracks/31/path = NodePath("Tunnel/World/Matias:spot")
+tracks/31/interp = 1
+tracks/31/loop_wrap = true
+tracks/31/keys = {
+"times": PackedFloat32Array(0, 2.4, 7, 9.6, 27.6, 34.6),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(90, 440), Vector2(90, 334), Vector2(90, 334), Vector2(102, 276), Vector2(102, 276), Vector2(90, 40)]
+}
+tracks/32/type = "method"
+tracks/32/imported = false
+tracks/32/enabled = true
+tracks/32/path = NodePath("Sound/ChantFar")
+tracks/32/interp = 1
+tracks/32/loop_wrap = true
+tracks/32/keys = {
+"times": PackedFloat32Array(3),
+"transitions": PackedFloat32Array(1),
+"values": [{
+"args": [0.0],
+"method": &"play"
+}]
+}
+tracks/33/type = "value"
+tracks/33/imported = false
+tracks/33/enabled = true
+tracks/33/path = NodePath("Sound/ChantFar:volume_db")
+tracks/33/interp = 1
+tracks/33/loop_wrap = true
+tracks/33/keys = {
+"times": PackedFloat32Array(3, 5.4, 27.6, 34.6),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [-30.0, -14.0, -14.0, -6.0]
+}
+tracks/34/type = "method"
+tracks/34/imported = false
+tracks/34/enabled = true
+tracks/34/path = NodePath("Sound/Candle")
+tracks/34/interp = 1
+tracks/34/loop_wrap = true
+tracks/34/keys = {
+"times": PackedFloat32Array(15.6, 16.35, 17.1, 17.85, 18.6, 19.35, 20.1, 20.85),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1),
+"values": [{
+"args": [0.0],
+"method": &"play"
+}, {
+"args": [0.0],
+"method": &"play"
+}, {
+"args": [0.0],
+"method": &"play"
+}, {
+"args": [0.0],
+"method": &"play"
+}, {
+"args": [0.0],
+"method": &"play"
+}, {
+"args": [0.0],
+"method": &"play"
+}, {
+"args": [0.0],
+"method": &"play"
+}, {
+"args": [0.0],
+"method": &"play"
+}]
+}
+tracks/35/type = "method"
+tracks/35/imported = false
+tracks/35/enabled = true
+tracks/35/path = NodePath("Sound/Flash")
+tracks/35/interp = 1
+tracks/35/loop_wrap = true
+tracks/35/keys = {
+"times": PackedFloat32Array(26.6),
+"transitions": PackedFloat32Array(1),
+"values": [{
+"args": [0.0],
+"method": &"play"
+}]
+}
+
+[sub_resource type="Animation" id="Animation_5diq1"]
+length = 25.950000000000003
+tracks/0/type = "method"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 24.64),
+"transitions": PackedFloat32Array(1, 1),
+"values": [{
+"args": [],
+"method": &"hush"
+}, {
+"args": [],
+"method": &"clear_line"
+}]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Cabin:visible")
+tracks/1/interp = 0
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Entrance:visible")
+tracks/2/interp = 0
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("Tunnel:visible")
+tracks/3/interp = 0
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("Hall:visible")
+tracks/4/interp = 0
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+tracks/5/type = "value"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("Credits:visible")
+tracks/5/interp = 0
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+tracks/6/type = "value"
+tracks/6/imported = false
+tracks/6/enabled = true
+tracks/6/path = NodePath("Camera:spot")
+tracks/6/interp = 1
+tracks/6/loop_wrap = true
+tracks/6/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(3090, 90)]
+}
+tracks/7/type = "value"
+tracks/7/imported = false
+tracks/7/enabled = true
+tracks/7/path = NodePath("Lighting:ambient")
+tracks/7/interp = 1
+tracks/7/loop_wrap = true
+tracks/7/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(0.02, 0.016, 0.022, 1)]
+}
+tracks/8/type = "value"
+tracks/8/imported = false
+tracks/8/enabled = true
+tracks/8/path = NodePath("Fade/Black:color")
+tracks/8/interp = 0
+tracks/8/loop_wrap = true
+tracks/8/keys = {
+"times": PackedFloat32Array(0, 24.64),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(0, 0, 0, 0), Color(0, 0, 0, 1)]
+}
+tracks/9/type = "value"
+tracks/9/imported = false
+tracks/9/enabled = true
+tracks/9/path = NodePath("Hall/World/Brujo1:anim")
+tracks/9/interp = 0
+tracks/9/loop_wrap = true
+tracks/9/keys = {
+"times": PackedFloat32Array(0, 15.65),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [&"idle", &"eyes"]
+}
+tracks/10/type = "value"
+tracks/10/imported = false
+tracks/10/enabled = true
+tracks/10/path = NodePath("Hall/World/Brujo1/Eyes:visible")
+tracks/10/interp = 0
+tracks/10/loop_wrap = true
+tracks/10/keys = {
+"times": PackedFloat32Array(0, 15.65),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [false, true]
+}
+tracks/11/type = "value"
+tracks/11/imported = false
+tracks/11/enabled = true
+tracks/11/path = NodePath("Hall/World/Brujo2:anim")
+tracks/11/interp = 0
+tracks/11/loop_wrap = true
+tracks/11/keys = {
+"times": PackedFloat32Array(0, 15.65),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [&"idle", &"eyes"]
+}
+tracks/12/type = "value"
+tracks/12/imported = false
+tracks/12/enabled = true
+tracks/12/path = NodePath("Hall/World/Brujo2/Eyes:visible")
+tracks/12/interp = 0
+tracks/12/loop_wrap = true
+tracks/12/keys = {
+"times": PackedFloat32Array(0, 15.65),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [false, true]
+}
+tracks/13/type = "value"
+tracks/13/imported = false
+tracks/13/enabled = true
+tracks/13/path = NodePath("Hall/World/Brujo3:anim")
+tracks/13/interp = 0
+tracks/13/loop_wrap = true
+tracks/13/keys = {
+"times": PackedFloat32Array(0, 15.65),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [&"idle", &"eyes"]
+}
+tracks/14/type = "value"
+tracks/14/imported = false
+tracks/14/enabled = true
+tracks/14/path = NodePath("Hall/World/Brujo3/Eyes:visible")
+tracks/14/interp = 0
+tracks/14/loop_wrap = true
+tracks/14/keys = {
+"times": PackedFloat32Array(0, 15.65),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [false, true]
+}
+tracks/15/type = "value"
+tracks/15/imported = false
+tracks/15/enabled = true
+tracks/15/path = NodePath("Hall/World/Brujo4:anim")
+tracks/15/interp = 0
+tracks/15/loop_wrap = true
+tracks/15/keys = {
+"times": PackedFloat32Array(0, 15.65),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [&"idle", &"eyes"]
+}
+tracks/16/type = "value"
+tracks/16/imported = false
+tracks/16/enabled = true
+tracks/16/path = NodePath("Hall/World/Brujo4/Eyes:visible")
+tracks/16/interp = 0
+tracks/16/loop_wrap = true
+tracks/16/keys = {
+"times": PackedFloat32Array(0, 15.65),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [false, true]
+}
+tracks/17/type = "value"
+tracks/17/imported = false
+tracks/17/enabled = true
+tracks/17/path = NodePath("Hall/World/Brujo5:anim")
+tracks/17/interp = 0
+tracks/17/loop_wrap = true
+tracks/17/keys = {
+"times": PackedFloat32Array(0, 15.65),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [&"idle", &"eyes"]
+}
+tracks/18/type = "value"
+tracks/18/imported = false
+tracks/18/enabled = true
+tracks/18/path = NodePath("Hall/World/Brujo5/Eyes:visible")
+tracks/18/interp = 0
+tracks/18/loop_wrap = true
+tracks/18/keys = {
+"times": PackedFloat32Array(0, 15.65),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [false, true]
+}
+tracks/19/type = "value"
+tracks/19/imported = false
+tracks/19/enabled = true
+tracks/19/path = NodePath("Hall/World/Brujo6:anim")
+tracks/19/interp = 0
+tracks/19/loop_wrap = true
+tracks/19/keys = {
+"times": PackedFloat32Array(0, 15.65),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [&"idle", &"eyes"]
+}
+tracks/20/type = "value"
+tracks/20/imported = false
+tracks/20/enabled = true
+tracks/20/path = NodePath("Hall/World/Brujo6/Eyes:visible")
+tracks/20/interp = 0
+tracks/20/loop_wrap = true
+tracks/20/keys = {
+"times": PackedFloat32Array(0, 15.65),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [false, true]
+}
+tracks/21/type = "value"
+tracks/21/imported = false
+tracks/21/enabled = true
+tracks/21/path = NodePath("Hall/World/Leon:anim")
+tracks/21/interp = 0
+tracks/21/loop_wrap = true
+tracks/21/keys = {
+"times": PackedFloat32Array(0, 7.8, 16.95),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 1,
+"values": [&"Lying", &"LevitateStart", &"Levitate"]
+}
+tracks/22/type = "value"
+tracks/22/imported = false
+tracks/22/enabled = true
+tracks/22/path = NodePath("Hall/World/Leon:scared")
+tracks/22/interp = 0
+tracks/22/loop_wrap = true
+tracks/22/keys = {
+"times": PackedFloat32Array(0, 16.95),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [false, true]
+}
+tracks/23/type = "value"
+tracks/23/imported = false
+tracks/23/enabled = true
+tracks/23/path = NodePath("Hall/World/Leon:lift")
+tracks/23/interp = 0
+tracks/23/loop_wrap = true
+tracks/23/keys = {
+"times": PackedFloat32Array(0, 7.8, 7.87, 7.94, 8.5, 8.57, 8.64, 9.19, 9.26, 9.33, 9.87, 9.94, 10.01, 10.54, 10.61, 10.68, 11.2, 11.27, 11.34, 11.85, 11.92, 11.99, 12.49, 12.56, 12.63, 13.12, 13.19, 13.26, 13.74, 13.81, 13.88, 14.35, 14.42, 14.49, 16.95, 17.02, 17.09, 17.55, 17.62, 17.69, 18.137838, 18.207838, 18.277838, 18.71376, 18.78376, 18.85376, 19.278008, 19.348007, 19.418009, 19.830818, 19.900818, 19.97082, 20.372423, 20.442425, 20.512424, 20.90305, 20.973051, 21.04305, 21.42292, 21.492922, 21.562922, 21.932253, 22.002254, 22.072254, 22.431263, 22.501263, 22.571262, 22.920155, 22.990156, 23.060156, 23.39914, 23.46914, 23.539139, 23.868412, 23.938414, 24.008413),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [0, 4, 2, 3, 7, 5, 6, 10, 8, 9, 13, 11, 12, 16, 14, 15, 19, 17, 18, 22, 20, 21, 25, 23, 24, 28, 26, 27, 31, 29, 30, 34, 32, 33, 36, 34, 35, 38, 36, 37, 40, 38, 39, 42, 40, 41, 44, 42, 43, 46, 44, 45, 48, 46, 47, 50, 48, 49, 52, 50, 51, 54, 52, 53, 56, 54, 55, 58, 56, 57, 60, 58, 59, 62, 60, 61]
+}
+tracks/24/type = "value"
+tracks/24/imported = false
+tracks/24/enabled = true
+tracks/24/path = NodePath("Hall/World/Leon:spot")
+tracks/24/interp = 1
+tracks/24/loop_wrap = true
+tracks/24/keys = {
+"times": PackedFloat32Array(0, 7.8, 7.87, 7.94, 8.5, 8.57, 8.64, 9.19, 9.26, 9.33, 9.87, 9.94, 10.01, 10.54, 10.61, 10.68, 11.2, 11.27, 11.34, 11.85, 11.92, 11.99, 12.49, 12.56, 12.63, 13.12, 13.19, 13.26, 13.74, 13.81, 13.88, 14.35, 14.42, 14.49, 16.95, 17.02, 17.09, 17.55, 17.62, 17.69, 18.137838, 18.207838, 18.277838, 18.71376, 18.78376, 18.85376, 19.278008, 19.348007, 19.418009, 19.830818, 19.900818, 19.97082, 20.372423, 20.442425, 20.512424, 20.90305, 20.973051, 21.04305, 21.42292, 21.492922, 21.562922, 21.932253, 22.002254, 22.072254, 22.431263, 22.501263, 22.571262, 22.920155, 22.990156, 23.060156, 23.39914, 23.46914, 23.539139, 23.868412, 23.938414, 24.008413),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(90, 130), Vector2(92, 130), Vector2(88, 130), Vector2(90, 130), Vector2(89, 130), Vector2(91, 130), Vector2(90, 130), Vector2(92, 130), Vector2(88, 130), Vector2(90, 130), Vector2(89, 130), Vector2(91, 130), Vector2(90, 130), Vector2(92, 130), Vector2(88, 130), Vector2(90, 130), Vector2(89, 130), Vector2(91, 130), Vector2(90, 130), Vector2(92, 130), Vector2(88, 130), Vector2(90, 130), Vector2(89, 130), Vector2(91, 130), Vector2(90, 130), Vector2(92, 130), Vector2(88, 130), Vector2(90, 130), Vector2(89, 130), Vector2(91, 130), Vector2(90, 130), Vector2(92, 130), Vector2(88, 130), Vector2(90, 130), Vector2(92, 130), Vector2(88, 130), Vector2(90, 130), Vector2(89, 130), Vector2(91, 130), Vector2(90, 130), Vector2(92, 130), Vector2(88, 130), Vector2(90, 130), Vector2(89, 130), Vector2(91, 130), Vector2(90, 130), Vector2(92, 130), Vector2(88, 130), Vector2(90, 130), Vector2(89, 130), Vector2(91, 130), Vector2(90, 130), Vector2(92, 130), Vector2(88, 130), Vector2(90, 130), Vector2(89, 130), Vector2(91, 130), Vector2(90, 130), Vector2(92, 130), Vector2(88, 130), Vector2(90, 130), Vector2(89, 130), Vector2(91, 130), Vector2(90, 130), Vector2(92, 130), Vector2(88, 130), Vector2(90, 130), Vector2(89, 130), Vector2(91, 130), Vector2(90, 130), Vector2(92, 130), Vector2(88, 130), Vector2(90, 130), Vector2(89, 130), Vector2(91, 130), Vector2(90, 130)]
+}
+tracks/25/type = "value"
+tracks/25/imported = false
+tracks/25/enabled = true
+tracks/25/path = NodePath("Hall/World/Gonzalo:anim")
+tracks/25/interp = 0
+tracks/25/loop_wrap = true
+tracks/25/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [&"Down"]
+}
+tracks/26/type = "value"
+tracks/26/imported = false
+tracks/26/enabled = true
+tracks/26/path = NodePath("Hall/World/Agustin:anim")
+tracks/26/interp = 0
+tracks/26/loop_wrap = true
+tracks/26/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [&"Down"]
+}
+tracks/27/type = "value"
+tracks/27/imported = false
+tracks/27/enabled = true
+tracks/27/path = NodePath("Hall/World/Leon/Storm:rate")
+tracks/27/interp = 1
+tracks/27/loop_wrap = true
+tracks/27/keys = {
+"times": PackedFloat32Array(0, 12.14, 12.15, 14.35, 15.1, 15.45, 16.95, 17.35, 24.35),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [0.0, 0.0, 1.5, 7.0, 7.0, 0.8, 0.8, 8.0, 40.0]
+}
+tracks/28/type = "value"
+tracks/28/imported = false
+tracks/28/enabled = true
+tracks/28/path = NodePath("Hall/World/Leon/Storm:reach")
+tracks/28/interp = 1
+tracks/28/loop_wrap = true
+tracks/28/keys = {
+"times": PackedFloat32Array(0, 12.15, 14.35, 16.95, 24.35),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": [16.0, 16.0, 34.0, 34.0, 90.0]
+}
+tracks/29/type = "value"
+tracks/29/imported = false
+tracks/29/enabled = true
+tracks/29/path = NodePath("Hall/World/Leon/Storm:burst")
+tracks/29/interp = 1
+tracks/29/loop_wrap = true
+tracks/29/keys = {
+"times": PackedFloat32Array(0, 24.35, 24.4),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [0.0, 0.0, 1.0]
+}
+tracks/30/type = "value"
+tracks/30/imported = false
+tracks/30/enabled = true
+tracks/30/path = NodePath("Hall/World/Leon/Storm:flash")
+tracks/30/interp = 1
+tracks/30/loop_wrap = true
+tracks/30/keys = {
+"times": PackedFloat32Array(0, 24.34, 24.35, 24.64),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [0.0, 0.0, 0.9, 0.3]
+}
+tracks/31/type = "method"
+tracks/31/imported = false
+tracks/31/enabled = true
+tracks/31/path = NodePath("Sound/Chant")
+tracks/31/interp = 1
+tracks/31/loop_wrap = true
+tracks/31/keys = {
+"times": PackedFloat32Array(0, 6.4),
+"transitions": PackedFloat32Array(1, 1),
+"values": [{
+"args": [0.0],
+"method": &"play"
+}, {
+"args": [],
+"method": &"stop"
+}]
+}
+tracks/32/type = "method"
+tracks/32/imported = false
+tracks/32/enabled = true
+tracks/32/path = NodePath("Sound/Fire")
+tracks/32/interp = 1
+tracks/32/loop_wrap = true
+tracks/32/keys = {
+"times": PackedFloat32Array(0, 15.1),
+"transitions": PackedFloat32Array(1, 1),
+"values": [{
+"args": [0.0],
+"method": &"play"
+}, {
+"args": [],
+"method": &"stop"
+}]
+}
+tracks/33/type = "value"
+tracks/33/imported = false
+tracks/33/enabled = true
+tracks/33/path = NodePath("Hall/World/Matias:anim")
+tracks/33/interp = 0
+tracks/33/loop_wrap = true
+tracks/33/keys = {
+"times": PackedFloat32Array(0, 1.8, 2.3, 11.95, 14.55),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 1,
+"values": [&"WU", &"IU", &"IR", &"WU", &"IR"]
+}
+tracks/34/type = "value"
+tracks/34/imported = false
+tracks/34/enabled = true
+tracks/34/path = NodePath("Hall/World/Matias:spot")
+tracks/34/interp = 1
+tracks/34/loop_wrap = true
+tracks/34/keys = {
+"times": PackedFloat32Array(0, 1.8, 11.95, 14.55),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(-14, 172), Vector2(26, 171), Vector2(26, 171), Vector2(52, 158)]
+}
+tracks/35/type = "method"
+tracks/35/imported = false
+tracks/35/enabled = true
+tracks/35/path = NodePath("Sound/ChantLow")
+tracks/35/interp = 1
+tracks/35/loop_wrap = true
+tracks/35/keys = {
+"times": PackedFloat32Array(6.4, 15.1),
+"transitions": PackedFloat32Array(1, 1),
+"values": [{
+"args": [0.0],
+"method": &"play"
+}, {
+"args": [],
+"method": &"stop"
+}]
+}
+tracks/36/type = "method"
+tracks/36/imported = false
+tracks/36/enabled = true
+tracks/36/path = NodePath("Sound/Creak1")
+tracks/36/interp = 1
+tracks/36/loop_wrap = true
+tracks/36/keys = {
+"times": PackedFloat32Array(7.8, 11.2, 13.12),
+"transitions": PackedFloat32Array(1, 1, 1),
+"values": [{
+"args": [0.0],
+"method": &"play"
+}, {
+"args": [0.0],
+"method": &"play"
+}, {
+"args": [0.0],
+"method": &"play"
+}]
+}
+tracks/37/type = "method"
+tracks/37/imported = false
+tracks/37/enabled = true
+tracks/37/path = NodePath("Sound/Creak3")
+tracks/37/interp = 1
+tracks/37/loop_wrap = true
+tracks/37/keys = {
+"times": PackedFloat32Array(8.5, 10.54, 13.74),
+"transitions": PackedFloat32Array(1, 1, 1),
+"values": [{
+"args": [0.0],
+"method": &"play"
+}, {
+"args": [0.0],
+"method": &"play"
+}, {
+"args": [0.0],
+"method": &"play"
+}]
+}
+tracks/38/type = "method"
+tracks/38/imported = false
+tracks/38/enabled = true
+tracks/38/path = NodePath("Sound/Creak2")
+tracks/38/interp = 1
+tracks/38/loop_wrap = true
+tracks/38/keys = {
+"times": PackedFloat32Array(9.19, 12.49, 14.35),
+"transitions": PackedFloat32Array(1, 1, 1),
+"values": [{
+"args": [0.0],
+"method": &"play"
+}, {
+"args": [0.0],
+"method": &"play"
+}, {
+"args": [0.0],
+"method": &"play"
+}]
+}
+tracks/39/type = "method"
+tracks/39/imported = false
+tracks/39/enabled = true
+tracks/39/path = NodePath("Sound/Creak4")
+tracks/39/interp = 1
+tracks/39/loop_wrap = true
+tracks/39/keys = {
+"times": PackedFloat32Array(9.87, 11.85),
+"transitions": PackedFloat32Array(1, 1),
+"values": [{
+"args": [0.0],
+"method": &"play"
+}, {
+"args": [0.0],
+"method": &"play"
+}]
+}
+tracks/40/type = "method"
+tracks/40/imported = false
+tracks/40/enabled = true
+tracks/40/path = NodePath("Sound/Crackle")
+tracks/40/interp = 1
+tracks/40/loop_wrap = true
+tracks/40/keys = {
+"times": PackedFloat32Array(12.15, 15.1, 22.35, 24.64),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"values": [{
+"args": [0.0],
+"method": &"play"
+}, {
+"args": [],
+"method": &"stop"
+}, {
+"args": [0.0],
+"method": &"play"
+}, {
+"args": [],
+"method": &"stop"
+}]
+}
+tracks/41/type = "value"
+tracks/41/imported = false
+tracks/41/enabled = true
+tracks/41/path = NodePath("Sound/Crackle:volume_db")
+tracks/41/interp = 1
+tracks/41/loop_wrap = true
+tracks/41/keys = {
+"times": PackedFloat32Array(12.15, 14.35, 22.34, 22.35, 24.35),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": [-42.0, -32.0, -32.0, -40.0, 2.0]
+}
+tracks/42/type = "method"
+tracks/42/imported = false
+tracks/42/enabled = true
+tracks/42/path = NodePath("Sound/Storm")
+tracks/42/interp = 1
+tracks/42/loop_wrap = true
+tracks/42/keys = {
+"times": PackedFloat32Array(12.15, 24.64),
+"transitions": PackedFloat32Array(1, 1),
+"values": [{
+"args": [0.0],
+"method": &"play"
+}, {
+"args": [],
+"method": &"stop"
+}]
+}
+tracks/43/type = "method"
+tracks/43/imported = false
+tracks/43/enabled = true
+tracks/43/path = NodePath("Sound/Crack1")
+tracks/43/interp = 1
+tracks/43/loop_wrap = true
+tracks/43/keys = {
+"times": PackedFloat32Array(16.95, 19.830818, 21.42292, 23.868412, 24.64),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"values": [{
+"args": [0.0],
+"method": &"play"
+}, {
+"args": [0.0],
+"method": &"play"
+}, {
+"args": [0.0],
+"method": &"play"
+}, {
+"args": [0.0],
+"method": &"play"
+}, {
+"args": [],
+"method": &"stop"
+}]
+}
+tracks/44/type = "method"
+tracks/44/imported = false
+tracks/44/enabled = true
+tracks/44/path = NodePath("Sound/Crack3")
+tracks/44/interp = 1
+tracks/44/loop_wrap = true
+tracks/44/keys = {
+"times": PackedFloat32Array(17.55, 20.90305, 21.932253, 24.64),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"values": [{
+"args": [0.0],
+"method": &"play"
+}, {
+"args": [0.0],
+"method": &"play"
+}, {
+"args": [0.0],
+"method": &"play"
+}, {
+"args": [],
+"method": &"stop"
+}]
+}
+tracks/45/type = "method"
+tracks/45/imported = false
+tracks/45/enabled = true
+tracks/45/path = NodePath("Sound/Crack2")
+tracks/45/interp = 1
+tracks/45/loop_wrap = true
+tracks/45/keys = {
+"times": PackedFloat32Array(18.137838, 19.278008, 22.431263, 23.39914, 24.64),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"values": [{
+"args": [0.0],
+"method": &"play"
+}, {
+"args": [0.0],
+"method": &"play"
+}, {
+"args": [0.0],
+"method": &"play"
+}, {
+"args": [0.0],
+"method": &"play"
+}, {
+"args": [],
+"method": &"stop"
+}]
+}
+tracks/46/type = "method"
+tracks/46/imported = false
+tracks/46/enabled = true
+tracks/46/path = NodePath("Sound/Crack4")
+tracks/46/interp = 1
+tracks/46/loop_wrap = true
+tracks/46/keys = {
+"times": PackedFloat32Array(18.71376, 20.372423, 22.920155, 24.64),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"values": [{
+"args": [0.0],
+"method": &"play"
+}, {
+"args": [0.0],
+"method": &"play"
+}, {
+"args": [0.0],
+"method": &"play"
+}, {
+"args": [],
+"method": &"stop"
+}]
+}
+tracks/47/type = "method"
+tracks/47/imported = false
+tracks/47/enabled = true
+tracks/47/path = NodePath("Sound/Burst")
+tracks/47/interp = 1
+tracks/47/loop_wrap = true
+tracks/47/keys = {
+"times": PackedFloat32Array(23.9, 24.64),
+"transitions": PackedFloat32Array(1, 1),
+"values": [{
+"args": [0.0],
+"method": &"play"
+}, {
+"args": [],
+"method": &"stop"
+}]
+}
+tracks/48/type = "value"
+tracks/48/imported = false
+tracks/48/enabled = true
+tracks/48/path = NodePath("Hall/World/Leon/Storm:time")
+tracks/48/interp = 1
+tracks/48/loop_wrap = true
+tracks/48/keys = {
+"times": PackedFloat32Array(0, 25.95),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [0.0, 25.950000000000003]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_6fy4a"]
+_data = {
+&"credits": SubResource("Animation_gh0go"),
+&"scene_1": SubResource("Animation_ts08v"),
+&"scene_2": SubResource("Animation_cg0i6"),
+&"scene_3": SubResource("Animation_0x3lh"),
+&"scene_4": SubResource("Animation_0clud"),
+&"scene_5": SubResource("Animation_5diq1")
+}
+
+[node name="FinalCinematic" type="Node2D" unique_id=51306234 node_paths=PackedStringArray("animation_player")]
+script = ExtResource("1_jlsiu")
+sequence = PackedStringArray("scene_1", "scene_2", "scene_3", "scene_4", "scene_5", "credits")
+animation_player = NodePath("AnimationPlayer")
+credit_keys = PackedStringArray("CINE_CREDITS_GAME_TITLE", "CINE_CREDITS_DESIGN_TITLE", "CINE_CREDITS_DESIGN", "CINE_CREDITS_SOUND_TITLE", "CINE_CREDITS_SOUND", "CINE_CREDITS_FONTS_TITLE", "CINE_CREDITS_FONTS", "CINE_CREDITS_ENGINE_TITLE", "CINE_CREDITS_ENGINE", "CINE_CREDITS_THANKS_TITLE", "CINE_CREDITS_THANKS")
+
+[node name="Cabin" parent="." unique_id=870641752 instance=ExtResource("2_rnxh6")]
+
+[node name="Floor" parent="Cabin" index="0" unique_id=232197907]
+z_index = -6
+tile_map_data = PackedByteArray("AAAAAAQAAAAAAAAAAAAAAAUAAAABAAAAAAAAAAYAAAACAAAAAAAAAAcAAAADAAAAAAAAAAgAAAAAAAAAAAAAAAkAAAABAAAAAAAAAAoAAAACAAAAAAAAAAsAAAADAAAAAAABAAQAAAADAAAAAAABAAUAAAAAAAAAAAABAAYAAAABAAAAAAABAAcAAAACAAAAAAABAAgAAAADAAAAAAABAAkAAAAAAAAAAAABAAoAAAABAAAAAAABAAsAAAACAAAAAAACAAQAAAACAAAAAAACAAUAAAADAAAAAAACAAYAAAAAAAAAAAACAAcAAAABAAAAAAACAAgAAAACAAAAAAACAAkAAAADAAAAAAACAAoAAAAAAAAAAAACAAsAAAABAAAAAAADAAQAAAABAAAAAAADAAUAAAACAAAAAAADAAYAAAADAAAAAAADAAcAAAAAAAAAAAADAAgAAAABAAAAAAADAAkAAAACAAAAAAADAAoAAAADAAAAAAADAAsAAAAAAAAAAAAEAAQAAAAAAAAAAAAEAAUAAAABAAAAAAAEAAYAAAACAAAAAAAEAAcAAAADAAAAAAAEAAgAAAAAAAAAAAAEAAkAAAABAAAAAAAEAAoAAAACAAAAAAAEAAsAAAADAAAAAAAFAAQAAAADAAAAAAAFAAUAAAAAAAAAAAAFAAYAAAABAAAAAAAFAAcAAAACAAAAAAAFAAgAAAADAAAAAAAFAAkAAAAAAAAAAAAFAAoAAAABAAAAAAAFAAsAAAACAAAAAAAGAAQAAAACAAAAAAAGAAUAAAADAAAAAAAGAAYAAAAAAAAAAAAGAAcAAAABAAAAAAAGAAgAAAACAAAAAAAGAAkAAAADAAAAAAAGAAoAAAAAAAAAAAAGAAsAAAABAAAAAAAHAAQAAAABAAAAAAAHAAUAAAACAAAAAAAHAAYAAAADAAAAAAAHAAcAAAAAAAAAAAAHAAgAAAABAAAAAAAHAAkAAAACAAAAAAAHAAoAAAADAAAAAAAHAAsAAAAAAAAAAAAIAAQAAAAAAAAAAAAIAAUAAAABAAAAAAAIAAYAAAACAAAAAAAIAAcAAAADAAAAAAAIAAgAAAAAAAAAAAAIAAkAAAABAAAAAAAIAAoAAAACAAAAAAAIAAsAAAADAAAAAAAJAAQAAAADAAAAAAAJAAUAAAAAAAAAAAAJAAYAAAABAAAAAAAJAAcAAAACAAAAAAAJAAgAAAADAAAAAAAJAAkAAAAAAAAAAAAJAAoAAAABAAAAAAAJAAsAAAACAAAAAAAKAAQAAAACAAAAAAAKAAUAAAADAAAAAAAKAAYAAAAAAAAAAAAKAAcAAAABAAAAAAAKAAgAAAACAAAAAAAKAAkAAAADAAAAAAAKAAoAAAAAAAAAAAAKAAsAAAABAAAAAAALAAQAAAABAAAAAAALAAUAAAACAAAAAAALAAYAAAADAAAAAAALAAcAAAAAAAAAAAALAAgAAAABAAAAAAALAAkAAAACAAAAAAALAAoAAAADAAAAAAALAAsAAAAAAAAAAAAMAAQAAAAAAAAAAAAMAAUAAAABAAAAAAAMAAYAAAACAAAAAAAMAAcAAAADAAAAAAAMAAgAAAAAAAAAAAAMAAkAAAABAAAAAAAMAAoAAAACAAAAAAAMAAsAAAADAAAAAAA=")
+tile_set = ExtResource("3_ojjn2")
+
+[node name="Walls" parent="Cabin" index="1" unique_id=1152598511]
+z_index = -5
+tile_map_data = PackedByteArray("AAAAAAAAAAAAAAIAAAAAAAEAAAAAAAEAAAAAAAIAAAACAAEAAAAAAAMAAAABAAIAAAABAAAAAAAAAAIAAAABAAEAAAABAAEAAAABAAIAAAADAAEAAAABAAMAAAABAAIAAAACAAAAAAAAAAIAAAACAAEAAAACAAEAAAACAAIAAAAAAAEAAAACAAMAAAABAAIAAAADAAAAAAAAAAIAAAADAAEAAAADAAEAAAADAAIAAAABAAEAAAADAAMAAAABAAIAAAAEAAAAAAAAAAIAAAAEAAEAAAAAAAEAAAAEAAIAAAACAAEAAAAEAAMAAAABAAIAAAAFAAAAAAAAAAIAAAAFAAEAAAABAAEAAAAFAAIAAAADAAEAAAAFAAMAAAABAAIAAAAGAAAAAAAAAAIAAAAGAAEAAAACAAEAAAAGAAIAAAAAAAEAAAAGAAMAAAABAAIAAAAHAAAAAAAAAAIAAAAHAAEAAAADAAEAAAAHAAIAAAABAAEAAAAHAAMAAAABAAIAAAAIAAAAAAAAAAIAAAAIAAEAAAAAAAEAAAAIAAIAAAACAAEAAAAIAAMAAAABAAIAAAAJAAAAAAAAAAIAAAAJAAEAAAABAAEAAAAJAAIAAAADAAEAAAAJAAMAAAABAAIAAAAKAAAAAAAAAAIAAAAKAAEAAAACAAEAAAAKAAIAAAAAAAEAAAAKAAMAAAABAAIAAAALAAAAAAAAAAIAAAALAAEAAAADAAEAAAALAAIAAAABAAEAAAALAAMAAAABAAIAAAAMAAAAAAAAAAIAAAAMAAEAAAAAAAEAAAAMAAIAAAACAAEAAAAMAAMAAAABAAIAAAAAAAQAAAACAAIAAAAMAAQAAAADAAIAAAAAAAUAAAACAAIAAAAMAAUAAAADAAIAAAAAAAYAAAACAAIAAAAMAAYAAAADAAIAAAAAAAcAAAACAAIAAAAMAAcAAAADAAIAAAAAAAgAAAACAAIAAAAMAAgAAAADAAIAAAAAAAkAAAACAAIAAAAMAAkAAAADAAIAAAAAAAoAAAACAAIAAAAMAAoAAAADAAIAAAAAAAsAAAACAAIAAAAMAAsAAAADAAIAAAA=")
+tile_set = ExtResource("3_ojjn2")
+
+[node name="Wall" parent="Cabin" index="2" unique_id=278049902]
+z_index = -4
+
+[node name="Door" parent="Cabin/Wall" index="0" unique_id=499353349]
+position = Vector2(34, 64)
+sprite_frames = ExtResource("4_hep0i")
+animation = &"Closed"
+centered = false
+offset = Vector2(-12, -40)
+script = ExtResource("5_ts330")
+once = PackedStringArray()
+anim = &"Closed"
+spot = Vector2(34, 64)
+
+[node name="Window" parent="Cabin/Wall" index="1" unique_id=1405370703]
+position = Vector2(160, 40)
+sprite_frames = ExtResource("6_rh6x4")
+animation = &"Idle"
+centered = false
+offset = Vector2(-13, -24)
+script = ExtResource("5_ts330")
+once = PackedStringArray()
+anim = &"Idle"
+spot = Vector2(160, 40)
+
+[node name="Glass" parent="Cabin/Wall" index="2" unique_id=1796964925 groups=["cine_glow"]]
+position = Vector2(160, 37)
+sprite_frames = ExtResource("7_qgasa")
+animation = &"Day"
+centered = false
+offset = Vector2(-10, -16)
+script = ExtResource("5_ts330")
+once = PackedStringArray()
+anim = &"Day"
+spot = Vector2(160, 37)
+
+[node name="LeonShadow" parent="Cabin/Wall" index="3" unique_id=1457085367]
+visible = false
+position = Vector2(90, 64)
+sprite_frames = ExtResource("8_dtk6q")
+animation = &"Still"
+centered = false
+offset = Vector2(-36, -56)
+script = ExtResource("5_ts330")
+once = PackedStringArray("Grow", "Wings")
+anim = &"Still"
+spot = Vector2(90, 64)
+
+[node name="World" parent="Cabin" index="3" unique_id=1143181842]
+y_sort_enabled = true
+
+[node name="Bunk" parent="Cabin/World" index="0" unique_id=1944464550]
+position = Vector2(30, 150)
+sprite_frames = ExtResource("9_rl10e")
+animation = &"Idle"
+centered = false
+offset = Vector2(-22, -52)
+script = ExtResource("5_ts330")
+once = PackedStringArray()
+anim = &"Idle"
+spot = Vector2(30, 150)
+
+[node name="Desk" parent="Cabin/World" index="1" unique_id=24693728]
+position = Vector2(164, 92)
+sprite_frames = ExtResource("10_5norc")
+animation = &"Day"
+centered = false
+offset = Vector2(-28, -46)
+script = ExtResource("5_ts330")
+once = PackedStringArray()
+anim = &"Day"
+spot = Vector2(164, 92)
+
+[node name="Screen" parent="Cabin/World/Desk" index="0" unique_id=1099684116 groups=["cine_glow"]]
+position = Vector2(1, -31)
+sprite_frames = ExtResource("11_hm33i")
+animation = &"Off"
+centered = false
+offset = Vector2(-10, -13)
+script = ExtResource("5_ts330")
+once = PackedStringArray("Cracked")
+anim = &"Off"
+spot = Vector2(1, -31)
+
+[node name="Notebook" parent="Cabin/World/Desk" index="1" unique_id=1894630805]
+visible = false
+position = Vector2(-17, -27)
+sprite_frames = ExtResource("12_02u7y")
+animation = &"Open"
+centered = false
+offset = Vector2(-6, -8)
+script = ExtResource("5_ts330")
+once = PackedStringArray()
+anim = &"Open"
+spot = Vector2(-17, -27)
+
+[node name="Sparks" parent="Cabin/World/Desk" index="2" unique_id=1275564158 groups=["cine_flash", "cine_glow"]]
+position = Vector2(1, -22)
+sprite_frames = ExtResource("13_q0xad")
+animation = &"None"
+centered = false
+offset = Vector2(-16, -28)
+script = ExtResource("5_ts330")
+once = PackedStringArray("Burst")
+anim = &"None"
+spot = Vector2(1, -22)
+
+[node name="Smoke" parent="Cabin/World/Desk" index="3" unique_id=822005092]
+visible = false
+position = Vector2(3, -30)
+sprite_frames = ExtResource("14_ge2pm")
+animation = &"Rise"
+centered = false
+offset = Vector2(-12, -36)
+script = ExtResource("5_ts330")
+once = PackedStringArray()
+anim = &"Rise"
+spot = Vector2(3, -30)
+
+[node name="Piuchen" parent="Cabin/World/Desk" index="4" unique_id=498697710]
+position = Vector2(10, -26)
+sprite_frames = ExtResource("15_fot5j")
+animation = &"None"
+centered = false
+offset = Vector2(-32, -64)
+script = ExtResource("5_ts330")
+once = PackedStringArray("Fall", "Hit")
+anim = &"None"
+spot = Vector2(10, -26)
+
+[node name="DeskChair" parent="Cabin/World" index="2" unique_id=450346499]
+visible = false
+position = Vector2(150, 110)
+sprite_frames = ExtResource("16_kg32j")
+animation = &"Fallen"
+centered = false
+offset = Vector2(-11, -24)
+script = ExtResource("5_ts330")
+once = PackedStringArray()
+anim = &"Fallen"
+spot = Vector2(150, 110)
+
+[node name="FloorNotebook" parent="Cabin/World" index="3" unique_id=887147404]
+visible = false
+position = Vector2(138, 120)
+sprite_frames = ExtResource("12_02u7y")
+animation = &"Closed"
+centered = false
+offset = Vector2(-6, -8)
+script = ExtResource("5_ts330")
+once = PackedStringArray()
+anim = &"Closed"
+spot = Vector2(138, 120)
+
+[node name="LeonChair" parent="Cabin/World" index="4" unique_id=1758903381]
+position = Vector2(92, 122)
+sprite_frames = ExtResource("17_yb2ex")
+animation = &"Tied"
+centered = false
+offset = Vector2(-12, -30)
+script = ExtResource("5_ts330")
+once = PackedStringArray()
+anim = &"Tied"
+spot = Vector2(92, 122)
+
+[node name="CutRopes" parent="Cabin/World" index="5" unique_id=1319284499]
+visible = false
+position = Vector2(92, 127)
+sprite_frames = ExtResource("18_6gykl")
+animation = &"Idle"
+centered = false
+offset = Vector2(-11, -8)
+script = ExtResource("5_ts330")
+once = PackedStringArray()
+anim = &"Idle"
+spot = Vector2(92, 127)
+
+[node name="TiedRopes" parent="Cabin/World" index="6" unique_id=1547892663]
+visible = false
+position = Vector2(92, 132)
+sprite_frames = ExtResource("19_r82jg")
+animation = &"Tied"
+centered = false
+offset = Vector2(-32, -64)
+script = ExtResource("5_ts330")
+once = PackedStringArray()
+anim = &"Tied"
+spot = Vector2(92, 132)
+
+[node name="Candle" parent="Cabin/World" index="7" unique_id=733207647]
+visible = false
+position = Vector2(110, 131)
+sprite_frames = ExtResource("20_5s0yd")
+animation = &"Idle"
+centered = false
+offset = Vector2(-4, -20)
+script = ExtResource("5_ts330")
+once = PackedStringArray("Out")
+anim = &"Idle"
+spot = Vector2(110, 131)
+
+[node name="Leon" type="Node2D" parent="Cabin/World" index="8" unique_id=1420389157]
+position = Vector2(92, 123)
+script = ExtResource("21_s5c1k")
+body_frames = ExtResource("22_o6am3")
+face_frames = ExtResource("23_nsi61")
+pose_frames = ExtResource("24_5hayv")
+anim = &"TiedDown"
+spot = Vector2(92, 123)
+
+[node name="Matias" type="Node2D" parent="Cabin/World" index="9" unique_id=1482026304]
+position = Vector2(126, 100)
+script = ExtResource("21_s5c1k")
+body_frames = ExtResource("25_btqff")
+pose_frames = ExtResource("26_okgw6")
+anim = &"Notebook"
+spot = Vector2(126, 100)
+pose_facing = Dictionary[StringName, float]({
+&"FloorPhone": -90.0,
+&"HoldCam": 90.0,
+&"PhoneUp": -90.0
+})
+pose_hand = Dictionary[StringName, Vector2]({
+&"FloorPhone": Vector2(13, -21),
+&"HoldCam": Vector2(0, -12),
+&"PhoneUp": Vector2(13, -17)
+})
+
+[node name="PhoneLight" type="Node2D" parent="Cabin/World/Matias" unique_id=984932372]
+position = Vector2(5, -18)
+script = ExtResource("27_wut1p")
+radius = 130.0
+energy = 0.0
+color = Color(0.92, 0.94, 1, 1)
+cone_degrees = 24.0
+direction_degrees = -90.0
+held = true
+
+[node name="Gonzalo" type="Node2D" parent="Cabin/World" index="10" unique_id=974798430]
+position = Vector2(54, 74)
+script = ExtResource("21_s5c1k")
+body_frames = ExtResource("28_ly7d1")
+gear_frames = ExtResource("29_fgjs7")
+pose_frames = ExtResource("30_ek4la")
+anim = &"IR"
+spot = Vector2(54, 74)
+
+[node name="Agustin" type="Node2D" parent="Cabin/World" index="11" unique_id=613265494]
+position = Vector2(30, 153)
+script = ExtResource("21_s5c1k")
+body_frames = ExtResource("31_5p7su")
+pose_frames = ExtResource("32_lv8wb")
+anim = &"SitRead"
+spot = Vector2(30, 153)
+
+[node name="Front" parent="Cabin" index="4" unique_id=879797667]
+z_index = 5
+
+[node name="Beam" parent="Cabin/Front" index="0" unique_id=636625453]
+position = Vector2(104, 18)
+sprite_frames = ExtResource("33_rha57")
+animation = &"Idle"
+centered = false
+offset = Vector2(-104, -12)
+script = ExtResource("5_ts330")
+once = PackedStringArray()
+anim = &"Idle"
+spot = Vector2(104, 18)
+
+[node name="PiuchenEyes" parent="Cabin/Front" index="1" unique_id=1006215407 groups=["cine_glow"]]
+position = Vector2(60, 15)
+sprite_frames = ExtResource("34_yyjcq")
+animation = &"Closed"
+centered = false
+offset = Vector2(-7, -5)
+script = ExtResource("5_ts330")
+once = PackedStringArray("Open")
+anim = &"Closed"
+spot = Vector2(60, 15)
+
+[node name="WindowLight" parent="Cabin/Lights" parent_id_path=PackedInt32Array(870641752, 2058559278) index="0" unique_id=936297483]
+position = Vector2(160, 34)
+script = ExtResource("27_wut1p")
+radius = 170.0
+energy = 0.55
+color = Color(0.78, 0.82, 0.92, 1)
+cone_degrees = 70.0
+direction_degrees = 100.0
+
+[node name="ScreenLight" parent="Cabin/Lights" parent_id_path=PackedInt32Array(870641752, 2058559278) index="1" unique_id=168229819]
+position = Vector2(165, 60)
+script = ExtResource("27_wut1p")
+radius = 90.0
+energy = 0.0
+color = Color(0.45, 0.65, 1, 1)
+cone_degrees = 80.0
+direction_degrees = 95.0
+flicker = 0.04
+
+[node name="CandleLight" parent="Cabin/Lights" parent_id_path=PackedInt32Array(870641752, 2058559278) index="2" unique_id=962766572]
+position = Vector2(110, 120)
+script = ExtResource("27_wut1p")
+radius = 160.0
+energy = 0.0
+color = Color(1, 0.68, 0.38, 1)
+flicker = 0.18
+
+[node name="DoorLight" parent="Cabin/Lights" parent_id_path=PackedInt32Array(870641752, 2058559278) index="3" unique_id=655256241]
+position = Vector2(34, 52)
+script = ExtResource("27_wut1p")
+energy = 0.0
+color = Color(0.45, 0.55, 0.85, 1)
+cone_degrees = 70.0
+
+[node name="MatiasDesk" parent="Cabin/Markers" parent_id_path=PackedInt32Array(870641752, 973815720) index="0" unique_id=104321873]
+position = Vector2(164, 102)
+
+[node name="LeonChair" parent="Cabin/Markers" parent_id_path=PackedInt32Array(870641752, 973815720) index="1" unique_id=224990968]
+position = Vector2(92, 123)
+
+[node name="AgustinBunk" parent="Cabin/Markers" parent_id_path=PackedInt32Array(870641752, 973815720) index="2" unique_id=424332879]
+position = Vector2(30, 153)
+
+[node name="GonzaloDoor" parent="Cabin/Markers" parent_id_path=PackedInt32Array(870641752, 973815720) index="3" unique_id=1541230963]
+position = Vector2(54, 74)
+
+[node name="Door" parent="Cabin/Markers" parent_id_path=PackedInt32Array(870641752, 973815720) index="4" unique_id=518039375]
+position = Vector2(34, 66)
+
+[node name="MatiasStart" parent="Cabin/Markers" parent_id_path=PackedInt32Array(870641752, 973815720) index="5" unique_id=1574787096]
+position = Vector2(126, 100)
+
+[node name="Entrance" parent="." unique_id=1410761835 instance=ExtResource("35_d6nst")]
+visible = false
+position = Vector2(1000, 0)
+
+[node name="Sky" parent="Entrance" index="0" unique_id=1861356722]
+z_index = -8
+color = Color(0.035, 0.04, 0.07, 1)
+polygon = PackedVector2Array(-16, -16, 196, -16, 196, 48, -16, 48)
+
+[node name="Floor" parent="Entrance" index="1" unique_id=1757866618]
+z_index = -6
+tile_map_data = PackedByteArray("AAD//wcAAAAAAAAAAAD//wgAAAADAAAAAAD//wkAAAACAAAAAAD//woAAAABAAAAAAD//wsAAAAAAAAAAAAAAAcAAAABAAAAAAAAAAgAAAAAAAAAAAAAAAkAAAADAAAAAAAAAAoAAAACAAAAAAAAAAsAAAABAAAAAAABAAcAAAACAAAAAAABAAgAAAABAAAAAAABAAkAAAAAAAAAAAABAAoAAAADAAAAAAABAAsAAAACAAAAAAACAAcAAAADAAAAAAACAAgAAAACAAAAAAACAAkAAAABAAAAAAACAAoAAAAAAAAAAAACAAsAAAACAAIAAAADAAcAAAAAAAAAAAADAAgAAAADAAAAAAADAAkAAAADAAIAAAADAAoAAAACAAIAAAADAAsAAAAAAAAAAAAEAAcAAAABAAAAAAAEAAgAAAAAAAAAAAAEAAkAAAACAAIAAAAEAAoAAAACAAAAAAAEAAsAAAABAAAAAAAFAAcAAAACAAAAAAAFAAgAAAACAAIAAAAFAAkAAAAAAAAAAAAFAAoAAAADAAAAAAAFAAsAAAACAAAAAAAGAAcAAAACAAIAAAAGAAgAAAACAAAAAAAGAAkAAAABAAAAAAAGAAoAAAAAAAAAAAAGAAsAAAADAAAAAAAHAAcAAAAAAAAAAAAHAAgAAAADAAAAAAAHAAkAAAACAAAAAAAHAAoAAAABAAAAAAAHAAsAAAAAAAAAAAAIAAcAAAABAAAAAAAIAAgAAAAAAAAAAAAIAAkAAAADAAAAAAAIAAoAAAACAAAAAAAIAAsAAAABAAAAAAAJAAcAAAACAAAAAAAJAAgAAAABAAAAAAAJAAkAAAAAAAAAAAAJAAoAAAADAAAAAAAJAAsAAAACAAAAAAAKAAcAAAADAAAAAAAKAAgAAAADAAIAAAAKAAkAAAABAAAAAAAKAAoAAAAAAAAAAAAKAAsAAAADAAAAAAALAAcAAAAAAAAAAAALAAgAAAADAAAAAAALAAkAAAACAAAAAAALAAoAAAABAAAAAAALAAsAAAAAAAAAAAAMAAcAAAABAAAAAAAMAAgAAAAAAAAAAAAMAAkAAAADAAAAAAAMAAoAAAACAAAAAAAMAAsAAAABAAAAAAAHAAYAAAACAAIAAAA=")
+tile_set = ExtResource("36_01kmj")
+
+[node name="Walls" parent="Entrance" index="2" unique_id=932125699]
+z_index = -5
+tile_map_data = PackedByteArray("AAD//wEAAAAAAAIAAAD//wIAAAABAAEAAAD//wMAAAACAAEAAAD//wQAAAADAAEAAAD//wUAAAAAAAEAAAD//wYAAAABAAIAAAAAAAEAAAAAAAIAAAAAAAIAAAACAAEAAAAAAAMAAAADAAEAAAAAAAQAAAAAAAEAAAAAAAUAAAABAAEAAAAAAAYAAAABAAIAAAABAAEAAAAAAAIAAAABAAIAAAADAAEAAAABAAMAAAAAAAEAAAABAAQAAAABAAEAAAABAAUAAAACAAEAAAABAAYAAAABAAIAAAACAAEAAAAAAAIAAAACAAIAAAAAAAEAAAACAAMAAAABAAEAAAACAAQAAAACAAEAAAACAAUAAAADAAEAAAACAAYAAAABAAIAAAADAAEAAAAAAAIAAAADAAIAAAABAAEAAAADAAMAAAACAAEAAAADAAQAAAADAAEAAAADAAUAAAAAAAEAAAADAAYAAAABAAIAAAAEAAEAAAAAAAIAAAAEAAIAAAACAAEAAAAEAAMAAAADAAEAAAAEAAQAAAAAAAEAAAAEAAUAAAABAAEAAAAEAAYAAAABAAIAAAAFAAEAAAAAAAIAAAAFAAIAAAADAAEAAAAFAAMAAAAAAAEAAAAFAAQAAAABAAEAAAAFAAUAAAACAAEAAAAFAAYAAAABAAIAAAAGAAEAAAAAAAIAAAAGAAIAAAAAAAEAAAAGAAMAAAABAAEAAAAGAAQAAAACAAEAAAAGAAUAAAADAAEAAAAGAAYAAAABAAIAAAAHAAEAAAAAAAIAAAAHAAIAAAABAAEAAAAHAAMAAAACAAEAAAAHAAQAAAADAAEAAAAHAAUAAAAAAAEAAAAHAAYAAAABAAIAAAAIAAEAAAAAAAIAAAAIAAIAAAACAAEAAAAIAAMAAAADAAEAAAAIAAQAAAAAAAEAAAAIAAUAAAABAAEAAAAIAAYAAAABAAIAAAAJAAEAAAAAAAIAAAAJAAIAAAADAAEAAAAJAAMAAAAAAAEAAAAJAAQAAAABAAEAAAAJAAUAAAACAAEAAAAJAAYAAAABAAIAAAAKAAEAAAAAAAIAAAAKAAIAAAAAAAEAAAAKAAMAAAABAAEAAAAKAAQAAAACAAEAAAAKAAUAAAADAAEAAAAKAAYAAAABAAIAAAALAAEAAAAAAAIAAAALAAIAAAABAAEAAAALAAMAAAACAAEAAAALAAQAAAADAAEAAAALAAUAAAAAAAEAAAALAAYAAAABAAIAAAAMAAEAAAAAAAIAAAAMAAIAAAACAAEAAAAMAAMAAAADAAEAAAAMAAQAAAAAAAEAAAAMAAUAAAABAAEAAAAMAAYAAAABAAIAAAA=")
+tile_set = ExtResource("36_01kmj")
+
+[node name="Wall" parent="Entrance" index="3" unique_id=1323536409]
+z_index = -4
+
+[node name="Crack" parent="Entrance/Wall" index="0" unique_id=423939784]
+position = Vector2(112, 101)
+sprite_frames = ExtResource("37_jov7p")
+animation = &"Idle"
+centered = false
+offset = Vector2(-15, -46)
+script = ExtResource("5_ts330")
+once = PackedStringArray()
+anim = &"Idle"
+spot = Vector2(112, 101)
+
+[node name="CrackGlow" parent="Entrance/Wall" index="1" unique_id=1505437343 groups=["cine_glow"]]
+modulate = Color(1, 1, 1, 0)
+position = Vector2(114, 88)
+sprite_frames = ExtResource("38_k1muo")
+animation = &"Flicker"
+centered = false
+offset = Vector2(-4, -12)
+script = ExtResource("5_ts330")
+once = PackedStringArray()
+anim = &"Flicker"
+spot = Vector2(114, 88)
+
+[node name="World" parent="Entrance" index="4" unique_id=1041253389]
+y_sort_enabled = true
+
+[node name="RockBig" parent="Entrance/World" index="0" unique_id=202243963]
+position = Vector2(26, 138)
+sprite_frames = ExtResource("39_m4q5b")
+animation = &"Big"
+centered = false
+offset = Vector2(-20, -32)
+script = ExtResource("5_ts330")
+once = PackedStringArray()
+anim = &"Big"
+spot = Vector2(26, 138)
+
+[node name="RockPointy" parent="Entrance/World" index="1" unique_id=618523071]
+position = Vector2(152, 120)
+sprite_frames = ExtResource("39_m4q5b")
+animation = &"Pointy"
+centered = false
+offset = Vector2(-20, -32)
+script = ExtResource("5_ts330")
+once = PackedStringArray()
+anim = &"Pointy"
+spot = Vector2(152, 120)
+
+[node name="RockSmall" parent="Entrance/World" index="2" unique_id=1444123078]
+position = Vector2(66, 114)
+sprite_frames = ExtResource("39_m4q5b")
+animation = &"Small"
+centered = false
+offset = Vector2(-20, -32)
+script = ExtResource("5_ts330")
+once = PackedStringArray()
+anim = &"Small"
+spot = Vector2(66, 114)
+
+[node name="RockSmall2" parent="Entrance/World" index="3" unique_id=1270325045]
+position = Vector2(142, 152)
+sprite_frames = ExtResource("39_m4q5b")
+animation = &"Small"
+centered = false
+offset = Vector2(-20, -32)
+script = ExtResource("5_ts330")
+once = PackedStringArray()
+anim = &"Small"
+spot = Vector2(142, 152)
+
+[node name="RockBig2" parent="Entrance/World" index="4" unique_id=321777305]
+position = Vector2(170, 178)
+sprite_frames = ExtResource("39_m4q5b")
+animation = &"Big"
+centered = false
+offset = Vector2(-20, -32)
+script = ExtResource("5_ts330")
+once = PackedStringArray()
+anim = &"Big"
+spot = Vector2(170, 178)
+
+[node name="RockPointy2" parent="Entrance/World" index="5" unique_id=358107635]
+position = Vector2(10, 106)
+sprite_frames = ExtResource("39_m4q5b")
+animation = &"Pointy"
+centered = false
+offset = Vector2(-20, -32)
+script = ExtResource("5_ts330")
+once = PackedStringArray()
+anim = &"Pointy"
+spot = Vector2(10, 106)
+
+[node name="Gonzalo" type="Node2D" parent="Entrance/World" index="6" unique_id=2098594674]
+position = Vector2(30, 200)
+script = ExtResource("21_s5c1k")
+body_frames = ExtResource("28_ly7d1")
+gear_frames = ExtResource("29_fgjs7")
+pose_frames = ExtResource("30_ek4la")
+anim = &"WU"
+spot = Vector2(30, 200)
+
+[node name="Flashlight" type="Node2D" parent="Entrance/World/Gonzalo" unique_id=500288670]
+position = Vector2(5, -20)
+script = ExtResource("27_wut1p")
+radius = 110.0
+energy = 0.9
+color = Color(0.92, 0.94, 1, 1)
+cone_degrees = 22.0
+direction_degrees = -90.0
+held = true
+
+[node name="Agustin" type="Node2D" parent="Entrance/World" index="7" unique_id=854448254]
+position = Vector2(52, 210)
+script = ExtResource("21_s5c1k")
+body_frames = ExtResource("31_5p7su")
+pose_frames = ExtResource("32_lv8wb")
+anim = &"WU"
+spot = Vector2(52, 210)
+
+[node name="Flashlight" type="Node2D" parent="Entrance/World/Agustin" unique_id=1146261618]
+position = Vector2(-5, -20)
+script = ExtResource("27_wut1p")
+radius = 100.0
+energy = 0.85
+color = Color(0.92, 0.94, 1, 1)
+cone_degrees = 22.0
+direction_degrees = -90.0
+held = true
+
+[node name="Front" parent="Entrance" index="5" unique_id=1001396369]
+z_index = 5
+
+[node name="Fog" parent="Entrance/Front" index="0" unique_id=559229067 groups=["cine_glow"]]
+modulate = Color(1, 1, 1, 0.35)
+position = Vector2(90, 54)
+sprite_frames = ExtResource("40_lgo68")
+animation = &"Idle"
+centered = false
+offset = Vector2(-110, -34)
+script = ExtResource("5_ts330")
+once = PackedStringArray()
+anim = &"Idle"
+spot = Vector2(90, 54)
+
+[node name="FogLow" parent="Entrance/Front" index="1" unique_id=809033878 groups=["cine_glow"]]
+modulate = Color(1, 1, 1, 0.3)
+position = Vector2(70, 186)
+sprite_frames = ExtResource("40_lgo68")
+animation = &"Idle"
+centered = false
+offset = Vector2(-110, -34)
+script = ExtResource("5_ts330")
+once = PackedStringArray()
+anim = &"Idle"
+spot = Vector2(70, 186)
+
+[node name="Spray" parent="Entrance/Front" index="2" unique_id=130399345 groups=["cine_glow"]]
+modulate = Color(1, 1, 1, 0.55)
+position = Vector2(150, 183)
+sprite_frames = ExtResource("41_w7vmf")
+animation = &"None"
+centered = false
+offset = Vector2(-36, -30)
+script = ExtResource("5_ts330")
+once = PackedStringArray("Burst")
+anim = &"None"
+spot = Vector2(150, 183)
+
+[node name="CrackLight" parent="Entrance/Lights" parent_id_path=PackedInt32Array(1410761835, 329643173) index="0" unique_id=87514082]
+position = Vector2(114, 82)
+script = ExtResource("27_wut1p")
+radius = 26.0
+energy = 0.0
+color = Color(1, 0.68, 0.38, 1)
+flicker = 0.3
+
+[node name="Moon" parent="Entrance/Lights" parent_id_path=PackedInt32Array(1410761835, 329643173) index="1" unique_id=979265139]
+position = Vector2(40, -30)
+script = ExtResource("27_wut1p")
+radius = 280.0
+energy = 0.55
+color = Color(0.45, 0.55, 0.85, 1)
+
+[node name="PathStart" parent="Entrance/Markers" parent_id_path=PackedInt32Array(1410761835, 118729087) index="0" unique_id=909376794]
+position = Vector2(36, 196)
+
+[node name="GonzaloStop" parent="Entrance/Markers" parent_id_path=PackedInt32Array(1410761835, 118729087) index="1" unique_id=192960914]
+position = Vector2(98, 128)
+
+[node name="AgustinStop" parent="Entrance/Markers" parent_id_path=PackedInt32Array(1410761835, 118729087) index="2" unique_id=1013306803]
+position = Vector2(122, 134)
+
+[node name="CaveMouth" parent="Entrance/Markers" parent_id_path=PackedInt32Array(1410761835, 118729087) index="3" unique_id=153880893]
+position = Vector2(112, 101)
+
+[node name="Tunnel" parent="." unique_id=288955373 instance=ExtResource("42_m5pf6")]
+visible = false
+position = Vector2(2000, 0)
+
+[node name="Dark" parent="Tunnel" index="0" unique_id=548741881]
+z_index = -8
+color = Color(0.01, 0.01, 0.016, 1)
+polygon = PackedVector2Array(-16, -40, 196, -40, 196, 460, -16, 460)
+
+[node name="Floor" parent="Tunnel" index="1" unique_id=2023931913]
+z_index = -6
+tile_map_data = PackedByteArray("AAADAAAAAAABAAAAAAAEAAAAAAAAAAAAAAAFAAAAAAADAAAAAAAGAAAAAAACAAAAAAAHAAAAAAABAAAAAAADAAEAAAADAAIAAAAEAAEAAAADAAAAAAAFAAEAAAACAAAAAAAGAAEAAAABAAAAAAAHAAEAAAAAAAAAAAADAAIAAAADAAAAAAAEAAIAAAACAAAAAAAFAAIAAAABAAAAAAAGAAIAAAADAAIAAAAHAAIAAAADAAAAAAADAAMAAAACAAAAAAAEAAMAAAABAAAAAAAFAAMAAAAAAAAAAAAGAAMAAAADAAAAAAAHAAMAAAACAAAAAAADAAQAAAABAAAAAAAEAAQAAAAAAAAAAAAFAAQAAAADAAAAAAAGAAQAAAACAAAAAAAHAAQAAAABAAAAAAADAAUAAAAAAAAAAAAEAAUAAAADAAIAAAAFAAUAAAACAAAAAAAGAAUAAAABAAAAAAAHAAUAAAAAAAAAAAADAAYAAAADAAAAAAAEAAYAAAACAAAAAAAFAAYAAAABAAAAAAAGAAYAAAAAAAAAAAAHAAYAAAADAAIAAAADAAcAAAACAAAAAAAEAAcAAAABAAAAAAAFAAcAAAAAAAAAAAAGAAcAAAADAAAAAAAHAAcAAAACAAAAAAADAAgAAAABAAAAAAAEAAgAAAAAAAAAAAAFAAgAAAADAAAAAAAGAAgAAAACAAAAAAAHAAgAAAABAAAAAAADAAkAAAAAAAAAAAAEAAkAAAADAAAAAAAFAAkAAAADAAIAAAAGAAkAAAABAAAAAAAHAAkAAAAAAAAAAAADAAoAAAADAAAAAAAEAAoAAAACAAAAAAAFAAoAAAABAAAAAAAGAAoAAAAAAAAAAAAHAAoAAAADAAAAAAADAAsAAAACAAAAAAAEAAsAAAABAAAAAAAFAAsAAAAAAAAAAAAGAAsAAAADAAAAAAAHAAsAAAACAAAAAAADAAwAAAADAAIAAAAEAAwAAAAAAAAAAAAFAAwAAAADAAAAAAAGAAwAAAACAAAAAAAHAAwAAAABAAAAAAADAA0AAAAAAAAAAAAEAA0AAAADAAAAAAAFAA0AAAACAAAAAAAGAA0AAAADAAIAAAAHAA0AAAAAAAAAAAADAA4AAAADAAAAAAAEAA4AAAACAAAAAAAFAA4AAAABAAAAAAAGAA4AAAAAAAAAAAAHAA4AAAADAAAAAAADAA8AAAACAAAAAAAEAA8AAAABAAAAAAAFAA8AAAAAAAAAAAAGAA8AAAADAAAAAAAHAA8AAAACAAAAAAADABAAAAABAAAAAAAEABAAAAADAAIAAAAFABAAAAADAAAAAAAGABAAAAACAAAAAAAHABAAAAABAAAAAAADABEAAAAAAAAAAAAEABEAAAADAAAAAAAFABEAAAACAAAAAAAGABEAAAABAAAAAAAHABEAAAADAAIAAAADABIAAAADAAAAAAAEABIAAAACAAAAAAAFABIAAAABAAAAAAAGABIAAAAAAAAAAAAHABIAAAADAAAAAAADABMAAAACAAAAAAAEABMAAAABAAAAAAAFABMAAAAAAAAAAAAGABMAAAADAAAAAAAHABMAAAACAAAAAAADABQAAAABAAAAAAAEABQAAAAAAAAAAAAFABQAAAADAAIAAAAGABQAAAACAAAAAAAHABQAAAABAAAAAAADABUAAAAAAAAAAAAEABUAAAADAAAAAAAFABUAAAACAAAAAAAGABUAAAABAAAAAAAHABUAAAAAAAAAAAADABYAAAADAAAAAAAEABYAAAACAAAAAAAFABYAAAABAAAAAAAGABYAAAAAAAAAAAAHABYAAAADAAAAAAADABcAAAADAAIAAAAEABcAAAABAAAAAAAFABcAAAAAAAAAAAAGABcAAAADAAAAAAAHABcAAAACAAAAAAADABgAAAABAAAAAAAEABgAAAAAAAAAAAAFABgAAAADAAAAAAAGABgAAAADAAIAAAAHABgAAAABAAAAAAADABkAAAAAAAAAAAAEABkAAAADAAAAAAAFABkAAAACAAAAAAAGABkAAAABAAAAAAAHABkAAAAAAAAAAAADABoAAAADAAAAAAAEABoAAAACAAAAAAAFABoAAAABAAAAAAAGABoAAAAAAAAAAAAHABoAAAADAAAAAAA=")
+tile_set = ExtResource("36_01kmj")
+
+[node name="Walls" parent="Tunnel" index="2" unique_id=436676187]
+z_index = -5
+tile_map_data = PackedByteArray("AAD//wAAAAAAAAIAAAAAAAAAAAAAAAIAAAABAAAAAAAAAAIAAAACAAAAAAAAAAIAAAAIAAAAAAAAAAIAAAAJAAAAAAAAAAIAAAAKAAAAAAAAAAIAAAALAAAAAAAAAAIAAAD//wEAAAAAAAIAAAAAAAEAAAAAAAIAAAABAAEAAAAAAAIAAAACAAEAAAAAAAIAAAAIAAEAAAAAAAIAAAAJAAEAAAAAAAIAAAAKAAEAAAAAAAIAAAALAAEAAAAAAAIAAAD//wIAAAABAAEAAAAAAAIAAAACAAEAAAABAAIAAAADAAEAAAACAAIAAAAAAAEAAAAIAAIAAAACAAEAAAAJAAIAAAADAAEAAAAKAAIAAAAAAAEAAAALAAIAAAABAAEAAAD//wMAAAAAAAEAAAAAAAMAAAABAAEAAAABAAMAAAACAAEAAAACAAMAAAADAAEAAAAIAAMAAAABAAEAAAAJAAMAAAACAAEAAAAKAAMAAAADAAEAAAALAAMAAAAAAAEAAAD//wQAAAADAAEAAAAAAAQAAAAAAAEAAAABAAQAAAABAAEAAAACAAQAAAACAAEAAAAIAAQAAAAAAAEAAAAJAAQAAAABAAEAAAAKAAQAAAACAAEAAAALAAQAAAADAAEAAAD//wUAAAACAAEAAAAAAAUAAAADAAEAAAABAAUAAAAAAAEAAAACAAUAAAABAAEAAAAIAAUAAAADAAEAAAAJAAUAAAAAAAEAAAAKAAUAAAABAAEAAAALAAUAAAACAAEAAAD//wYAAAABAAEAAAAAAAYAAAACAAEAAAABAAYAAAADAAEAAAACAAYAAAAAAAEAAAAIAAYAAAACAAEAAAAJAAYAAAADAAEAAAAKAAYAAAAAAAEAAAALAAYAAAABAAEAAAD//wcAAAAAAAEAAAAAAAcAAAABAAEAAAABAAcAAAACAAEAAAACAAcAAAADAAEAAAAIAAcAAAABAAEAAAAJAAcAAAACAAEAAAAKAAcAAAADAAEAAAALAAcAAAAAAAEAAAD//wgAAAADAAEAAAAAAAgAAAAAAAEAAAABAAgAAAABAAEAAAACAAgAAAACAAEAAAAIAAgAAAAAAAEAAAAJAAgAAAABAAEAAAAKAAgAAAACAAEAAAALAAgAAAADAAEAAAD//wkAAAACAAEAAAAAAAkAAAADAAEAAAABAAkAAAAAAAEAAAACAAkAAAABAAEAAAAIAAkAAAADAAEAAAAJAAkAAAAAAAEAAAAKAAkAAAABAAEAAAALAAkAAAACAAEAAAD//woAAAABAAEAAAAAAAoAAAACAAEAAAABAAoAAAADAAEAAAACAAoAAAAAAAEAAAAIAAoAAAACAAEAAAAJAAoAAAADAAEAAAAKAAoAAAAAAAEAAAALAAoAAAABAAEAAAD//wsAAAAAAAEAAAAAAAsAAAABAAEAAAABAAsAAAACAAEAAAACAAsAAAADAAEAAAAIAAsAAAABAAEAAAAJAAsAAAACAAEAAAAKAAsAAAADAAEAAAALAAsAAAAAAAEAAAD//wwAAAADAAEAAAAAAAwAAAAAAAEAAAABAAwAAAABAAEAAAACAAwAAAACAAEAAAAIAAwAAAAAAAEAAAAJAAwAAAABAAEAAAAKAAwAAAACAAEAAAALAAwAAAADAAEAAAD//w0AAAACAAEAAAAAAA0AAAADAAEAAAABAA0AAAAAAAEAAAACAA0AAAABAAEAAAAIAA0AAAADAAEAAAAJAA0AAAAAAAEAAAAKAA0AAAABAAEAAAALAA0AAAACAAEAAAD//w4AAAABAAEAAAAAAA4AAAACAAEAAAABAA4AAAADAAEAAAACAA4AAAAAAAEAAAAIAA4AAAACAAEAAAAJAA4AAAADAAEAAAAKAA4AAAAAAAEAAAALAA4AAAABAAEAAAD//w8AAAAAAAEAAAAAAA8AAAABAAEAAAABAA8AAAACAAEAAAACAA8AAAADAAEAAAAIAA8AAAABAAEAAAAJAA8AAAACAAEAAAAKAA8AAAADAAEAAAALAA8AAAAAAAEAAAD//xAAAAADAAEAAAAAABAAAAAAAAEAAAABABAAAAABAAEAAAACABAAAAACAAEAAAAIABAAAAAAAAEAAAAJABAAAAABAAEAAAAKABAAAAACAAEAAAALABAAAAADAAEAAAD//xEAAAACAAEAAAAAABEAAAADAAEAAAABABEAAAAAAAEAAAACABEAAAABAAEAAAAIABEAAAADAAEAAAAJABEAAAAAAAEAAAAKABEAAAABAAEAAAALABEAAAACAAEAAAD//xIAAAABAAEAAAAAABIAAAACAAEAAAABABIAAAADAAEAAAACABIAAAAAAAEAAAAIABIAAAACAAEAAAAJABIAAAADAAEAAAAKABIAAAAAAAEAAAALABIAAAABAAEAAAD//xMAAAAAAAEAAAAAABMAAAABAAEAAAABABMAAAACAAEAAAACABMAAAADAAEAAAAIABMAAAABAAEAAAAJABMAAAACAAEAAAAKABMAAAADAAEAAAALABMAAAAAAAEAAAD//xQAAAADAAEAAAAAABQAAAAAAAEAAAABABQAAAABAAEAAAACABQAAAACAAEAAAAIABQAAAAAAAEAAAAJABQAAAABAAEAAAAKABQAAAACAAEAAAALABQAAAADAAEAAAD//xUAAAACAAEAAAAAABUAAAADAAEAAAABABUAAAAAAAEAAAACABUAAAABAAEAAAAIABUAAAADAAEAAAAJABUAAAAAAAEAAAAKABUAAAABAAEAAAALABUAAAACAAEAAAD//xYAAAABAAEAAAAAABYAAAACAAEAAAABABYAAAADAAEAAAACABYAAAAAAAEAAAAIABYAAAACAAEAAAAJABYAAAADAAEAAAAKABYAAAAAAAEAAAALABYAAAABAAEAAAD//xcAAAAAAAEAAAAAABcAAAABAAEAAAABABcAAAACAAEAAAACABcAAAADAAEAAAAIABcAAAABAAEAAAAJABcAAAACAAEAAAAKABcAAAADAAEAAAALABcAAAAAAAEAAAD//xgAAAADAAEAAAAAABgAAAAAAAEAAAABABgAAAABAAEAAAACABgAAAACAAEAAAAIABgAAAAAAAEAAAAJABgAAAABAAEAAAAKABgAAAACAAEAAAALABgAAAADAAEAAAD//xkAAAACAAEAAAAAABkAAAADAAEAAAABABkAAAAAAAEAAAACABkAAAABAAEAAAAIABkAAAADAAEAAAAJABkAAAAAAAEAAAAKABkAAAABAAEAAAALABkAAAACAAEAAAD//xoAAAABAAEAAAAAABoAAAACAAEAAAABABoAAAADAAEAAAACABoAAAAAAAEAAAAIABoAAAACAAEAAAAJABoAAAADAAEAAAAKABoAAAAAAAEAAAALABoAAAABAAEAAAA=")
+tile_set = ExtResource("36_01kmj")
+
+[node name="World" parent="Tunnel" index="3" unique_id=523454821]
+y_sort_enabled = true
+
+[node name="Candle1" parent="Tunnel/World" index="0" unique_id=1497229835]
+position = Vector2(70, 236)
+sprite_frames = ExtResource("43_hsuy2")
+animation = &"Off"
+centered = false
+offset = Vector2(-3, -13)
+script = ExtResource("5_ts330")
+once = PackedStringArray("Ignite")
+anim = &"Off"
+spot = Vector2(70, 236)
+
+[node name="Candle2" parent="Tunnel/World" index="1" unique_id=1049867554]
+position = Vector2(70, 208)
+sprite_frames = ExtResource("43_hsuy2")
+animation = &"Off"
+centered = false
+offset = Vector2(-3, -13)
+script = ExtResource("5_ts330")
+once = PackedStringArray("Ignite")
+anim = &"Off"
+spot = Vector2(70, 208)
+
+[node name="Candle3" parent="Tunnel/World" index="2" unique_id=1078195689]
+position = Vector2(70, 180)
+sprite_frames = ExtResource("43_hsuy2")
+animation = &"Off"
+centered = false
+offset = Vector2(-3, -13)
+script = ExtResource("5_ts330")
+once = PackedStringArray("Ignite")
+anim = &"Off"
+spot = Vector2(70, 180)
+
+[node name="Candle4" parent="Tunnel/World" index="3" unique_id=1412517203]
+position = Vector2(70, 152)
+sprite_frames = ExtResource("43_hsuy2")
+animation = &"Off"
+centered = false
+offset = Vector2(-3, -13)
+script = ExtResource("5_ts330")
+once = PackedStringArray("Ignite")
+anim = &"Off"
+spot = Vector2(70, 152)
+
+[node name="Candle5" parent="Tunnel/World" index="4" unique_id=995899046]
+position = Vector2(70, 124)
+sprite_frames = ExtResource("43_hsuy2")
+animation = &"Off"
+centered = false
+offset = Vector2(-3, -13)
+script = ExtResource("5_ts330")
+once = PackedStringArray("Ignite")
+anim = &"Off"
+spot = Vector2(70, 124)
+
+[node name="Candle6" parent="Tunnel/World" index="5" unique_id=148793785]
+position = Vector2(70, 96)
+sprite_frames = ExtResource("43_hsuy2")
+animation = &"Off"
+centered = false
+offset = Vector2(-3, -13)
+script = ExtResource("5_ts330")
+once = PackedStringArray("Ignite")
+anim = &"Off"
+spot = Vector2(70, 96)
+
+[node name="Candle7" parent="Tunnel/World" index="6" unique_id=405985416]
+position = Vector2(70, 68)
+sprite_frames = ExtResource("43_hsuy2")
+animation = &"Off"
+centered = false
+offset = Vector2(-3, -13)
+script = ExtResource("5_ts330")
+once = PackedStringArray("Ignite")
+anim = &"Off"
+spot = Vector2(70, 68)
+
+[node name="Candle8" parent="Tunnel/World" index="7" unique_id=1932677131]
+position = Vector2(70, 40)
+sprite_frames = ExtResource("43_hsuy2")
+animation = &"Off"
+centered = false
+offset = Vector2(-3, -13)
+script = ExtResource("5_ts330")
+once = PackedStringArray("Ignite")
+anim = &"Off"
+spot = Vector2(70, 40)
+
+[node name="VlogCamera" parent="Tunnel/World" index="8" unique_id=590828406]
+position = Vector2(104, 262)
+sprite_frames = ExtResource("44_ab1g1")
+animation = &"Idle"
+centered = false
+offset = Vector2(-8, -10)
+script = ExtResource("5_ts330")
+once = PackedStringArray()
+anim = &"Idle"
+spot = Vector2(104, 262)
+
+[node name="Rec" parent="Tunnel/World/VlogCamera" index="0" unique_id=725292897 groups=["cine_glow"]]
+position = Vector2(4, -5)
+sprite_frames = ExtResource("45_gdf1v")
+animation = &"Blink"
+centered = false
+offset = Vector2(-1, -3)
+script = ExtResource("5_ts330")
+once = PackedStringArray()
+anim = &"Blink"
+spot = Vector2(4, -5)
+
+[node name="Rock" parent="Tunnel/World" index="9" unique_id=840356464]
+position = Vector2(58, 312)
+sprite_frames = ExtResource("39_m4q5b")
+animation = &"Small"
+centered = false
+offset = Vector2(-20, -32)
+script = ExtResource("5_ts330")
+once = PackedStringArray()
+anim = &"Small"
+spot = Vector2(58, 312)
+
+[node name="Rock2" parent="Tunnel/World" index="10" unique_id=379980944]
+position = Vector2(122, 186)
+sprite_frames = ExtResource("39_m4q5b")
+animation = &"Small"
+centered = false
+offset = Vector2(-20, -32)
+script = ExtResource("5_ts330")
+once = PackedStringArray()
+anim = &"Small"
+spot = Vector2(122, 186)
+
+[node name="Matias" type="Node2D" parent="Tunnel/World" index="11" unique_id=260167515]
+position = Vector2(90, 440)
+script = ExtResource("21_s5c1k")
+body_frames = ExtResource("25_btqff")
+pose_frames = ExtResource("26_okgw6")
+anim = &"WU"
+spot = Vector2(90, 440)
+pose_facing = Dictionary[StringName, float]({
+&"FloorPhone": -90.0,
+&"HoldCam": 90.0,
+&"PhoneUp": -90.0
+})
+pose_hand = Dictionary[StringName, Vector2]({
+&"FloorPhone": Vector2(13, -21),
+&"HoldCam": Vector2(0, -12),
+&"PhoneUp": Vector2(13, -17)
+})
+
+[node name="PhoneLight" type="Node2D" parent="Tunnel/World/Matias" unique_id=1862147285]
+position = Vector2(4, -18)
+script = ExtResource("27_wut1p")
+radius = 120.0
+energy = 0.95
+color = Color(0.92, 0.94, 1, 1)
+cone_degrees = 24.0
+direction_degrees = -90.0
+held = true
+
+[node name="CandleLight1" parent="Tunnel/Lights" parent_id_path=PackedInt32Array(288955373, 1946212596) index="0" unique_id=1364616390]
+position = Vector2(70, 228)
+script = ExtResource("27_wut1p")
+radius = 38.0
+energy = 0.0
+color = Color(1, 0.68, 0.38, 1)
+flicker = 0.2
+
+[node name="CandleLight2" parent="Tunnel/Lights" parent_id_path=PackedInt32Array(288955373, 1946212596) index="1" unique_id=630895194]
+position = Vector2(70, 200)
+script = ExtResource("27_wut1p")
+radius = 38.0
+energy = 0.0
+color = Color(1, 0.68, 0.38, 1)
+flicker = 0.2
+
+[node name="CandleLight3" parent="Tunnel/Lights" parent_id_path=PackedInt32Array(288955373, 1946212596) index="2" unique_id=483127507]
+position = Vector2(70, 172)
+script = ExtResource("27_wut1p")
+radius = 38.0
+energy = 0.0
+color = Color(1, 0.68, 0.38, 1)
+flicker = 0.2
+
+[node name="CandleLight4" parent="Tunnel/Lights" parent_id_path=PackedInt32Array(288955373, 1946212596) index="3" unique_id=1562314523]
+position = Vector2(70, 144)
+script = ExtResource("27_wut1p")
+radius = 38.0
+energy = 0.0
+color = Color(1, 0.68, 0.38, 1)
+flicker = 0.2
+
+[node name="CandleLight5" parent="Tunnel/Lights" parent_id_path=PackedInt32Array(288955373, 1946212596) index="4" unique_id=311452465]
+position = Vector2(70, 116)
+script = ExtResource("27_wut1p")
+radius = 38.0
+energy = 0.0
+color = Color(1, 0.68, 0.38, 1)
+flicker = 0.2
+
+[node name="CandleLight6" parent="Tunnel/Lights" parent_id_path=PackedInt32Array(288955373, 1946212596) index="5" unique_id=299192340]
+position = Vector2(70, 88)
+script = ExtResource("27_wut1p")
+radius = 38.0
+energy = 0.0
+color = Color(1, 0.68, 0.38, 1)
+flicker = 0.2
+
+[node name="CandleLight7" parent="Tunnel/Lights" parent_id_path=PackedInt32Array(288955373, 1946212596) index="6" unique_id=1375868728]
+position = Vector2(70, 60)
+script = ExtResource("27_wut1p")
+radius = 38.0
+energy = 0.0
+color = Color(1, 0.68, 0.38, 1)
+flicker = 0.2
+
+[node name="CandleLight8" parent="Tunnel/Lights" parent_id_path=PackedInt32Array(288955373, 1946212596) index="7" unique_id=557308404]
+position = Vector2(70, 32)
+script = ExtResource("27_wut1p")
+radius = 38.0
+energy = 0.0
+color = Color(1, 0.68, 0.38, 1)
+flicker = 0.2
+
+[node name="Entry" parent="Tunnel/Markers" parent_id_path=PackedInt32Array(288955373, 1644990136) index="0" unique_id=1519124266]
+position = Vector2(90, 420)
+
+[node name="Listen" parent="Tunnel/Markers" parent_id_path=PackedInt32Array(288955373, 1644990136) index="1" unique_id=1238339644]
+position = Vector2(90, 330)
+
+[node name="Camera" parent="Tunnel/Markers" parent_id_path=PackedInt32Array(288955373, 1644990136) index="2" unique_id=1096670221]
+position = Vector2(94, 266)
+
+[node name="TunnelEnd" parent="Tunnel/Markers" parent_id_path=PackedInt32Array(288955373, 1644990136) index="3" unique_id=1980432668]
+position = Vector2(90, 30)
+
+[node name="Hall" parent="." unique_id=950717104 instance=ExtResource("46_fa7qr")]
+visible = false
+position = Vector2(3000, 0)
+
+[node name="Air" parent="Hall" index="0" unique_id=621715632]
+z_index = -8
+material = ExtResource("47_nrfxl")
+color = Color(0, 0, 0, 1)
+polygon = PackedVector2Array(-16, -16, 196, -16, 196, 196, -16, 196)
+
+[node name="Floor" parent="Hall" index="1" unique_id=978137569]
+z_index = -6
+tile_map_data = PackedByteArray("AAD//wYAAAABAAAAAAD//wcAAAACAAAAAAD//wgAAAADAAAAAAD//wkAAAAAAAAAAAD//woAAAABAAAAAAD//wsAAAACAAAAAAAAAAYAAAACAAAAAAAAAAcAAAADAAAAAAAAAAgAAAAAAAAAAAAAAAkAAAABAAAAAAAAAAoAAAACAAAAAAAAAAsAAAADAAAAAAABAAYAAAADAAAAAAABAAcAAAAAAAAAAAABAAgAAAABAAAAAAABAAkAAAACAAAAAAABAAoAAAADAAAAAAABAAsAAAAAAAAAAAACAAYAAAAAAAAAAAACAAcAAAABAAAAAAACAAgAAAACAAAAAAACAAkAAAADAAAAAAACAAoAAAAAAAAAAAACAAsAAAABAAAAAAADAAYAAAABAAAAAAADAAcAAAACAAAAAAADAAgAAAADAAAAAAADAAkAAAAAAAAAAAADAAoAAAABAAAAAAADAAsAAAACAAAAAAAEAAYAAAACAAAAAAAEAAcAAAADAAAAAAAEAAgAAAAAAAAAAAAEAAkAAAABAAAAAAAEAAoAAAACAAAAAAAEAAsAAAADAAAAAAAFAAYAAAADAAAAAAAFAAcAAAAAAAAAAAAFAAgAAAABAAAAAAAFAAkAAAACAAAAAAAFAAoAAAADAAAAAAAFAAsAAAAAAAAAAAAGAAYAAAAAAAAAAAAGAAcAAAABAAAAAAAGAAgAAAACAAAAAAAGAAkAAAADAAAAAAAGAAoAAAAAAAAAAAAGAAsAAAABAAAAAAAHAAYAAAABAAAAAAAHAAcAAAACAAAAAAAHAAgAAAADAAAAAAAHAAkAAAAAAAAAAAAHAAoAAAABAAAAAAAHAAsAAAACAAAAAAAIAAYAAAACAAAAAAAIAAcAAAADAAAAAAAIAAgAAAAAAAAAAAAIAAkAAAABAAAAAAAIAAoAAAACAAAAAAAIAAsAAAADAAAAAAAJAAYAAAADAAAAAAAJAAcAAAAAAAAAAAAJAAgAAAABAAAAAAAJAAkAAAACAAAAAAAJAAoAAAADAAAAAAAJAAsAAAAAAAAAAAAKAAYAAAAAAAAAAAAKAAcAAAABAAAAAAAKAAgAAAACAAAAAAAKAAkAAAADAAAAAAAKAAoAAAAAAAAAAAAKAAsAAAABAAAAAAALAAYAAAABAAAAAAALAAcAAAACAAAAAAALAAgAAAADAAAAAAALAAkAAAAAAAAAAAALAAoAAAABAAAAAAALAAsAAAACAAAAAAAMAAYAAAACAAAAAAAMAAcAAAADAAAAAAAMAAgAAAAAAAAAAAAMAAkAAAABAAAAAAAMAAoAAAACAAAAAAAMAAsAAAADAAAAAAA=")
+tile_set = ExtResource("36_01kmj")
+
+[node name="Walls" parent="Hall" index="2" unique_id=1562953399]
+z_index = -5
+tile_map_data = PackedByteArray("AAD//wEAAAAAAAIAAAD//wIAAAD//wEAAAD//wMAAAAAAAEAAAD//wQAAAABAAEAAAD//wUAAAABAAIAAAAAAAEAAAAAAAIAAAAAAAIAAAACAAEAAAAAAAMAAAADAAEAAAAAAAQAAAAAAAEAAAAAAAUAAAABAAIAAAABAAEAAAAAAAIAAAABAAIAAAABAAEAAAABAAMAAAACAAEAAAABAAQAAAADAAEAAAABAAUAAAABAAIAAAACAAEAAAAAAAIAAAACAAIAAAAAAAEAAAACAAMAAAABAAEAAAACAAQAAAACAAEAAAACAAUAAAABAAIAAAADAAEAAAAAAAIAAAADAAIAAAADAAEAAAADAAMAAAAAAAEAAAADAAQAAAABAAEAAAADAAUAAAABAAIAAAAEAAEAAAAAAAIAAAAEAAIAAAACAAEAAAAEAAMAAAADAAEAAAAEAAQAAAAAAAEAAAAEAAUAAAABAAIAAAAFAAEAAAAAAAIAAAAFAAIAAAABAAEAAAAFAAMAAAACAAEAAAAFAAQAAAADAAEAAAAFAAUAAAABAAIAAAAGAAEAAAAAAAIAAAAGAAIAAAAAAAEAAAAGAAMAAAABAAEAAAAGAAQAAAACAAEAAAAGAAUAAAABAAIAAAAHAAEAAAAAAAIAAAAHAAIAAAADAAEAAAAHAAMAAAAAAAEAAAAHAAQAAAABAAEAAAAHAAUAAAABAAIAAAAIAAEAAAAAAAIAAAAIAAIAAAACAAEAAAAIAAMAAAADAAEAAAAIAAQAAAAAAAEAAAAIAAUAAAABAAIAAAAJAAEAAAAAAAIAAAAJAAIAAAABAAEAAAAJAAMAAAACAAEAAAAJAAQAAAADAAEAAAAJAAUAAAABAAIAAAAKAAEAAAAAAAIAAAAKAAIAAAAAAAEAAAAKAAMAAAABAAEAAAAKAAQAAAACAAEAAAAKAAUAAAABAAIAAAALAAEAAAAAAAIAAAALAAIAAAADAAEAAAALAAMAAAAAAAEAAAALAAQAAAABAAEAAAALAAUAAAABAAIAAAAMAAEAAAAAAAIAAAAMAAIAAAACAAEAAAAMAAMAAAADAAEAAAAMAAQAAAAAAAEAAAAMAAUAAAABAAIAAAA=")
+tile_set = ExtResource("36_01kmj")
+
+[node name="World" parent="Hall" index="3" unique_id=1769802804]
+y_sort_enabled = true
+
+[node name="Altar" parent="Hall/World" index="0" unique_id=1842601911]
+position = Vector2(90, 90)
+sprite_frames = ExtResource("48_uxsc3")
+animation = &"Idle"
+centered = false
+offset = Vector2(-28, -34)
+script = ExtResource("5_ts330")
+once = PackedStringArray()
+anim = &"Idle"
+spot = Vector2(90, 90)
+
+[node name="Fire" parent="Hall/World/Altar" index="0" unique_id=1005261314 groups=["cine_glow"]]
+position = Vector2(0, -26)
+sprite_frames = ExtResource("49_rmw1i")
+animation = &"Burn"
+centered = false
+offset = Vector2(-15, -20)
+script = ExtResource("5_ts330")
+once = PackedStringArray()
+anim = &"Burn"
+spot = Vector2(0, -26)
+
+[node name="Stone1" parent="Hall/World" index="1" unique_id=934051698]
+position = Vector2(136, 128)
+sprite_frames = ExtResource("50_hwmyh")
+animation = &"A"
+centered = false
+offset = Vector2(-6, -10)
+script = ExtResource("5_ts330")
+once = PackedStringArray()
+anim = &"A"
+spot = Vector2(136, 128)
+
+[node name="Stone2" parent="Hall/World" index="2" unique_id=370074109]
+position = Vector2(130, 135)
+sprite_frames = ExtResource("50_hwmyh")
+animation = &"B"
+centered = false
+offset = Vector2(-6, -10)
+script = ExtResource("5_ts330")
+once = PackedStringArray()
+anim = &"B"
+spot = Vector2(130, 135)
+
+[node name="Stone3" parent="Hall/World" index="3" unique_id=948634728]
+position = Vector2(113, 141)
+sprite_frames = ExtResource("50_hwmyh")
+animation = &"C"
+centered = false
+offset = Vector2(-6, -10)
+script = ExtResource("5_ts330")
+once = PackedStringArray()
+anim = &"C"
+spot = Vector2(113, 141)
+
+[node name="Stone4" parent="Hall/World" index="4" unique_id=696308253]
+position = Vector2(90, 143)
+sprite_frames = ExtResource("50_hwmyh")
+animation = &"A"
+centered = false
+offset = Vector2(-6, -10)
+script = ExtResource("5_ts330")
+once = PackedStringArray()
+anim = &"A"
+spot = Vector2(90, 143)
+
+[node name="Stone5" parent="Hall/World" index="5" unique_id=1489512574]
+position = Vector2(67, 141)
+sprite_frames = ExtResource("50_hwmyh")
+animation = &"B"
+centered = false
+offset = Vector2(-6, -10)
+script = ExtResource("5_ts330")
+once = PackedStringArray()
+anim = &"B"
+spot = Vector2(67, 141)
+
+[node name="Stone6" parent="Hall/World" index="6" unique_id=1916787999]
+position = Vector2(50, 135)
+sprite_frames = ExtResource("50_hwmyh")
+animation = &"C"
+centered = false
+offset = Vector2(-6, -10)
+script = ExtResource("5_ts330")
+once = PackedStringArray()
+anim = &"C"
+spot = Vector2(50, 135)
+
+[node name="Stone7" parent="Hall/World" index="7" unique_id=377205781]
+position = Vector2(44, 128)
+sprite_frames = ExtResource("50_hwmyh")
+animation = &"A"
+centered = false
+offset = Vector2(-6, -10)
+script = ExtResource("5_ts330")
+once = PackedStringArray()
+anim = &"A"
+spot = Vector2(44, 128)
+
+[node name="Stone8" parent="Hall/World" index="8" unique_id=1705597948]
+position = Vector2(50, 121)
+sprite_frames = ExtResource("50_hwmyh")
+animation = &"B"
+centered = false
+offset = Vector2(-6, -10)
+script = ExtResource("5_ts330")
+once = PackedStringArray()
+anim = &"B"
+spot = Vector2(50, 121)
+
+[node name="Stone9" parent="Hall/World" index="9" unique_id=1531621617]
+position = Vector2(67, 115)
+sprite_frames = ExtResource("50_hwmyh")
+animation = &"C"
+centered = false
+offset = Vector2(-6, -10)
+script = ExtResource("5_ts330")
+once = PackedStringArray()
+anim = &"C"
+spot = Vector2(67, 115)
+
+[node name="Stone10" parent="Hall/World" index="10" unique_id=1943258091]
+position = Vector2(90, 113)
+sprite_frames = ExtResource("50_hwmyh")
+animation = &"A"
+centered = false
+offset = Vector2(-6, -10)
+script = ExtResource("5_ts330")
+once = PackedStringArray()
+anim = &"A"
+spot = Vector2(90, 113)
+
+[node name="Stone11" parent="Hall/World" index="11" unique_id=822628050]
+position = Vector2(113, 115)
+sprite_frames = ExtResource("50_hwmyh")
+animation = &"B"
+centered = false
+offset = Vector2(-6, -10)
+script = ExtResource("5_ts330")
+once = PackedStringArray()
+anim = &"B"
+spot = Vector2(113, 115)
+
+[node name="Stone12" parent="Hall/World" index="12" unique_id=679468067]
+position = Vector2(130, 120)
+sprite_frames = ExtResource("50_hwmyh")
+animation = &"C"
+centered = false
+offset = Vector2(-6, -10)
+script = ExtResource("5_ts330")
+once = PackedStringArray()
+anim = &"C"
+spot = Vector2(130, 120)
+
+[node name="Brujo1" parent="Hall/World" index="13" unique_id=389626240]
+position = Vector2(22, 140)
+sprite_frames = ExtResource("51_dlmxj")
+animation = &"idle"
+centered = false
+offset = Vector2(-21, -49)
+script = ExtResource("5_ts330")
+once = PackedStringArray()
+anim = &"idle"
+spot = Vector2(22, 140)
+
+[node name="Eyes" parent="Hall/World/Brujo1" index="0" unique_id=518256739 groups=["cine_glow"]]
+visible = false
+texture = ExtResource("52_7xyf2")
+centered = false
+offset = Vector2(-21, -49)
+
+[node name="Brujo2" parent="Hall/World" index="14" unique_id=1491821753]
+position = Vector2(36, 118)
+sprite_frames = ExtResource("53_dldq0")
+animation = &"idle"
+centered = false
+offset = Vector2(-21, -49)
+script = ExtResource("5_ts330")
+once = PackedStringArray()
+anim = &"idle"
+spot = Vector2(36, 118)
+
+[node name="Eyes" parent="Hall/World/Brujo2" index="0" unique_id=1963564089 groups=["cine_glow"]]
+visible = false
+texture = ExtResource("52_7xyf2")
+centered = false
+offset = Vector2(-21, -49)
+
+[node name="Brujo3" parent="Hall/World" index="15" unique_id=720101542]
+position = Vector2(62, 106)
+sprite_frames = ExtResource("54_l5m62")
+animation = &"idle"
+centered = false
+offset = Vector2(-21, -49)
+script = ExtResource("5_ts330")
+once = PackedStringArray()
+anim = &"idle"
+spot = Vector2(62, 106)
+
+[node name="Eyes" parent="Hall/World/Brujo3" index="0" unique_id=28885490 groups=["cine_glow"]]
+visible = false
+texture = ExtResource("52_7xyf2")
+centered = false
+offset = Vector2(-21, -49)
+
+[node name="Brujo4" parent="Hall/World" index="16" unique_id=513948918]
+position = Vector2(118, 106)
+sprite_frames = ExtResource("55_p6im6")
+animation = &"idle"
+centered = false
+offset = Vector2(-21, -49)
+script = ExtResource("5_ts330")
+once = PackedStringArray()
+anim = &"idle"
+spot = Vector2(118, 106)
+
+[node name="Eyes" parent="Hall/World/Brujo4" index="0" unique_id=1597942161 groups=["cine_glow"]]
+visible = false
+texture = ExtResource("52_7xyf2")
+centered = false
+offset = Vector2(-21, -49)
+
+[node name="Brujo5" parent="Hall/World" index="17" unique_id=447820610]
+position = Vector2(144, 118)
+sprite_frames = ExtResource("56_j2pp8")
+animation = &"idle"
+centered = false
+offset = Vector2(-21, -49)
+script = ExtResource("5_ts330")
+once = PackedStringArray()
+anim = &"idle"
+spot = Vector2(144, 118)
+
+[node name="Eyes" parent="Hall/World/Brujo5" index="0" unique_id=869291895 groups=["cine_glow"]]
+visible = false
+texture = ExtResource("52_7xyf2")
+centered = false
+offset = Vector2(-21, -49)
+
+[node name="Brujo6" parent="Hall/World" index="18" unique_id=535699642]
+position = Vector2(158, 140)
+sprite_frames = ExtResource("51_dlmxj")
+animation = &"idle"
+centered = false
+offset = Vector2(-21, -49)
+script = ExtResource("5_ts330")
+once = PackedStringArray()
+anim = &"idle"
+spot = Vector2(158, 140)
+
+[node name="Eyes" parent="Hall/World/Brujo6" index="0" unique_id=1765816017 groups=["cine_glow"]]
+visible = false
+texture = ExtResource("52_7xyf2")
+centered = false
+offset = Vector2(-21, -49)
+
+[node name="Flashlight" parent="Hall/World" index="19" unique_id=1506756925 groups=["cine_glow"]]
+position = Vector2(116, 172)
+sprite_frames = ExtResource("57_i7rch")
+animation = &"Flashlight"
+centered = false
+offset = Vector2(-3, -6)
+script = ExtResource("5_ts330")
+once = PackedStringArray()
+anim = &"Flashlight"
+spot = Vector2(116, 172)
+
+[node name="LitRock" parent="Hall/World" index="20" unique_id=1258087300]
+position = Vector2(94, 178)
+sprite_frames = ExtResource("39_m4q5b")
+animation = &"Small"
+centered = false
+offset = Vector2(-20, -32)
+script = ExtResource("5_ts330")
+once = PackedStringArray()
+anim = &"Small"
+spot = Vector2(94, 178)
+
+[node name="HideRock" parent="Hall/World" index="21" unique_id=1147657830]
+position = Vector2(28, 180)
+sprite_frames = ExtResource("39_m4q5b")
+animation = &"Big"
+centered = false
+offset = Vector2(-20, -32)
+script = ExtResource("5_ts330")
+once = PackedStringArray()
+anim = &"Big"
+spot = Vector2(28, 180)
+
+[node name="Leon" type="Node2D" parent="Hall/World" index="22" unique_id=341682591]
+position = Vector2(90, 130)
+script = ExtResource("21_s5c1k")
+body_frames = ExtResource("22_o6am3")
+face_frames = ExtResource("23_nsi61")
+pose_frames = ExtResource("24_5hayv")
+anim = &"Lying"
+spot = Vector2(90, 130)
+
+[node name="StormLight" type="Node2D" parent="Hall/World/Leon" unique_id=790066106]
+position = Vector2(0, -16)
+script = ExtResource("27_wut1p")
+radius = 150.0
+energy = 0.0
+color = Color(1, 0.2, 0.18, 1)
+halo = 0.35
+
+[node name="Storm" type="Node2D" parent="Hall/World/Leon" unique_id=1900187934 node_paths=PackedStringArray("light") groups=["cine_flash", "cine_glow"]]
+z_index = 6
+z_as_relative = false
+script = ExtResource("58_yi861")
+chest = 16
+light = NodePath("../StormLight")
+
+[node name="Matias" type="Node2D" parent="Hall/World" index="23" unique_id=96588306]
+position = Vector2(-14, 172)
+script = ExtResource("21_s5c1k")
+body_frames = ExtResource("25_btqff")
+pose_frames = ExtResource("26_okgw6")
+anim = &"WU"
+spot = Vector2(-14, 172)
+pose_facing = Dictionary[StringName, float]({
+&"FloorPhone": -90.0,
+&"HoldCam": 90.0,
+&"PhoneUp": -90.0
+})
+pose_hand = Dictionary[StringName, Vector2]({
+&"FloorPhone": Vector2(13, -21),
+&"HoldCam": Vector2(0, -12),
+&"PhoneUp": Vector2(13, -17)
+})
+
+[node name="Gonzalo" type="Node2D" parent="Hall/World" index="24" unique_id=1646008481]
+position = Vector2(76, 160)
+script = ExtResource("21_s5c1k")
+body_frames = ExtResource("28_ly7d1")
+gear_frames = ExtResource("29_fgjs7")
+pose_frames = ExtResource("30_ek4la")
+anim = &"Down"
+spot = Vector2(76, 160)
+
+[node name="Agustin" type="Node2D" parent="Hall/World" index="25" unique_id=1739681865]
+position = Vector2(122, 151)
+script = ExtResource("21_s5c1k")
+body_frames = ExtResource("31_5p7su")
+pose_frames = ExtResource("32_lv8wb")
+anim = &"Down"
+spot = Vector2(122, 151)
+
+[node name="FireLight" parent="Hall/Lights" parent_id_path=PackedInt32Array(950717104, 1080949870) index="0" unique_id=281143689]
+position = Vector2(90, 58)
+script = ExtResource("27_wut1p")
+radius = 160.0
+energy = 1.1
+color = Color(1, 0.42, 0.24, 1)
+halo = 0.25
+flicker = 0.2
+
+[node name="FlashlightLight" parent="Hall/Lights" parent_id_path=PackedInt32Array(950717104, 1080949870) index="1" unique_id=113907825]
+position = Vector2(114, 170)
+script = ExtResource("27_wut1p")
+energy = 0.8
+color = Color(0.92, 0.94, 1, 1)
+cone_degrees = 34.0
+direction_degrees = 210.0
+
+[node name="TunnelLight" parent="Hall/Lights" parent_id_path=PackedInt32Array(950717104, 1080949870) index="2" unique_id=866252454]
+position = Vector2(-12, 166)
+script = ExtResource("27_wut1p")
+radius = 100.0
+energy = 0.95
+color = Color(1, 0.68, 0.38, 1)
+flicker = 0.12
+
+[node name="TunnelMouth" parent="Hall/Markers" parent_id_path=PackedInt32Array(950717104, 1323163941) index="0" unique_id=1327588175]
+position = Vector2(-14, 172)
+
+[node name="HideRock" parent="Hall/Markers" parent_id_path=PackedInt32Array(950717104, 1323163941) index="1" unique_id=524656335]
+position = Vector2(28, 172)
+
+[node name="LeonRitual" parent="Hall/Markers" parent_id_path=PackedInt32Array(950717104, 1323163941) index="2" unique_id=690992144]
+position = Vector2(90, 130)
+
+[node name="DownSpot1" parent="Hall/Markers" parent_id_path=PackedInt32Array(950717104, 1323163941) index="3" unique_id=1340521459]
+position = Vector2(76, 160)
+
+[node name="DownSpot2" parent="Hall/Markers" parent_id_path=PackedInt32Array(950717104, 1323163941) index="4" unique_id=1317335243]
+position = Vector2(122, 151)
+
+[node name="StepOut" parent="Hall/Markers" parent_id_path=PackedInt32Array(950717104, 1323163941) index="5" unique_id=864505120]
+position = Vector2(52, 158)
+
+[node name="BrujoSpot1" parent="Hall/Markers" parent_id_path=PackedInt32Array(950717104, 1323163941) index="6" unique_id=2011000373]
+position = Vector2(22, 140)
+
+[node name="BrujoSpot2" parent="Hall/Markers" parent_id_path=PackedInt32Array(950717104, 1323163941) index="7" unique_id=35394343]
+position = Vector2(36, 118)
+
+[node name="BrujoSpot3" parent="Hall/Markers" parent_id_path=PackedInt32Array(950717104, 1323163941) index="8" unique_id=961548901]
+position = Vector2(62, 106)
+
+[node name="BrujoSpot4" parent="Hall/Markers" parent_id_path=PackedInt32Array(950717104, 1323163941) index="9" unique_id=266665971]
+position = Vector2(118, 106)
+
+[node name="BrujoSpot5" parent="Hall/Markers" parent_id_path=PackedInt32Array(950717104, 1323163941) index="10" unique_id=385340770]
+position = Vector2(144, 118)
+
+[node name="BrujoSpot6" parent="Hall/Markers" parent_id_path=PackedInt32Array(950717104, 1323163941) index="11" unique_id=1652739973]
+position = Vector2(158, 140)
+
+[node name="Credits" parent="." unique_id=328228065 instance=ExtResource("59_4gbkj")]
+visible = false
+position = Vector2(4000, 0)
+
+[node name="Black" parent="Credits" index="0" unique_id=647649325]
+z_index = -8
+color = Color(0, 0, 0, 1)
+polygon = PackedVector2Array(-16, -16, 196, -16, 196, 196, -16, 196)
+
+[node name="Face" parent="Credits" index="1" unique_id=382239673 groups=["cine_glow"]]
+position = Vector2(90, 40)
+scale = Vector2(4, 4)
+
+[node name="Head" parent="Credits/Face" index="0" unique_id=2042351857]
+sprite_frames = ExtResource("60_cygyq")
+animation = &"Levitate"
+centered = false
+offset = Vector2(-24, 0)
+
+[node name="Blood" parent="Credits/Face" index="1" unique_id=871197344]
+script = ExtResource("61_6kjq4")
+starts = PackedVector2Array(-5, 19, 3, 19)
+start_times = PackedFloat32Array(5.6, 5.8)
+bottom = 35.0
+speed = 1.6
+
+[node name="Camera" type="Camera2D" parent="." unique_id=1358265001]
+position = Vector2(104, 90)
+script = ExtResource("62_cassx")
+spot = Vector2(104, 90)
+
+[node name="Fade" type="CanvasLayer" parent="." unique_id=313515886]
+layer = 10
+
+[node name="Black" type="ColorRect" parent="Fade" unique_id=1324767365]
+offset_right = 180.0
+offset_bottom = 180.0
+mouse_filter = 2
+color = Color(0, 0, 0, 1)
+
+[node name="Sound" type="Node2D" parent="." unique_id=306653669]
+
+[node name="Rain" type="AudioStreamPlayer" parent="Sound" unique_id=1492848576]
+stream = ExtResource("63_st1ml")
+volume_db = -4.0
+bus = &"Ambience"
+
+[node name="Sea" type="AudioStreamPlayer" parent="Sound" unique_id=879557693]
+stream = ExtResource("64_f1ilq")
+volume_db = -2.0
+bus = &"Ambience"
+
+[node name="Wind" type="AudioStreamPlayer" parent="Sound" unique_id=591258527]
+stream = ExtResource("65_xcso4")
+volume_db = -14.0
+bus = &"Ambience"
+
+[node name="Typing" type="AudioStreamPlayer" parent="Sound" unique_id=1458534695]
+stream = ExtResource("66_p6hbe")
+volume_db = -10.0
+bus = &"Effects"
+
+[node name="PcOn" type="AudioStreamPlayer" parent="Sound" unique_id=1890734809]
+stream = ExtResource("67_pj4ys")
+volume_db = -8.0
+bus = &"Effects"
+
+[node name="Door" type="AudioStreamPlayer" parent="Sound" unique_id=1115852532]
+stream = ExtResource("68_lge4h")
+volume_db = -6.0
+bus = &"Effects"
+
+[node name="DoorBang" type="AudioStreamPlayer" parent="Sound" unique_id=2019673454]
+stream = ExtResource("69_t6uw0")
+volume_db = -6.0
+bus = &"Effects"
+
+[node name="Wings" type="AudioStreamPlayer" parent="Sound" unique_id=160420782]
+stream = ExtResource("70_gjejc")
+volume_db = -4.0
+bus = &"Effects"
+
+[node name="WingsRoof" type="AudioStreamPlayer" parent="Sound" unique_id=682768587]
+stream = ExtResource("71_3b6y0")
+volume_db = -4.0
+bus = &"Effects"
+
+[node name="WingsFall" type="AudioStreamPlayer" parent="Sound" unique_id=507476436]
+stream = ExtResource("72_7poen")
+volume_db = -4.0
+bus = &"Effects"
+
+[node name="PcHit" type="AudioStreamPlayer" parent="Sound" unique_id=452785592]
+stream = ExtResource("73_ncg7w")
+volume_db = -2.0
+bus = &"Effects"
+
+[node name="Sparks" type="AudioStreamPlayer" parent="Sound" unique_id=1069192176]
+stream = ExtResource("74_274es")
+volume_db = -6.0
+bus = &"Effects"
+
+[node name="ChairFall" type="AudioStreamPlayer" parent="Sound" unique_id=1489544330]
+stream = ExtResource("75_7ac1a")
+volume_db = -4.0
+bus = &"Effects"
+
+[node name="Flash" type="AudioStreamPlayer" parent="Sound" unique_id=1579866760]
+stream = ExtResource("76_vt0vb")
+volume_db = -8.0
+bus = &"Effects"
+
+[node name="Candle" type="AudioStreamPlayer" parent="Sound" unique_id=1571892221]
+stream = ExtResource("77_8opgy")
+volume_db = -8.0
+bus = &"Effects"
+
+[node name="Drips" type="AudioStreamPlayer" parent="Sound" unique_id=1943605003]
+stream = ExtResource("78_gvmg7")
+volume_db = -6.0
+bus = &"Ambience"
+
+[node name="ChantFar" type="AudioStreamPlayer" parent="Sound" unique_id=409156524]
+stream = ExtResource("79_mpaiu")
+volume_db = -12.0
+bus = &"Ambience"
+
+[node name="Chant" type="AudioStreamPlayer" parent="Sound" unique_id=2124952992]
+stream = ExtResource("80_44g74")
+volume_db = -3.0
+bus = &"Ambience"
+
+[node name="ChantLow" type="AudioStreamPlayer" parent="Sound" unique_id=1259690850]
+stream = ExtResource("81_g1kmu")
+volume_db = -2.0
+bus = &"Ambience"
+
+[node name="Fire" type="AudioStreamPlayer" parent="Sound" unique_id=1968443655]
+stream = ExtResource("82_bsrbn")
+volume_db = -12.0
+bus = &"Ambience"
+
+[node name="Creak1" type="AudioStreamPlayer" parent="Sound" unique_id=1441197614]
+stream = ExtResource("83_4g1t4")
+volume_db = -10.0
+bus = &"Effects"
+
+[node name="Creak2" type="AudioStreamPlayer" parent="Sound" unique_id=640826141]
+stream = ExtResource("84_nxbb2")
+volume_db = -10.0
+bus = &"Effects"
+
+[node name="Creak3" type="AudioStreamPlayer" parent="Sound" unique_id=846346415]
+stream = ExtResource("85_qs2yf")
+volume_db = -10.0
+bus = &"Effects"
+
+[node name="Creak4" type="AudioStreamPlayer" parent="Sound" unique_id=1859640200]
+stream = ExtResource("86_orpjy")
+volume_db = -10.0
+bus = &"Effects"
+
+[node name="Crack1" type="AudioStreamPlayer" parent="Sound" unique_id=658110493]
+stream = ExtResource("87_r713y")
+volume_db = -7.0
+bus = &"Effects"
+
+[node name="Crack2" type="AudioStreamPlayer" parent="Sound" unique_id=488220144]
+stream = ExtResource("88_lj6uw")
+volume_db = -7.0
+bus = &"Effects"
+
+[node name="Crack3" type="AudioStreamPlayer" parent="Sound" unique_id=742717277]
+stream = ExtResource("89_l6qw3")
+volume_db = -7.0
+bus = &"Effects"
+
+[node name="Crack4" type="AudioStreamPlayer" parent="Sound" unique_id=1410042024]
+stream = ExtResource("90_3yxhi")
+volume_db = -7.0
+bus = &"Effects"
+
+[node name="Burst" type="AudioStreamPlayer" parent="Sound" unique_id=1606600780]
+stream = ExtResource("91_xtuwd")
+volume_db = 3.0
+bus = &"Effects"
+
+[node name="Crackle" type="AudioStreamPlayer" parent="Sound" unique_id=2076399210]
+stream = ExtResource("92_k72yr")
+volume_db = -6.0
+bus = &"Effects"
+
+[node name="CreditsMusic" type="AudioStreamPlayer" parent="Sound" unique_id=581432119]
+stream = ExtResource("93_fvgiu")
+volume_db = -6.0
+bus = &"Ambience"
+
+[node name="Notify" type="AudioStreamPlayer" parent="Sound" unique_id=1758274787]
+stream = ExtResource("94_4j31x")
+volume_db = -4.0
+bus = &"Effects"
+
+[node name="NeckCrack" type="AudioStreamPlayer" parent="Sound" unique_id=950996662]
+stream = ExtResource("95_1k13q")
+volume_db = -8.0
+bus = &"Effects"
+
+[node name="Ash" type="AudioStreamPlayer" parent="Sound" unique_id=573996621]
+stream = ExtResource("96_n2ubm")
+volume_db = -6.0
+bus = &"Effects"
+
+[node name="DoorCreak" type="AudioStreamPlayer" parent="Sound" unique_id=930618368]
+stream = ExtResource("97_im7qt")
+volume_db = -8.0
+bus = &"Effects"
+
+[node name="CandleOut" type="AudioStreamPlayer" parent="Sound" unique_id=551487823]
+stream = ExtResource("98_mx60j")
+volume_db = -8.0
+bus = &"Effects"
+
+[node name="Storm" type="Node" parent="Sound" unique_id=900276867 node_paths=PackedStringArray("storm")]
+script = ExtResource("99_7ey3v")
+storm = NodePath("../../Hall/World/Leon/Storm")
+zaps = Array[AudioStream]([ExtResource("100_jdjyq"), ExtResource("101_21qex"), ExtResource("102_h22lt"), ExtResource("103_3twav")])
+bolts = Array[AudioStream]([ExtResource("104_mc7pb"), ExtResource("105_4ulgf"), ExtResource("106_cfxx1")])
+thunders = Array[AudioStream]([ExtResource("107_cdoy2"), ExtResource("108_887ip")])
+
+[node name="Lighting" type="Node" parent="." unique_id=952806177 node_paths=PackedStringArray("root")]
+script = ExtResource("109_guqj3")
+root = NodePath("..")
+materials = Array[ShaderMaterial]([ExtResource("47_nrfxl")])
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1132486634]
+callback_mode_method = 1
+libraries/ = SubResource("AnimationLibrary_6fy4a")
+
+[editable path="Cabin"]
+[editable path="Entrance"]
+[editable path="Tunnel"]
+[editable path="Hall"]
+[editable path="Credits"]

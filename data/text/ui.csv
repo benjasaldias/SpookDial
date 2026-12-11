@@ -63,6 +63,7 @@ END_VICTORY,"Tus amigos volvieron a la cabaña con todo el material. Esta vez, n
 END_NEW_PAGES,"Para la noche {night}, el cuaderno suma: {pages}.","For night {night}, the notebook adds: {pages}."
 END_NEXT,Empezar la noche {night},Start night {night}
 END_MENU,Volver al menú,Back to menu
+END_FINALE,Continuar,Continue
 END_NIGHT_LABEL,NOCHE {night},NIGHT {night}
 END_STAT_WAIT,ESPERA,WAIT
 END_STAT_WAIT_VALUE,{seconds} s / {goal} s,{seconds}s / {goal}s

@@ -12,7 +12,7 @@ dest_files=["res://.godot/imported/matias_sprite.aseprite-7b3f8e1e6cc10875fa2af7
 
 [params]
 
-layer/exclude_layers_pattern=""
+layer/exclude_layers_pattern="^Wings$"
 layer/only_visible_layers=false
 sheet/sheet_type="packed"
 sheet/sheet_columns=12

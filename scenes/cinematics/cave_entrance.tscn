@@ -1,0 +1,192 @@
+[gd_scene format=4]
+
+[ext_resource type="TileSet" path="res://art/cinematics/tiles/cave_tileset.tres" id="1_ea25s"]
+[ext_resource type="SpriteFrames" path="res://art/cinematics/sprites/cave_crack_sprite.aseprite" id="2_nmmmr"]
+[ext_resource type="Script" path="res://scripts/cinematics/cine_sprite.gd" id="3_6j2xh"]
+[ext_resource type="SpriteFrames" path="res://art/cinematics/sprites/crack_glow_sprite.aseprite" id="4_otb4y"]
+[ext_resource type="SpriteFrames" path="res://art/cinematics/sprites/cave_rock_sprite.aseprite" id="5_hccqx"]
+[ext_resource type="SpriteFrames" path="res://art/cinematics/sprites/fog_band_sprite.aseprite" id="6_g8e2p"]
+[ext_resource type="SpriteFrames" path="res://art/cinematics/sprites/sea_spray_sprite.aseprite" id="7_ke8al"]
+[ext_resource type="Script" path="res://scripts/cinematics/cine_light.gd" id="8_fkvnx"]
+
+[node name="Entrance" type="Node2D" unique_id=1410761835]
+
+[node name="Sky" type="Polygon2D" parent="." unique_id=1861356722]
+z_index = -8
+color = Color(0.035, 0.04, 0.07, 1)
+polygon = PackedVector2Array(-16, -16, 196, -16, 196, 48, -16, 48)
+
+[node name="Floor" type="TileMapLayer" parent="." unique_id=1757866618]
+z_index = -6
+tile_map_data = PackedByteArray("AAD//wcAAAAAAAAAAAD//wgAAAADAAAAAAD//wkAAAACAAAAAAD//woAAAABAAAAAAD//wsAAAAAAAAAAAAAAAcAAAABAAAAAAAAAAgAAAAAAAAAAAAAAAkAAAADAAAAAAAAAAoAAAACAAAAAAAAAAsAAAABAAAAAAABAAcAAAACAAAAAAABAAgAAAABAAAAAAABAAkAAAAAAAAAAAABAAoAAAADAAAAAAABAAsAAAACAAAAAAACAAcAAAADAAAAAAACAAgAAAACAAAAAAACAAkAAAABAAAAAAACAAoAAAAAAAAAAAACAAsAAAACAAIAAAADAAcAAAAAAAAAAAADAAgAAAADAAAAAAADAAkAAAADAAIAAAADAAoAAAACAAIAAAADAAsAAAAAAAAAAAAEAAcAAAABAAAAAAAEAAgAAAAAAAAAAAAEAAkAAAACAAIAAAAEAAoAAAACAAAAAAAEAAsAAAABAAAAAAAFAAcAAAACAAAAAAAFAAgAAAACAAIAAAAFAAkAAAAAAAAAAAAFAAoAAAADAAAAAAAFAAsAAAACAAAAAAAGAAcAAAACAAIAAAAGAAgAAAACAAAAAAAGAAkAAAABAAAAAAAGAAoAAAAAAAAAAAAGAAsAAAADAAAAAAAHAAcAAAAAAAAAAAAHAAgAAAADAAAAAAAHAAkAAAACAAAAAAAHAAoAAAABAAAAAAAHAAsAAAAAAAAAAAAIAAcAAAABAAAAAAAIAAgAAAAAAAAAAAAIAAkAAAADAAAAAAAIAAoAAAACAAAAAAAIAAsAAAABAAAAAAAJAAcAAAACAAAAAAAJAAgAAAABAAAAAAAJAAkAAAAAAAAAAAAJAAoAAAADAAAAAAAJAAsAAAACAAAAAAAKAAcAAAADAAAAAAAKAAgAAAADAAIAAAAKAAkAAAABAAAAAAAKAAoAAAAAAAAAAAAKAAsAAAADAAAAAAALAAcAAAAAAAAAAAALAAgAAAADAAAAAAALAAkAAAACAAAAAAALAAoAAAABAAAAAAALAAsAAAAAAAAAAAAMAAcAAAABAAAAAAAMAAgAAAAAAAAAAAAMAAkAAAADAAAAAAAMAAoAAAACAAAAAAAMAAsAAAABAAAAAAAHAAYAAAACAAIAAAA=")
+tile_set = ExtResource("1_ea25s")
+
+[node name="Walls" type="TileMapLayer" parent="." unique_id=932125699]
+z_index = -5
+tile_map_data = PackedByteArray("AAD//wEAAAAAAAIAAAD//wIAAAABAAEAAAD//wMAAAACAAEAAAD//wQAAAADAAEAAAD//wUAAAAAAAEAAAD//wYAAAABAAIAAAAAAAEAAAAAAAIAAAAAAAIAAAACAAEAAAAAAAMAAAADAAEAAAAAAAQAAAAAAAEAAAAAAAUAAAABAAEAAAAAAAYAAAABAAIAAAABAAEAAAAAAAIAAAABAAIAAAADAAEAAAABAAMAAAAAAAEAAAABAAQAAAABAAEAAAABAAUAAAACAAEAAAABAAYAAAABAAIAAAACAAEAAAAAAAIAAAACAAIAAAAAAAEAAAACAAMAAAABAAEAAAACAAQAAAACAAEAAAACAAUAAAADAAEAAAACAAYAAAABAAIAAAADAAEAAAAAAAIAAAADAAIAAAABAAEAAAADAAMAAAACAAEAAAADAAQAAAADAAEAAAADAAUAAAAAAAEAAAADAAYAAAABAAIAAAAEAAEAAAAAAAIAAAAEAAIAAAACAAEAAAAEAAMAAAADAAEAAAAEAAQAAAAAAAEAAAAEAAUAAAABAAEAAAAEAAYAAAABAAIAAAAFAAEAAAAAAAIAAAAFAAIAAAADAAEAAAAFAAMAAAAAAAEAAAAFAAQAAAABAAEAAAAFAAUAAAACAAEAAAAFAAYAAAABAAIAAAAGAAEAAAAAAAIAAAAGAAIAAAAAAAEAAAAGAAMAAAABAAEAAAAGAAQAAAACAAEAAAAGAAUAAAADAAEAAAAGAAYAAAABAAIAAAAHAAEAAAAAAAIAAAAHAAIAAAABAAEAAAAHAAMAAAACAAEAAAAHAAQAAAADAAEAAAAHAAUAAAAAAAEAAAAHAAYAAAABAAIAAAAIAAEAAAAAAAIAAAAIAAIAAAACAAEAAAAIAAMAAAADAAEAAAAIAAQAAAAAAAEAAAAIAAUAAAABAAEAAAAIAAYAAAABAAIAAAAJAAEAAAAAAAIAAAAJAAIAAAADAAEAAAAJAAMAAAAAAAEAAAAJAAQAAAABAAEAAAAJAAUAAAACAAEAAAAJAAYAAAABAAIAAAAKAAEAAAAAAAIAAAAKAAIAAAAAAAEAAAAKAAMAAAABAAEAAAAKAAQAAAACAAEAAAAKAAUAAAADAAEAAAAKAAYAAAABAAIAAAALAAEAAAAAAAIAAAALAAIAAAABAAEAAAALAAMAAAACAAEAAAALAAQAAAADAAEAAAALAAUAAAAAAAEAAAALAAYAAAABAAIAAAAMAAEAAAAAAAIAAAAMAAIAAAACAAEAAAAMAAMAAAADAAEAAAAMAAQAAAAAAAEAAAAMAAUAAAABAAEAAAAMAAYAAAABAAIAAAA=")
+tile_set = ExtResource("1_ea25s")
+
+[node name="Wall" type="Node2D" parent="." unique_id=1323536409]
+z_index = -4
+
+[node name="Crack" type="AnimatedSprite2D" parent="Wall" unique_id=423939784]
+position = Vector2(112, 101)
+sprite_frames = ExtResource("2_nmmmr")
+animation = &"Idle"
+centered = false
+offset = Vector2(-15, -46)
+script = ExtResource("3_6j2xh")
+once = PackedStringArray()
+anim = &"Idle"
+spot = Vector2(112, 101)
+
+[node name="CrackGlow" type="AnimatedSprite2D" parent="Wall" unique_id=1505437343 groups=["cine_glow"]]
+modulate = Color(1, 1, 1, 0)
+position = Vector2(114, 88)
+sprite_frames = ExtResource("4_otb4y")
+animation = &"Flicker"
+centered = false
+offset = Vector2(-4, -12)
+script = ExtResource("3_6j2xh")
+once = PackedStringArray()
+anim = &"Flicker"
+spot = Vector2(114, 88)
+
+[node name="World" type="Node2D" parent="." unique_id=1041253389]
+y_sort_enabled = true
+
+[node name="RockBig" type="AnimatedSprite2D" parent="World" unique_id=202243963]
+position = Vector2(26, 138)
+sprite_frames = ExtResource("5_hccqx")
+animation = &"Big"
+centered = false
+offset = Vector2(-20, -32)
+script = ExtResource("3_6j2xh")
+once = PackedStringArray()
+anim = &"Big"
+spot = Vector2(26, 138)
+
+[node name="RockPointy" type="AnimatedSprite2D" parent="World" unique_id=618523071]
+position = Vector2(152, 120)
+sprite_frames = ExtResource("5_hccqx")
+animation = &"Pointy"
+centered = false
+offset = Vector2(-20, -32)
+script = ExtResource("3_6j2xh")
+once = PackedStringArray()
+anim = &"Pointy"
+spot = Vector2(152, 120)
+
+[node name="RockSmall" type="AnimatedSprite2D" parent="World" unique_id=1444123078]
+position = Vector2(66, 114)
+sprite_frames = ExtResource("5_hccqx")
+animation = &"Small"
+centered = false
+offset = Vector2(-20, -32)
+script = ExtResource("3_6j2xh")
+once = PackedStringArray()
+anim = &"Small"
+spot = Vector2(66, 114)
+
+[node name="RockSmall2" type="AnimatedSprite2D" parent="World" unique_id=1270325045]
+position = Vector2(142, 152)
+sprite_frames = ExtResource("5_hccqx")
+animation = &"Small"
+centered = false
+offset = Vector2(-20, -32)
+script = ExtResource("3_6j2xh")
+once = PackedStringArray()
+anim = &"Small"
+spot = Vector2(142, 152)
+
+[node name="RockBig2" type="AnimatedSprite2D" parent="World" unique_id=321777305]
+position = Vector2(170, 178)
+sprite_frames = ExtResource("5_hccqx")
+animation = &"Big"
+centered = false
+offset = Vector2(-20, -32)
+script = ExtResource("3_6j2xh")
+once = PackedStringArray()
+anim = &"Big"
+spot = Vector2(170, 178)
+
+[node name="RockPointy2" type="AnimatedSprite2D" parent="World" unique_id=358107635]
+position = Vector2(10, 106)
+sprite_frames = ExtResource("5_hccqx")
+animation = &"Pointy"
+centered = false
+offset = Vector2(-20, -32)
+script = ExtResource("3_6j2xh")
+once = PackedStringArray()
+anim = &"Pointy"
+spot = Vector2(10, 106)
+
+[node name="Front" type="Node2D" parent="." unique_id=1001396369]
+z_index = 5
+
+[node name="Fog" type="AnimatedSprite2D" parent="Front" unique_id=559229067 groups=["cine_glow"]]
+modulate = Color(1, 1, 1, 0.35)
+position = Vector2(90, 54)
+sprite_frames = ExtResource("6_g8e2p")
+animation = &"Idle"
+centered = false
+offset = Vector2(-110, -34)
+script = ExtResource("3_6j2xh")
+once = PackedStringArray()
+anim = &"Idle"
+spot = Vector2(90, 54)
+
+[node name="FogLow" type="AnimatedSprite2D" parent="Front" unique_id=809033878 groups=["cine_glow"]]
+modulate = Color(1, 1, 1, 0.3)
+position = Vector2(70, 186)
+sprite_frames = ExtResource("6_g8e2p")
+animation = &"Idle"
+centered = false
+offset = Vector2(-110, -34)
+script = ExtResource("3_6j2xh")
+once = PackedStringArray()
+anim = &"Idle"
+spot = Vector2(70, 186)
+
+[node name="Spray" type="AnimatedSprite2D" parent="Front" unique_id=130399345 groups=["cine_glow"]]
+modulate = Color(1, 1, 1, 0.55)
+position = Vector2(150, 183)
+sprite_frames = ExtResource("7_ke8al")
+animation = &"None"
+centered = false
+offset = Vector2(-36, -30)
+script = ExtResource("3_6j2xh")
+once = PackedStringArray("Burst")
+anim = &"None"
+spot = Vector2(150, 183)
+
+[node name="Lights" type="Node2D" parent="." unique_id=329643173]
+
+[node name="CrackLight" type="Node2D" parent="Lights" unique_id=87514082]
+position = Vector2(114, 82)
+script = ExtResource("8_fkvnx")
+radius = 26.0
+energy = 0.0
+color = Color(1, 0.68, 0.38, 1)
+flicker = 0.3
+
+[node name="Moon" type="Node2D" parent="Lights" unique_id=979265139]
+position = Vector2(40, -30)
+script = ExtResource("8_fkvnx")
+radius = 280.0
+energy = 0.55
+color = Color(0.45, 0.55, 0.85, 1)
+
+[node name="Markers" type="Node2D" parent="." unique_id=118729087]
+
+[node name="PathStart" type="Marker2D" parent="Markers" unique_id=909376794]
+position = Vector2(36, 196)
+
+[node name="GonzaloStop" type="Marker2D" parent="Markers" unique_id=192960914]
+position = Vector2(98, 128)
+
+[node name="AgustinStop" type="Marker2D" parent="Markers" unique_id=1013306803]
+position = Vector2(122, 134)
+
+[node name="CaveMouth" type="Marker2D" parent="Markers" unique_id=153880893]
+position = Vector2(112, 101)

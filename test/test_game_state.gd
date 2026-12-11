@@ -63,7 +63,7 @@ func test_preparar_una_noche_la_guarda() -> bool:
 	check_eq(desk.get_node("RequestManager").timer_scale, 1.5, "con las opciones del jugador")
 	check(desk.next_night_requested.is_connected(game.next_night), "seguir")
 	check(desk.retry_requested.is_connected(game.retry), "reintentar")
-	check(desk.menu_requested.is_connected(game.go_to_menu), "volver al menú")
+	check(desk.menu_requested.is_connected(game.leave_night), "volver al menú")
 	desk.free()
 	_free(game)
 	return true
@@ -203,6 +203,50 @@ func test_ganar_la_noche_5_termina_la_dificultad() -> bool:
 	game._on_night_ended(NightState.Ending.WON, null)
 	check(game.progress.has_finished(&"normal"), "ganarla termina Normal")
 	check(game.progress.is_unlocked(game.catalog.find_difficulty(&"hard")), "y desbloquea Difícil")
+	desk.free()
+	_free(game)
+	return true
+
+
+## Al ganar la noche 5 de cualquier dificultad, salir de la victoria muestra la cinemática final, que al terminar
+## vuelve al menú (pedido de Benja, 10-dic). Salir de otra noche, o perder la 5, va directo al menú.
+func test_ganar_la_noche_5_muestra_la_cinematica_final() -> bool:
+	for difficulty: DifficultyData in GameStateScript.new().catalog.difficulties:
+		var game := _make_game()
+		game.difficulty = difficulty
+		var desk: Node = game.prepare_night(4)
+		game._on_night_ended(NightState.Ending.WON, null)
+		game.leave_night()
+		check(game.went_to_menu, "%s: después de la noche 4, al menú" % difficulty.id)
+		desk.free()
+		game.went_to_menu = false
+		desk = game.prepare_night(5)
+		game._on_night_ended(NightState.Ending.TRUST, null)
+		game.leave_night()
+		check(game.went_to_menu, "%s: perder la noche 5 vuelve al menú" % difficulty.id)
+		game.went_to_menu = false
+		game._on_night_ended(NightState.Ending.WON, null)
+		game.leave_night()
+		check(not game.went_to_menu, "%s: ganarla no va al menú" % difficulty.id)
+		check(game.shown is CinematicPlayer, "%s: muestra la cinemática" % difficulty.id)
+		var player := game.shown as CinematicPlayer
+		check(player != null and player.content != null and player.content.resource_path.ends_with("final_cinematic.tscn"),
+				"%s: la final" % difficulty.id)
+		if player != null:
+			player.finished.emit()
+		check(game.went_to_menu, "%s: al terminar, al menú" % difficulty.id)
+		check(not game.finale_pending, "%s: una sola vez" % difficulty.id)
+		desk.free()
+		_free(game)
+	return true
+
+
+## Después de la última noche, "seguir" también lleva a la cinemática.
+func test_seguir_despues_de_la_ultima_noche_muestra_la_cinematica() -> bool:
+	var game := _make_game()
+	var desk: Node = game.prepare_night(5)
+	game.next_night()
+	check(game.shown is CinematicPlayer, "la cinemática final")
 	desk.free()
 	_free(game)
 	return true

@@ -4,6 +4,699 @@ La entrada más reciente va arriba, y sus listas de pendientes son la lista vige
 
 ---
 
+## Sesión — 10 de diciembre de 2026 (noche, después) — La cinemática final en el juego
+
+Con Benja (Opus 5.5), justo después de la versión 8. Benja: "Me gusta cómo quedó la animación". Pidió que se vea al final de toda partida, en cualquier dificultad, y que se salte con espacio o un clic, que abren "¿Saltar cinemática?" con Sí y No. El detalle, en `docs/46`, "Cómo se conecta al juego".
+
+### Realizado
+
+- **La cinemática se ve al ganar la noche 5** de Normal, Difícil o Extremo. La pantalla de victoria se ve entera, con la nota, y su botón dice **"Continuar"** (antes, "Volver al menú"). Ese botón lleva a la cinemática y, al terminarla o saltarla, al menú. En las demás noches y en el tutorial, nada cambia. En el código: `GameState.finale_pending`, `leave_night()`, `play_finale()` y `prepare_finale()`, y `END_FINALE` en `ui.csv`.
+- **Saltar:**
+  - **espacio o un clic detienen la cinemática donde va**, con sus sonidos en pausa, y muestran **"¿Saltar cinemática?" con Sí y No** sobre la imagen oscurecida, en la letra ámbar del menú;
+  - **Sí** la salta y **No** la sigue desde donde quedó;
+  - el foco queda en No, para que apretar 2 veces no la salte sin querer;
+  - reemplaza a mantener Esc o el clic 1 s: se borraron el anillo (`skip_hint.gd`) y "Mantén para saltar". Los textos nuevos son `CINE_SKIP_QUESTION`, `CINE_SKIP_YES` y `CINE_SKIP_NO`, en los 2 idiomas.
+- **Captura:** `C:\dev\capturas\cinematicas\saltar_es.png` y `saltar_en.png` (`test/capture_skip_confirm.gd`).
+- **Pruebas:**
+  - la cinemática se ve al ganar la noche 5 en las 3 dificultades y vuelve al menú, mientras que perder la noche 5 o salir de la 4 va al menú;
+  - el botón de la victoria final dice "Continuar";
+  - espacio y el clic preguntan, Esc y No siguen con los sonidos, y Sí la salta una vez.
+  - `run_tests.gd`: **1045 pruebas OK**.
+
+### Errores encontrados
+
+- **Un aviso del motor al saltar enseguida:** la partida completa al azar (`play_flow.gd`), que ahora salta la cinemática con su pregunta al ganar la noche 5, mostró `!is_inside_tree()`. El foco que se le daba a "No" un cuadro después llegaba cuando ya se había cambiado al menú. Se arregló: el foco espera a que la pregunta siga abierta (`_focus_no()`). Con eso, 2 partidas que ganaron la noche 5 (Normal y Difícil) pasaron por la cinemática y volvieron al menú sin errores.
+
+### Pendientes Código
+
+- [x] **Conectar la cinemática al final de la noche 5.**
+- [ ] **Commit de la cinemática (las 8 versiones), su conexión al juego y los sonidos del juego**, cuando Benja lo autorice (el mensaje, abajo; reemplaza al de la entrada de abajo). Sin push, **sin `art/cinematics/vendor/`** y sin el original del mar (ya está en `.gitignore`).
+- [ ] Si Benja quiere, que la cinemática se pueda volver a ver (por ejemplo, desde la Colección).
+- Siguen abiertos los demás pendientes de código de las entradas de abajo (la v8, la v6 y la v5).
+
+### Pendientes Externos
+
+- [ ] **Probarla en el juego:** ganar una noche 5 (o la partida de prueba que prefieras), apretar "Continuar", y probar espacio y el clic, el Sí y el No. Revisar los supuestos: Esc también pregunta, el botón dice "Continuar" y al terminar se vuelve al menú principal.
+- Siguen abiertos los pendientes externos de la entrada de abajo (ver el video v8, probar la Mano y la música de las calmas, lo que falta buscar, lo No comercial y los créditos), y los de las anteriores.
+
+### El commit propuesto
+
+Reemplaza al de la entrada de abajo. Sin `art/cinematics/vendor/`:
+
+```text
+La cinemática final de KALKU (docs/44 y docs/46), al final de toda partida, y los sonidos nuevos de la Mano y las calmas
+
+- Los 4 escenarios (la cabaña, la entrada de la cueva, el túnel y el
+  salón del ritual) con tiles, luces propias y marcadores; absorbe docs/41.
+- Los personajes de Benja exportados por capa, con sus tags nuevos
+  (holdingSheet, holdingMap, unconcious, disappear) y la mochila de
+  Gonzalo; las poses nuevas y los placeholders como .aseprite.
+- Los brujos de Benja (sorcerer_sprite): 6, cada uno con un accesorio
+  o ninguno, sin borde y con los ojos que se encienden; sin el pack
+  Cult Basement.
+- La animación, sin diálogo: 5 escenas y los créditos (3 min 31 s).
+  La sombra de León se transforma en el Piuchén y él se deshace
+  amarrado, apagándose con su sombra, justo antes de que Matías se dé
+  vuelta; la levitación en 2 partes y la tormenta roja que sale de
+  detrás de él cuando Matías sale de la roca; León levita con su cara
+  asustada desde que empieza Levitate.
+- Las linternas alumbran hacia donde mira quien las lleva, sin temblar;
+  sin objetos de relleno pegados a los personajes; nadie se desliza.
+- Los créditos con la cabeza asustada de Matías a ×4, la sangre que cae
+  y la música que eligió Benja.
+- El reproductor: el cuadro de 180×180 a ×3 (centrado sin diálogo), el
+  diálogo con la cabeza de quien habla (como Undertale) por si vuelve, y
+  espacio o un clic la detienen y preguntan "¿Saltar cinemática?" con
+  Sí y No.
+- En el juego: se ve al ganar la noche 5 de cualquier dificultad (el
+  botón de la victoria dice "Continuar") y después vuelve al menú.
+- El sonido: las grabaciones de Freesound de Benja (audio/source/freesound,
+  sin el original del mar de 170 MB), procesadas con
+  tools/cinematics/cine_sounds.py (la lluvia, el mar, el viento sin
+  cortes, las alas, el monitor, el canto, 8 crujidos, el cuello de León,
+  la ceniza, el teclado, la puerta y sus bisagras, las velas, el fuego,
+  la tormenta, el estallido y la música de los créditos), sus licencias y
+  sus autores en los créditos; lo que falta, provisional de Claude.
+- Cada rayo de la tormenta suena según su largo (CineStormSound).
+- Los textos en los 2 idiomas.
+- Pruebas (test_cinematic_player, test_game_state), capturas y el video.
+- Los sprites corregidos de Benja y sus cabezas que hablan.
+- La Mano suena con 2 quiebres de hueso que se alternan (hand_snap), en
+  lugar del crujido sintetizado, y la música de las calmas es el
+  zumbido de Matio888, baja, ecualizada y pareja (audio/music/calm.ogg),
+  con tools/process_recordings.py.
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+```
+
+---
+
+## Sesión — 10 de diciembre de 2026 (noche) — Los rayos que suenan, el fuego y la puerta (cinemática, versión 8), la Mano y la música de las calmas
+
+Con Benja (Opus 5.5), siguiendo la versión 7. Benja vio el video v7, dejó 7 grabaciones nuevas de Freesound (el teclado, la ceniza, el fuego, la puerta del clóset y las bisagras) y pidió correcciones a la cinemática y 2 cambios en el juego. El detalle, en `docs/46`, "Versión 8", y en `sonidos_pendiente.md`. **La cinemática sigue sin commit y sin conectar al juego.**
+
+### Realizado
+
+- **Cinemática, versión 8:**
+  - **cada rayo de la tormenta suena según su largo** ("no usaste nada de los sonidos de tormenta y rayos"): un nodo nuevo, `Sound/Storm` (`CineStormSound`), escucha a la tormenta, que avisa cada rayo que nace (`CineStorm.bolts_born`). Los chicos suenan como un chispazo corto y bajo (Tesla y chispas), los medianos como el chasquido de un rayo (csengeri y foad) y los grandes como un trueno; mientras más largo, más fuerte y más grave. En la escena 5 suenan unos 21 chispazos, 37 chasquidos y 4 truenos, cada vez más seguidos hasta el estallido;
+  - le cruje el cuello a León cuando levanta la cabeza (escena 1), breve y leve;
+  - León se hace ceniza con el arroz que cae (escena 3);
+  - el teclado son tus 3 teclas, alternadas a la velocidad de alguien que escribe;
+  - la puerta que golpea es la del clóset, en un bucle que calza con su animación, con las bisagras que crujen bajo detrás;
+  - el fuego de las velas del túnel, la vela de la cabaña que se apaga (ahora con su propio sonido) y el fuego del altar, de la grabación de llamas;
+  - los créditos suman a csengeri, MattRuthSound, julesibulesi, steeltowngaming, Wavewire y Zeinel-2-and-Hope-sounds-3 (`CINE_CREDITS_SOUND`).
+- **El video v8:** `C:\dev\capturas\cinematicas\cinematica_final_v8.mp4` (3:32). Las escenas 1 a 3 y los créditos suenan igual que en la v7; el túnel sube 1,4 dB y el salón 1,5 dB (los rayos). El pico más alto, en el estallido, es -0,7 dBFS, sin saturar.
+- **El juego:**
+  - **la Mano suena con 2 quiebres de hueso** que se alternan (`audio/sfx/hand_snap_1` y `_2`, por `hand_snap.tres`), los mismos del apio que suenan en la levitación de León, con apenas ±5 % de altura; se borró el crujido sintetizado (`hand_creak.wav`);
+  - **la música de las calmas** es el zumbido de Matio888 (`audio/music/calm.ogg`, 74 s en bucle): sin las 2 notas graves que retumbaban, nivelada (en ventanas de 3 s, entre -33 y -30 LUFS) y con techo, a -31 LUFS: más que el ambiente del cuarto y menos que una ráfaga. En las olas no hay música hasta que exista `wave.ogg`.
+  - Los 2 los hace `tools/process_recordings.py`, que ahora usa las herramientas de `cine_sounds.py`.
+- Pruebas: la cinemática revisa que cada rayo suene según su largo, que suenen los 3 tipos y que se callen en el corte a negro; los sonidos revisan los quiebres que se alternan y la música de las calmas. `run_tests.gd`: **1043 pruebas OK**.
+
+### Errores encontrados
+
+- Ninguno nuevo. La grabación del fuego es muy baja (-61 LUFS): al subirla también sube su ruido de fondo, que queda bajo el canto.
+
+### Pendientes Código
+
+- [ ] **Commit de las 8 versiones de la cinemática y de los sonidos del juego**, cuando Benja lo autorice (el mensaje, abajo). Sin push, **sin `art/cinematics/vendor/`** y sin el original del mar (ya está en `.gitignore`).
+- [ ] Procesar los sonidos que falten cuando Benja los mande (las goteras, la silla y la música de las olas) con `cine_sounds.py` o `process_recordings.py`.
+- [ ] Si Benja quiere, la puerta del clóset también en la escena 1 (hoy, el portazo del juego).
+- Siguen abiertos los demás pendientes de código de las entradas de abajo (la v6 y la v5).
+
+### Pendientes Externos
+
+- [x] Ver el video v7: Benja pidió las correcciones de esta sesión.
+- [x] Buscar lo que faltaba: llegaron el teclado, la ceniza, el fuego y las puertas.
+- [ ] **Ver el video v8** (`C:\dev\capturas\cinematicas\cinematica_final_v8.mp4`), con audífonos, sobre todo la escena 5, y revisar los supuestos (`docs/46`, "Supuestos de la versión 8").
+- [ ] **Probar en el juego la Mano y la música de las calmas** (en una noche: la música suena en el silencio del comienzo y en cada calma).
+- [ ] **Buscar lo que falta:** las goteras de la cueva, la silla que cae y la música de las olas (`sonidos_pendiente.md`, "Lo que falta buscar" y "Faltan").
+- [ ] **Decidir sobre lo No comercial:** la música de los créditos (CC BY-NC) y el estallido de Artninja (usa un sonido CC BY-NC) sirven mientras KALKU sea gratis.
+- [ ] Corregir el texto de los créditos (`CINE_CREDITS_SOUND` en `messages.csv`).
+- Siguen abiertos los demás pendientes externos de las entradas de abajo (la sombra de León, `art/cinematics/vendor/`, conectarla al juego, los textos y los placeholders).
+
+### El commit propuesto
+
+Reemplaza al de la versión 7 (nada de la cinemática está commiteado todavía). Sin `art/cinematics/vendor/`:
+
+```text
+La cinemática final de KALKU, versión 8, sin conectar al juego (docs/44 y docs/46), y los sonidos nuevos de la Mano y las calmas
+
+- Los 4 escenarios (la cabaña, la entrada de la cueva, el túnel y el
+  salón del ritual) con tiles, luces propias y marcadores; absorbe docs/41.
+- Los personajes de Benja exportados por capa, con sus tags nuevos
+  (holdingSheet, holdingMap, unconcious, disappear) y la mochila de
+  Gonzalo; las poses nuevas y los placeholders como .aseprite.
+- Los brujos de Benja (sorcerer_sprite): 6, cada uno con un accesorio
+  o ninguno, sin borde y con los ojos que se encienden; sin el pack
+  Cult Basement.
+- La animación, sin diálogo: 5 escenas y los créditos (3 min 31 s).
+  La sombra de León se transforma en el Piuchén y él se deshace
+  amarrado, apagándose con su sombra, justo antes de que Matías se dé
+  vuelta; la levitación en 2 partes y la tormenta roja que sale de
+  detrás de él cuando Matías sale de la roca; León levita con su cara
+  asustada desde que empieza Levitate.
+- Las linternas alumbran hacia donde mira quien las lleva, sin temblar;
+  sin objetos de relleno pegados a los personajes; nadie se desliza.
+- Los créditos con la cabeza asustada de Matías a ×4, la sangre que cae
+  y la música que eligió Benja.
+- El reproductor: el cuadro de 180×180 a ×3 (centrado sin diálogo), el
+  diálogo con la cabeza de quien habla (como Undertale) por si vuelve y
+  saltar manteniendo 1 s.
+- El sonido: las grabaciones de Freesound de Benja (audio/source/freesound,
+  sin el original del mar de 170 MB), procesadas con
+  tools/cinematics/cine_sounds.py (la lluvia, el mar, el viento sin
+  cortes, las alas, el monitor, el canto, 8 crujidos, el cuello de León,
+  la ceniza, el teclado, la puerta y sus bisagras, las velas, el fuego,
+  la tormenta, el estallido y la música de los créditos), sus licencias y
+  sus autores en los créditos; lo que falta, provisional de Claude.
+- Cada rayo de la tormenta suena según su largo (CineStormSound).
+- Los textos en los 2 idiomas.
+- Pruebas (test_cinematic_player), capturas y el video.
+- Los sprites corregidos de Benja y sus cabezas que hablan.
+- En el juego: la Mano suena con 2 quiebres de hueso que se alternan
+  (hand_snap), en lugar del crujido sintetizado, y la música de las
+  calmas es el zumbido de Matio888, baja, ecualizada y pareja
+  (audio/music/calm.ogg), con tools/process_recordings.py.
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+```
+
+---
+
+## Sesión — 10 de diciembre de 2026 (tarde) — El sonido de la cinemática final (versión 7)
+
+Con Benja (Opus 5.5). Benja dejó en `audio/` 24 grabaciones de Freesound para la cinemática, varias opciones por cosa, y pidió que Claude eligiera, recortara, ecualizara y nivelara, y le dejara un video. Claude no puede escuchar: eligió con lo que mide (sonoridad, picos, golpes y espectrogramas) y con el guion. El detalle, en `docs/46`, "Versión 7", y en `sonidos_pendiente.md`. **Sigue sin commit y sin conectar al juego.**
+
+### Realizado
+
+- **Los originales, ordenados:** en `audio/source/freesound/` (Godot no los ve). Las licencias, leídas en Freesound, en `audio/source/creditos.md`; el del mar (170 MB) quedó en `.gitignore`.
+- **`tools/cinematics/cine_sounds.py`:** saca de cada grabación lo que usa la cinemática (21 sonidos y el viento) y lo escribe en `audio/cinematics/`. `make_sounds.py cine` ya no hace los reemplazados; se borraron `cine_creak` y `cine_drone`.
+- **Con las grabaciones:**
+  - la lluvia, sin el retumbo de la grabación;
+  - el mar, que revienta en los segundos 3, 11 y 19, con la espuma;
+  - 3 alas distintas: la sombra, el techo y la caída;
+  - el golpe al monitor con el vidrio que se rompe, y las chispas que se cortan cuando muere la pantalla;
+  - 8 crujidos de la levitación (4 tranquilos y 4 violentos, con carne), en un orden que no repite seguido;
+  - la tormenta (electricidad y arcos de Tesla) y el estallido (la subida de Artninja con el rayo de foad);
+  - el canto de los brujos (el coro de szegvari), su versión más grave y la lejana;
+  - **la música de los créditos que elegiste** (humanfobia), en lugar del zumbido y el canto lejano.
+- **Los créditos nombran a los autores de Freesound** (`CINE_CREDITS_SOUND`, borrador en los 2 idiomas).
+- **El video v7:** `C:\dev\capturas\cinematicas\cinematica_final_v7.mp4` (3:32). Cada escena queda a menos de 1,5 dB de la v6, salvo el salón (el canto más presente) y los créditos (con la música).
+- Pruebas: `test_cinematic_player.gd` revisa que los sonidos de fondo vayan en bucle y los golpes no, y que el corte a negro quede en silencio. `run_tests.gd`: **1040 pruebas OK**.
+
+### Errores encontrados
+
+- **El viento de la cinemática se cortaba casi 1 s cada 12,6 s** (desde la v1): tu archivo sube desde el silencio y se apaga, y la cinemática lo repetía tal cual. Ahora usa un bucle sin corte del mismo viento (`cine_wind.wav`); el juego no cambia.
+- **El eco de los crujidos nuevos seguía después del corte a negro:** ahora se corta con el estallido.
+
+### Pendientes Código
+
+- [ ] **Commit de las 7 versiones de la cinemática**, cuando Benja lo autorice (el mensaje, abajo). Sin push, **sin `art/cinematics/vendor/`** y sin el original del mar (ya está en `.gitignore`).
+- [ ] Procesar los sonidos que falten cuando Benja los mande (`sonidos_pendiente.md`, "Lo que falta buscar") con `cine_sounds.py`.
+- [ ] Si se usan sonidos de la cinemática en el juego (ver Pendientes Externos), hacerlo con `cine_sounds.py` o `process_recordings.py`.
+- Siguen abiertos los demás pendientes de código de las entradas de abajo (la v6 y la v5), salvo el de `cine_creak.wav`, que se borró.
+
+### Pendientes Externos
+
+- [x] Buscar los sonidos de la cinemática (`sonidos_pendiente.md`, "Para buscar online"): llegaron 24 y se usaron 19.
+- [x] Ver el video v6: Benja pasó a esta sesión del sonido.
+- [ ] **Ver el video v7** (`C:\dev\capturas\cinematicas\cinematica_final_v7.mp4`), sobre todo con audífonos, y revisar los supuestos (`docs/46`, "Supuestos de la versión 7").
+- [ ] **Buscar lo que falta** (`sonidos_pendiente.md`, "Lo que falta buscar"): León que se deshace, la vela (apagarse y encenderse), el fuego, las goteras, las puertas, la silla, el teclado y el PC.
+- [ ] **Decidir sobre lo No comercial:** la música de los créditos (CC BY-NC) y el estallido de Artninja (usa un sonido CC BY-NC) sirven mientras KALKU sea gratis.
+- [ ] Decidir si algún sonido de la cinemática entra al juego (Claude propone usos en el chat).
+- [ ] Corregir el texto nuevo de los créditos (`CINE_CREDITS_SOUND` en `messages.csv`).
+- Siguen abiertos los demás pendientes externos de las entradas de abajo (la sombra de León, `art/cinematics/vendor/`, conectarla al juego, los textos y los placeholders).
+
+### El commit propuesto
+
+Reemplaza al de la entrada de la versión 5 (nada de la cinemática está commiteado todavía). Sin `art/cinematics/vendor/`:
+
+```text
+La cinemática final de KALKU, versión 7, sin conectar al juego (docs/44 y docs/46)
+
+- Los 4 escenarios (la cabaña, la entrada de la cueva, el túnel y el
+  salón del ritual) con tiles, luces propias y marcadores; absorbe docs/41.
+- Los personajes de Benja exportados por capa, con sus tags nuevos
+  (holdingSheet, holdingMap, unconcious, disappear) y la mochila de
+  Gonzalo; las poses nuevas y los placeholders como .aseprite.
+- Los brujos de Benja (sorcerer_sprite): 6, cada uno con un accesorio
+  o ninguno, sin borde y con los ojos que se encienden; sin el pack
+  Cult Basement.
+- La animación, sin diálogo: 5 escenas y los créditos (3 min 31 s).
+  La sombra de León se transforma en el Piuchén y él se deshace
+  amarrado, apagándose con su sombra, justo antes de que Matías se dé
+  vuelta; la levitación en 2 partes y la tormenta roja que sale de
+  detrás de él cuando Matías sale de la roca; León levita con su cara
+  asustada desde que empieza Levitate.
+- Las linternas alumbran hacia donde mira quien las lleva, sin temblar;
+  sin objetos de relleno pegados a los personajes; nadie se desliza.
+- Los créditos con la cabeza asustada de Matías a ×4, la sangre que cae
+  y la música que eligió Benja.
+- El reproductor: el cuadro de 180×180 a ×3 (centrado sin diálogo), el
+  diálogo con la cabeza de quien habla (como Undertale) por si vuelve y
+  saltar manteniendo 1 s.
+- El sonido: las grabaciones de Freesound de Benja (audio/source/freesound,
+  sin el original del mar de 170 MB), procesadas con
+  tools/cinematics/cine_sounds.py (la lluvia, el mar, el viento sin
+  cortes, las alas, el monitor, el canto, 8 crujidos, la tormenta, el
+  estallido y la música de los créditos), sus licencias y sus autores en
+  los créditos; lo que falta, provisional de Claude.
+- Los textos en los 2 idiomas.
+- Pruebas (test_cinematic_player), capturas y el video.
+- Los sprites corregidos de Benja y sus cabezas que hablan.
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+```
+
+---
+
+## Sesión — 10 de diciembre de 2026 (madrugada) — La cinemática final, versión 6
+
+Con Benja (Opus 5.5), siguiendo la versión 5. Benja pidió 2 correcciones. El detalle, en `docs/46`, "Versión 6". **Sigue sin commit y sin conectar al juego.**
+
+### Realizado
+
+- **León levita con su cara asustada desde que empieza Levitate**, después de los tirones quietos con la cara tranquila (ver Errores).
+- **Los brujos, sin el borde de luz:** van con la luz de la escena, como los demás personajes. Se borraron `shaders/cine_silhouette.tres` y el modo de silueta de `cine_light.gdshader`.
+- **El video v6:** `C:\dev\capturas\cinematicas\cinematica_final_v6.mp4` (3:32), revisado cuadro a cuadro.
+- Pruebas: `test_cinematic_player.gd` revisa la cara asustada de León en Levitate (tranquila antes, asustada justo desde que empieza) y que los brujos no llevan un material propio. `run_tests.gd`: **1038 pruebas OK**.
+
+### Errores encontrados
+
+- **León levitaba sin su cara asustada desde la v4.** `export_characters.py` buscaba las capas con `--list-layers`, que no nombra las ocultas, y la capa Scared de León está oculta en su archivo. El script creyó que Benja la había quitado (así quedó escrito en la v4, por error), borró `leon_face`, y la cara asustada de la levitación final no tenía qué mostrar. Ahora busca las capas con un script de Lua y exporta las capas aparte aunque estén ocultas (`--all-layers`).
+
+### Pendientes Código
+
+- [ ] **Commit de las 6 versiones de la cinemática**, cuando Benja lo autorice (el mensaje, en la entrada de abajo, ya dice "versión 6"). Sin push y **sin `art/cinematics/vendor/`**.
+- [ ] **Borrar `art/cinematics/vendor/`** (los cultistas del pack, que ya no se usan) cuando Benja lo autorice.
+- Siguen abiertos los demás pendientes de código de la entrada de abajo (la versión 5).
+
+### Pendientes Externos
+
+- [x] Ver el video v5: Benja pidió las 2 correcciones de esta sesión.
+- [ ] **Ver el video v6** (`C:\dev\capturas\cinematicas\cinematica_final_v6.mp4`) y seguir iterando.
+- [ ] Decidir si se borra `art/cinematics/vendor/` y si se hace el commit.
+- Siguen abiertos los demás pendientes externos de la entrada de abajo (la sombra de León, los sonidos, conectarla, los textos y los placeholders).
+
+---
+
+## Sesión — 10 de diciembre de 2026 (madrugada) — La cinemática final, versión 5
+
+Con Benja (Opus 5.5), siguiendo la versión 4. Benja pidió 3 correcciones: el orden de la desaparición de León, las medidas de su sombra para animarla él y sus brujos en vez de los cultistas del pack. El detalle, en `docs/46`, "Versión 5". **Sigue sin commit y sin conectar al juego.**
+
+### Realizado
+
+- **León desaparece justo antes de que Matías se dé vuelta, sin soltarse de las cuerdas.** Los 3 avisos del chat suenan mientras Matías lee. Después, la sombra de León crece y abre las alas, y León se deshace amarrado en su silla mientras él y su sombra se apagan (0,9 s). Las cuerdas caen al suelo, y 0,3 s después Matías se da vuelta.
+  - `TiedDisappear`, en `leon_poses_sprite`: el disappear de Benja pasado cuadro a cuadro a la pose sentada (`dissolving()` en `art_poses.py`).
+  - Las cuerdas van aparte, en `leon_ropes_sprite`.
+  - Un tag que se ve una vez se marca con `repeats` en el `.aseprite`, y Aseprite Wizard lo importa sin repetir.
+  - La escena 3 dura 38,1 s (2,9 s menos).
+- **Las medidas de la sombra de León para Benja,** en `docs/46` ("La sombra de León, para que la dibujes") y en `arte_pendiente.md`: el lienzo, de hasta 88×64; el punto de apoyo; la viga que la tapa; sus 3 tags y sus tiempos, y el color.
+- **Los brujos de Benja:** 6 alrededor del círculo, cada uno con la capa neutral sola o con un solo accesorio (2 neutrales, cuernos, sombrero, calavera y máscara).
+  - `export_characters.py` exporta las 5 combinaciones y los ojos aparte, que brillan cuando miran a Matías.
+  - Los brujos llevan el borde de luz del fuego (`cine_silhouette.tres`, sin oscurecerlos), porque sin él los accesorios no se leían.
+  - Los créditos ya no dicen "Arte adicional" (se borraron `CINE_CREDITS_ART_TITLE` y `CINE_CREDITS_ART`).
+- **El video v5:** `C:\dev\capturas\cinematicas\cinematica_final_v5.mp4` (3:32), revisado cuadro a cuadro y con el audio medido.
+- Pruebas: `test_cinematic_player.gd` revisa la desaparición nueva (amarrado, con la sombra, las cuerdas que caen, el giro casi al instante y los avisos antes de la sombra) y los brujos de Benja (las combinaciones y las repeticiones permitidas, y los ojos). `run_tests.gd`: **1037 pruebas OK**.
+
+### Errores encontrados
+
+- Ninguno nuevo. Al rehacer las poses de León, el cuadro tendido (Lying) habría cambiado, porque `art_poses.py` tenía fijo el número del cuadro unconcious (34) y en el archivo de Benja hoy es el 44. Ahora lo busca por su tag (`tag_frames()`), igual que la hoja de Agustín. Tampoco se perdió la cara de León amarrado con la cabeza levantada, porque su `leon_face.png` se había borrado en la v4: quedó copiada en `art/cinematics/characters/source/leon_tiedup_face.png`.
+
+### Pendientes Código
+
+- [ ] **Commit de las 5 versiones de la cinemática**, cuando Benja lo autorice (mensaje y archivos, abajo). Sin push y **sin `art/cinematics/vendor/`**.
+- [ ] **Borrar `art/cinematics/vendor/`** (los cultistas del pack, que ya no se usan) cuando Benja lo autorice: a la sesión no le dieron permiso.
+- [ ] **Conectar la cinemática al final de la noche 5**, si Benja lo decide (`docs/46`, "Cómo se conecta al juego").
+- [ ] Lo que no se alcanzó en la v1 (`docs/46`, supuestos 2, 8 y 16): el encendedor de Gonzalo (`\*`), la cabeza de León que sube y pulir la cabaña de día. Desde la v5, los brujos miran con su tag eyes.
+- [ ] Cuando llegue la sombra de Benja, revisar sus tiempos contra la escena 3 (Grow de hasta 1,8 s y Wings de hasta 1,4 s; si no, moverlos).
+- [ ] Procesar los sonidos que mande Benja (`sonidos_pendiente.md`, "Para buscar online") con `tools/process_recordings.py`.
+- [ ] `audio/cinematics/cine_creak.wav` no se usa (los tirones usan el crujido de la Mano): usarlo o borrarlo cuando lleguen los crujidos de Benja.
+- [ ] Si el diálogo no vuelve, borrar los `CINE_FINAL_*` de `messages.csv` (hoy se conservan).
+- [ ] Si la mochila y el bidón de relleno no vuelven, borrar `backpack_sprite` y `jerrycan_sprite` (y su generación en `tools/cinematics/art_cabin.py`), como la hoja y el celular de mano de la v3.
+- Siguen abiertos los pendientes de código de las partes anteriores de S22 y de F6.
+
+### Pendientes Externos
+
+- [x] Ver el video v4: Benja pidió las 3 correcciones de esta sesión.
+- [x] Los brujos: Benja dibujó `sorcerer_sprite`, que reemplaza a los cultistas del pack.
+- [ ] **Ver el video v5** (`C:\dev\capturas\cinematicas\cinematica_final_v5.mp4`), revisar los supuestos nuevos (`docs/46`, "Supuestos de la versión 5", sobre todo el desvanecimiento sentado y que los brujos sean 6) y seguir iterando.
+- [ ] **Animar la sombra de León** (`leon_shadow_sprite.aseprite`; las medidas, en `docs/46`).
+- [ ] Decidir si se borra `art/cinematics/vendor/` y si se hace el commit.
+- [ ] **Buscar los sonidos y la música** de la lista de `sonidos_pendiente.md` ("Para buscar online") y pasármelos.
+- [ ] Decidir si la cinemática se conecta al juego y dónde.
+- [ ] Corregir los textos que le quedan a la cinemática (los créditos y el aviso de saltar: `CINE_CREDITS_*` y `CINE_SKIP` en `messages.csv`), sobre todo su inglés.
+- [ ] Reemplazar los placeholders que quiera dibujar (`arte_pendiente.md` §5).
+- Siguen abiertos los pendientes externos de las partes anteriores de S22 y de F6.
+
+### El commit propuesto
+
+Reemplaza al de la entrada de abajo (nada de la cinemática está commiteado todavía). Sin `art/cinematics/vendor/`. Desde la versión 6, con su título y sus líneas de la v6:
+
+```text
+La cinemática final de KALKU, versión 6, sin conectar al juego (docs/44 y docs/46)
+
+- Los 4 escenarios (la cabaña, la entrada de la cueva, el túnel y el
+  salón del ritual) con tiles, luces propias y marcadores; absorbe docs/41.
+- Los personajes de Benja exportados por capa, con sus tags nuevos
+  (holdingSheet, holdingMap, unconcious, disappear) y la mochila de
+  Gonzalo; las poses nuevas y los placeholders como .aseprite.
+- Los brujos de Benja (sorcerer_sprite): 6, cada uno con un accesorio
+  o ninguno, sin borde y con los ojos que se encienden; sin el pack
+  Cult Basement.
+- La animación, sin diálogo: 5 escenas y los créditos (3 min 31 s).
+  La sombra de León se transforma en el Piuchén y él se deshace
+  amarrado, apagándose con su sombra, justo antes de que Matías se dé
+  vuelta; la levitación en 2 partes y la tormenta roja que sale de
+  detrás de él cuando Matías sale de la roca; León levita con su cara
+  asustada desde que empieza Levitate.
+- Las linternas alumbran hacia donde mira quien las lleva, sin temblar;
+  sin objetos de relleno pegados a los personajes; nadie se desliza.
+- Los créditos con la cabeza asustada de Matías a ×4 y la sangre que cae.
+- El reproductor: el cuadro de 180×180 a ×3 (centrado sin diálogo), el
+  diálogo con la cabeza de quien habla (como Undertale) por si vuelve y
+  saltar manteniendo 1 s.
+- Los textos en los 2 idiomas, 19 sonidos provisionales sin la onda
+  bajo los 20 Hz y la voz de Matías; el desglose de los sonidos para buscar.
+- Pruebas (test_cinematic_player), capturas y el video.
+- Los sprites corregidos de Benja y sus cabezas que hablan.
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+```
+
+---
+
+## Sesión — 9 de diciembre de 2026 (noche) — La cinemática final, versión 4
+
+Con Benja (Opus 5.5), siguiendo la versión 3 ("me gusta más"). Benja pidió 4 correcciones y agregó a León la animación disappear. El detalle, en `docs/46`, "Versión 4". **Sigue sin commit y sin conectar al juego.**
+
+### Realizado
+
+- **La linterna alumbra hacia donde mira quien la lleva** y gira de golpe con él, sin temblar ni barrer: `CineLight.held` lee `CineCharacter.facing_degrees()` y `hand_position()` (con `pose_facing` y `pose_hand` para las poses de Matías con el celular). Se quitaron todas las pistas de dirección y de temblor. Vale para Matías (cabaña y túnel) y para Gonzalo y Agustín (entrada de la cueva).
+- **Sin objetos de Claude pegados a los personajes:** fuera las 3 mochilas de relleno (una de ellas junto al escritorio, que nunca se escondía) y el bidón. La mochila de Gonzalo es solo la capa de Benja, que se ve de espaldas al salir.
+- **Matías ya no se desliza a la izquierda antes de sentarse** (ver Errores).
+- **León se desvanece en la cabaña:** levanta la cabeza, las cuerdas caen, se para de espaldas frente a su sombra, que crece, y se deshace con su animación disappear mientras se apaga (0,9 s); la sombra abre las alas. Matías se da vuelta después, a la silla vacía.
+- **Los sprites nuevos de Benja, exportados:** León sin la capa Scared (el exportador salta las capas que faltan y borra `leon_face`), y la cabeza de los créditos con la capa Scared que Matías volvió a tener.
+- **El video v4:** `C:\dev\capturas\cinematicas\cinematica_final_v4.mp4` (3:35).
+- Pruebas: `test_cinematic_player.gd` revisa que nadie se desliza, que las linternas siguen la mirada sin pistas propias, que ningún personaje lleva objetos pegados y la desaparición de León. `run_tests.gd`: **1036 pruebas OK**.
+
+### Errores encontrados
+
+- **El deslizamiento de Matías** (desde la v1): `jump()` le pide a Godot el valor justo antes del salto, y mientras se armaba la escena la animación medía 1 s, así que Godot devolvía el valor del primer segundo. Ahora se arma con 600 s (`BUILD_LENGTH`) y se corta al final. Los demás saltos daban bien por casualidad.
+- **Una segunda mochila de relleno junto al escritorio de Matías** se veía en las escenas 1 y 3 (desde la v2): no tenía pista que la escondiera.
+
+### Pendientes Código
+
+- [ ] **Commit de las 4 versiones de la cinemática**, cuando Benja lo autorice (mensaje y archivos, abajo). Sin push.
+- [ ] **Conectar la cinemática al final de la noche 5**, si Benja lo decide (`docs/46`, "Cómo se conecta al juego").
+- [ ] Lo que no se alcanzó en la v1 (`docs/46`, supuestos 2, 3, 8 y 16): el encendedor de Gonzalo (`\*`), la cabeza de León que sube, los brujos que giran la cabeza y pulir la cabaña de día.
+- [ ] Procesar los sonidos que mande Benja (`sonidos_pendiente.md`, "Para buscar online") con `tools/process_recordings.py`.
+- [ ] `audio/cinematics/cine_creak.wav` no se usa (los tirones usan el crujido de la Mano): usarlo o borrarlo cuando lleguen los crujidos de Benja.
+- [ ] Si el diálogo no vuelve, borrar los `CINE_FINAL_*` de `messages.csv` (hoy se conservan).
+- [ ] Si la mochila y el bidón de relleno no vuelven, borrar `backpack_sprite` y `jerrycan_sprite` (y su generación en `tools/cinematics/art_cabin.py`), como la hoja y el celular de mano de la v3.
+- Siguen abiertos los pendientes de código de las partes anteriores de S22 y de F6.
+
+### Pendientes Externos
+
+- [x] Ver el video v3: Benja pidió las 4 correcciones de esta sesión.
+- [x] La capa Scared de Matías: Benja la volvió a poner, y los créditos la usan.
+- [ ] **Ver el video v4** (`C:\dev\capturas\cinematicas\cinematica_final_v4.mp4`) y los supuestos nuevos (`docs/46`, "Supuestos de la versión 4"; sobre todo cómo se para León antes de desaparecer), y seguir iterando.
+- [ ] **Buscar los sonidos y la música** de la lista de `sonidos_pendiente.md` ("Para buscar online") y pasármelos (sin diálogo, la voz de Matías ya no se usa).
+- [ ] Decidir si la cinemática se conecta al juego y dónde.
+- [ ] Corregir los textos que le quedan a la cinemática (los créditos y el aviso de saltar: `CINE_CREDITS_*` y `CINE_SKIP` en `messages.csv`), sobre todo su inglés.
+- [ ] Reemplazar los placeholders que quiera dibujar (`arte_pendiente.md` §5).
+- [ ] **Los 4 cultistas del pack quedan en el repositorio:** sirve mientras sea privado; si se hace público, hay que sacarlos de git.
+- Siguen abiertos los pendientes externos de las partes anteriores de S22 y de F6.
+
+### El commit propuesto
+
+Reemplaza al de la entrada de abajo (nada de la cinemática está commiteado todavía):
+
+```text
+La cinemática final de KALKU, versión 4, sin conectar al juego (docs/44 y docs/46)
+
+- Los 4 escenarios (la cabaña, la entrada de la cueva, el túnel y el
+  salón del ritual) con tiles, luces propias y marcadores; absorbe docs/41.
+- Los personajes de Benja exportados por capa, con sus tags nuevos
+  (holdingSheet, holdingMap, unconcious, disappear) y la mochila de
+  Gonzalo; las poses nuevas y los placeholders como .aseprite.
+- La animación, sin diálogo: 5 escenas y los créditos (3 min 34 s),
+  con León que se deshace en la cabaña, la levitación en 2 partes y la
+  tormenta roja que sale de detrás de él cuando Matías sale de la roca.
+- Las linternas alumbran hacia donde mira quien las lleva, sin temblar;
+  sin objetos de relleno pegados a los personajes; nadie se desliza.
+- Los créditos con la cabeza asustada de Matías a ×4 y la sangre que cae.
+- El reproductor: el cuadro de 180×180 a ×3 (centrado sin diálogo), el
+  diálogo con la cabeza de quien habla (como Undertale) por si vuelve y
+  saltar manteniendo 1 s.
+- Los textos en los 2 idiomas, 19 sonidos provisionales sin la onda
+  bajo los 20 Hz y la voz de Matías; el desglose de los sonidos para buscar.
+- Pruebas (test_cinematic_player), capturas y el video.
+- Los sprites corregidos de Benja y sus cabezas que hablan.
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+```
+
+Archivos: los mismos de la entrada de abajo. Con `git add -A` entra todo, porque no hay nada más sin commit.
+
+---
+
+## Sesión — 9 de diciembre de 2026 (tarde) — La cinemática final, versión 3
+
+Con Benja (Opus 5.5), siguiendo la versión 2 ("me gusta más ahora"). Benja pidió 5 correcciones y eligió que los rayos empiecen cuando Matías sale de la roca. El detalle, en `docs/46`, "Versión 3". **Sigue sin commit y sin conectar al juego.**
+
+### Realizado
+
+- **Sin diálogo** (Benja: los personajes actúan y lo demás queda a la interpretación): se quitaron las 24 líneas y se rehicieron las pausas de las 5 escenas. Los mensajes de la escena 3 se oyen (3 avisos del chat) y Matías busca con la linterna en el túnel en vez de susurrar. Los textos `CINE_FINAL_*` siguen en `messages.csv`, sin usarse. Sin diálogo, el reproductor centra el cuadro.
+- **Los créditos con la cara asustada de Matías**, de una copia de su capa Scared del commit `6144ddd` (su archivo de hoy ya no la tiene), y la sangre de `CineBlood` siguiendo las líneas de esa cara.
+- **Los rayos empiezan cuando Matías sale de la roca**: León sube tranquilo y sin rayos mientras Matías mira escondido. Las velas del túnel alumbran apenas su boca, para que Matías se vea.
+- **Los rayos salen de detrás de León:** `CineStorm` no dibuja sobre su silueta (`CineCharacter.silhouette()`), tampoco el fogonazo.
+- **Sin el mapa ni el celular que brillaba en la espalda de Agustín** en la entrada de la cueva.
+- **El video v3:** `C:\dev\capturas\cinematicas\cinematica_final_v3.mp4` (3:33).
+- Pruebas: `test_cinematic_player.gd` revisa que no haya diálogo y el cuadro centrado, que los rayos no tapen a León y que cada escena calle lo anterior. `run_tests.gd`: **1032 pruebas OK**.
+
+### Errores encontrados
+
+- **Cada escena seguía con los sonidos de la anterior** (desde la v1): el mar de la costa sonaba en la cabaña de noche y las gotas del túnel en el salón y en los créditos. `begin()` ponía 2 llamadas en el segundo 0 de la misma pista y Godot guarda una sola. Ahora `hush()` también borra la línea, y `call_at()` avisa y no guarda la escena si 2 llamadas se pisan. La escena 2 empieza su lluvia (antes seguía la de la escena 1 por el mismo error).
+- **5 sonidos de la cinemática tenían una onda bajo los 20 Hz** que llenaba casi toda la onda (el mar y el fuego, más del 99 %): ruido café sin filtrar, que `master()` no ve porque mide la sonoridad K. `make_sounds.py` los pasa por `cine_master()` (un pasa altos de 25 Hz que no rompe los bucles).
+- **El fogonazo del estallido dejaba un rectángulo oscuro** a la izquierda de León: −1 marcaba "ningún tramo", y ahí las coordenadas son negativas.
+- **Matías casi no se veía al salir de la roca**, justo cuando empiezan los rayos: lo alumbra la luz de las velas del túnel.
+
+### Pendientes Código
+
+- [ ] **Commit de las 3 versiones de la cinemática**, cuando Benja lo autorice (mensaje y archivos, abajo). Sin push.
+- [ ] **Conectar la cinemática al final de la noche 5**, si Benja lo decide (`docs/46`, "Cómo se conecta al juego").
+- [ ] Lo que no se alcanzó en la v1 (`docs/46`, supuestos 2, 3, 8 y 16): el encendedor de Gonzalo (`\*`), la cabeza de León que sube, los brujos que giran la cabeza y pulir la cabaña de día.
+- [ ] Procesar los sonidos que mande Benja (`sonidos_pendiente.md`, "Para buscar online") con `tools/process_recordings.py`.
+- [ ] `audio/cinematics/cine_creak.wav` no se usa (los tirones usan el crujido de la Mano): usarlo o borrarlo cuando lleguen los crujidos de Benja.
+- [ ] Si el diálogo no vuelve, borrar los `CINE_FINAL_*` de `messages.csv` (hoy se conservan).
+- Siguen abiertos los pendientes de código de las partes anteriores de S22 y de F6.
+
+### Pendientes Externos
+
+- [x] Ver el video v2: Benja pidió las 5 correcciones de esta sesión.
+- [ ] **Ver el video v3** (`C:\dev\capturas\cinematicas\cinematica_final_v3.mp4`) y los supuestos nuevos (`docs/46`, "Supuestos de la versión 3"), y seguir iterando.
+- [ ] **La capa Scared de Matías ya no está en `matias_sprite.aseprite`:** si la borró a propósito, la cara de los créditos sale de la copia del commit `6144ddd`; si quiere otra, basta con volver a poner una capa Scared.
+- [ ] **Buscar los sonidos y la música** de la lista de `sonidos_pendiente.md` ("Para buscar online") y pasármelos (sin diálogo, la voz de Matías ya no se usa).
+- [ ] Decidir si la cinemática se conecta al juego y dónde.
+- [ ] Corregir los textos que le quedan a la cinemática (los créditos y el aviso de saltar: `CINE_CREDITS_*` y `CINE_SKIP` en `messages.csv`), sobre todo su inglés.
+- [ ] Reemplazar los placeholders que quiera dibujar (`arte_pendiente.md` §5).
+- [ ] **Los 4 cultistas del pack quedan en el repositorio:** sirve mientras sea privado; si se hace público, hay que sacarlos de git.
+- Siguen abiertos los pendientes externos de las partes anteriores de S22 y de F6.
+
+### El commit propuesto
+
+Reemplaza al de la entrada de abajo (nada de la cinemática está commiteado todavía):
+
+```text
+La cinemática final de KALKU, versión 3, sin conectar al juego (docs/44 y docs/46)
+
+- Los 4 escenarios (la cabaña, la entrada de la cueva, el túnel y el
+  salón del ritual) con tiles, luces propias y marcadores; absorbe docs/41.
+- Los personajes de Benja exportados por capa, con sus tags nuevos
+  (holdingSheet, holdingMap, unconcious) y la mochila de Gonzalo; las
+  poses nuevas y 36 placeholders como .aseprite.
+- La animación, sin diálogo: 5 escenas y los créditos (3 min 32 s),
+  con la levitación de León en 2 partes y la tormenta roja que sale de
+  detrás de él cuando Matías sale de la roca.
+- Los créditos con la cabeza asustada de Matías a ×4 y la sangre que cae.
+- El reproductor: el cuadro de 180×180 a ×3 (centrado sin diálogo), el
+  diálogo con la cabeza de quien habla (como Undertale) por si vuelve y
+  saltar manteniendo 1 s.
+- Los textos en los 2 idiomas, 19 sonidos provisionales sin la onda
+  bajo los 20 Hz y la voz de Matías; el desglose de los sonidos para buscar.
+- Pruebas (test_cinematic_player), capturas y el video.
+- Los sprites corregidos de Benja y sus cabezas que hablan.
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+```
+
+Archivos: los de la entrada de abajo, más los sprites de Benja (`art/sprites/agustin_sprite.aseprite`, `gonzalo_sprite.aseprite`, `leon_sprite.aseprite` y `matias_sprite.aseprite`, cambiados, y los nuevos `agustin_talk_sprite.aseprite`, `gonzalo_talk_sprite.aseprite` y `matias_talk_sprite.aseprite`), y `tools/make_sounds.py`. Con `git add -A` entra todo, porque no hay nada más sin commit.
+
+---
+
+## Sesión — 9 de diciembre de 2026 (tarde) — La cinemática final, versión 2
+
+Con Benja (Opus 5.5), siguiendo la sesión de la noche. Benja vio la primera versión y pidió 9 correcciones; respondió 4 preguntas (León tendido con su tag unconcious, girado; disappear todavía no se usa; la mochila es de Gonzalo desde que salen; la cabeza de los créditos a ×4). El detalle, en `docs/46`, "Versión 2". **Sigue sin commit y sin conectar al juego.**
+
+### Realizado
+
+- **Los sprites corregidos de Benja y sus tags nuevos:** `export_characters.py` exporta además la mochila de Gonzalo como capa aparte (`gear`), las cabezas que hablan (`*_talk_frames.tres`), la cabeza de Matías para los créditos (`matias_head`) y el primer cuadro de Levitate (`LevitateStart`). En la escena 1, la hoja y el mapa son holdingSheet y holdingMap, y Gonzalo recoge la mochila (azul, como la suya) junto al bidón. León tendido es su unconcious girado.
+- **La levitación en 2 partes:** quieto en el primer cuadro de Levitate y con la cara tranquila hasta el grito; después, la animación entera con la cara asustada, y el estallido con su último cuadro (las alas abiertas).
+- **La tormenta roja** (`scripts/cinematics/cine_storm.gd`): rayos de tormenta efímeros, en zigzag y con ramas, que salen de León en todas direcciones, de pocos y cortos a muchos y largos, y la descarga final hasta los bordes con un fogonazo. Reemplaza a los rayos de sprites (`ritual_rays` y `ritual_burst`, borrados). Sonido nuevo: `cine_crackle.wav`, que respeta el silencio después del grito.
+- **Gonzalo y Agustín, inconscientes en el suelo y sin mostrar la cara** (poses Down), delante del círculo, alumbrados por la linterna que se les cayó.
+- **Los créditos:** la cabeza de Matías a ×4 con su Levitate, y la sangre que sigue cayendo hasta el borde (`scripts/cinematics/cine_blood.gd`). Dicen "Benjamín Saldías" y Claude ya no aparece. Se borraron `matias_face` y `face_blood`.
+- **El diálogo al estilo Undertale:** un recuadro con la cabeza de quien habla, que mueve la boca mientras se escribe la línea. Lo que llega por el celular o el PC empieza con "\* " (sin "(por el celular)"; se borró `CINE_TAG_PHONE`).
+- **El desglose de sonidos y música para buscar online,** en `sonidos_pendiente.md`, con prioridad, momento, duración y términos de búsqueda.
+- **El video v2:** `C:\dev\capturas\cinematicas\cinematica_final_v2.mp4` (4:34). La hoja de contacto de los placeholders se rehízo.
+- Pruebas: `test_cinematic_player.gd` revisa la cabeza que habla y el asterisco. `run_tests.gd`: **1029 pruebas OK**.
+
+### Errores encontrados
+
+- **La cabeza empezaba con la boca cerrada** porque se mostraba antes de marcar que la línea se estaba escribiendo; se ordenó.
+- **Gonzalo tendido con la mochila se leía como un bloque negro** (su pelo y la mochila son negros): se le quitó en la pose y quedó tirada a su lado.
+- **Agustín quedaba tapado por el brujo de la derecha:** los 2 pasaron delante del círculo.
+- **El recorte de la cabeza de los créditos cortaba las 2 últimas filas de la cara;** ahora llega al mentón.
+- **El estallido sonaba más bajo que el canto:** el chisporroteo se masterizó 6 dB más fuerte y el estallido sube a +3 dB (−14,5 dB de promedio, picos en −1 dB).
+- `capture_cinematic.gd` lee una carpeta con "C:" como si fuera un momento: hay que pasarla sin la letra de unidad o dejar la de siempre.
+
+### Pendientes Código
+
+- [ ] **Commit de las 2 sesiones de la cinemática**, cuando Benja lo autorice (mensaje y archivos, abajo). Sin push.
+- [ ] **Conectar la cinemática al final de la noche 5**, si Benja lo decide (`docs/46`, "Cómo se conecta al juego").
+- [ ] Lo que no se alcanzó en la v1 (`docs/46`, supuestos 2, 3, 8 y 16): el encendedor de Gonzalo (`\*`), la cabeza de León que sube, los brujos que giran la cabeza y pulir la cabaña de día.
+- [ ] Procesar los sonidos que mande Benja (`sonidos_pendiente.md`, "Para buscar online") con `tools/process_recordings.py`.
+- [ ] `audio/cinematics/cine_creak.wav` no se usa (los tirones usan el crujido de la Mano): usarlo o borrarlo cuando lleguen los crujidos de Benja.
+- Siguen abiertos los pendientes de código de las partes anteriores de S22 y de F6.
+
+### Pendientes Externos
+
+- [x] Ver el video v1: Benja pidió las 9 correcciones de esta sesión.
+- [ ] **Ver el video v2** (`C:\dev\capturas\cinematicas\cinematica_final_v2.mp4`) y los supuestos nuevos (`docs/46`, "Supuestos de la versión 2"), y seguir iterando.
+- [ ] **Buscar los sonidos y la música** de la lista de `sonidos_pendiente.md` ("Para buscar online") y pasármelos.
+- [ ] Decidir si la cinemática se conecta al juego y dónde.
+- [ ] Corregir los textos nuevos (`CINE_*` en `messages.csv`), sobre todo su inglés.
+- [ ] Reemplazar los placeholders que quiera dibujar (`arte_pendiente.md` §5).
+- [ ] **Los 4 cultistas del pack quedan en el repositorio:** sirve mientras sea privado; si se hace público, hay que sacarlos de git.
+- Siguen abiertos los pendientes externos de las partes anteriores de S22 y de F6.
+
+### El commit propuesto
+
+Reemplaza al de la entrada de abajo (nada de la cinemática está commiteado todavía):
+
+```text
+La cinemática final de KALKU, versión 2, sin conectar al juego (docs/44 y docs/46)
+
+- Los 4 escenarios (la cabaña, la entrada de la cueva, el túnel y el
+  salón del ritual) con tiles, luces propias y marcadores; absorbe docs/41.
+- Los personajes de Benja exportados por capa, con sus tags nuevos
+  (holdingSheet, holdingMap, unconcious) y la mochila de Gonzalo; sus
+  cabezas que hablan; las poses nuevas y 36 placeholders como .aseprite.
+- La animación: 5 escenas y los créditos (4 min 32 s), con la
+  levitación de León en 2 partes y la tormenta roja que sale de él.
+- Los créditos con la cabeza de Matías a ×4 y la sangre que cae.
+- El reproductor: el cuadro de 180×180 a ×3, el diálogo con la cabeza
+  de quien habla (como Undertale), el asterisco de lo que llega por el
+  celular o el PC y saltar manteniendo 1 s.
+- Los textos en los 2 idiomas, 19 sonidos provisionales y la voz de
+  Matías; el desglose de los sonidos para buscar.
+- Pruebas (test_cinematic_player), capturas y el video.
+- Los sprites corregidos de Benja y sus cabezas que hablan.
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+```
+
+Archivos: los de la entrada de abajo, más los sprites de Benja (`art/sprites/agustin_sprite.aseprite`, `gonzalo_sprite.aseprite`, `leon_sprite.aseprite` y `matias_sprite.aseprite`, cambiados, y los nuevos `agustin_talk_sprite.aseprite`, `gonzalo_talk_sprite.aseprite` y `matias_talk_sprite.aseprite`). Con `git add -A` entra todo, porque no hay nada más sin commit.
+
+---
+
+## Sesión — 9 de diciembre de 2026 — La cinemática final (docs/44)
+
+Sesión aparte de S22, de noche y sin Benja (Opus 5.5 · xhigh, con el prompt de `docs/44`). Armó la cinemática final completa a partir del guion aprobado (`docs/45`; se comparó con el documento compartido y no difieren). Absorbió `docs/41`. Decidió sola todo lo abierto: lo anotó en `docs/46`, "Supuestos para revisar". **No commiteó ni conectó la cinemática al juego.**
+
+### Realizado
+
+- **Los 4 escenarios** (`scenes/cinematics/cabin.tscn`, `cave_entrance.tscn`, `cave_tunnel.tscn` y `ritual_hall.tscn`): suelo y muros en `TileMapLayer` con 2 atlas de tiles, los objetos en posiciones enteras, ordenados por Y, sus luces y un `Marker2D` en cada punto donde alguien entra, se para o sale. La silueta de los créditos es `credits_face.tscn`.
+- **La luz de las cinemáticas** (`shaders/cine_light.gdshader`, a partir de la del título): hasta 16 luces por sprite (`CineLight`, que se mueven, tiemblan y se prenden desde la animación), 6 escalones con trama de Bayer, sombras de los personajes en la pared, siluetas con borde de luz y lo que brilla solo (`cine_glow`). "Reducir destellos" baja las chispas, los rayos y el estallido (`cine_flash`).
+- **Los personajes de Benja**, exportados por capa con el CLI de Aseprite (`tools/cinematics/export_characters.py`): el cuerpo y la cara asustada aparte, sin la capa Wings de Matías. Las poses que no tenían (sentado, de rodillas, amarrado, tendido, con el celular, con la cámara) salen de sus mismos píxeles (`tools/cinematics/art_poses.py`). `CineCharacter` los junta en un nodo.
+- **40 placeholders como `.aseprite` de verdad**, con capas, cuadros y tags (`tools/make_cinematic_art.py` y `build_aseprite.lua`), importados con Aseprite Wizard: el Piuchén y sus ojos, el escritorio, el PC, la ventana con lluvia, la vela, el altar y su fuego, las velas del túnel, la grieta, el mar, la niebla, las rocas, los 7 rayos, el estallido, la cara de los créditos con la sangre, y más (la lista, en `arte_pendiente.md` §5). La hoja de contacto: `C:\dev\capturas\cinematicas\placeholders.png`.
+- **Los brujos** son 4 cultistas del pack Cult Basement, copiados tal cual a `art/cinematics/vendor/cult_basement/` con su licencia (`art/cinematics/creditos.md`).
+- **La animación** (`scenes/cinematics/final_cinematic.tscn`): un `AnimationPlayer` con `scene_1` (74,9 s), `scene_2` (35,7 s), `scene_3` (48,0 s), `scene_4` (37,0 s), `scene_5` (25,3 s) y `credits` (47,0 s): **4 min 28 s**. La levitación de León va a ráfagas, como la Mano, con 7 rayos que suben cada vez más rápido hasta el estallido y el corte. La armó una vez `tools/cinematics/build_final_cinematic.gd`; ahora el `.tscn` es la fuente de verdad.
+- **El reproductor** (`scenes/cinematics/cinematic_player.tscn`): el cuadro de 180×180 a ×3, el texto debajo escrito con la voz de quien habla (lo del PC en un recuadro del color del amigo, lo del celular en gris con "(por el celular)"), los créditos que suben al lado, saltar manteniendo Esc o el clic 1 s y la señal `finished`. La cinemática se lanza sola con F6.
+- **41 textos** en `data/text/messages.csv` (`CINE_FINAL_*`, `CINE_TAG_PHONE`, `CINE_SKIP` y `CINE_CREDITS_*`), en español y en inglés.
+- **18 sonidos provisionales** en `audio/cinematics/` (`make_sounds.py cine`: la lluvia, el mar, el tecleo, el PC, las alas, el golpe al PC, las chispas, la silla, la vela, las gotas, los 3 cantos, el fuego, el estallido, el zumbido y más) y **la voz de Matías** (`voice_matias.wav`, `data/cinematics/matias.tres`). Se reusan el flash del celular, el portazo de los sustos, el crujido de la Mano y el viento de Benja.
+- **Pruebas:** `test/test_cinematic_player.gd` (se reproduce entera y avisa una vez al terminar, se salta manteniendo 1 s, cada línea lleva el nombre de quien habla y todas las claves están en los 2 idiomas). `run_tests.gd`: **1029 pruebas OK**.
+- **El video:** `C:\dev\capturas\cinematicas\cinematica_final.mp4` (1280×720, 30 cuadros por segundo, con sonido, 4:29), grabado en 3 partes con el Movie Maker (`test/record_cinematic.gd`) y juntado con ffmpeg. Capturas a ×3 de 32 momentos en la misma carpeta (`test/capture_cinematic.gd`).
+- **Documentos:** `docs/46` (cómo queda armada, los 23 supuestos, cómo se conecta y el resultado), `art/cinematics/creditos.md`, `arte_pendiente.md` §5, `sonidos_pendiente.md`, `docs/04` (AS), `docs/00_log.md` y `CLAUDE.md` (la tabla y "Entorno técnico").
+
+**Los 5 supuestos que más conviene revisar** (el resto, en `docs/46`):
+
+1. **Los créditos son un borrador:** "Benja" en diseño, arte y diálogos (¿con el nombre completo?), "Claude (Anthropic)" en programación, el pack, las grabaciones con autor confirmado, las tipografías, Godot, Aseprite y "A quienes probaron el juego".
+2. **La cabaña de día se ve muy roja:** la luz gris de la lluvia sobre la madera de Claude. Se cambia con la luz ambiente de `scene_1` o dibujando los tiles.
+3. **Los brujos "giran la cabeza" con 2 brillos en la capucha**, porque los cultistas del pack son un solo dibujo de frente.
+4. **La levitación:** 17 tirones de 3 px (cada 0,7 s y al final cada 0,5 s) con el crujido de la Mano, los rayos en 3 tandas, el grito en el tirón 14 y el corte a negro 0,29 s después del estallido.
+5. **Matías tiene voz** en la cinemática (un murmullo grave, como los amigos); en el juego no la tiene.
+
+### Errores encontrados
+
+- **Los personajes agregados dentro de los escenarios instanciados no se guardaban** en la escena (el `AnimationPlayer` no encontraba sus pistas). Se corrigió marcando cada escenario como hijo editable (`set_editable_instance`).
+- **Lanzada sola, la cinemática se caía al envolverse en el reproductor:** `get_tree()` ya era nulo después de sacarse del árbol. Se guarda el árbol antes.
+- **Las pistas de métodos se llamaban un cuadro tarde** (diferidas, por defecto): el texto y los sonidos iban corridos y las pruebas no los veían. Van en modo inmediato.
+- **Los rayos se deslizaban entre los tirones** porque su primera clave era continua; ahora es discreta.
+- **Las escenas se veían demasiado oscuras** o no se leían: se subieron la luz del día, la luna de la entrada y el radio de las velas, se aclaró la niebla, se oscureció la sombra para que se vea la de León en el muro y las linternas iluminan a quien las lleva.
+- Una columna de tiles de más en el túnel; se quitó.
+- El borrado de los `.md5` para reimportar buscaba un nombre equivocado (llevan el hash de la ruta): ahora sale de la línea `path=` de cada `.import`.
+
+### Pendientes Código
+
+- [ ] **Commit de esta sesión**, cuando Benja lo revise (mensaje y archivos, abajo). Sin push.
+- [ ] **Conectar la cinemática al final de la noche 5**, si Benja lo decide (la recomendación y las 6 líneas, en `docs/46`, "Cómo se conecta al juego"), con una prueba que gane la noche 5 y espere el reproductor.
+- [ ] Lo que no se alcanzó (`docs/46`, supuestos 2, 3, 8 y 16): el encendedor de Gonzalo (`\*`), la cabeza de León que sube, los brujos que giran la cabeza y pulir la cabaña de día.
+- [ ] `audio/cinematics/cine_creak.wav` no se usa (los tirones usan el crujido de la Mano): usarlo o borrarlo.
+- Siguen abiertos los pendientes de código de las partes anteriores de S22 y de F6.
+
+### Pendientes Externos
+
+- [ ] **Ver el video** (`C:\dev\capturas\cinematicas\cinematica_final.mp4`) y **revisar los supuestos** (`docs/04`, AS; `docs/46`).
+- [ ] Decidir si la cinemática se conecta al juego y dónde (la recomendación: después de la pantalla de victoria de la noche 5, en cualquier dificultad, siempre saltable).
+- [ ] Corregir los créditos y los textos nuevos (`CINE_*` en `messages.csv`), sobre todo su inglés.
+- [ ] Reemplazar los placeholders que quiera dibujar (un archivo con el mismo nombre y los mismos tags; la lista, en `arte_pendiente.md` §5) y los sonidos provisionales (`sonidos_pendiente.md`).
+- [ ] **Los 4 cultistas del pack quedan en el repositorio:** sirve mientras sea privado; si se hace público, hay que sacarlos de git (la licencia no deja redistribuirlos como assets sueltos).
+- Siguen abiertos los pendientes externos de las partes anteriores de S22 y de F6.
+
+### El commit propuesto
+
+Mensaje:
+
+```text
+La cinemática final de KALKU, sin conectar al juego (docs/44)
+
+- Los 4 escenarios (la cabaña, la entrada de la cueva, el túnel y el
+  salón del ritual) con tiles, luces propias (cine_light.gdshader) y
+  marcadores; absorbe docs/41.
+- Los personajes de Benja exportados por capa, con sus poses nuevas, y
+  40 placeholders como .aseprite con capas y tags; los brujos son 4
+  cultistas del pack Cult Basement.
+- La animación: 5 escenas y los créditos (4 min 28 s), con la
+  levitación de León a ráfagas, los rayos y el estallido.
+- El reproductor: el cuadro de 180×180 a ×3, el texto con la voz de
+  quien habla y saltar manteniendo 1 s.
+- 41 textos en los 2 idiomas, 18 sonidos provisionales y la voz de
+  Matías.
+- Pruebas (test_cinematic_player), capturas y grabación del video.
+- Documentos: docs/44, docs/45, docs/46, arte_pendiente, sonidos_pendiente,
+  docs/04 (AS), CLAUDE.md, el registro y el resumen.
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+```
+
+Archivos (todo lo que está sin commit en el árbol es de esta sesión, más los cambios de documentos que dejó la sesión que escribió `docs/44`: sus filas en `CLAUDE.md`, el aviso de `docs/41` y el párrafo de `docs/00_log.md`):
+
+- **Nuevos:** `art/cinematics/` (`characters/`, `sprites/`, `tiles/`, `vendor/cult_basement/` y `creditos.md`), `audio/cinematics/`, `data/cinematics/matias.tres`, `docs/44_prompt_animacion_cinematica.md`, `docs/45_guion_cinematica_final.md`, `docs/46_plan_cinematica_final.md`, `scenes/cinematics/`, `scripts/cinematics/`, `shaders/cine_light.gdshader` (y su `.uid`), `shaders/cine_lit.tres`, `shaders/cine_air.tres`, `shaders/cine_silhouette.tres`, `test/capture_cinematic.gd`, `test/record_cinematic.gd` y `test/test_cinematic_player.gd` (con sus `.uid`), `tools/cinematics/` y `tools/make_cinematic_art.py`.
+- **Cambiados:** `CLAUDE.md`, `resumen.md`, `docs/00_log.md`, `docs/04_instrucciones_godot.md`, `docs/41_prompt_escenarios_cinematicas.md`, `arte_pendiente.md`, `sonidos_pendiente.md`, `data/text/messages.csv`, `tools/make_sounds.py` y `art/sprites/matias_sprite.aseprite.import` (excluye la capa Wings, como pedía el prompt).
+
+Con `git add -A` entra todo eso, porque no hay nada más sin commit.
+
 ## Sesión 22 (novena parte) — 9 de diciembre de 2026 — Menos texto en pantalla
 
 Benja pidió revisar los textos explicativos del juego y reportar los que se pueden quitar para reducir el ruido visual. Claude los revisó (`ui.csv`, `notebook.csv`, `phone.csv`, el código que los usa y las capturas) y propuso quitar, acortar o dejar a elección. Benja aprobó lo que se quitaba, dictó los textos nuevos de la derrota y del aviso de videos, y pidió resumir el lore del cuaderno para que la página no se scrollee: Claude propuso resúmenes medidos, Benja los corrigió y eligió las pestañas sin artículo para que quepa el Imbunche. También pidió borrar los textos que no se ven.

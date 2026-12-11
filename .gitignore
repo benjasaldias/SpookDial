@@ -8,3 +8,6 @@ data/text/*.translation
 # Lo que genera Python al correr los scripts de tools/
 __pycache__/
 *.avi
+
+# El original del mar de la cinemática (170 MB): GitHub no acepta archivos de más de 100 MB (audio/source/creditos.md)
+audio/source/freesound/411509__felixblume__waves-crashing-on-the-rocks-in-veracruz.wav

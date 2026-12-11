@@ -1,6 +1,6 @@
 # Sonidos
 
-Todos los sonidos del juego, dónde suena cada uno y qué falta. Actualizado el 28 de noviembre de 2026 (sesión S21aa).
+Todos los sonidos del juego, dónde suena cada uno y qué falta. Actualizado el 10 de diciembre de 2026 (la cinemática final con las grabaciones de Freesound de Benja, `docs/46`, versión 7).
 
 ## Cómo se hacen
 
@@ -134,10 +134,10 @@ Al ganar, **el cuarto se calla** en 1,5 s (la música, el viento, el ambiente y 
 
 | Archivo | Dura | Cómo suena |
 | --- | --- | --- |
-| `hand_creak.wav` | 0,45 s | Algo que se retuerce: un crujido grave de tendones, dos chasquidos de nudillos y un roce húmedo. Suena en cada tirón de la Mano, sutil (−26 LUFS) y a la derecha, con o sin el cuaderno: tú pediste que se pudiera notar aunque el cuaderno la tape. |
+| `hand_snap_1.wav` y `hand_snap_2.wav` | 0,46 s | **Desde el 10-dic, 2 quiebres de hueso** (tu pedido: un par, no muchos, para que se reconozca la Mano): 2 quiebres del apio de ericnorcross81 (Freesound, CC0) con una copia más grave debajo y el eco corto del cuarto. Son los mismos quiebres que el primer y el tercer crujido de la levitación de León en la cinemática, que sube a tirones como la Mano. Se alternan en cada tirón (`audio/sfx/hand_snap.tres`, en orden: uno, el otro), con apenas un ±5 % de altura, sutiles (−26 LUFS) y a la derecha, con o sin el cuaderno. Los hace `tools/process_recordings.py`. Reemplazan al crujido sintetizado (`hand_creak.wav`, que se borró). |
 | `phone_flash.wav` | 0,5 s | El clic doble del obturador de un celular, el zumbido agudo del flash que sube y un golpe de aire |
 
-El volumen del crujido se ajusta en `Volume Db` del nodo `Hands/CreakSound` de `scenes/desk/desk.tscn`, y el del flash, en `Hands/FlashSound`.
+El volumen de los quiebres se ajusta en `Volume Db` del nodo `Hands/CreakSound` de `scenes/desk/desk.tscn`, y el del flash, en `Hands/FlashSound`.
 
 ## Screamers del escritorio
 
@@ -168,12 +168,15 @@ Las alucinaciones también reusan `interference_static.wav` y `scare_phone.wav`.
 
 ## Las grabaciones procesadas (`tools/process_recordings.py`, S21x)
 
-La respiración de la criatura, el golpe en la puerta y el stinger de las alucinaciones salen de las grabaciones de Benja con `tools/process_recordings.py`, que **no toca los originales**: recorta el tramo, ecualiza y deja cada uno en su sonoridad, igual que `make_sounds.py`. Para volver a generarlos (con el editor cerrado, y después volver a importar):
+La respiración de la criatura, el golpe en la puerta y el stinger de las alucinaciones salen de las grabaciones de Benja con `tools/process_recordings.py`, que **no toca los originales**: recorta el tramo, ecualiza y deja cada uno en su sonoridad, igual que `make_sounds.py`. Desde el 10-dic hace también los 2 quiebres de la Mano (arriba) y **la música de las calmas** (`audio/music/calm.ogg`, abajo), de las grabaciones de Freesound de `audio/source/freesound/`. Para volver a generarlos (con el editor cerrado, y después volver a importar):
 
 ```bash
-/usr/bin/python3 tools/process_recordings.py                              # los 3
+/usr/bin/python3 tools/process_recordings.py                              # todos
 /usr/bin/python3 tools/process_recordings.py creature_breathing_monster   # solo la respiración
+/usr/bin/python3 tools/process_recordings.py calm                         # solo la música de las calmas
 ```
+
+**La música de las calmas** (10-dic, tu pedido: el zumbido de Matio888, bajo para no saturar, ecualizado y sin saltos de volumen): `audio/music/calm.ogg`, 74 s en bucle sin costura, del tramo de 10 a 88 s del original (el más parejo: después tiene barridos agudos sueltos). Casi toda su energía eran 2 notas graves (71 y 141 Hz) que a poco volumen retumban y tapan lo demás: se bajaron (−5 y −9 dB), se quitó lo que no se oye (bajo 50 Hz) y el brillo de arriba, y subieron un poco sus armónicos del medio, que son los que se oyen bajito. Un nivelador aplana sus oleadas (en ventanas de 3 s queda entre −33 y −30 LUFS, y nunca pasa de −29 en un instante) y un limitador le pone techo en −14 dBFS (sus picos quedan en −21). Queda en **−31 LUFS**: más fuerte que el ambiente del cuarto (unos −36) y más bajo que una ráfaga de viento (unos −26). Suena **solo en las calmas y el silencio**, con un fundido de 2 s; en las olas se apaga, porque todavía no hay pista para ellas (`wave.ogg`). **Para cambiar su volumen:** `CALM_LUFS` en `tools/process_recordings.py` (más cerca de 0, más fuerte) y volver a generarla; o, sin regenerar, el volumen "Ambiente" de las opciones (la música va en ese canal). `CALM_CEILING_DB` es el techo y `CALM_SWELL_RATIO`, cuánto se aplanan las oleadas.
 
 **Qué tan grave suena la criatura** se cambia arriba del script: `MONSTER_SEMITONES` (-6; más negativo, más grave), `MONSTER_TEMPO` (0,85; más bajo, más lenta) y `MONSTER_HIGH_CUT_DB` (-9; más negativo, menos agudos). Para escuchar antes de elegir: `C:\dev\capturas\s21x\respiracion_zombie_original.mp3` (el original), `respiracion_monstruo.mp3` (la que quedó), `respiracion_monstruo_menos_grave.mp3` (-4 semitonos, 0,9, -7 dB) y `respiracion_monstruo_mas_grave.mp3` (-9 semitonos, 0,8, -11 dB). El archivo procesado va en bucle: si lo regeneras, revisa que su `.import` siga con `loop=true`.
 
@@ -210,6 +213,146 @@ Medido en una grabación del menú: el glitch largo queda en unos -24 LUFS, la r
 
 ---
 
+## La cinemática final (`docs/46`): las grabaciones de Benja y lo que sigue provisional
+
+**Desde el 10-dic (S22, la versión 7), casi todo lo que más se oye son grabaciones de Freesound que buscó Benja**, y desde la versión 8 (ese mismo día), también el teclado, las cenizas de León, la puerta que golpea, las velas, el fuego del altar y **cada rayo de la tormenta**. Los originales están en `audio/source/freesound/` (Godot no los ve) y no se tocan: `tools/cinematics/cine_sounds.py` saca de cada uno el tramo que se usa, lo ecualiza, lo deja en bucle sin costura si suena de fondo y lo iguala de volumen (LUFS), y lo escribe en `audio/cinematics/` con el mismo nombre del provisional que reemplazó (o uno nuevo). Las licencias y los autores, en `audio/source/creditos.md`; los autores van en los créditos de la cinemática (`CINE_CREDITS_SOUND`). Lo que todavía no tiene grabación sigue siendo de Claude: lo genera `/usr/bin/python3 tools/make_sounds.py cine`, que ya no toca los que salen de las grabaciones.
+
+**Para volver a generarlos** (desde la carpeta del proyecto, y después importar con `~/tools/godot-wsl.sh --headless --path "$PWD" --import` con el editor cerrado; uno nuevo que va en bucle necesita `edit/loop_mode=2` en su `.import`):
+
+```bash
+/usr/bin/python3 tools/cinematics/cine_sounds.py              # todos los de las grabaciones
+/usr/bin/python3 tools/cinematics/cine_sounds.py cine_sea     # solo los que se nombran
+```
+
+Cada escena empieza callando lo anterior. El volumen de cada sonido está en su nodo (`final_cinematic.tscn`, `Sound/…`, que arma `tools/cinematics/build_final_cinematic.gd`), y cuándo suena, en la animación de su escena. Medido en el video v7, cada escena queda a menos de 1,5 dB de la v6, salvo los créditos, que ahora tienen música (-27 LUFS; antes, un zumbido a -33). En la v8, las escenas 1 a 3 y los créditos quedan igual que en la v7; la 4 sube 1,4 dB (las velas) y la 5, 1,5 dB (los rayos; sus últimos 3 s, 4 dB, hasta el estallido).
+
+**Los rayos de la tormenta** (v8, tu pedido: que se oigan, los chicos breves y bajos y los grandes intensos) no van en la animación: los hace sonar el nodo `Sound/Storm` (`CineStormSound`, `scripts/cinematics/cine_storm_sound.gd`), que escucha a la tormenta de León y, **por cada rayo que nace, suena según su largo**: bajo 30 px, un **chispazo** (`cine_zap_1` a `_4`); de 30 a 62 px, el **chasquido** de un rayo (`cine_bolt_1` a `_3`); desde 62 px (los del final y los de la descarga), un **trueno** (`cine_thunder_1` y `_2`). Dentro de cada tipo, mientras más largo, más fuerte y más grave. Si nacen varios a la vez suena el más largo, y entre 2 del mismo tipo pasa un mínimo (0,05, 0,16 y 0,9 s), porque al final nacen cientos por segundo. En la escena 5 suenan unos 21 chispazos, 37 chasquidos y 4 truenos: en la calma, chispazos y algún chasquido; al subir León, de 2 a 6 chasquidos por segundo, y en los últimos 4 s, un trueno por segundo. Se apagan con el corte a negro. **Para ajustarlos,** en Godot, selecciona `Sound` > `Storm` en `final_cinematic.tscn`: **Zap/Bolt/Thunder Volume** (el volumen del rayo más corto y del más largo de cada tipo, en dB), **Bolt From** y **Thunder From** (desde qué largo cambia el tipo) y los **Gap** (cada cuánto puede sonar uno). Ojo: volver a correr el armador pisa lo que se cambie a mano ahí; dime los valores y los dejo en el armador.
+
+### Con las grabaciones de Benja (`cine_sounds.py`)
+
+| Archivo | Dónde suena | De qué sale y cómo se arregló |
+| --- | --- | --- |
+| `cine_rain.wav` | Escena 1 (la cabaña de día), en loop; vuelve en la escena 2, más baja (-11 dB): es lluvia oída desde adentro | La lluvia en las ventanas de InspectorJ, sin el retumbo grave de la grabación (casi el 80 % de su energía, bajo los 200 Hz), con las gotas un poco más claras. Bucle de 28,5 s |
+| `cine_sea.wav` | Escena 2 (la entrada de la cueva), en loop | 4 olas grandes del original de felix.blume (10 minutos), unidas durante la resaca, para que revienten **en los segundos 3, 11 y 19, justo con la espuma**. Más graves y con menos espuma (está abajo del acantilado). Bucle de 24 s |
+| `cine_wind.wav` | Escenas 2 y 3, en loop. En la escena 2, 3 dB más bajo que antes, para que mande el mar | **Tu viento** de Pixabay, en un bucle sin corte de 7,2 s con sus 2 ráfagas: el archivo sube desde el silencio y se apaga, así que repetido se cortaba casi 1 s cada 12,6 s (desde la v1). El juego sigue usando el original |
+| `cine_wings.wav` | Escena 3: la sombra de León abre las alas | El primer aletazo del dragón de Brsjak, 3 semitonos más grave y más lento |
+| `cine_wings_roof.wav` | Escena 3: el roce en el techo, en lo oscuro | 2 aletazos de las alas gigantes de shatterstars, apagados, como detrás de las vigas |
+| `cine_wings_fall.wav` | Escena 3: el Piuchén se deja caer | Un aletazo gigante y el roce del dragón, que se apagan justo antes del golpe |
+| `cine_pc_hit.wav` | Escena 3: el golpe al monitor | El golpe al vidrio (CC0) con su cuerpo grave y, 12 ms después, el vidrio que se rompe de C_Rogers |
+| `cine_sparks.wav` | Escena 3: las chispas del monitor | Un chasquido con el golpe, un arco que zumba y **se corta en seco cuando muere la pantalla**, y 2 chispas sueltas en lo negro (mikiko850, con el zumbido grave de harrisonlace) |
+| `cine_creak_1.wav` a `cine_creak_4.wav` | Escena 5: los 11 tirones con la cara tranquila, en un orden fijo que no repite seguido | 4 quiebres del apio de ericnorcross81 (lo clásico para huesos), con una copia más grave debajo y el eco de la caverna |
+| `cine_crack_1.wav` a `cine_crack_4.wav` | Escena 5: los tirones con la cara asustada, en el silencio | Más violentos: el hueso de EvanBoyerman, los quiebres seguidos de samueleunimancer, los huesos de rydra_wong y un quiebre con huesos encima, 2 de ellos con un mordisco de carne debajo (MrPokephile). **Se cortan con el negro** (su eco dura más de 1 s) |
+| `cine_crackle.wav` | Escena 5: la tormenta roja, en loop (muy baja desde que Matías sale de la roca; vuelve fuerte en los últimos 2 s) | La electricidad pareja de harrisonlace con arcos sueltos de la bobina de Tesla de Qvantor, de un lado y del otro. Bucle de 7,5 s |
+| `cine_burst.wav` | Escena 5: el estallido, justo antes del corte | El golpe atronador de Artninja, que sube 0,45 s y revienta con la tormenta, con el chasquido del rayo de foad encima. Se oyen sus primeros 0,74 s |
+| `cine_chant.wav` | Escena 5: el canto de los brujos, en loop | El coro de hombres de szegvari: muchas voces graves en un solo acorde, que respiran (el tramo antes de que cambie, a los 36 s). Bucle de 30,5 s |
+| `cine_chant_low.wav` | Escena 5: el canto cambia de nota, más grave; se corta en seco cuando los brujos ven a Matías | El mismo coro 3 semitonos abajo (sin que las voces cambien de cuerpo), con el zumbido ritual de Matio888 debajo |
+| `cine_chant_far.wav` | Escena 4: al fondo del túnel, sube al avanzar | El coro sin agudos y con el eco largo de la cueva |
+| `cine_neck_crack.wav` | Escena 1: León levanta la cabeza (v8, tu pedido: breve y leve) | 2 crujidos chicos de los huesos de rydra_wong, sin graves, con el eco corto de la cabaña |
+| `cine_typing.wav` | Escena 3: Matías escribe, en loop | **Las 3 teclas de MattRuthSound**, alternadas sin repetir la misma 2 veces seguidas, a la velocidad de alguien que escribe: ráfagas de 2 a 7 teclas cada 0,08 a 0,17 s, la barra espaciadora (una tecla más grave) entre palabras y alguna pausa. Cada tecla con su volumen y su altura. Bucle de 4 s |
+| `cine_ash.wav` | Escena 3: León se hace ceniza en su silla | El arroz que cae de julesibulesi, sin el retumbo del embudo: empieza cuando León se deshace y la ceniza sigue cayendo 1,5 s más |
+| `cine_candle_out.wav` | Escena 3: la vela de la cabaña se apaga sola | Las llamas de Zeinel-2-and-Hope-sounds-3, que chisporrotean y se mueren, un poco más graves |
+| `cine_door_bang.wav` | Escena 3: la puerta que queda golpeando, en loop | **La puerta del clóset de steeltowngaming**, en un bucle de 3,22 s que calza con la animación de la puerta: el portazo cuando se cierra del todo y un golpe más suave cuando casi se cierra (a los 1,68 s) |
+| `cine_door_creak.wav` | Escena 3: debajo de la puerta, bajo, en loop | Las bisagras de Wavewire, en el mismo bucle de 3,22 s: crujen cuando la puerta se abre y cuando vuelve a abrirse |
+| `cine_candle.wav` | Escena 4: cada vela del túnel que se enciende | Un chasquido y el soplo de las llamas que prenden (dura menos que lo que tarda la vela siguiente) |
+| `cine_fire.wav` | Escena 5: el fuego del altar, en loop bajo el canto | La grabación de las llamas dura 4 s: el bucle de 8 s se teje con trozos de sus llamas que se solapan, con sus chasquidos repartidos encima. Era muy baja (−61 LUFS) y se subió |
+| `cine_zap_1.wav` a `cine_zap_4.wav` | Escena 5: los rayos chicos | 3 arcos sueltos de la bobina de Tesla de Qvantor (de uno, 2 y 3 chispazos) y un chispazo de mikiko850, de menos de 0,15 s |
+| `cine_bolt_1.wav` a `cine_bolt_3.wav` | Escena 5: los rayos medianos | El primer desgarro de los rayos de verdad de **csengeri** (2) y de **foad**, casi sin trueno, con un chispazo encima al comienzo |
+| `cine_thunder_1.wav` y `cine_thunder_2.wav` | Escena 5: los rayos grandes | Los 2 rayos enteros (foad y csengeri), con su golpe y el comienzo del retumbo que llena el salón, en estéreo |
+| `cine_credits_music.wav` | Los créditos; se apaga con el último crédito | **La que elegiste** (`[credits]`, humanfobia), desde su comienzo: sus primeros 15 s son un zumbido grave (el guion pide "silencio, apenas un zumbido grave") y después entra la percusión. Reemplaza al zumbido (`cine_drone`) y al canto lejano de los créditos |
+
+**Las que no se usaron** (están en `audio/source/freesound/` por si las quieres): el crujido de Afilion (muy bajo), el de mickfire (No comercial), la tribu de Thanra (el guion pide una sola nota sostenida, sin ritmo) y el canto tibetano (No comercial; el coro de szegvari es CC0 y calza con el guion).
+
+**Ojo con la licencia:** la música de los créditos es **No comercial** (CC BY-NC), y el estallido de Artninja usa un sonido No comercial. Sirven mientras KALKU sea gratis; si se vende, hay que cambiarlos (`audio/source/creditos.md`).
+
+### Siguen provisionales (Claude, `make_sounds.py cine`)
+
+| Archivo | Dónde suena | Cómo es |
+| --- | --- | --- |
+| `cine_pc_on.wav` | Escena 1: Matías enciende el PC | El ventilador que arranca y un bip (te gusta como está, 10-dic) |
+| `cine_chair_fall.wav` | Escena 3: la silla de Matías cae en lo negro | Madera que golpea el piso |
+| `cine_drips.wav` | Escena 4 (el túnel), en loop | Gotas en la roca, con eco |
+| `voice_matias.wav` | **No se usa desde la v3** (sin diálogo) | Un murmullo grave |
+
+**Se reusan del juego:** `phone_flash.wav` (la linterna del celular), `scare_slam.wav` (la puerta que se cierra en la escena 1, cuando salen Gonzalo y Agustín; la puerta del clóset podría reemplazarlo también, si quieres) y el aviso del chat (`chat_notify.wav`, 3 veces en la escena 3). Desde la v7, los tirones de la levitación ya no usan el crujido de la Mano; desde la v8, la Mano usa 2 de sus quiebres.
+
+### Lo que falta buscar (pedido a Benja, 10-dic)
+
+Lo mismo de antes: déjalos en `audio/` (o en `audio/source/freesound/`) y yo los proceso con `cine_sounds.py`. CC0 o CC BY, sin palabras. Los términos de búsqueda, en el desglose de abajo. Desde la v8 ya están el teclado, las cenizas, las velas, el fuego y la puerta que golpea.
+
+| Prioridad | Qué | Dónde |
+| --- | --- | --- |
+| ★★ | **Las goteras** de una cueva, con eco, en loop | Escena 4 |
+| ★★ | **La silla que cae** al piso de madera | Escena 3 |
+| ★ | Pasos (en madera, en roca mojada, corriendo), Matías sin aire, el clic de la linterna | Escenas 1 a 4 |
+
+### El desglose de la cinemática para buscar online (pedido de Benja, 9-dic)
+
+Lo marcado con ✅ ya está con las grabaciones de Benja (10-dic).
+
+#### Música
+
+El guion no pide música: **el canto de los brujos es la música** de las escenas 4, 5 y los créditos, y el zumbido de los créditos la cierra.
+
+| Prioridad | Qué buscar | Dónde suena | Duración y loop | Cómo tiene que ser | Términos de búsqueda |
+| --- | --- | --- | --- | --- | --- |
+| ★★★ ✅ | **El canto de los brujos** (`cine_chant`) | Escena 5 entera, hasta que los brujos ven a Matías. De él salen también el canto más grave (`cine_chant_low`, cuando cambia de nota) y el lejano (`cine_chant_far`, escena 4 y créditos) | 30 s o más, en loop | Muchas voces masculinas graves sosteniendo **una sola nota**, sin palabras ni melodía, que respiran a destiempo. Se corta en seco: mejor sin reverberación larga | `low male choir drone`, `monks chant drone`, `ritual chant low voices`, `throat singing drone`, `gregorian drone` |
+| ★★ ✅ | El zumbido de los créditos (`cine_drone`; lo reemplazó la música) | Los créditos (47 s), se apaga al final | 20 s o más, en loop | Casi nada: un aire grave que vibra | `dark ambient drone`, `low drone horror`, `sub bass rumble loop` |
+| ★ ✅ | Una música para los créditos | Los créditos, debajo del canto lejano | 45 s | Solo si quieres: algo lento y mínimo (un piano o un cello grave) | `sad horror piano`, `dark cello ambient` |
+
+#### Escena 1: la cabaña, de día
+
+| Prioridad | Qué buscar | Momento | Duración y loop | Cómo tiene que ser | Términos de búsqueda |
+| --- | --- | --- | --- | --- | --- |
+| ★★★ ✅ | La lluvia (`cine_rain`) | Toda la escena (43 s) y la escena 2 | 30 s o más, en loop | Lluvia oída desde adentro de una cabaña de madera: en el techo y en la ventana | `rain on wooden roof interior`, `rain cabin interior`, `rain on window inside` |
+| ★★ | La puerta que se cierra (hoy, el portazo de un screamer del juego) | Gonzalo y Agustín salen | 1 a 2 s | Una puerta de madera que se cierra firme, sin golpe de susto | `wooden door close`, `cabin door shut` |
+| ★★ | El PC que se enciende (`cine_pc_on`) | Matías enciende el PC | 2 a 3 s | El ventilador que arranca y un bip | `computer startup fan`, `pc power on`, `old computer boot` |
+| ★ | Pasos en el piso de madera | Cuando caminan (hoy no hay pasos) | Unos pasos sueltos | Zapatillas en tablas que crujen | `footsteps wooden floor`, `footsteps creaky floor` |
+
+#### Escena 2: la entrada de la cueva
+
+| Prioridad | Qué buscar | Momento | Duración y loop | Cómo tiene que ser | Términos de búsqueda |
+| --- | --- | --- | --- | --- | --- |
+| ★★★ ✅ | El mar contra las rocas (`cine_sea`) | Toda la escena (22 s) | 30 s o más, en loop | Olas que revientan abajo, sin verse, de noche: graves y con espuma | `waves crashing rocks`, `sea cliff waves night`, `ocean waves rocky shore` |
+| — | El viento | Escenas 2 y 3 | Ya está | El tuyo de pixabay (`dragon-studio-cemetery-wind`) | — |
+| ★ | Pasos en roca mojada | Cuando suben por el sendero | Unos pasos | Zapatillas en roca y grava mojada | `footsteps wet rocks`, `footsteps gravel wet` |
+
+#### Escena 3: la cabaña, de noche
+
+| Prioridad | Qué buscar | Momento | Duración y loop | Cómo tiene que ser | Términos de búsqueda |
+| --- | --- | --- | --- | --- | --- |
+| ★★ | El teclado (`cine_typing`) | Matías escribe (los primeros 3,6 s) | 10 s o más, en loop | Un teclado de PC común, tecleo parejo | `keyboard typing`, `typing on keyboard loop` |
+| ★★★ ✅ | Las alas de cuero (`cine_wings`) | La sombra abre las alas, el roce en el techo y la caída del Piuchén | 2 s | 2 o 3 aletazos grandes y secos, de cuero, no de plumas | `leather wings flap`, `bat wings flapping`, `dragon wings flap` |
+| ★★ | León se deshace (v4; hoy, sin sonido propio: las alas suenan a los 0,3 s) | León se para de espaldas y se deshace con su animación disappear | 1 s | Un siseo de ceniza o arena que se dispersa en el aire, muy bajo | `dust disintegrate`, `ash dissolve`, `sand scatter whoosh` |
+| ★★ | La vela que se apaga (`cine_candle`) | La vela se apaga sola | Menos de 1 s | Un soplo corto, sin nadie que sople | `candle blow out`, `candle extinguish`, `flame snuff` |
+| ★★★ ✅ | El golpe al monitor (`cine_pc_hit`) | El Piuchén cae sobre el escritorio | 1 s | Un golpe sordo en la madera y el vidrio que se raja | `monitor smash`, `glass crack hit`, `tv screen break` |
+| ★★ ✅ | Las chispas (`cine_sparks`) | El monitor roto | 1 a 2 s | Chasquidos eléctricos y un zumbido que se corta | `electric sparks short circuit`, `electrical spark crackle` |
+| ★★ | La silla que cae (`cine_chair_fall`) | En lo negro, la silla de Matías cae | 1 s | Una silla de madera que golpea el piso y rebota | `wooden chair fall`, `chair falling over` |
+| ★ | La linterna del celular (hoy, la del juego) | Matías la prende y la apaga | Un clic | Un clic suave de celular | `phone flashlight click`, `smartphone click` |
+| ★★ | La puerta que golpea con el viento (`cine_door_bang`) | Matías huye y la puerta queda abierta | 10 s o más, en loop | Portazos irregulares de una puerta suelta | `door banging in wind`, `door slamming wind loop` |
+| ★ | Matías corre | Corre hacia la puerta | 2 s | Pasos rápidos en madera | `running footsteps wooden floor` |
+
+#### Escena 4: el túnel
+
+| Prioridad | Qué buscar | Momento | Duración y loop | Cómo tiene que ser | Términos de búsqueda |
+| --- | --- | --- | --- | --- | --- |
+| ★★ | Las goteras (`cine_drips`) | Toda la escena (35 s) | 20 s o más, en loop | Gotas sueltas en una cueva, con eco | `cave water drips`, `dripping cave ambience` |
+| ★★ | Las velas que se encienden (hoy, el mismo soplo de la vela que se apaga) | Las 8 velas, una tras otra | Menos de 1 s | Una llama que prende sola: un "fuuf" suave | `candle ignite`, `flame whoosh soft`, `fire ignite small` |
+| ★ | Matías sin aire | Entra corriendo y se detiene a escuchar | 3 a 5 s | Una respiración agitada de hombre joven, sin voz | `heavy breathing scared`, `out of breath male` |
+
+#### Escena 5: el salón del ritual
+
+| Prioridad | Qué buscar | Momento | Duración y loop | Cómo tiene que ser | Términos de búsqueda |
+| --- | --- | --- | --- | --- | --- |
+| ★★★ | El canto | Ver "Música", arriba | | | |
+| ★★ | El fuego del altar (`cine_fire`) | Bajo el canto, hasta que los brujos ven a Matías | 10 s o más, en loop | Un fuego bajo que crepita, sin rugido | `fire crackling small`, `campfire crackle loop` |
+| ★★★ ✅ | Los crujidos de la levitación (hoy, el crujido de la Mano) | Cada tirón de León (unos 25) | Menos de 1 s, **3 o 4 distintos** | Algo que se estira y cruje: huesos, cuerdas, cuero | `bone crack`, `rope creak stretch`, `bones cracking`, `body twist crunch` |
+| ★★★ ✅ | La tormenta roja (`cine_crackle`) | Desde que Matías sale de la roca; vuelve fuerte en los últimos 2 s | 10 s o más, en loop | Rayos chicos y chasquidos eléctricos, como una bobina de Tesla | `electric arc crackle`, `tesla coil`, `static electricity crackle loop` |
+| ★★★ ✅ | El estallido (`cine_burst`) | Los rayos estallan justo antes del corte a negro | 1 a 2 s (se corta a los 0,3 s del golpe) | Un trueno muy cerca, o un rayo que cae al lado | `thunder crack close`, `lightning strike`, `electric explosion` |
+
+#### Las voces
+
+Desde la v3 la cinemática no tiene diálogo, así que no suena ninguna voz. Si el diálogo vuelve: las voces de los amigos son las del juego (sus murmullos), y la de Matías (`voice_matias`) es un murmullo de Claude, más grave que el de los amigos, que se puede hacer con una grabación tuya (una vocal sostenida y murmurada, sin palabras).
+
 ## Faltan (todavía no existen)
 
 Son del Plan 10 (sonido y pulido):
@@ -217,7 +360,7 @@ Son del Plan 10 (sonido y pulido):
 - Cuando llega un video y cuando se recibe.
 - Los clics del menú, de los botones y del chat.
 - La música del menú principal (desde S21x tiene viento, glitches y respiraciones, pero no música).
-- **La música de la noche** (Plan 9.8, la consigue Benja): `audio/music/calm.ogg` (eerie, para el silencio y las calmas) y `audio/music/wave.ogg` (tensa, para las olas). Que se puedan repetir sin corte, de 1 a 3 minutos, en Ogg Vorbis, con una licencia que permita publicar el juego (CC0 o similar; anota de dónde salen en `audio/source/creditos.md`). Basta con dejarlas ahí con esos nombres: el escritorio las encuentra solo y cambia entre las 2 con un fundido de 2 s. Van en el volumen "Ambiente" de las opciones.
+- **La música de las olas** (Plan 9.8, la consigue Benja): `audio/music/wave.ogg` (tensa, para las olas). **La de las calmas ya está** (10-dic: el zumbido de Matio888, `calm.ogg`; ver "Las grabaciones procesadas"), así que hoy las olas suenan sin música. Que se pueda repetir sin corte, de 1 a 3 minutos, con una licencia que permita publicar el juego (CC0 o CC BY; anota de dónde sale en `audio/source/creditos.md`). Si la dejas en `audio/` o en `audio/source/freesound/`, la proceso como la de las calmas (bajo, ecualizada y pareja); si la dejas ya lista como `audio/music/wave.ogg`, el escritorio la encuentra solo y cambia entre las 2 con un fundido de 2 s. Van en el volumen "Ambiente" de las opciones.
 - La pantalla final al perder una noche (ganarla, también la noche 5, tiene sus sonidos provisionales desde S21aa, arriba).
 - Los pasos de los amigos, si los quieres.
-- **La cinemática final** (1-dic; guion en "KALKU — Guion de la cinemática final", https://claude.ai/artifact/XaJKSJcr7DFopaZp65Bb6h): lluvia, mar contra las rocas, el roce de alas del Piuchén, el golpe y las chispas del PC, la puerta que golpea con el viento, el canto de los brujos (muchas voces graves en una nota, que cambia y se corta de golpe), un crujido por cada tirón de la levitación de León y el zumbido grave de los créditos.
+- ~~**La cinemática final**~~: hecha el 9-dic (sección "La cinemática final", arriba), con sonidos provisionales de Claude.

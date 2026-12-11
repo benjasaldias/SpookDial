@@ -2,13 +2,13 @@
 
 importer="wav"
 type="AudioStreamWAV"
-uid="uid://chx7p767dhsms"
-path="res://.godot/imported/hand_creak.wav-0fef67fd92f38d4d7ff02015f7fbd38f.sample"
+uid="uid://hb31nqcqnm5u"
+path="res://.godot/imported/cine_ash.wav-17c9bb6cac2d34d7f6338ca4103b4642.sample"
 
 [deps]
 
-source_file="res://audio/sfx/hand_creak.wav"
-dest_files=["res://.godot/imported/hand_creak.wav-0fef67fd92f38d4d7ff02015f7fbd38f.sample"]
+source_file="res://audio/cinematics/cine_ash.wav"
+dest_files=["res://.godot/imported/cine_ash.wav-17c9bb6cac2d34d7f6338ca4103b4642.sample"]
 
 [params]
 

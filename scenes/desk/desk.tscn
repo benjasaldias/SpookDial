@@ -9,7 +9,7 @@
 [ext_resource type="PackedScene" path="res://scenes/ui/chat_panel.tscn" id="chat_panel"]
 [ext_resource type="Script" uid="uid://bq2g8h6romjkr" path="res://scripts/desk/clickable_sprite.gd" id="clickable_script"]
 [ext_resource type="AudioStream" uid="uid://sq2v2jb6hyjr" path="res://audio/sfx/request_correct.wav" id="correct_sound"]
-[ext_resource type="AudioStream" uid="uid://chx7p767dhsms" path="res://audio/sfx/hand_creak.wav" id="creak_sound"]
+[ext_resource type="AudioStream" path="res://audio/sfx/hand_snap.tres" id="creak_sound"]
 [ext_resource type="SpriteFrames" uid="uid://d0m2a5vryb0ul" path="res://art/sprites/curtains_sprite.aseprite" id="curtains"]
 [ext_resource type="AudioStream" uid="uid://ysmo1cg844ly" path="res://audio/sfx/scare_curtains.wav" id="curtains_sound"]
 [ext_resource type="Script" uid="uid://btcswpg030v40" path="res://scripts/desk/desk.gd" id="desk_script"]

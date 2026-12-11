@@ -1,5 +1,7 @@
 # Prompt: los escenarios de las cinemáticas
 
+> **Absorbido (9-dic):** no se ejecutó por separado. Los escenarios los arma la sesión de `docs/44_prompt_animacion_cinematica.md`, junto con la animación; donde difieren (los nombres de los placeholders, la hoja de contacto sin esperar a Benja), manda `docs/44`.
+
 Prompt de la sesión que arma los escenarios de la intro y del final (pedido de Benja, 1-dic). Se usa con **Opus 5.5 en esfuerzo xhigh**. Se copia entero, desde la línea siguiente.
 
 ---

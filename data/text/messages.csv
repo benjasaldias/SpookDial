@@ -500,3 +500,51 @@ REACTION_BASILISCO_WRONG,Se me cerró la garganta y empecé a toser. Salí como 
 REACTION_IMBUNCHE_CORRECT,Dejó de gruñir. Me alejo despacito.,It stopped grunting. I'm backing away slowly.
 REACTION_IMBUNCHE_RISKY,Lo tengo grabado. Se vino saltando y corrí como nunca.,I got it on video. It came hopping at me and I ran like never before.
 REACTION_IMBUNCHE_WRONG,"Se vino saltando y gruñendo. Me caí, pero me paré y corrí.","It came hopping and grunting. I fell, but I got up and ran."
+CINE_FINAL_S1_AGUSTIN_1,Lleva todo el día así. No ha dicho ni una palabra.,He's been like this all day. Not a single word.
+CINE_FINAL_S1_GONZALO_1,Ni ha comido. ¿Lo han visto pestañear?,He hasn't eaten either. Have you seen him blink?
+CINE_FINAL_S1_MATIAS_1,No es él. No del todo.,It's not him. Not all of him.
+CINE_FINAL_S1_MATIAS_2,"El embrujo se hizo en la cueva. Si quemamos su altar, se rompe.","The curse was cast in the cave. If we burn their altar, it breaks."
+CINE_FINAL_S1_GONZALO_2,¿Y si no?,And if it doesn't?
+CINE_FINAL_S1_MATIAS_3,"Si no, el León no vuelve. Y ellos vendrán por nosotros.",Then León doesn't come back. And they'll come for us.
+CINE_FINAL_S1_AGUSTIN_2,El mapa marca una entrada por atrás. Podemos estar allá antes de que oscurezca.,The map shows a back entrance. We can get there before dark.
+CINE_FINAL_S1_GONZALO_3,¿Y tú?,And you?
+CINE_FINAL_S1_MATIAS_4,Yo los guío desde acá. Como siempre.,I'll guide you from here. Like always.
+CINE_FINAL_S1_MATIAS_5,"Además, alguien tiene que cuidar a León.","Besides, someone has to watch León."
+CINE_FINAL_S1_GONZALO_4,"Ya volvemos por ti, hermano.","We'll be back for you, bro."
+CINE_FINAL_S2_AGUSTIN_1,"Llegamos, Mati. Estamos en la entrada trasera","We're here, Mati. We're at the back entrance"
+CINE_FINAL_S2_MATIAS_1,"Bien. Nada de grabar esta vez. Entran, queman el altar y salen.","Good. No filming this time. Go in, burn the altar and get out."
+CINE_FINAL_S2_GONZALO_1,Hay velas prendidas.,There are candles lit.
+CINE_FINAL_S2_AGUSTIN_2,Nos están esperando.,They're waiting for us.
+CINE_FINAL_S2_GONZALO_2,Vamos. El León nos necesita.,Let's go. León needs us.
+CINE_FINAL_S3_MATIAS_1,Sigan avanzando y no se separen. Debiera faltarles poco,Keep going and stay together. You should be close
+CINE_FINAL_S3_AGUSTIN_1,Mati. Llegamos a una sala grande,Mati. We reached a big chamber
+CINE_FINAL_S3_AGUSTIN_2,hay alguien en el centro. amarrado,there's someone in the middle. tied up
+CINE_FINAL_S3_GONZALO_1,es... pero... cómo... ¿Es el León?,it's... but... how... Is that León?
+CINE_FINAL_S3_MATIAS_2,...¿León?,...León?
+CINE_FINAL_S4_MATIAS_1,¿Gonza? ¿Agus?,Gonza? Agus?
+CINE_FINAL_S5_MATIAS_1,León...,León...
+CINE_FINAL_S5_MATIAS_2,¡LEÓN!,LEÓN!
+CINE_SKIP_QUESTION,¿Saltar cinemática?,Skip cutscene?
+CINE_SKIP_YES,Sí,Yes
+CINE_SKIP_NO,No,No
+CINE_CREDITS_GAME_TITLE,KALKU,KALKU
+CINE_CREDITS_DESIGN_TITLE,"Diseño, arte y diálogos","Design, art and dialogue"
+CINE_CREDITS_DESIGN,Benjamín Saldías,Benjamín Saldías
+CINE_CREDITS_SOUND_TITLE,Grabaciones,Recordings
+CINE_CREDITS_SOUND,"alys, earthcalling y stilgar (pdsounds.org)
+the_yura (Freesound)
+Dragon Studio (Pixabay)
+InspectorJ, felix.blume, szegvari, Matio888, humanfobia, Brsjak, shatterstars, C_Rogers, mikiko850, harrisonlace, Qvantor, ericnorcross81, EvanBoyerman, samueleunimancer, rydra_wong, MrPokephile, Artninja, foad, csengeri, MattRuthSound, julesibulesi, steeltowngaming, Wavewire y Zeinel-2-and-Hope-sounds-3 (Freesound)","alys, earthcalling and stilgar (pdsounds.org)
+the_yura (Freesound)
+Dragon Studio (Pixabay)
+InspectorJ, felix.blume, szegvari, Matio888, humanfobia, Brsjak, shatterstars, C_Rogers, mikiko850, harrisonlace, Qvantor, ericnorcross81, EvanBoyerman, samueleunimancer, rydra_wong, MrPokephile, Artninja, foad, csengeri, MattRuthSound, julesibulesi, steeltowngaming, Wavewire and Zeinel-2-and-Hope-sounds-3 (Freesound)"
+CINE_CREDITS_FONTS_TITLE,Tipografías,Fonts
+CINE_CREDITS_FONTS,"Departure Mono
+JetBrains Mono","Departure Mono
+JetBrains Mono"
+CINE_CREDITS_ENGINE_TITLE,Hecho con,Made with
+CINE_CREDITS_ENGINE,"Godot Engine
+Aseprite","Godot Engine
+Aseprite"
+CINE_CREDITS_THANKS_TITLE,Gracias,Thanks
+CINE_CREDITS_THANKS,A quienes probaron el juego.,To everyone who playtested the game.

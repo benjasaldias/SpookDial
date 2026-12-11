@@ -1,0 +1,28 @@
+[gd_scene format=3]
+
+[ext_resource type="SpriteFrames" path="res://art/cinematics/characters/matias_head_frames.tres" id="1_bhcsn"]
+[ext_resource type="Script" path="res://scripts/cinematics/cine_blood.gd" id="2_souyw"]
+
+[node name="CreditsFace" type="Node2D" unique_id=328228065]
+
+[node name="Black" type="Polygon2D" parent="." unique_id=647649325]
+z_index = -8
+color = Color(0, 0, 0, 1)
+polygon = PackedVector2Array(-16, -16, 196, -16, 196, 196, -16, 196)
+
+[node name="Face" type="Node2D" parent="." unique_id=382239673 groups=["cine_glow"]]
+position = Vector2(90, 40)
+scale = Vector2(4, 4)
+
+[node name="Head" type="AnimatedSprite2D" parent="Face" unique_id=2042351857]
+sprite_frames = ExtResource("1_bhcsn")
+animation = &"Levitate"
+centered = false
+offset = Vector2(-24, 0)
+
+[node name="Blood" type="Node2D" parent="Face" unique_id=871197344]
+script = ExtResource("2_souyw")
+starts = PackedVector2Array(-5, 19, 3, 19)
+start_times = PackedFloat32Array(5.6, 5.8)
+bottom = 35.0
+speed = 1.6

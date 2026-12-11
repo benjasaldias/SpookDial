@@ -98,7 +98,11 @@ func test_la_victoria_final() -> bool:
 	check_eq((screen.get_node("Center/Box/Title") as Label).text, _translated("END_VICTORY_TITLE"), "título")
 	check(not (screen.get_node("Center/Box/Buttons/Next") as Button).visible, "no hay noche 6")
 	check(not (screen.get_node("Center/Box/Buttons/Retry") as Button).visible, "ni reintentar")
-	check((screen.get_node("Center/Box/Buttons/Menu") as Button).visible, "volver al menú")
+	var menu := screen.get_node("Center/Box/Buttons/Menu") as Button
+	check(menu.visible, "un solo botón")
+	check_eq(menu.text, _translated("END_FINALE"), "que sigue a la cinemática final")
+	screen.show_ending(NightState.Ending.WON, _make_state(), null, FRIENDS, 4)
+	check_eq(menu.text, _translated("END_MENU"), "en otra noche, volver al menú")
 	screen.free()
 	return true
 

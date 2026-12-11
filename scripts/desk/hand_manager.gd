@@ -20,8 +20,9 @@ const RequestManager := preload("res://scripts/desk/request_manager.gd")
 ## En cada tirón tiembla hasta tantos píxeles, durante tantos segundos: un movimiento forzado, a tirones.
 const TREMBLE_PIXELS := 2
 const TREMBLE_SECONDS := 0.1
-## El crujido de cada tirón cambia un poco de altura, para que no suene siempre igual.
-const CREAK_PITCH := Vector2(0.85, 1.12)
+## Cada tirón suena con un quiebre de hueso: son 2 que se alternan (audio/sfx/hand_snap.tres; Benja, 10-dic: un par,
+## para que se reconozca la Mano), y cada uno cambia apenas de altura, para que no suene siempre igual.
+const CREAK_PITCH := Vector2(0.95, 1.05)
 ## El destello del flash: cuánto se aclara la pantalla (menos con "Reducir destellos") y en cuánto se apaga.
 const FLASH_ALPHA := 0.8
 const GENTLE_FLASH_ALPHA := 0.3

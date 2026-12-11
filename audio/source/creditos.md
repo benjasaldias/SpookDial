@@ -38,3 +38,49 @@ Las dos pistas que dejó Benja en `audio/music/` para el tráiler de KALKU. El j
 | --- | --- | --- | --- | --- |
 | `audio/music/tomas_herudek-creepy-female-choir-singing-amp-breathing-247697.mp3` | La música del tráiler: un coro de mujeres con respiraciones | Licencia de contenido de Pixabay, según el nombre: gratis, sin obligación de dar crédito. **Guardar su certificado de licencia** por si YouTube reclama (Content ID) | tomas_herudek | Pixabay, número 247697 (**por confirmar**, Benja) |
 | `audio/music/universfield-dark-horror-soundscape-345814.mp3` | Debajo del comienzo y del cuarto en el tráiler, solo sus graves | Igual que el anterior | Universfield | Pixabay, número 345814 (**por confirmar**, Benja) |
+
+## Grabaciones de Freesound para la cinemática final (S22, 10 de diciembre de 2026)
+
+Las buscó Benja con el desglose de `sonidos_pendiente.md` y las dejó en `audio/`; Claude las movió a `audio/source/freesound/` (Godot no ve esta carpeta, así que no las importa) con su nombre original, que empieza con su número de Freesound. **No se tocan:** `tools/cinematics/cine_sounds.py` recorta, ecualiza y deja en su sonoridad lo que usa la cinemática, en `audio/cinematics/`. Las licencias las leyó Claude en la página de cada una (`https://freesound.org/s/<número>/`) el 10 de diciembre.
+
+- **CC0:** no obliga a nada. **CC BY:** hay que nombrar al autor; van en los créditos de la cinemática (`CINE_CREDITS_SOUND`). **CC BY-NC (No comercial):** solo sirven mientras KALKU no se venda ni gane dinero; si se vende, hay que reemplazarlas.
+- **El original del mar (170 MB) no va a git** (GitHub no acepta archivos de más de 100 MB; está en `.gitignore`). Si se pierde, se vuelve a bajar de su página.
+
+| Número y archivo | Dónde suena | Licencia | Autor |
+| --- | --- | --- | --- |
+| 346642 `rain-on-windows-interior-a.wav` | La lluvia (`cine_rain`), escenas 1 y 2 | CC BY 4.0 | InspectorJ |
+| 411509 `waves-crashing-on-the-rocks-in-veracruz.wav` | El mar (`cine_sea`), escena 2: 4 olas del original | CC0 | felix.blume |
+| 483095 `dragon_wing.wav` | La sombra abre las alas (`cine_wings`) y la caída del Piuchén (`cine_wings_fall`) | CC BY 4.0 | Brsjak |
+| 572216 `giant-wings-flapping.mp3` | El roce en el techo (`cine_wings_roof`) y la caída (`cine_wings_fall`) | CC0 | shatterstars |
+| 418194 `hard-glass-impact.wav` | El golpe al monitor (`cine_pc_hit`) | CC0 | deleted_user_3656686 (cuenta borrada) |
+| 203368 `glass-shattering-hit_01.ogg` | Los trozos del vidrio (`cine_pc_hit`) | CC0 | C_Rogers |
+| 849772 `electric-sparks.wav` | Las chispas del monitor (`cine_sparks`), un chispazo de los rayos chicos (`cine_zap_3`) y el que va encima de los chasquidos (`cine_bolt_1` a `_3`) | CC BY 4.0 | mikiko850 |
+| 871766 `elecarc_sparking-electricity-bed.wav` | El zumbido de las chispas (`cine_sparks`) y la tormenta roja (`cine_crackle`) | CC0 | harrisonlace |
+| 881275 `tesla-coil-arc.wav` | Los arcos de la tormenta roja (`cine_crackle`) y 3 chispazos de los rayos chicos (`cine_zap_1`, `_2` y `_4`) | CC0 | Qvantor |
+| 574752 `bone-breaks-celery-snaps.aiff` | Los 4 crujidos con la cara tranquila (`cine_creak_1` a `_4`) y uno con la asustada (`cine_crack_4`). **En el juego:** los 2 quiebres de la Mano (`audio/sfx/hand_snap_1` y `_2`, con `tools/process_recordings.py`) | CC0 | ericnorcross81 |
+| 369601 `bone-crunchcrack-2-mixed.wav` | Crujido con la cara asustada (`cine_crack_1`) | CC BY 3.0 | EvanBoyerman |
+| 578874 `bonesnaping.mp3` | Crujido con la cara asustada (`cine_crack_2`) | CC0 | samueleunimancer |
+| 621977 `multiple-bones-cracking.wav` | Crujidos con la cara asustada (`cine_crack_3` y `_4`) y el cuello de León en la escena 1 (`cine_neck_crack`) | CC0 | rydra_wong |
+| 155973 `zombie-flesh-bites.mp3` | La carne debajo de 2 crujidos (`cine_crack_1` y `_4`) | CC0 | MrPokephile |
+| 826627 `custom_powerful_thunderous_speed_boost_09152025.wav` | El estallido (`cine_burst`): la subida y el golpe | CC BY 4.0, pero **su autor dice que usó un sonido CC BY-NC** (610972, de newlocknew): tratarlo como No comercial | Artninja |
+| 243614 `thunderstorm-lightning-strike.wav` | El chasquido del rayo en el estallido (`cine_burst`), un chasquido de los rayos medianos (`cine_bolt_3`) y un trueno de los grandes (`cine_thunder_1`) | CC0 | foad |
+| 619558 `myst-men-choir-dark-atmo-drone-thriller-mood-cinematic.wav` | El canto de los brujos (`cine_chant`), el más grave (`cine_chant_low`) y el lejano (`cine_chant_far`) | CC0 | szegvari |
+| 793490 `ritual-of-the-damned-atmosphere.mp3` | El peso grave del canto más grave (`cine_chant_low`). **En el juego:** la música de las calmas (`audio/music/calm.ogg`, con `tools/process_recordings.py`) | CC BY 4.0 | Matio888 |
+| 505432 `[credits]…witches-ritual-invocation.mp3` | La música de los créditos (`cine_credits_music`) | **CC BY-NC 4.0** | humanfobia |
+| 185147 `bone-crack.wav` | No se usa (muy bajo; los otros crujidos alcanzan) | CC BY 4.0 | Afilion |
+| 326415 `bone-breaking-realistic-breaking-bone-crack-sfx.wav` | No se usa | CC BY-NC 4.0 | mickfire |
+| 434359 `close-lightning-strike-2018-07-07.wav` | 2 chasquidos de los rayos medianos (`cine_bolt_1` y `_2`) y un trueno de los grandes (`cine_thunder_2`), desde la versión 8 | CC0 | csengeri |
+| 245448 `tribe-of-savage-creatures.wav` | No se usa (el guion pide una sola nota sostenida, sin ritmo) | CC0 | Thanra |
+| 262709 `xxl-remix-of-15362__djgriffin__tibetan-chant-1.flac` | No se usa (el coro de szegvari es CC0 y calza con el guion) | CC BY-NC 4.0 (remezcla de 15362, de djgriffin, también CC BY-NC) | Timbre |
+
+**Las de la versión 8** (las dejó Benja el 10 de diciembre, después de ver la versión 7; Claude leyó sus licencias ese día):
+
+| Número y archivo | Dónde suena | Licencia | Autor |
+| --- | --- | --- | --- |
+| 561697, 561698 y 561699 `keyboard-computer-mechanical-typing-individual-keys-…-008`, `-007` y `-006 (1).wav` | El tecleo de Matías (`cine_typing`), escena 3: las 3 teclas alternadas | CC BY 4.0 | MattRuthSound |
+| 70099 `ricetrickle.wav` | León se hace ceniza (`cine_ash`), escena 3 | CC BY 4.0 | julesibulesi |
+| 791151 `fire-flames.wav` | Las velas del túnel (`cine_candle`), la vela de la cabaña que se apaga (`cine_candle_out`) y el fuego del altar (`cine_fire`) | CC0 | Zeinel-2-and-Hope-sounds-3 |
+| 537737 `closet-door-close-01.wav` | La puerta que queda golpeando (`cine_door_bang`), escena 3 | CC0 | steeltowngaming |
+| 813652 `wooddoor_creak_03.wav` | Las bisagras de esa puerta (`cine_door_creak`) | CC BY 4.0 | Wavewire |
+
+**El viento de las escenas 2 y 3** sigue siendo el de Benja (`audio/sfx/dragon-studio-cemetery-wind-467488.mp3`), en un bucle sin corte que hace el mismo script (`cine_wind`).

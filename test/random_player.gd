@@ -214,6 +214,10 @@ func play_game(difficulty: DifficultyData, seed_value: int, style: Style, nights
 			_tree.paused = false
 		if scene.has_node("Center/Box/NewGame"):
 			await _menu_step(scene, rng, game)
+		elif scene is CinematicPlayer:
+			# Al ganar la noche 5 se ve la cinemática final (10-dic): se salta con su pregunta, como lo haría el jugador.
+			(scene as CinematicPlayer).ask_skip()
+			(scene as CinematicPlayer).confirm_skip()
 		elif scene.has_node("RequestManager"):
 			_begin(scene.get_node("RequestManager").night_number, game.current_difficulty(),
 					scene.get_node("RequestManager").random_seed, style)
@@ -242,6 +246,7 @@ func play_game(difficulty: DifficultyData, seed_value: int, style: Style, nights
 	# El tutorial es un modo aparte (25-nov): la partida pudo terminar en él o con el menú por abrirse en la lista.
 	game.tutorial_mode = false
 	game.menu_opens_choice = false
+	game.finale_pending = false
 	DirAccess.remove_absolute(ProjectSettings.globalize_path(FLOW_SAVE))
 	DirAccess.remove_absolute(ProjectSettings.globalize_path(FLOW_PROGRESS))
 	if _tree.root.get_child_count() > nodes_before + 1:

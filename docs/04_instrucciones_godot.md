@@ -35,6 +35,7 @@ Pasos que conviene que hagas tú en la interfaz de Godot (o en Windows). Hacerlo
 | **AE.** Probar el primer borrador oficial del guion (S21s) | ⬜ Pendiente: Godot ya está repuesto (25-nov); las 5 pruebas, sin hacer |
 | **AF.** Probar la letra nueva, el tamaño del texto y el tutorial como modo aparte (25-nov) | ⬜ Pendiente (unos 15 minutos) |
 | **AG.** Probar la historia de la noche 2 (S21m) | ⬜ Pendiente (unos 20 minutos: la noche 2 dos veces, en Normal) |
+| **AS.** Ver la cinemática final y revisar sus supuestos (9-dic) | ⬜ Pendiente (unos 20 minutos: el video, F6 y `docs/46`) |
 | Importar `hand_sprite` con Aseprite Wizard | ✅ Hecho por Claude (11-11-2026): animación `default`, 3 cuadros de 319×81 |
 | **H.** Probar el cuaderno (Plan 4) | ⬜ Pendiente (unos 10 minutos) |
 | **I.** Probar la noche (Plan 5) | ⬜ Pendiente (unos 15 minutos) |
@@ -1274,3 +1275,25 @@ Los videos de las tarjetas del tutorial no cambian: no muestran el chat, el cuad
 5. **Opciones:** "Cámara fija" y "Temporizadores ×1,5" van sin paréntesis.
 6. **Tutorial:** en la última tarjeta, el botón dice **"Volver al menú"** y lleva a la lista de dificultades.
 7. **El cuaderno:** en la noche 4 o 5 (con las 7 criaturas), abre la página de cada una. **Verifica** que las pestañas dicen "Tue Tué", "Calchona", "Cuero"… sin "El" ni "La", que el título de la página sí lo lleva ("El Imbunche") y que **ninguna página tiene scroll** con el tamaño de texto por defecto (125 %): se ven el folclore corto, las características, la tabla, las leyendas y las 4 acciones.
+
+## AS. Ver la cinemática final y revisar sus supuestos (9-dic)
+
+**Estado: pendiente (versión 6).** Unos 15 minutos. Primero **mira el video**: `C:\dev\capturas\cinematicas\cinematica_final_v6.mp4` (3:32, con sonido; los de la v1 a la v5 quedan al lado). Después, en Godot, **abre el editor de nuevo** para que tome los archivos nuevos (ya están importados).
+
+1. **Verla dentro de Godot:** en el panel **FileSystem** (abajo a la izquierda), abre `res://scenes/cinematics/final_cinematic.tscn` con doble clic. Arriba a la derecha, aprieta **Run Current Scene** (el ícono de la claqueta con el triángulo, o **F6**). **Verifica:**
+   - el cuadro se ve al centro de la pantalla, grande (a ×3), **sin diálogo** (v3) y con los créditos a su lado al final;
+   - en la escena 1, Matías se sienta al escritorio sin deslizarse hacia la izquierda, y Gonzalo sale con tu mochila en la espalda (sin bidón ni mochilas de relleno en el suelo);
+   - en la escena 3 (v5), suenan 3 avisos del chat mientras Matías lee; la sombra de León crece y abre las alas; León se deshace amarrado en su silla y su sombra se apaga con él; las cuerdas caen al suelo y, casi al instante, Matías se da vuelta. El mar de la escena 2 ya no sigue sonando en la cabaña;
+   - la linterna del celular alumbra siempre hacia donde mira Matías y gira de golpe cuando se da vuelta (en el túnel: izquierda, derecha y arriba), sin temblar;
+   - en el salón, están tus 6 brujos (v5), cada uno con su accesorio, con la luz de la escena y sin borde (v6), y se les encienden los ojos cuando Matías se acerca; León sube sin rayos y con la cara tranquila mientras Matías mira escondido, y desde que empieza Levitate tiene su cara asustada (v6); los rayos empiezan cuando Matías sale de la roca y nunca tapan a León;
+   - **mantener Esc o el clic 1 segundo** la salta: abajo a la derecha se llena un círculo con "Mantén para saltar", y al soltar antes vuelve a 0;
+   - al terminar los créditos, la ventana se cierra sola.
+2. **En inglés:** en el menú del juego, Opciones > Language > English, cierra el juego y repite el paso 1. **Verifica** que los créditos salen en inglés.
+3. **Con "Reducir destellos"** activado en las Opciones, las chispas del PC y la tormenta roja se ven más tenues.
+4. **En el editor se ve sin luz** (oscura solo al jugarla). Para mirar una escena: en `final_cinematic.tscn`, selecciona el nodo **AnimationPlayer** (en el panel **Scene**, a la izquierda); abajo se abre el panel **Animation**. En su lista desplegable elige `scene_1` a `scene_5` o `credits`, y arrastra la línea de tiempo. Los personajes, las luces y los objetos se mueven con ella.
+5. **Para reemplazar un placeholder:** guarda tu `.aseprite` con el mismo nombre en `art/cinematics/sprites/` (la lista, con tamaños y tags, en `arte_pendiente.md` §5). Al volver al editor, Godot lo importa solo; **verifica** en el paso 1 que se ve en su lugar.
+6. **Revisa los supuestos** de `docs/46`: los de "Supuestos de la versión 5" (el desvanecimiento sentado hecho con tu disappear, las cuerdas aparte, los avisos que llegan antes y dónde está cada brujo), los que siguen de la v4 (las linternas de Gonzalo y Agustín que también siguen la mirada, dónde lleva Matías el celular y Gonzalo sin bidón), los de "Supuestos de la versión 3" (las pausas sin diálogo, los avisos del chat de la escena 3, Matías que se acerca al círculo en vez de gritar y los rayos tempranos más largos), los que siguen de la v2 (cuándo empieza la levitación entera, el silencio, Gonzalo sin la mochila y la cabeza de los créditos) y los abiertos de la v1 (la cabaña de día). Dile a Claude qué cambiar.
+   - **Los brujos se mueven en el Inspector:** en `final_cinematic.tscn`, los nodos `Hall/World/Brujo1` a `Brujo6`; su propiedad `Spot` es dónde están sus pies. Para cambiar el accesorio de uno, en su `Sprite Frames` elige otro `res://art/cinematics/characters/sorcerer_*_frames.tres`.
+   - **La sombra de León la dibujas tú:** las medidas y los tiempos están en `docs/46`, "La sombra de León, para que la dibujes". Guárdala como `art/cinematics/sprites/leon_shadow_sprite.aseprite` y **verifica** con F6 que crece y abre las alas detrás de la silla de León, y que se apaga con él.
+   - **La tormenta se ajusta en el Inspector:** en `final_cinematic.tscn`, el nodo `Hall/World/Leon/Storm`. `Core Color`, `Bolt Color` y `Glow Color` son sus colores, y `Light Per Bolt`, cuánto alumbra cada rayo. Cuántos rayos salen (`rate`) y qué tan largos (`reach`) cambian con la animación `scene_5`: sus pistas `Storm:rate` y `Storm:reach`. **Verifica** con F6 (en el editor la tormenta no se ve hasta que la animación avanza).
+7. **Decide cuándo se ve en el juego** (no está conectada): la recomendación de Claude, con el cambio exacto, está en `docs/46`, "Cómo se conecta al juego".

@@ -10,6 +10,8 @@ extends Node
 ## lista. Normal empieza en la noche 1, como las demás.
 ## Desde el 7-dic (pedido de Benja), al ganar una noche de la 1 a la 5 su nota queda en el progreso, si es la mejor que se
 ## sacó en esa noche y dificultad: es lo que muestra la Colección del menú.
+## Desde el 10-dic (pedido de Benja), al ganar la noche 5 de cualquier dificultad, el botón de la victoria lleva a la
+## cinemática final (docs/46) y, al terminar o saltarla, al menú.
 
 const GameProgress := preload("res://scripts/core/game_progress.gd")
 const GameSettings := preload("res://scripts/core/game_settings.gd")
@@ -20,6 +22,9 @@ const DESK_SCENE := preload("res://scenes/desk/desk.tscn")
 
 const CATALOG_PATH := "res://data/catalog.tres"
 const MENU_SCENE := "res://scenes/menu/main_menu.tscn"
+## La cinemática final y su reproductor (se cargan al ganar la última noche: pesan).
+const CINEMATIC_PLAYER_SCENE := "res://scenes/cinematics/cinematic_player.tscn"
+const FINAL_CINEMATIC_SCENE := "res://scenes/cinematics/final_cinematic.tscn"
 const SAVE_PATH := "user://save.cfg"
 const PROGRESS_PATH := "user://progress.cfg"
 const SETTINGS_PATH := "user://settings.cfg"
@@ -41,6 +46,8 @@ var night_number := 0
 var tutorial_mode := false
 ## El menú se abre en la lista de dificultades (al terminar el tutorial). El menú lo apaga al leerlo.
 var menu_opens_choice := false
+## Se ganó la última noche: al salir de la victoria se ve la cinemática final.
+var finale_pending := false
 
 
 func _ready() -> void:
@@ -132,7 +139,7 @@ func retry() -> void:
 	start_night(night_number)
 
 
-## Empieza la noche siguiente o, después de la última, vuelve al menú. Después del tutorial, vuelve al menú en la
+## Empieza la noche siguiente o, después de la última, muestra la cinemática final. Después del tutorial, vuelve al menú en la
 ## lista de dificultades.
 func next_night() -> void:
 	if tutorial_mode:
@@ -141,9 +148,31 @@ func next_night() -> void:
 		return
 	var next := next_night_number(night_number)
 	if next < 0:
-		go_to_menu()
+		play_finale()
 	else:
 		start_night(next)
+
+
+## Desde la victoria de la última noche, "Continuar" lleva a la cinemática final; en cualquier otro caso, al menú.
+func leave_night() -> void:
+	if finale_pending:
+		play_finale()
+	else:
+		go_to_menu()
+
+
+## La cinemática final, al terminar una partida en cualquier dificultad; al terminar o saltarla, vuelve al menú.
+func play_finale() -> void:
+	finale_pending = false
+	_show(prepare_finale())
+
+
+## Arma el reproductor con la cinemática final, que avisa al terminar para volver al menú.
+func prepare_finale() -> Node:
+	var player: Node = (load(CINEMATIC_PLAYER_SCENE) as PackedScene).instantiate()
+	player.set(&"content", load(FINAL_CINEMATIC_SCENE))
+	player.connect(&"finished", go_to_menu, CONNECT_ONE_SHOT)
+	return player
 
 
 func go_to_menu() -> void:
@@ -166,6 +195,7 @@ func next_night_number(number: int) -> int:
 ## que se cambian en la pausa se guardan.
 func prepare_night(number: int) -> Node:
 	night_number = number
+	finale_pending = false
 	if not tutorial_mode:
 		save.store(number, current_difficulty().id)
 	var desk := DESK_SCENE.instantiate()
@@ -175,7 +205,7 @@ func prepare_night(number: int) -> Node:
 	desk.ready.connect(func() -> void: desk.apply_settings(settings), CONNECT_ONE_SHOT)
 	desk.next_night_requested.connect(next_night)
 	desk.retry_requested.connect(retry)
-	desk.menu_requested.connect(go_to_menu)
+	desk.menu_requested.connect(leave_night)
 	desk.settings_changed.connect(func(_changed: GameSettings) -> void: save_settings())
 	var night_manager := desk.get_node("NightManager")
 	night_manager.night_ended.connect(func(ending: NightState.Ending, fatal_request: RefCounted) -> void:
@@ -187,7 +217,8 @@ func prepare_night(number: int) -> Node:
 
 ## Al ganar una noche se guarda la siguiente, para que "Continuar" no repita la noche ganada si el jugador vuelve al menú
 ## (observación 11 del primer testeo). Al ganar la última, el juego terminó: la partida se borra y la dificultad queda
-## terminada en el progreso. Con el estado de la noche (`state`), su nota queda en el progreso si es la mejor.
+## terminada en el progreso, y al salir de la victoria se ve la cinemática final. Con el estado de la noche (`state`),
+## su nota queda en el progreso si es la mejor.
 func _on_night_ended(ending: NightState.Ending, _fatal_request: RefCounted, state: NightState = null) -> void:
 	if ending != NightState.Ending.WON or tutorial_mode:
 		return
@@ -197,6 +228,7 @@ func _on_night_ended(ending: NightState.Ending, _fatal_request: RefCounted, stat
 	if next < 0:
 		save.clear()
 		progress.mark_finished(current_difficulty().id)
+		finale_pending = true
 	else:
 		save.store(next, current_difficulty().id)
 

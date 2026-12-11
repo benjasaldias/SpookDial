@@ -1,0 +1,317 @@
+[gd_scene format=4]
+
+[ext_resource type="TileSet" path="res://art/cinematics/tiles/cabin_tileset.tres" id="1_ikw5u"]
+[ext_resource type="SpriteFrames" path="res://art/cinematics/sprites/cabin_door_sprite.aseprite" id="2_hnt1v"]
+[ext_resource type="Script" path="res://scripts/cinematics/cine_sprite.gd" id="3_hv14x"]
+[ext_resource type="SpriteFrames" path="res://art/cinematics/sprites/cabin_window_sprite.aseprite" id="4_kvog5"]
+[ext_resource type="SpriteFrames" path="res://art/cinematics/sprites/cabin_window_glass_sprite.aseprite" id="5_bn6oa"]
+[ext_resource type="SpriteFrames" path="res://art/cinematics/sprites/leon_shadow_sprite.aseprite" id="6_f15fo"]
+[ext_resource type="SpriteFrames" path="res://art/cinematics/sprites/cabin_bunk_sprite.aseprite" id="7_reaxa"]
+[ext_resource type="SpriteFrames" path="res://art/cinematics/sprites/cabin_desk_sprite.aseprite" id="8_pnycd"]
+[ext_resource type="SpriteFrames" path="res://art/cinematics/sprites/cabin_screen_sprite.aseprite" id="9_2r3nl"]
+[ext_resource type="SpriteFrames" path="res://art/cinematics/sprites/notebook_prop_sprite.aseprite" id="10_hf3wf"]
+[ext_resource type="SpriteFrames" path="res://art/cinematics/sprites/pc_sparks_sprite.aseprite" id="11_0qvom"]
+[ext_resource type="SpriteFrames" path="res://art/cinematics/sprites/pc_smoke_sprite.aseprite" id="12_lmge7"]
+[ext_resource type="SpriteFrames" path="res://art/cinematics/sprites/piuchen_sprite.aseprite" id="13_xa533"]
+[ext_resource type="SpriteFrames" path="res://art/cinematics/sprites/desk_chair_sprite.aseprite" id="14_yt01k"]
+[ext_resource type="SpriteFrames" path="res://art/cinematics/sprites/leon_chair_sprite.aseprite" id="15_8t4ei"]
+[ext_resource type="SpriteFrames" path="res://art/cinematics/sprites/cut_ropes_sprite.aseprite" id="16_caoj0"]
+[ext_resource type="SpriteFrames" path="res://art/cinematics/sprites/leon_ropes_sprite.aseprite" id="17_68pp3"]
+[ext_resource type="SpriteFrames" path="res://art/cinematics/sprites/candle_sprite.aseprite" id="18_l7bqh"]
+[ext_resource type="SpriteFrames" path="res://art/cinematics/sprites/cabin_beam_sprite.aseprite" id="19_etp6j"]
+[ext_resource type="SpriteFrames" path="res://art/cinematics/sprites/piuchen_eyes_sprite.aseprite" id="20_goej2"]
+[ext_resource type="Script" path="res://scripts/cinematics/cine_light.gd" id="21_erteh"]
+
+[node name="Cabin" type="Node2D" unique_id=870641752]
+
+[node name="Floor" type="TileMapLayer" parent="." unique_id=232197907]
+z_index = -6
+tile_map_data = PackedByteArray("AAAAAAQAAAAAAAAAAAAAAAUAAAABAAAAAAAAAAYAAAACAAAAAAAAAAcAAAADAAAAAAAAAAgAAAAAAAAAAAAAAAkAAAABAAAAAAAAAAoAAAACAAAAAAAAAAsAAAADAAAAAAABAAQAAAADAAAAAAABAAUAAAAAAAAAAAABAAYAAAABAAAAAAABAAcAAAACAAAAAAABAAgAAAADAAAAAAABAAkAAAAAAAAAAAABAAoAAAABAAAAAAABAAsAAAACAAAAAAACAAQAAAACAAAAAAACAAUAAAADAAAAAAACAAYAAAAAAAAAAAACAAcAAAABAAAAAAACAAgAAAACAAAAAAACAAkAAAADAAAAAAACAAoAAAAAAAAAAAACAAsAAAABAAAAAAADAAQAAAABAAAAAAADAAUAAAACAAAAAAADAAYAAAADAAAAAAADAAcAAAAAAAAAAAADAAgAAAABAAAAAAADAAkAAAACAAAAAAADAAoAAAADAAAAAAADAAsAAAAAAAAAAAAEAAQAAAAAAAAAAAAEAAUAAAABAAAAAAAEAAYAAAACAAAAAAAEAAcAAAADAAAAAAAEAAgAAAAAAAAAAAAEAAkAAAABAAAAAAAEAAoAAAACAAAAAAAEAAsAAAADAAAAAAAFAAQAAAADAAAAAAAFAAUAAAAAAAAAAAAFAAYAAAABAAAAAAAFAAcAAAACAAAAAAAFAAgAAAADAAAAAAAFAAkAAAAAAAAAAAAFAAoAAAABAAAAAAAFAAsAAAACAAAAAAAGAAQAAAACAAAAAAAGAAUAAAADAAAAAAAGAAYAAAAAAAAAAAAGAAcAAAABAAAAAAAGAAgAAAACAAAAAAAGAAkAAAADAAAAAAAGAAoAAAAAAAAAAAAGAAsAAAABAAAAAAAHAAQAAAABAAAAAAAHAAUAAAACAAAAAAAHAAYAAAADAAAAAAAHAAcAAAAAAAAAAAAHAAgAAAABAAAAAAAHAAkAAAACAAAAAAAHAAoAAAADAAAAAAAHAAsAAAAAAAAAAAAIAAQAAAAAAAAAAAAIAAUAAAABAAAAAAAIAAYAAAACAAAAAAAIAAcAAAADAAAAAAAIAAgAAAAAAAAAAAAIAAkAAAABAAAAAAAIAAoAAAACAAAAAAAIAAsAAAADAAAAAAAJAAQAAAADAAAAAAAJAAUAAAAAAAAAAAAJAAYAAAABAAAAAAAJAAcAAAACAAAAAAAJAAgAAAADAAAAAAAJAAkAAAAAAAAAAAAJAAoAAAABAAAAAAAJAAsAAAACAAAAAAAKAAQAAAACAAAAAAAKAAUAAAADAAAAAAAKAAYAAAAAAAAAAAAKAAcAAAABAAAAAAAKAAgAAAACAAAAAAAKAAkAAAADAAAAAAAKAAoAAAAAAAAAAAAKAAsAAAABAAAAAAALAAQAAAABAAAAAAALAAUAAAACAAAAAAALAAYAAAADAAAAAAALAAcAAAAAAAAAAAALAAgAAAABAAAAAAALAAkAAAACAAAAAAALAAoAAAADAAAAAAALAAsAAAAAAAAAAAAMAAQAAAAAAAAAAAAMAAUAAAABAAAAAAAMAAYAAAACAAAAAAAMAAcAAAADAAAAAAAMAAgAAAAAAAAAAAAMAAkAAAABAAAAAAAMAAoAAAACAAAAAAAMAAsAAAADAAAAAAA=")
+tile_set = ExtResource("1_ikw5u")
+
+[node name="Walls" type="TileMapLayer" parent="." unique_id=1152598511]
+z_index = -5
+tile_map_data = PackedByteArray("AAAAAAAAAAAAAAIAAAAAAAEAAAAAAAEAAAAAAAIAAAACAAEAAAAAAAMAAAABAAIAAAABAAAAAAAAAAIAAAABAAEAAAABAAEAAAABAAIAAAADAAEAAAABAAMAAAABAAIAAAACAAAAAAAAAAIAAAACAAEAAAACAAEAAAACAAIAAAAAAAEAAAACAAMAAAABAAIAAAADAAAAAAAAAAIAAAADAAEAAAADAAEAAAADAAIAAAABAAEAAAADAAMAAAABAAIAAAAEAAAAAAAAAAIAAAAEAAEAAAAAAAEAAAAEAAIAAAACAAEAAAAEAAMAAAABAAIAAAAFAAAAAAAAAAIAAAAFAAEAAAABAAEAAAAFAAIAAAADAAEAAAAFAAMAAAABAAIAAAAGAAAAAAAAAAIAAAAGAAEAAAACAAEAAAAGAAIAAAAAAAEAAAAGAAMAAAABAAIAAAAHAAAAAAAAAAIAAAAHAAEAAAADAAEAAAAHAAIAAAABAAEAAAAHAAMAAAABAAIAAAAIAAAAAAAAAAIAAAAIAAEAAAAAAAEAAAAIAAIAAAACAAEAAAAIAAMAAAABAAIAAAAJAAAAAAAAAAIAAAAJAAEAAAABAAEAAAAJAAIAAAADAAEAAAAJAAMAAAABAAIAAAAKAAAAAAAAAAIAAAAKAAEAAAACAAEAAAAKAAIAAAAAAAEAAAAKAAMAAAABAAIAAAALAAAAAAAAAAIAAAALAAEAAAADAAEAAAALAAIAAAABAAEAAAALAAMAAAABAAIAAAAMAAAAAAAAAAIAAAAMAAEAAAAAAAEAAAAMAAIAAAACAAEAAAAMAAMAAAABAAIAAAAAAAQAAAACAAIAAAAMAAQAAAADAAIAAAAAAAUAAAACAAIAAAAMAAUAAAADAAIAAAAAAAYAAAACAAIAAAAMAAYAAAADAAIAAAAAAAcAAAACAAIAAAAMAAcAAAADAAIAAAAAAAgAAAACAAIAAAAMAAgAAAADAAIAAAAAAAkAAAACAAIAAAAMAAkAAAADAAIAAAAAAAoAAAACAAIAAAAMAAoAAAADAAIAAAAAAAsAAAACAAIAAAAMAAsAAAADAAIAAAA=")
+tile_set = ExtResource("1_ikw5u")
+
+[node name="Wall" type="Node2D" parent="." unique_id=278049902]
+z_index = -4
+
+[node name="Door" type="AnimatedSprite2D" parent="Wall" unique_id=499353349]
+position = Vector2(34, 64)
+sprite_frames = ExtResource("2_hnt1v")
+animation = &"Closed"
+centered = false
+offset = Vector2(-12, -40)
+script = ExtResource("3_hv14x")
+once = PackedStringArray()
+anim = &"Closed"
+spot = Vector2(34, 64)
+
+[node name="Window" type="AnimatedSprite2D" parent="Wall" unique_id=1405370703]
+position = Vector2(160, 40)
+sprite_frames = ExtResource("4_kvog5")
+animation = &"Idle"
+centered = false
+offset = Vector2(-13, -24)
+script = ExtResource("3_hv14x")
+once = PackedStringArray()
+anim = &"Idle"
+spot = Vector2(160, 40)
+
+[node name="Glass" type="AnimatedSprite2D" parent="Wall" unique_id=1796964925 groups=["cine_glow"]]
+position = Vector2(160, 37)
+sprite_frames = ExtResource("5_bn6oa")
+animation = &"Day"
+centered = false
+offset = Vector2(-10, -16)
+script = ExtResource("3_hv14x")
+once = PackedStringArray()
+anim = &"Day"
+spot = Vector2(160, 37)
+
+[node name="LeonShadow" type="AnimatedSprite2D" parent="Wall" unique_id=1457085367]
+visible = false
+position = Vector2(90, 64)
+sprite_frames = ExtResource("6_f15fo")
+animation = &"Still"
+centered = false
+offset = Vector2(-36, -56)
+script = ExtResource("3_hv14x")
+once = PackedStringArray("Grow", "Wings")
+anim = &"Still"
+spot = Vector2(90, 64)
+
+[node name="World" type="Node2D" parent="." unique_id=1143181842]
+y_sort_enabled = true
+
+[node name="Bunk" type="AnimatedSprite2D" parent="World" unique_id=1944464550]
+position = Vector2(30, 150)
+sprite_frames = ExtResource("7_reaxa")
+animation = &"Idle"
+centered = false
+offset = Vector2(-22, -52)
+script = ExtResource("3_hv14x")
+once = PackedStringArray()
+anim = &"Idle"
+spot = Vector2(30, 150)
+
+[node name="Desk" type="AnimatedSprite2D" parent="World" unique_id=24693728]
+position = Vector2(164, 92)
+sprite_frames = ExtResource("8_pnycd")
+animation = &"Day"
+centered = false
+offset = Vector2(-28, -46)
+script = ExtResource("3_hv14x")
+once = PackedStringArray()
+anim = &"Day"
+spot = Vector2(164, 92)
+
+[node name="Screen" type="AnimatedSprite2D" parent="World/Desk" unique_id=1099684116 groups=["cine_glow"]]
+position = Vector2(1, -31)
+sprite_frames = ExtResource("9_2r3nl")
+animation = &"Off"
+centered = false
+offset = Vector2(-10, -13)
+script = ExtResource("3_hv14x")
+once = PackedStringArray("Cracked")
+anim = &"Off"
+spot = Vector2(1, -31)
+
+[node name="Notebook" type="AnimatedSprite2D" parent="World/Desk" unique_id=1894630805]
+visible = false
+position = Vector2(-17, -27)
+sprite_frames = ExtResource("10_hf3wf")
+animation = &"Open"
+centered = false
+offset = Vector2(-6, -8)
+script = ExtResource("3_hv14x")
+once = PackedStringArray()
+anim = &"Open"
+spot = Vector2(-17, -27)
+
+[node name="Sparks" type="AnimatedSprite2D" parent="World/Desk" unique_id=1275564158 groups=["cine_flash", "cine_glow"]]
+position = Vector2(1, -22)
+sprite_frames = ExtResource("11_0qvom")
+animation = &"None"
+centered = false
+offset = Vector2(-16, -28)
+script = ExtResource("3_hv14x")
+once = PackedStringArray("Burst")
+anim = &"None"
+spot = Vector2(1, -22)
+
+[node name="Smoke" type="AnimatedSprite2D" parent="World/Desk" unique_id=822005092]
+visible = false
+position = Vector2(3, -30)
+sprite_frames = ExtResource("12_lmge7")
+animation = &"Rise"
+centered = false
+offset = Vector2(-12, -36)
+script = ExtResource("3_hv14x")
+once = PackedStringArray()
+anim = &"Rise"
+spot = Vector2(3, -30)
+
+[node name="Piuchen" type="AnimatedSprite2D" parent="World/Desk" unique_id=498697710]
+position = Vector2(10, -26)
+sprite_frames = ExtResource("13_xa533")
+animation = &"None"
+centered = false
+offset = Vector2(-32, -64)
+script = ExtResource("3_hv14x")
+once = PackedStringArray("Fall", "Hit")
+anim = &"None"
+spot = Vector2(10, -26)
+
+[node name="DeskChair" type="AnimatedSprite2D" parent="World" unique_id=450346499]
+visible = false
+position = Vector2(150, 110)
+sprite_frames = ExtResource("14_yt01k")
+animation = &"Fallen"
+centered = false
+offset = Vector2(-11, -24)
+script = ExtResource("3_hv14x")
+once = PackedStringArray()
+anim = &"Fallen"
+spot = Vector2(150, 110)
+
+[node name="FloorNotebook" type="AnimatedSprite2D" parent="World" unique_id=887147404]
+visible = false
+position = Vector2(138, 120)
+sprite_frames = ExtResource("10_hf3wf")
+animation = &"Closed"
+centered = false
+offset = Vector2(-6, -8)
+script = ExtResource("3_hv14x")
+once = PackedStringArray()
+anim = &"Closed"
+spot = Vector2(138, 120)
+
+[node name="LeonChair" type="AnimatedSprite2D" parent="World" unique_id=1758903381]
+position = Vector2(92, 122)
+sprite_frames = ExtResource("15_8t4ei")
+animation = &"Tied"
+centered = false
+offset = Vector2(-12, -30)
+script = ExtResource("3_hv14x")
+once = PackedStringArray()
+anim = &"Tied"
+spot = Vector2(92, 122)
+
+[node name="CutRopes" type="AnimatedSprite2D" parent="World" unique_id=1319284499]
+visible = false
+position = Vector2(92, 127)
+sprite_frames = ExtResource("16_caoj0")
+animation = &"Idle"
+centered = false
+offset = Vector2(-11, -8)
+script = ExtResource("3_hv14x")
+once = PackedStringArray()
+anim = &"Idle"
+spot = Vector2(92, 127)
+
+[node name="TiedRopes" type="AnimatedSprite2D" parent="World" unique_id=1547892663]
+visible = false
+position = Vector2(92, 132)
+sprite_frames = ExtResource("17_68pp3")
+animation = &"Tied"
+centered = false
+offset = Vector2(-32, -64)
+script = ExtResource("3_hv14x")
+once = PackedStringArray()
+anim = &"Tied"
+spot = Vector2(92, 132)
+
+[node name="Candle" type="AnimatedSprite2D" parent="World" unique_id=733207647]
+visible = false
+position = Vector2(110, 131)
+sprite_frames = ExtResource("18_l7bqh")
+animation = &"Idle"
+centered = false
+offset = Vector2(-4, -20)
+script = ExtResource("3_hv14x")
+once = PackedStringArray("Out")
+anim = &"Idle"
+spot = Vector2(110, 131)
+
+[node name="Front" type="Node2D" parent="." unique_id=879797667]
+z_index = 5
+
+[node name="Beam" type="AnimatedSprite2D" parent="Front" unique_id=636625453]
+position = Vector2(104, 18)
+sprite_frames = ExtResource("19_etp6j")
+animation = &"Idle"
+centered = false
+offset = Vector2(-104, -12)
+script = ExtResource("3_hv14x")
+once = PackedStringArray()
+anim = &"Idle"
+spot = Vector2(104, 18)
+
+[node name="PiuchenEyes" type="AnimatedSprite2D" parent="Front" unique_id=1006215407 groups=["cine_glow"]]
+position = Vector2(60, 15)
+sprite_frames = ExtResource("20_goej2")
+animation = &"Closed"
+centered = false
+offset = Vector2(-7, -5)
+script = ExtResource("3_hv14x")
+once = PackedStringArray("Open")
+anim = &"Closed"
+spot = Vector2(60, 15)
+
+[node name="Lights" type="Node2D" parent="." unique_id=2058559278]
+
+[node name="WindowLight" type="Node2D" parent="Lights" unique_id=936297483]
+position = Vector2(160, 34)
+script = ExtResource("21_erteh")
+radius = 170.0
+energy = 0.55
+color = Color(0.78, 0.82, 0.92, 1)
+cone_degrees = 70.0
+direction_degrees = 100.0
+
+[node name="ScreenLight" type="Node2D" parent="Lights" unique_id=168229819]
+position = Vector2(165, 60)
+script = ExtResource("21_erteh")
+radius = 90.0
+energy = 0.0
+color = Color(0.45, 0.65, 1, 1)
+cone_degrees = 80.0
+direction_degrees = 95.0
+flicker = 0.04
+
+[node name="CandleLight" type="Node2D" parent="Lights" unique_id=962766572]
+position = Vector2(110, 120)
+script = ExtResource("21_erteh")
+radius = 160.0
+energy = 0.0
+color = Color(1, 0.68, 0.38, 1)
+flicker = 0.18
+
+[node name="DoorLight" type="Node2D" parent="Lights" unique_id=655256241]
+position = Vector2(34, 52)
+script = ExtResource("21_erteh")
+energy = 0.0
+color = Color(0.45, 0.55, 0.85, 1)
+cone_degrees = 70.0
+
+[node name="Markers" type="Node2D" parent="." unique_id=973815720]
+
+[node name="MatiasDesk" type="Marker2D" parent="Markers" unique_id=104321873]
+position = Vector2(164, 102)
+
+[node name="LeonChair" type="Marker2D" parent="Markers" unique_id=224990968]
+position = Vector2(92, 123)
+
+[node name="AgustinBunk" type="Marker2D" parent="Markers" unique_id=424332879]
+position = Vector2(30, 153)
+
+[node name="GonzaloDoor" type="Marker2D" parent="Markers" unique_id=1541230963]
+position = Vector2(54, 74)
+
+[node name="Door" type="Marker2D" parent="Markers" unique_id=518039375]
+position = Vector2(34, 66)
+
+[node name="MatiasStart" type="Marker2D" parent="Markers" unique_id=1574787096]
+position = Vector2(126, 100)

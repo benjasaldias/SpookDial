@@ -31,6 +31,8 @@ const NightResults := preload("res://scripts/core/night_results.gd")
 const RETRY_KEY := "END_RETRY"
 const NEXT_KEY := "END_NEXT"
 const MENU_KEY := "END_MENU"
+## Al ganar la última noche, el botón lleva a la cinemática final y después al menú (Benja, 10-dic).
+const FINALE_KEY := "END_FINALE"
 ## Lo de la victoria (ui.csv): el número de la noche (lleva {night}), el nombre de cada línea y el valor de la espera
 ## (lleva {seconds} y {goal}).
 const NIGHT_KEY := "END_NIGHT_LABEL"
@@ -162,6 +164,7 @@ func show_ending(ending: NightState.Ending, state: NightState, fatal_request: Fr
 	_retry.visible = not won
 	_next.visible = won and night_number < EndingText.LAST_NIGHT
 	_next.text = tr(NEXT_KEY).format({"night": night_number + 1})
+	_menu.text = tr(FINALE_KEY if won and night_number >= EndingText.LAST_NIGHT else MENU_KEY)
 	modulate.a = 0.0
 	show()
 	_fade_tween = create_tween()
